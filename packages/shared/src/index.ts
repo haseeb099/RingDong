@@ -1,3 +1,4 @@
+import "./zodJitless";
 import { z } from "zod";
 
 export { isMaintenanceMode } from "./maintenance";
