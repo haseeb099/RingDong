@@ -64,7 +64,7 @@ describe("client analytics initialization", () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "");
     await start();
-    expect(mocks.posthog.init.mock.calls[0]![1]).toMatchObject({ api_host: "https://ts.ringdong.example" });
+    expect(mocks.posthog.init.mock.calls[0]![1]).toMatchObject({ api_host: "https://ts.lobbystack.com" });
   });
 
   // PostHog keeps an opt-in in localStorage and starts opted in from it, so a

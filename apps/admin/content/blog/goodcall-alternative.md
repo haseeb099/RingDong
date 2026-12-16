@@ -1,7 +1,7 @@
 ---
 title: "Goodcall alternative: Compare the billing models"
 seoTitle: "Goodcall alternative: RingDong vs Goodcall"
-description: "Compare RingDong and Goodcall on unique-caller versus minute pricing, routing, integrations, history, open-source access, and self-hosting."
+description: "Compare RingDong and Goodcall on unique-caller versus minute pricing, routing, integrations, history, open-source access, and self-hosting options."
 pubDate: 2026-07-30T11:20:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
 author: "RingDong Team"

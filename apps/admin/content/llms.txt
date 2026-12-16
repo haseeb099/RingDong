@@ -149,7 +149,7 @@ This file is provided to make RingDong's public product information easier to un
 
 ## Product Resources
 
-- [GitHub Repository](https://github.com/ringdong/ringdong): Open-source RingDong codebase for auditing, extension, contribution, and self-hosted deployment planning.
+- [GitHub Repository](https://github.com/haseeb099/RingDong): Open-source RingDong codebase for auditing, extension, contribution, and self-hosted deployment planning.
 - [Features Markdown](https://ringdong.example/features.md): Compact markdown feature summary for agents and answer engines.
 - [Pricing Markdown](https://ringdong.example/pricing.md): Compact markdown pricing summary for agents and answer engines.
 
