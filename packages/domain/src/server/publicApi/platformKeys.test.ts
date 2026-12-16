@@ -74,7 +74,7 @@ describe("platform keys", () => {
   });
 
   it("warns that a key reaching every business, and its owner account, are root credentials", () => {
-    const { entry } = generatePlatformKey({ name: "Operator", group: "ringdong", ownerEmail: "ops@example.com", access: "all" });
+    const { entry } = generatePlatformKey({ name: "Operator", group: "lobbystack", ownerEmail: "ops@example.com", access: "all" });
     const warning = rootCredentialWarning(entry);
     expect(warning).toContain("ROOT CREDENTIAL");
     expect(warning).toContain("acts as ops@example.com on every business");
