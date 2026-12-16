@@ -132,4 +132,4 @@ Počnite sa [RingDong Cloud](https://ringdong.example/) ako želite da isprobate
 
 Koristite [pregled samostalnog hostovanja](https://docs.ringdong.example/self-hosting/overview) i [Docker Compose vodič](https://docs.ringdong.example/self-hosting/docker-compose) ako želite da sistem pokrećete sami.
 
-Kod je javno dostupan na [GitHubu](https://github.com/ringdong/ringdong). Ako bi open-source sistem za AI recepcionera pomogao Vašoj firmi ili radu sa klijentima, zvezdica pomaže da ga pronađe više ljudi.
+Kod je javno dostupan na [GitHubu](https://github.com/haseeb099/RingDong). Ako bi open-source sistem za AI recepcionera pomogao Vašoj firmi ili radu sa klijentima, zvezdica pomaže da ga pronađe više ljudi.

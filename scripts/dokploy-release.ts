@@ -35,7 +35,7 @@ export type Service = (typeof SERVICES)[number];
 export const HOST = {
   dokployUrl: "https://deploy.ringdong.example",
   registry: "ghcr.io/ringdong/ringdong",
-  gitRemote: "https://github.com/ringdong/ringdong.git",
+  gitRemote: "https://github.com/haseeb099/RingDong.git",
   branch: "main",
 };
 

@@ -95,7 +95,7 @@ Elija RingDong para tener 150 minutos por $30 y un excedente de $0.20. Puede pro
 - [Funciones de la recepcionista de Reception](https://elevenlabs.io/docs/reception-ai/receptionist/overview)
 - [Precios de RingDong](/es/pricing/)
 - [Recepcionista con IA de código abierto](/es/solutions/open-source-ai-receptionist/)
-- [Repositorio de RingDong en GitHub](https://github.com/ringdong/ringdong)
+- [Repositorio de RingDong en GitHub](https://github.com/haseeb099/RingDong)
 
 Para ver más comparativas, lea las guías [Alternativa a Rosie](/es/blog/rosie-ai-alternative/) y [Alternativa a Dialzara](/es/blog/dialzara-alternative/).
 

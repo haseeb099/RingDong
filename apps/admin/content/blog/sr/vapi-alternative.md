@@ -96,7 +96,7 @@ Izaberite Vapi ako vam trebaju odlazni pozivi, sopstveni provajderi modela i gla
 
 ## Izaberite RingDong ako
 
-Izaberite RingDong ako vašim kupcima treba da se pozivi prime, zakažu i rezimiraju, i radije biste pravili svoj proizvod nego recepcionera. Odgovara i kada želite kod koji možete da čitate i sami pokrećete: [repozitorijum](https://github.com/ringdong/ringdong) je pod MIT licencom, a [Railway šablon](https://docs.ringdong.example/self-hosting/overview) ga postavlja sa vašim OpenAI i Twilio pristupnim podacima.
+Izaberite RingDong ako vašim kupcima treba da se pozivi prime, zakažu i rezimiraju, i radije biste pravili svoj proizvod nego recepcionera. Odgovara i kada želite kod koji možete da čitate i sami pokrećete: [repozitorijum](https://github.com/haseeb099/RingDong) je pod MIT licencom, a [Railway šablon](https://docs.ringdong.example/self-hosting/overview) ga postavlja sa vašim OpenAI i Twilio pristupnim podacima.
 
 Besplatni paket uključuje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, pa možete da ga čujete na sadržaju svog sajta pre nego što napišete bilo kakav kod. Glasovi dolaze iz GPT-Live modela, a RingDong ne klonira glasove. Ne odgovara AI-jem na dolazne SMS poruke, a čet na sajtu nije deo hostovanih paketa.
 

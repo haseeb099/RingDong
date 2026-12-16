@@ -132,4 +132,4 @@ Empiece con [RingDong Cloud](https://ringdong.example/) si quiere probar el prod
 
 Use la [visión general del autoalojamiento](https://docs.ringdong.example/self-hosting/overview) y la [guía de Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) si quiere ejecutar el stack usted mismo.
 
-El código es público en [GitHub](https://github.com/ringdong/ringdong). Si un stack de código abierto para recepcionista con IA puede ayudar a su negocio o a su trabajo con clientes, una estrella ayuda a que más personas lo encuentren.
+El código es público en [GitHub](https://github.com/haseeb099/RingDong). Si un stack de código abierto para recepcionista con IA puede ayudar a su negocio o a su trabajo con clientes, una estrella ayuda a que más personas lo encuentren.

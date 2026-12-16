@@ -14,7 +14,7 @@ canonicalSlug: "white-label-ai-receptionist"
 
 A **white label AI receptionist** is an AI phone receptionist that an agency sells to its clients under the agency's own name. It answers the client's calls, books appointments and transfers urgent callers. The client signs in at the agency's address, sees the agency's logo and pays the agency's price. RingDong's version, [White Label](/white-label/), shipped on October 27, 2026, and its code is MIT licensed.
 
-Before we built it, we looked for an open source white label AI receptionist to learn from and couldn't find one. The products we studied were hosted platforms, and the voice infrastructure vendors pointed agencies to separate dashboard tools. So we wrote down our own decisions as we went, in [ADRs](https://github.com/ringdong/ringdong/tree/main/docs/adr) and a [partner architecture doc](https://github.com/ringdong/ringdong/blob/main/docs/architecture/partners.md). Below are the decisions that shaped the product, with the places where we gave something up.
+Before we built it, we looked for an open source white label AI receptionist to learn from and couldn't find one. The products we studied were hosted platforms, and the voice infrastructure vendors pointed agencies to separate dashboard tools. So we wrote down our own decisions as we went, in [ADRs](https://github.com/haseeb099/RingDong/tree/main/docs/adr) and a [partner architecture doc](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md). Below are the decisions that shaped the product, with the places where we gave something up.
 
 ## What does a white label AI receptionist need?
 
@@ -36,7 +36,7 @@ A partner's team has three roles:
 | Admin | Businesses, packages, templates, branding, the domain, API keys, settings and the team's admins and members |
 | Member | Work inside the partner's businesses and see their usage |
 
-We tried tying agency access to ordinary user accounts first, and rejected it in [ADR 0010](https://github.com/ringdong/ringdong/blob/main/docs/adr/0010-partners-make-their-own-platform-keys.md). Access tied to a person breaks when that person leaves, and it would have capped an agency at the 10 businesses a user account can own. A partner is a database record that owns its keys, staff, brand, domain, Stripe account and tier, so a staff change doesn't break anything.
+We tried tying agency access to ordinary user accounts first, and rejected it in [ADR 0010](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0010-partners-make-their-own-platform-keys.md). Access tied to a person breaks when that person leaves, and it would have capped an agency at the 10 businesses a user account can own. A partner is a database record that owns its keys, staff, brand, domain, Stripe account and tier, so a staff change doesn't break anything.
 
 Partner members also never join a client's team. They reach a business through an "open" that lasts eight hours, and each open writes a row to that business's audit log with the person's name. The business's owners and admins see every visit on a **Partner access** tab. An agency can fix a client's setup without borrowing their password, and the client can see who looked.
 
@@ -80,7 +80,7 @@ When a business or a pool runs out with overage off, calls forward to the busine
 
 ## Clients pay the partner through Stripe Connect
 
-Billing got its own record, [ADR 0009](https://github.com/ringdong/ringdong/blob/main/docs/adr/0009-partners-bill-through-their-own-stripe.md). There are two bills:
+Billing got its own record, [ADR 0009](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0009-partners-bill-through-their-own-stripe.md). There are two bills:
 
 1. **We bill the partner** for its tier and any pool overage, through Polar, the same way we bill direct customers.
 2. **The partner bills its clients** through its own Stripe account, connected with Stripe Connect. The packages, subscriptions and overage charges are direct charges on the partner's account. Clients pay at a Stripe checkout in the partner's name, Stripe sends the invoices and retries failed cards, and refunds stay in the partner's Stripe dashboard.
@@ -117,7 +117,7 @@ If a partner stops paying, its businesses keep answering for 30 days, and the pa
 
 ## Keeping White Label open source
 
-Every partner feature is in the [public repository](https://github.com/ringdong/ringdong) under the MIT license, and every one works on a self-hosted deployment. Each piece turns on when the host configures what it needs:
+Every partner feature is in the [public repository](https://github.com/haseeb099/RingDong) under the MIT license, and every one works on a self-hosted deployment. Each piece turns on when the host configures what it needs:
 
 | Piece | What a self-hoster configures |
 | --- | --- |
@@ -157,4 +157,4 @@ On sign-in, the dashboard, emails and the widget, they see your brand. The first
 
 ## Try it
 
-[Start on the Free tier](/white-label/) to set up your brand and run a demo for a prospect, or read the code on [GitHub](https://github.com/ringdong/ringdong). If you're comparing programs, our [comparison of white label AI voice agent platforms](/blog/white-label-ai-voice-agent-platforms/) puts RingDong next to five others, and the [guide to starting an AI receptionist business](/blog/start-ai-receptionist-business/) covers niches, pricing and onboarding.
+[Start on the Free tier](/white-label/) to set up your brand and run a demo for a prospect, or read the code on [GitHub](https://github.com/haseeb099/RingDong). If you're comparing programs, our [comparison of white label AI voice agent platforms](/blog/white-label-ai-voice-agent-platforms/) puts RingDong next to five others, and the [guide to starting an AI receptionist business](/blog/start-ai-receptionist-business/) covers niches, pricing and onboarding.

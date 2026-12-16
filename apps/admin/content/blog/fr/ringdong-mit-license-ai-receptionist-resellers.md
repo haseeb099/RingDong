@@ -29,7 +29,7 @@ L'adoption du produit et les contributions sont restées sous notre objectif. No
 
 ## Ce que permet la licence MIT
 
-La [licence de RingDong](https://github.com/ringdong/ringdong/blob/main/LICENSE) donne à toute personne qui reçoit le logiciel le droit de l'utiliser, le copier, le modifier, le fusionner, le publier, le distribuer, le concéder sous licence et le vendre.
+La [licence de RingDong](https://github.com/haseeb099/RingDong/blob/main/LICENSE) donne à toute personne qui reçoit le logiciel le droit de l'utiliser, le copier, le modifier, le fusionner, le publier, le distribuer, le concéder sous licence et le vendre.
 
 La licence pose une condition : les copies ou les parties substantielles du logiciel doivent inclure l'avis de droit d'auteur et l'avis d'autorisation. Elle contient aussi l'exclusion de garantie et de responsabilité habituelle de la licence MIT.
 
@@ -77,6 +77,6 @@ Les agences peuvent choisir le modèle adapté à chaque mandat. Utilisez le cod
 
 Nous avons choisi l'AGPL pour son modèle réciproque pendant la construction de la première version. Nous avons choisi la licence MIT pour faciliter l'adoption commerciale et aider plus d'équipes à apporter RingDong dans des marchés que nous ne pouvons pas atteindre seuls.
 
-[Clonez RingDong sur GitHub](https://github.com/ringdong/ringdong), lisez la [présentation de l'auto-hébergement](https://docs.ringdong.example/self-hosting/overview) et utilisez le [guide Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) pour votre premier déploiement. L'article lié explique [pourquoi RingDong abandonne Convex](/fr/blog/why-ringdong-is-moving-away-from-convex/).
+[Clonez RingDong sur GitHub](https://github.com/haseeb099/RingDong), lisez la [présentation de l'auto-hébergement](https://docs.ringdong.example/self-hosting/overview) et utilisez le [guide Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) pour votre premier déploiement. L'article lié explique [pourquoi RingDong abandonne Convex](/fr/blog/why-ringdong-is-moving-away-from-convex/).
 
 Si vous préférez commencer avec le produit géré, [créez un compte RingDong Cloud](https://app.ringdong.example/fr/signup) et testez un appel dans votre navigateur avant de le présenter à un client.

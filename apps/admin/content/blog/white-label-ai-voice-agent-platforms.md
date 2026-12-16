@@ -44,7 +44,7 @@ We also tried to include CallFluent. Its site didn't load for us on October 27, 
 
 **API.** Platform keys you make in the console reach only your businesses through the [v1 API](/docs/api/) and the `ringdong onboard` command.
 
-**Source.** The [code is MIT licensed](https://github.com/ringdong/ringdong), and every partner feature works on your own servers. The [build story](/blog/white-label-ai-receptionist/) explains how the program works inside.
+**Source.** The [code is MIT licensed](https://github.com/haseeb099/RingDong), and every partner feature works on your own servers. The [build story](/blog/white-label-ai-receptionist/) explains how the program works inside.
 
 **Limits.** RingDong is a receptionist, so it doesn't run outbound campaigns or let you design call flows for other jobs. Calendar booking works only with Google Calendar, Cal.com and Calendly.
 

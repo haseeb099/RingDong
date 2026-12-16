@@ -239,7 +239,7 @@ En los planes de pago, **El personal responde primero** hace sonar un teléfono 
 
 Cada llamada empieza en el idioma predeterminado de su negocio, y la recepcionista cambia de idioma cuando quien llama habla otro, entre más de 70 idiomas con OpenAI GPT-Live.
 
-[Starter](/es/pricing/) cuesta $30 al mes por 150 minutos, y después $0.20 por minuto, sin tarifa de configuración. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. El código tiene [licencia MIT en GitHub](https://github.com/ringdong/ringdong), y usted puede [autoalojarlo](https://docs.ringdong.example/self-hosting/overview) con sus propias cuentas de OpenAI y Twilio.
+[Starter](/es/pricing/) cuesta $30 al mes por 150 minutos, y después $0.20 por minuto, sin tarifa de configuración. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. El código tiene [licencia MIT en GitHub](https://github.com/haseeb099/RingDong), y usted puede [autoalojarlo](https://docs.ringdong.example/self-hosting/overview) con sus propias cuentas de OpenAI y Twilio.
 
 Conozca los límites antes de registrarse:
 

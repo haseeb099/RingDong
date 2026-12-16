@@ -241,7 +241,7 @@ Na plaćenim paketima opcija **Osoblje se javlja prvo** zvoni na jedan telefon V
 
 Svaki poziv počinje na podrazumevanom jeziku Vaše firme, a recepcioner prelazi na drugi jezik kada pozivalac govori njime, među 70+ jezika na OpenAI GPT-Live modelu.
 
-Paket [Starter](/sr/pricing/) košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, bez naknade za aktivaciju. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kod je [pod MIT licencom na GitHubu](https://github.com/ringdong/ringdong), a možete i da ga [sami hostujete](https://docs.ringdong.example/self-hosting/overview) uz sopstvene OpenAI i Twilio naloge.
+Paket [Starter](/sr/pricing/) košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, bez naknade za aktivaciju. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kod je [pod MIT licencom na GitHubu](https://github.com/haseeb099/RingDong), a možete i da ga [sami hostujete](https://docs.ringdong.example/self-hosting/overview) uz sopstvene OpenAI i Twilio naloge.
 
 Upoznajte ograničenja pre nego što se prijavite:
 

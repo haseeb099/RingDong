@@ -38,7 +38,7 @@ Faites un vrai test d'appel pour chaque finaliste : demande de réservation, que
 
 ### RingDong: meilleure plateforme complète de réceptionniste (cloud ou auto-hébergée)
 
-**GitHub :** [ringdong/ringdong](https://github.com/ringdong/ringdong)
+**GitHub :** [ringdong/ringdong](https://github.com/haseeb099/RingDong)
 
 **Licence :** MIT
 
@@ -144,6 +144,6 @@ Le meilleur **service open source de réponse téléphonique IA** pour vous est 
 - Besoin d'un agent vocal Realtime léger sur LiveKit → **AIReceptionist**
 - Besoin d'un accueil pour services à domicile → **Hearthline**
 
-Si vous voulez inspecter une pile complète avant de transférer votre ligne principale, commencez par le [dépôt GitHub RingDong](https://github.com/ringdong/ringdong) ou la [vue d'ensemble de la pile open source](/fr/blog/open-source-ai-receptionist-stack/).
+Si vous voulez inspecter une pile complète avant de transférer votre ligne principale, commencez par le [dépôt GitHub RingDong](https://github.com/haseeb099/RingDong) ou la [vue d'ensemble de la pile open source](/fr/blog/open-source-ai-receptionist-stack/).
 
 Si vous envisagez aussi une plateforme hébergée pour développeurs, lisez notre [comparatif d'alternative à Vapi](/fr/blog/vapi-alternative/).

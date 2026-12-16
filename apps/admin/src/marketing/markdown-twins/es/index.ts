@@ -30,7 +30,7 @@ RingDong es una recepcionista con IA de código abierto para pequeñas empresas 
 - Recepcionista con IA de marca blanca: ${absoluteUrl("/es/white-label/")}
 - Calculadora: ${absoluteUrl("/es/missed-call-revenue-calculator/")}
 - Blog: ${absoluteUrl("/es/blog/")}
-- GitHub: https://github.com/ringdong/ringdong
+- GitHub: https://github.com/haseeb099/RingDong
 `
 
 export const GET = () =>

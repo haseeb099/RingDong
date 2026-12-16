@@ -23,7 +23,7 @@ Dos aplicaciones se ejecutan en producción. Los paquetes guardan el código que
 | `packages/cli` | El comando `ringdong`, que solo habla con RingDong a través de la API v1 |
 | `packages/embed` | El script de carga que agrega el widget a un sitio web |
 
-El archivo [`AGENTS.md` del repositorio](https://github.com/ringdong/ringdong/blob/main/AGENTS.md) enumera los comandos y las reglas que sigue cada paquete.
+El archivo [`AGENTS.md` del repositorio](https://github.com/haseeb099/RingDong/blob/main/AGENTS.md) enumera los comandos y las reglas que sigue cada paquete.
 
 ## Dónde viven los datos
 
@@ -44,7 +44,7 @@ Redis maneja las colas de BullMQ, los límites de frecuencia y las actualizacion
 
 `agentCapabilities` en `packages/agent-core/src/capabilities.ts` decide qué herramientas recibe una conversación, según la configuración del negocio y el canal. Una llamada en el navegador no tiene un número de quien llama confiable, por ejemplo, así que no recibe ninguna herramienta que cancele una cita. Las instrucciones del agente y las de GPT-Live leen esa misma decisión, así que GPT-Live solo ofrece a quien llama lo que el agente puede hacer.
 
-El agente parte de una instantánea del negocio: su horario, sus cierres, sus servicios, sus empleados, sus reglas y sus respuestas frecuentes, compilados de antemano y guardados en caché. Una llamada la lee una vez al empezar, en lugar de consultar la base de datos en cada turno. El [ADR 0004](https://github.com/ringdong/ringdong/blob/main/docs/adr/0004-snapshot-based-voice-personalization.md) registra esa decisión.
+El agente parte de una instantánea del negocio: su horario, sus cierres, sus servicios, sus empleados, sus reglas y sus respuestas frecuentes, compilados de antemano y guardados en caché. Una llamada la lee una vez al empezar, en lugar de consultar la base de datos en cada turno. El [ADR 0004](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0004-snapshot-based-voice-personalization.md) registra esa decisión.
 
 ## Cómo transcurre una llamada telefónica
 
@@ -85,11 +85,11 @@ sequenceDiagram
   </Step>
 </Steps>
 
-Una llamada en el navegador envía su oferta WebRTC a `/api/voice/live/session`. El admin crea la sesión de GPT-Live, devuelve la respuesta de OpenAI al navegador y le pide al worker que se una, como en una llamada telefónica. Las [notas sobre la ejecución de voz](https://github.com/ringdong/ringdong/blob/main/docs/voice/runtime.md) cubren las transferencias, los PIN por teclado, los saludos y las llamadas que el agente no puede tomar.
+Una llamada en el navegador envía su oferta WebRTC a `/api/voice/live/session`. El admin crea la sesión de GPT-Live, devuelve la respuesta de OpenAI al navegador y le pide al worker que se una, como en una llamada telefónica. Las [notas sobre la ejecución de voz](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md) cubren las transferencias, los PIN por teclado, los saludos y las llamadas que el agente no puede tomar.
 
 ## Los modelos del agente
 
-La voz funciona con OpenAI GPT-Live, que termina las conexiones SIP y WebRTC. RingDong todavía no admite otros modelos de voz. El [ADR 0008](https://github.com/ringdong/ringdong/blob/main/docs/adr/0008-gpt-live-voice.md) explica la elección.
+La voz funciona con OpenAI GPT-Live, que termina las conexiones SIP y WebRTC. RingDong todavía no admite otros modelos de voz. El [ADR 0008](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0008-gpt-live-voice.md) explica la elección.
 
 El núcleo del agente funciona con cualquier endpoint compatible con OpenAI. Tres grupos de variables eligen sus modelos:
 
@@ -103,7 +103,7 @@ Los endpoints distintos de los de OpenAI usan chat completions. La [referencia d
 
 ## Dónde encajan los socios
 
-Un socio revende RingDong con su propia marca, y cada negocio pertenece al anfitrión o a un socio. El admin elige la marca del socio según el nombre de host de cada solicitud. Los socios venden paquetes a sus negocios a través de su propia cuenta de Stripe con Stripe Connect, y el anfitrión puede venderles niveles a los socios a través de Polar. Las [notas sobre la arquitectura de socios](https://github.com/ringdong/ringdong/blob/main/docs/architecture/partners.md) definen los módulos, y [Aloje la marca blanca en sus propios servidores](/es/self-hosting/white-label) activa cada parte.
+Un socio revende RingDong con su propia marca, y cada negocio pertenece al anfitrión o a un socio. El admin elige la marca del socio según el nombre de host de cada solicitud. Los socios venden paquetes a sus negocios a través de su propia cuenta de Stripe con Stripe Connect, y el anfitrión puede venderles niveles a los socios a través de Polar. Las [notas sobre la arquitectura de socios](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md) definen los módulos, y [Aloje la marca blanca en sus propios servidores](/es/self-hosting/white-label) activa cada parte.
 
 ## Dónde cambiar cada cosa
 

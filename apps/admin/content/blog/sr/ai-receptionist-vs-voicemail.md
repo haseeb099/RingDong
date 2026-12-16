@@ -123,7 +123,7 @@ I govorna pošta ima spam. Osoblje i dalje troši vreme na brisanje automatskih 
 
 [RingDong](/sr/features/) može da odgovara na svaki dolazni poziv, na pozive van radnog vremena ili samo na pozive koje Vaš tim propusti. Može da radi na osnovu znanja o firmi, prikuplja podatke, zakazuje termine, preusmerava hitne pozive i šalje rezimee.
 
-Firme mogu da koriste upravljani cloud ili da [samostalno hostuju sistem otvorenog koda](https://github.com/ringdong/ringdong). Samostalno hostovanje daje kontrolu nad infrastrukturom i donosi operativnu odgovornost.
+Firme mogu da koriste upravljani cloud ili da [samostalno hostuju sistem otvorenog koda](https://github.com/haseeb099/RingDong). Samostalno hostovanje daje kontrolu nad infrastrukturom i donosi operativnu odgovornost.
 
 ## Zaključak
 

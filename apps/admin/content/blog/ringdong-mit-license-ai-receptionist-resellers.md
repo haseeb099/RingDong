@@ -29,7 +29,7 @@ Our product and contributor adoption stayed below our goal. We chose to reduce b
 
 ## What the MIT License permits
 
-The [RingDong license](https://github.com/ringdong/ringdong/blob/main/LICENSE) gives anyone who receives the software permission to use, copy, modify, merge, publish, distribute, sublicense, and sell it.
+The [RingDong license](https://github.com/haseeb099/RingDong/blob/main/LICENSE) gives anyone who receives the software permission to use, copy, modify, merge, publish, distribute, sublicense, and sell it.
 
 The license has one condition: copies or substantial portions of the software must include its copyright and permission notice. It also includes the standard MIT warranty and liability disclaimer.
 
@@ -77,6 +77,6 @@ Agencies can choose the model that fits each engagement. Use the MIT code when t
 
 We chose the AGPL for a reciprocal model while we built the first version. We have chosen MIT to make commercial adoption easier and help more builders take RingDong into markets we cannot reach alone.
 
-[Clone RingDong on GitHub](https://github.com/ringdong/ringdong), read the [self-hosting overview](https://docs.ringdong.example/self-hosting/overview), and use the [Docker Compose guide](https://docs.ringdong.example/self-hosting/docker-compose) for your first deployment. The companion article explains [why RingDong is moving away from Convex](/blog/why-ringdong-is-moving-away-from-convex/).
+[Clone RingDong on GitHub](https://github.com/haseeb099/RingDong), read the [self-hosting overview](https://docs.ringdong.example/self-hosting/overview), and use the [Docker Compose guide](https://docs.ringdong.example/self-hosting/docker-compose) for your first deployment. The companion article explains [why RingDong is moving away from Convex](/blog/why-ringdong-is-moving-away-from-convex/).
 
 If you would rather start with the managed product, [create a RingDong Cloud account](https://app.ringdong.example/en/signup) and test a call in your browser before you bring it to a client.

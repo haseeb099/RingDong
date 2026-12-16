@@ -38,7 +38,7 @@ Haga una prueba de llamada real con cada finalista: solicitud de reserva, pregun
 
 ### RingDong: la mejor plataforma de recepción completa (en la nube o autoalojada)
 
-**GitHub:** [ringdong/ringdong](https://github.com/ringdong/ringdong)
+**GitHub:** [ringdong/ringdong](https://github.com/haseeb099/RingDong)
 
 **Licencia:** MIT
 
@@ -144,6 +144,6 @@ El mejor **servicio de código abierto para contestar llamadas con IA** para ust
 - Necesita un agente de voz Realtime ligero sobre LiveKit → **AIReceptionist**
 - Necesita una recepción para servicios del hogar → **Hearthline**
 
-Si quiere inspeccionar un stack completo antes de desviar su línea principal, empiece por el [repositorio de RingDong en GitHub](https://github.com/ringdong/ringdong) o por la [visión general del stack de recepcionista con IA de código abierto](/es/blog/open-source-ai-receptionist-stack/).
+Si quiere inspeccionar un stack completo antes de desviar su línea principal, empiece por el [repositorio de RingDong en GitHub](https://github.com/haseeb099/RingDong) o por la [visión general del stack de recepcionista con IA de código abierto](/es/blog/open-source-ai-receptionist-stack/).
 
 Si también valora una plataforma alojada para desarrolladores, lea nuestra [comparativa de la alternativa a Vapi](/es/blog/vapi-alternative/).

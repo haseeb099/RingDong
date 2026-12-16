@@ -14,7 +14,7 @@ canonicalSlug: "white-label-ai-receptionist"
 
 **White-label AI recepcioner** je AI telefonski recepcioner koji agencija prodaje svojim klijentima pod sopstvenim imenom. Odgovara na pozive klijenta, zakazuje termine i prebacuje hitne pozive. Klijent se prijavljuje na adresi agencije, vidi njen logo i plaća cenu koju agencija odredi. RingDong verzija, [White Label](/sr/white-label/), izašla je 27. oktobra 2026, a njen kod je pod MIT licencom.
 
-Pre nego što smo ga napravili, tražili smo white-label AI recepcionera otvorenog koda iz kog bismo učili, i nismo ga našli. Proizvodi koje smo proučili bili su hostovane platforme, a dobavljači glasovne infrastrukture upućivali su agencije na posebne alate za kontrolne table. Zato smo usput zapisivali svoje odluke, u [ADR dokumentima](https://github.com/ringdong/ringdong/tree/main/docs/adr) i u [dokumentu o arhitekturi partnera](https://github.com/ringdong/ringdong/blob/main/docs/architecture/partners.md). U nastavku su odluke koje su oblikovale proizvod, zajedno sa mestima gde smo se nečega odrekli.
+Pre nego što smo ga napravili, tražili smo white-label AI recepcionera otvorenog koda iz kog bismo učili, i nismo ga našli. Proizvodi koje smo proučili bili su hostovane platforme, a dobavljači glasovne infrastrukture upućivali su agencije na posebne alate za kontrolne table. Zato smo usput zapisivali svoje odluke, u [ADR dokumentima](https://github.com/haseeb099/RingDong/tree/main/docs/adr) i u [dokumentu o arhitekturi partnera](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md). U nastavku su odluke koje su oblikovale proizvod, zajedno sa mestima gde smo se nečega odrekli.
 
 ## Šta je potrebno white-label AI recepcioneru?
 
@@ -36,7 +36,7 @@ Tim partnera ima tri uloge:
 | Administrator | Firme, ponude, šabloni, brend, domen, API ključevi, podešavanja i administratori i članovi tima |
 | Član | Radi unutar firmi partnera i vidi njihovu potrošnju |
 
-Prvo smo pokušali da pristup agencije vežemo za obične korisničke naloge, a onda smo to odbacili u [ADR 0010](https://github.com/ringdong/ringdong/blob/main/docs/adr/0010-partners-make-their-own-platform-keys.md). Pristup vezan za osobu prestaje da radi kada ta osoba ode, a agenciju bi ograničio na 10 firmi koliko jedan korisnički nalog može da ima. Partner je zapis u bazi koji poseduje svoje ključeve, osoblje, brend, domen, Stripe nalog i nivo, pa promena u osoblju ništa ne kvari.
+Prvo smo pokušali da pristup agencije vežemo za obične korisničke naloge, a onda smo to odbacili u [ADR 0010](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0010-partners-make-their-own-platform-keys.md). Pristup vezan za osobu prestaje da radi kada ta osoba ode, a agenciju bi ograničio na 10 firmi koliko jedan korisnički nalog može da ima. Partner je zapis u bazi koji poseduje svoje ključeve, osoblje, brend, domen, Stripe nalog i nivo, pa promena u osoblju ništa ne kvari.
 
 Članovi partnera nikada ne ulaze u tim klijenta. Do firme dolaze kroz „otvaranje" koje traje osam sati, a svako otvaranje upisuje red u dnevnik revizije te firme sa imenom osobe. Vlasnici i administratori firme vide svaku posetu na kartici **Partner access**. Agencija može da sredi podešavanja klijenta bez pozajmljivanja njegove lozinke, a klijent vidi ko je gledao.
 
@@ -80,7 +80,7 @@ Kada firmi ili fondu ponestane minuta dok je prekoračenje isključeno, pozivi i
 
 ## Klijenti plaćaju partneru preko Stripe Connect-a
 
-Naplata ima sopstveni zapis, [ADR 0009](https://github.com/ringdong/ringdong/blob/main/docs/adr/0009-partners-bill-through-their-own-stripe.md). Postoje dva računa:
+Naplata ima sopstveni zapis, [ADR 0009](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0009-partners-bill-through-their-own-stripe.md). Postoje dva računa:
 
 1. **Mi naplaćujemo partneru** nivo i eventualno prekoračenje fonda, preko Polara, isto kao direktnim korisnicima.
 2. **Partner naplaćuje svojim klijentima** preko svog Stripe naloga, povezanog kroz Stripe Connect. Ponude, pretplate i naplate prekoračenja su direktne naplate na nalogu partnera. Klijenti plaćaju na Stripe stranici za plaćanje pod imenom partnera, Stripe šalje račune i ponovo pokušava odbijene kartice, a povraćaji ostaju u Stripe nalogu partnera.
@@ -117,7 +117,7 @@ Ako partner prestane da plaća, njegove firme nastavljaju da odgovaraju 30 dana,
 
 ## White Label ostaje otvorenog koda
 
-Svaka partnerska funkcija nalazi se u [javnom repozitorijumu](https://github.com/ringdong/ringdong) pod MIT licencom, i svaka radi na samostalno hostovanoj instalaciji. Svaki deo se uključuje kada host podesi ono što mu treba:
+Svaka partnerska funkcija nalazi se u [javnom repozitorijumu](https://github.com/haseeb099/RingDong) pod MIT licencom, i svaka radi na samostalno hostovanoj instalaciji. Svaki deo se uključuje kada host podesi ono što mu treba:
 
 | Deo | Šta podešava onaj ko sam hostuje |
 | --- | --- |
@@ -157,4 +157,4 @@ Na prijavi, kontrolnoj tabli, u imejlovima i u vidžetu vide vaš brend. Prva SM
 
 ## Isprobajte
 
-[Počnite na nivou Free](/sr/white-label/) da podesite svoj brend i pokrenete demo za potencijalnog klijenta, ili pogledajte kod na [GitHub-u](https://github.com/ringdong/ringdong). Ako upoređujete programe, naše [poređenje platformi za white-label AI glasovne agente](/sr/blog/white-label-ai-voice-agent-platforms/) stavlja RingDong pored pet drugih, a [vodič za pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) pokriva nišu, cene i uvođenje klijenata.
+[Počnite na nivou Free](/sr/white-label/) da podesite svoj brend i pokrenete demo za potencijalnog klijenta, ili pogledajte kod na [GitHub-u](https://github.com/haseeb099/RingDong). Ako upoređujete programe, naše [poređenje platformi za white-label AI glasovne agente](/sr/blog/white-label-ai-voice-agent-platforms/) stavlja RingDong pored pet drugih, a [vodič za pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) pokriva nišu, cene i uvođenje klijenata.

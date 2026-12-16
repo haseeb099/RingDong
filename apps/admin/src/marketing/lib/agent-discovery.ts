@@ -604,7 +604,7 @@ Use this skill when an agent needs a concise, machine-readable orientation to Ri
 - White-label program markdown: ${absoluteUrl("/white-label.md")}
 - MCP server markdown: ${absoluteUrl("/features/mcp.md")}
 - Calculator markdown: ${absoluteUrl("/missed-call-revenue-calculator/index.md")}
-- GitHub repository: https://github.com/ringdong/ringdong
+- GitHub repository: https://github.com/haseeb099/RingDong
 
 ## Guidance
 
@@ -676,7 +676,7 @@ ${DEFAULT_DESCRIPTION}
 - API catalog: ${absoluteUrl("/.well-known/api-catalog")}
 - OpenAPI: ${absoluteUrl("/openapi.json")}
 - Agent skills: ${absoluteUrl("/.well-known/agent-skills/index.json")}
-- GitHub: https://github.com/ringdong/ringdong
+- GitHub: https://github.com/haseeb099/RingDong
 
 ## Pricing Snapshot
 

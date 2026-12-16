@@ -104,7 +104,7 @@ Izaberite RingDong za 150 minuta po ceni od $30 ili 500 po ceni od $100, uz name
 - [Dialzara cene](https://dialzara.com/pricing)
 - [RingDong cene](/sr/pricing/)
 - [RingDong program preporuka](/sr/blog/ai-receptionist-affiliate-program/)
-- [RingDong GitHub repozitorijum](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repozitorijum](https://github.com/haseeb099/RingDong)
 
 ## Zaključak
 

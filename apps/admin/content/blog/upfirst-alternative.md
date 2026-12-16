@@ -74,7 +74,7 @@ Take one month of call history and calculate both units. Twenty long intake call
 
 Upfirst's reviewed official pages describe a hosted service. They do not advertise public source code or a self-hosted deployment.
 
-[RingDong is open source](https://github.com/ringdong/ringdong). You can use the managed cloud, inspect the code, or run the stack in infrastructure you control. A self-hosted team can manage its own provider accounts, secrets, retention policies, upgrade timing, and integrations.
+[RingDong is open source](https://github.com/haseeb099/RingDong). You can use the managed cloud, inspect the code, or run the stack in infrastructure you control. A self-hosted team can manage its own provider accounts, secrets, retention policies, upgrade timing, and integrations.
 
 That control carries work. Someone must operate the deployment, monitor calls, manage backups, and test upgrades. Upfirst removes that burden. RingDong gives you the choice.
 
@@ -114,4 +114,4 @@ Choose RingDong for free browser voice testing, public code, self-hosting, or pr
 
 RingDong offers the stronger default starting point: free browser testing, minute-based pricing, and an ownership path Upfirst does not advertise. Upfirst can still fit long-call businesses that value its language coverage and per-call billing.
 
-[Start RingDong free](/pricing/) and price your actual call mix. If control matters after the trial, [inspect the code on GitHub](https://github.com/ringdong/ringdong).
+[Start RingDong free](/pricing/) and price your actual call mix. If control matters after the trial, [inspect the code on GitHub](https://github.com/haseeb099/RingDong).

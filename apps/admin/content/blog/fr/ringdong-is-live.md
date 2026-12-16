@@ -62,7 +62,7 @@ RingDong ne vous fait pas payer pour le bruit. Les appels spam et les appels de 
 
 ## Open source par conception
 
-RingDong est [open source](https://github.com/ringdong/ringdong) parce que les appels contiennent de vraies données clients. Les entreprises ne devraient pas traiter leur accueil téléphonique comme une boîte noire.
+RingDong est [open source](https://github.com/haseeb099/RingDong) parce que les appels contiennent de vraies données clients. Les entreprises ne devraient pas traiter leur accueil téléphonique comme une boîte noire.
 
 La version hébergée est la manière la plus rapide de commencer. Créez un compte, connectez les éléments, ajoutez vos connaissances d'entreprise et passez en production.
 

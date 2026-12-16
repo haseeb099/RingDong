@@ -29,7 +29,7 @@ Usvojenost proizvoda i broj saradnika ostali su ispod našeg cilja. Odlučili sm
 
 ## Šta MIT licenca dozvoljava
 
-[RingDong licenca](https://github.com/ringdong/ringdong/blob/main/LICENSE) svakome ko dobije softver daje dozvolu da ga koristi, kopira, menja, spaja, objavljuje, distribuira, podlicencira i prodaje.
+[RingDong licenca](https://github.com/haseeb099/RingDong/blob/main/LICENSE) svakome ko dobije softver daje dozvolu da ga koristi, kopira, menja, spaja, objavljuje, distribuira, podlicencira i prodaje.
 
 Licenca ima jedan uslov: kopije ili značajni delovi softvera moraju da sadrže obaveštenje o autorskim pravima i dozvoli. Sadrži i standardno MIT odricanje od garancije i odgovornosti.
 
@@ -77,6 +77,6 @@ Agencije mogu da izaberu model koji odgovara svakom angažmanu. Koristite MIT ko
 
 AGPL smo izabrali zbog recipročnog modela dok smo gradili prvu verziju. MIT smo izabrali da olakšamo komercijalno usvajanje i pomognemo većem broju graditelja da RingDong odnesu na tržišta do kojih sami ne možemo da stignemo.
 
-[Klonirajte RingDong sa GitHuba](https://github.com/ringdong/ringdong), pročitajte [pregled samostalnog hostovanja](https://docs.ringdong.example/self-hosting/overview) i koristite [vodič za Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) za prvu primenu. Prateći tekst objašnjava [zašto RingDong napušta Convex](/sr/blog/why-ringdong-is-moving-away-from-convex/).
+[Klonirajte RingDong sa GitHuba](https://github.com/haseeb099/RingDong), pročitajte [pregled samostalnog hostovanja](https://docs.ringdong.example/self-hosting/overview) i koristite [vodič za Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) za prvu primenu. Prateći tekst objašnjava [zašto RingDong napušta Convex](/sr/blog/why-ringdong-is-moving-away-from-convex/).
 
 Ako radije želite da počnete sa upravljanim proizvodom, [napravite RingDong Cloud nalog](https://app.ringdong.example/sr/signup) i testirajte poziv u pregledaču pre nego što ga ponudite klijentu.

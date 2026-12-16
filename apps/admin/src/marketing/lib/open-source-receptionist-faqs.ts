@@ -39,6 +39,6 @@ export const openSourceReceptionistFaqs: FaqItem[] = [
   {
     question: "Where can I find the source code?",
     answer:
-      "On GitHub at github.com/ringdong/ringdong. You can read it, open issues and send pull requests. CONTRIBUTING.md in the repository explains how to send a change.",
+      "On GitHub at github.com/haseeb099/RingDong. You can read it, open issues and send pull requests. CONTRIBUTING.md in the repository explains how to send a change.",
   },
 ]

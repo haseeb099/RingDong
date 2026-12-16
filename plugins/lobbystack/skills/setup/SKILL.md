@@ -44,7 +44,7 @@ The script reads `OPENAI_API_KEY` from its environment, then from the install's 
 From the directory that should contain `ringdong/`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ringdong/ringdong/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 From a clone of the repository, run `./scripts/quickstart.sh` at its root instead.

@@ -104,7 +104,7 @@ Choose RingDong for 150 minutes at $30 or 500 at $100, with a dedicated number. 
 - [Dialzara pricing](https://dialzara.com/pricing)
 - [RingDong pricing](/pricing/)
 - [RingDong affiliate program](/blog/ai-receptionist-affiliate-program/)
-- [RingDong GitHub repository](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repository](https://github.com/haseeb099/RingDong)
 
 ## Verdict
 

@@ -80,6 +80,6 @@ RingDong reste le même produit : un réceptionniste IA pour les appels, les mes
 
 La licence soutient aussi cet objectif. Nous avons remplacé l'AGPL par la licence MIT afin que les équipes commerciales puissent adapter, concéder et vendre des produits issus du code. Lisez [pourquoi RingDong passe sous licence MIT](/fr/blog/ringdong-mit-license-ai-receptionist-resellers/) pour comprendre les raisons commerciales et les nouvelles permissions.
 
-Vous pouvez [inspecter la plateforme sur GitHub](https://github.com/ringdong/ringdong), consulter la [présentation de l'auto-hébergement](https://docs.ringdong.example/self-hosting/overview) ou suivre le [guide Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose).
+Vous pouvez [inspecter la plateforme sur GitHub](https://github.com/haseeb099/RingDong), consulter la [présentation de l'auto-hébergement](https://docs.ringdong.example/self-hosting/overview) ou suivre le [guide Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose).
 
 Si vous voulez le réceptionniste sans exploiter l'infrastructure, [créez un compte RingDong Cloud](https://app.ringdong.example/fr/signup) et testez-le avec votre entreprise.

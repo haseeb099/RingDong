@@ -29,7 +29,7 @@ La adopción del producto y de los colaboradores se quedó por debajo de nuestro
 
 ## Lo que permite la licencia MIT
 
-La [licencia de RingDong](https://github.com/ringdong/ringdong/blob/main/LICENSE) concede a cualquier persona que reciba el software permiso para usarlo, copiarlo, modificarlo, fusionarlo, publicarlo, distribuirlo, sublicenciarlo y venderlo.
+La [licencia de RingDong](https://github.com/haseeb099/RingDong/blob/main/LICENSE) concede a cualquier persona que reciba el software permiso para usarlo, copiarlo, modificarlo, fusionarlo, publicarlo, distribuirlo, sublicenciarlo y venderlo.
 
 La licencia tiene una condición: las copias o partes sustanciales del software deben incluir su aviso de copyright y de permiso. También incluye la exención estándar de garantía y responsabilidad de MIT.
 
@@ -77,6 +77,6 @@ Las agencias pueden elegir el modelo que encaja con cada proyecto. Use el códig
 
 Elegimos la AGPL por su modelo recíproco mientras construíamos la primera versión. Hemos elegido MIT para facilitar la adopción comercial y ayudar a más creadores a llevar RingDong a mercados a los que no podemos llegar solos.
 
-[Clone RingDong en GitHub](https://github.com/ringdong/ringdong), lea la [introducción al autoalojamiento](https://docs.ringdong.example/self-hosting/overview) y use la [guía de Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) para su primer despliegue. El artículo complementario explica [por qué RingDong deja Convex](/es/blog/why-ringdong-is-moving-away-from-convex/).
+[Clone RingDong en GitHub](https://github.com/haseeb099/RingDong), lea la [introducción al autoalojamiento](https://docs.ringdong.example/self-hosting/overview) y use la [guía de Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) para su primer despliegue. El artículo complementario explica [por qué RingDong deja Convex](/es/blog/why-ringdong-is-moving-away-from-convex/).
 
 Si prefiere empezar con el producto gestionado, [cree una cuenta de RingDong Cloud](https://app.ringdong.example/es/signup) y pruebe una llamada en su navegador antes de presentárselo a un cliente.

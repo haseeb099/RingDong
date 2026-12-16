@@ -74,7 +74,7 @@ Tome un mes de historial de llamadas y calcule ambas unidades. Veinte llamadas l
 
 Las páginas oficiales de Upfirst revisadas describen un servicio alojado. No anuncian código fuente público ni un despliegue autoalojado.
 
-[RingDong es de código abierto](https://github.com/ringdong/ringdong). Puede usar la nube gestionada, inspeccionar el código o ejecutar el stack en una infraestructura que usted controla. Un equipo que lo autoaloja puede gestionar sus propias cuentas de proveedores, secretos, políticas de retención, calendario de actualizaciones e integraciones.
+[RingDong es de código abierto](https://github.com/haseeb099/RingDong). Puede usar la nube gestionada, inspeccionar el código o ejecutar el stack en una infraestructura que usted controla. Un equipo que lo autoaloja puede gestionar sus propias cuentas de proveedores, secretos, políticas de retención, calendario de actualizaciones e integraciones.
 
 Ese control implica trabajo. Alguien debe operar el despliegue, supervisar las llamadas, gestionar las copias de seguridad y probar las actualizaciones. Upfirst le quita esa carga. RingDong le da la opción.
 
@@ -114,4 +114,4 @@ Elija RingDong para probar la voz gratis en el navegador, tener código público
 
 RingDong ofrece el mejor punto de partida por defecto: pruebas gratis en el navegador, precios por minuto y una vía de propiedad que Upfirst no anuncia. Upfirst puede seguir encajando en negocios con llamadas largas que valoran su cobertura de idiomas y su facturación por llamada.
 
-[Empiece con RingDong gratis](/es/pricing/) y calcule el precio con su combinación real de llamadas. Si el control importa después de la prueba, [inspeccione el código en GitHub](https://github.com/ringdong/ringdong).
+[Empiece con RingDong gratis](/es/pricing/) y calcule el precio con su combinación real de llamadas. Si el control importa después de la prueba, [inspeccione el código en GitHub](https://github.com/haseeb099/RingDong).

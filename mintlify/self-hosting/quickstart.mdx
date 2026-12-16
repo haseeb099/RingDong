@@ -22,7 +22,7 @@ The quickstart runs on macOS, on Linux, and on Windows inside WSL 2 with Docker 
 Run this in a terminal, from the directory where you want RingDong to live:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ringdong/ringdong/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 The script asks for your OpenAI API key and hides what you type. It then:
@@ -37,7 +37,7 @@ The first run downloads about 600 MB of images. To skip the key prompt, export t
 
 ```bash
 export OPENAI_API_KEY=your_openai_api_key_here
-curl -fsSL https://raw.githubusercontent.com/ringdong/ringdong/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 Put the `export` on its own line. A variable written in front of `curl` doesn't reach the script.
@@ -135,7 +135,7 @@ Phone calls reach your agent through a carrier, then OpenAI, then a webhook to y
 
 1. Run RingDong on a server with a DNS name and a reverse proxy that ends HTTPS, or point a tunnel such as Cloudflare Tunnel or ngrok at `http://localhost:3000`. The proxy or tunnel must keep the original `Host` header.
 2. In `.env`, set `APP_BASE_URL=https://your_domain_here` and `BETTER_AUTH_USE_SECURE_COOKIES=true`. To keep using `http://localhost:3000` as well, set `AUTH_TRUSTED_ORIGINS=http://localhost:3000`.
-3. Connect OpenAI and Twilio as [After deploying](/self-hosting/overview#finish-phone-calls) describes: an OpenAI webhook, `OPENAI_WEBHOOK_SECRET`, `OPENAI_PROJECT_ID`, your Twilio credentials and an Elastic SIP trunk in `TWILIO_SIP_TRUNK_SID`. To use Telnyx instead, follow the [voice runtime guide](https://github.com/ringdong/ringdong/blob/main/docs/voice/runtime.md#use-telnyx).
+3. Connect OpenAI and Twilio as [After deploying](/self-hosting/overview#finish-phone-calls) describes: an OpenAI webhook, `OPENAI_WEBHOOK_SECRET`, `OPENAI_PROJECT_ID`, your Twilio credentials and an Elastic SIP trunk in `TWILIO_SIP_TRUNK_SID`. To use Telnyx instead, follow the [voice runtime guide](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#use-telnyx).
 4. Run the quickstart command again, then select **Connect a phone number** on the dashboard's home page.
 
 The Twilio webhook addresses and the Google Calendar redirect address follow `APP_BASE_URL`, so you don't set them yourself.

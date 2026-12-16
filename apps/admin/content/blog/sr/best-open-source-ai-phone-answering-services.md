@@ -38,7 +38,7 @@ Za svakog finalistu napravite pravi test poziva: zahtev za zakazivanje, pitanje 
 
 ### RingDong: najbolja kompletna platforma za recepciju (u oblaku ili samostalno hostovana)
 
-**GitHub:** [ringdong/ringdong](https://github.com/ringdong/ringdong)
+**GitHub:** [ringdong/ringdong](https://github.com/haseeb099/RingDong)
 
 **Licenca:** MIT
 
@@ -144,6 +144,6 @@ Najbolji **open-source AI servis za odgovaranje na telefonske pozive** za Vas je
 - Treba Vam vitak Realtime glasovni agent na LiveKitu → **AIReceptionist**
 - Treba Vam recepcija za kućne usluge → **Hearthline**
 
-Ako želite da pregledate kompletan sistem pre nego što preusmerite svoju glavnu liniju, počnite od [RingDong GitHub repozitorijuma](https://github.com/ringdong/ringdong) ili [pregleda open-source sistema za AI recepcionera](/sr/blog/open-source-ai-receptionist-stack/).
+Ako želite da pregledate kompletan sistem pre nego što preusmerite svoju glavnu liniju, počnite od [RingDong GitHub repozitorijuma](https://github.com/haseeb099/RingDong) ili [pregleda open-source sistema za AI recepcionera](/sr/blog/open-source-ai-receptionist-stack/).
 
 Ako razmatrate i hostovanu platformu za programere, pročitajte naš [tekst o alternativi za Vapi](/sr/blog/vapi-alternative/).

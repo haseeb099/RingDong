@@ -68,7 +68,7 @@ There is another difference: RingDong does not make you pay for junk. Spam calls
 
 ## Open source by design
 
-RingDong is [open source](https://github.com/ringdong/ringdong) because phone calls contain real customer data, and businesses should not have to treat their front desk like a black box.
+RingDong is [open source](https://github.com/haseeb099/RingDong) because phone calls contain real customer data, and businesses should not have to treat their front desk like a black box.
 
 For many teams, the hosted version is the fastest way to get started. Create an account, connect the pieces, add your business knowledge, and go live.
 

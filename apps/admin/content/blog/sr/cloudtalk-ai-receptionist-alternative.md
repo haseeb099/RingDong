@@ -101,7 +101,7 @@ Izaberite RingDong ako je recepcioner glavna kupovina. Dobijate 30 besplatnih mi
 - [CloudTalk šablon recepcionera](https://help.cloudtalk.io/en/articles/14057883-voiceagent-templates-ai-receptionist)
 - [CloudTalk cene platforme](https://www.cloudtalk.io/pricing/)
 - [RingDong cene](/sr/pricing/)
-- [RingDong GitHub repozitorijum](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repozitorijum](https://github.com/haseeb099/RingDong)
 
 ## Zaključak
 

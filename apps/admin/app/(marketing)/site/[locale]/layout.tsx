@@ -7,6 +7,7 @@ import { SiteBehaviors } from "@/marketing/components/SiteBehaviors";
 import { SUPPORTED_LOCALES, isLocale, localeMeta, type Locale } from "@/marketing/i18n";
 import "@/marketing/styles/site.css";
 import { marketingStaticParams } from "@/marketing/build";
+import { MARKETING_CHAT_WIDGET_CONFIGURED } from "@/marketing/lib/chat-widget";
 import { isIndexableMarketingSite } from "@/marketing/site-url";
 
 // Every marketing page is built ahead of time; scripts/verify-admin-prerender.ts
@@ -61,7 +62,7 @@ export default async function MarketingLayout({
         <CookieConsentBanner locale={locale} />
         <SiteBehaviors />
         {/* RingDong's own chat, on the production site only. */}
-        {isIndexableMarketingSite() ? <ChatWidget /> : null}
+        {isIndexableMarketingSite() && MARKETING_CHAT_WIDGET_CONFIGURED ? <ChatWidget /> : null}
         <script src="/webmcp.js" defer />
       </body>
     </html>

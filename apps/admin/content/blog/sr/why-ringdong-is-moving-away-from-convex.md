@@ -80,6 +80,6 @@ RingDong ostaje isti proizvod: AI recepcioner za pozive, poruke, zakazivanje, zn
 
 I licenca sada podržava taj cilj. RingDong smo prebacili sa AGPL na MIT licencu kako bi komercijalni graditelji mogli da prilagođavaju kod, dalje ga licenciraju i prodaju proizvode zasnovane na njemu. Pročitajte [zašto je RingDong sada pod MIT licencom](/sr/blog/ringdong-mit-license-ai-receptionist-resellers/) da biste videli poslovne razloge i dozvole koje nova licenca donosi.
 
-Možete da [pregledate platformu na GitHubu](https://github.com/ringdong/ringdong), pratite [pregled samostalnog hostovanja](https://docs.ringdong.example/self-hosting/overview) ili koristite [Docker Compose vodič](https://docs.ringdong.example/self-hosting/docker-compose) da je sami pokrenete.
+Možete da [pregledate platformu na GitHubu](https://github.com/haseeb099/RingDong), pratite [pregled samostalnog hostovanja](https://docs.ringdong.example/self-hosting/overview) ili koristite [Docker Compose vodič](https://docs.ringdong.example/self-hosting/docker-compose) da je sami pokrenete.
 
 Ako želite recepcionera bez održavanja infrastrukture, [napravite RingDong Cloud nalog](https://app.ringdong.example/sr/signup) i testirajte ga sa svojom firmom.

@@ -163,6 +163,6 @@ Timovi i dalje treba da testiraju pozive, pregledaju transkripte i doteruju posl
 
 Razlika je u tome gde živi složenost. Vreme treba da trošite na poboljšanje pravila recepcije, a ne na jurenje istog pravila kroz promptove, grane webhookova, ograničenja kalendara i šablone obaveštenja.
 
-Počnite sa [RingDong Cloud](https://ringdong.example/) ako želite da isprobate proizvod. Koristite [dokumentaciju za samostalno hostovanje](https://docs.ringdong.example/self-hosting/overview) ako želite da ga pokrećete sami. Kod je javno dostupan na [GitHubu](https://github.com/ringdong/ringdong).
+Počnite sa [RingDong Cloud](https://ringdong.example/) ako želite da isprobate proizvod. Koristite [dokumentaciju za samostalno hostovanje](https://docs.ringdong.example/self-hosting/overview) ako želite da ga pokrećete sami. Kod je javno dostupan na [GitHubu](https://github.com/haseeb099/RingDong).
 
 Ako birate između pravljenja, kupovine i povezivanja alata za tokove rada sa pozivima, pročitajte [da li napraviti ili kupiti AI recepcionera](/sr/blog/build-or-buy-ai-receptionist/) i [kako izabrati AI recepcionera](/sr/blog/how-to-choose-an-ai-receptionist/).

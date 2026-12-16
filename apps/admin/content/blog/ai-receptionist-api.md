@@ -180,7 +180,7 @@ No. RingDong sends alerts and appointment texts, and its receptionist doesn't re
 
 ### Can I self-host instead?
 
-Yes. RingDong is [MIT licensed](https://github.com/ringdong/ringdong), and the [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys the admin, the worker and their data stores. You supply OpenAI and Twilio credentials, then finish the email and phone steps the guide lists. On your own deployment, you make host keys with `pnpm platform-key:create`.
+Yes. RingDong is [MIT licensed](https://github.com/haseeb099/RingDong), and the [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys the admin, the worker and their data stores. You supply OpenAI and Twilio credentials, then finish the email and phone steps the guide lists. On your own deployment, you make host keys with `pnpm platform-key:create`.
 
 ## Build your first business
 

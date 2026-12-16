@@ -44,7 +44,7 @@ También intentamos incluir CallFluent. Su sitio no nos cargó el 27 de octubre 
 
 **API.** Las claves de plataforma que crea en la consola solo llegan a sus negocios, a través de la [API v1](/es/docs/api/) y del comando `ringdong onboard`.
 
-**Código.** El [código tiene licencia MIT](https://github.com/ringdong/ringdong), y cada función de socio funciona en sus propios servidores. La [historia de cómo lo creamos](/es/blog/white-label-ai-receptionist/) explica cómo funciona el programa por dentro.
+**Código.** El [código tiene licencia MIT](https://github.com/haseeb099/RingDong), y cada función de socio funciona en sus propios servidores. La [historia de cómo lo creamos](/es/blog/white-label-ai-receptionist/) explica cómo funciona el programa por dentro.
 
 **Límites.** RingDong es una recepcionista, así que no hace campañas salientes ni le deja diseñar flujos de llamada para otras tareas. Las reservas solo funcionan con Google Calendar, Cal.com y Calendly.
 

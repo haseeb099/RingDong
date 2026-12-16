@@ -96,7 +96,7 @@ Elija Vapi si necesita llamadas salientes, sus propios proveedores de modelo y v
 
 ## Elija RingDong si
 
-Elija RingDong si sus clientes necesitan que las llamadas se atiendan, se reserven y se resuman, y prefiere construir su producto antes que una recepcionista. También encaja si quiere código que pueda leer y ejecutar usted mismo: el [repositorio](https://github.com/ringdong/ringdong) tiene licencia MIT, y una [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) lo despliega con sus propias credenciales de OpenAI y Twilio.
+Elija RingDong si sus clientes necesitan que las llamadas se atiendan, se reserven y se resuman, y prefiere construir su producto antes que una recepcionista. También encaja si quiere código que pueda leer y ejecutar usted mismo: el [repositorio](https://github.com/haseeb099/RingDong) tiene licencia MIT, y una [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) lo despliega con sus propias credenciales de OpenAI y Twilio.
 
 El plan gratuito incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, así que puede escucharla con el contenido de su propio sitio web antes de escribir código. Las voces vienen de GPT-Live, y RingDong no clona voces. No responde con IA a los SMS entrantes, y el chat del sitio web no forma parte de los planes alojados.
 

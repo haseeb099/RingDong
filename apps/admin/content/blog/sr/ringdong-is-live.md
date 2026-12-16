@@ -68,7 +68,7 @@ Postoji još jedna razlika: RingDong Vam ne naplaćuje smeće. Spam pozivi i poz
 
 ## Otvoren kod od samog početka
 
-RingDong je [otvorenog koda](https://github.com/ringdong/ringdong) jer telefonski pozivi sadrže stvarne podatke o klijentima, a firme ne bi trebalo da prema svojoj recepciji postupaju kao prema crnoj kutiji.
+RingDong je [otvorenog koda](https://github.com/haseeb099/RingDong) jer telefonski pozivi sadrže stvarne podatke o klijentima, a firme ne bi trebalo da prema svojoj recepciji postupaju kao prema crnoj kutiji.
 
 Za mnoge timove hostovana verzija je najbrži način da počnu. Napravite nalog, povežite delove, dodajte znanje o firmi i krenite uživo.
 

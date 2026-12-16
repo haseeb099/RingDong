@@ -14,7 +14,7 @@ canonicalSlug: "white-label-ai-receptionist"
 
 Une **réceptionniste IA en marque blanche** est une réceptionniste téléphonique IA qu'une agence vend à ses clients sous son propre nom. Elle répond aux appels du client, prend les rendez-vous et transfère les appels urgents. Le client se connecte à l'adresse de l'agence, voit le logo de l'agence et paie le prix fixé par l'agence. La version de RingDong, [White Label](/fr/white-label/), est sortie le 27 octobre 2026, et son code est sous licence MIT.
 
-Avant de la construire, nous avons cherché une réceptionniste IA en marque blanche open source dont nous pourrions nous inspirer, sans en trouver. Les produits étudiés étaient des plateformes hébergées, et les fournisseurs d'infrastructure vocale renvoyaient les agences vers des outils de tableau de bord séparés. Nous avons donc consigné nos décisions au fil du travail, dans des [ADR](https://github.com/ringdong/ringdong/tree/main/docs/adr) et un [document d'architecture des partenaires](https://github.com/ringdong/ringdong/blob/main/docs/architecture/partners.md). Voici celles qui ont façonné le produit, avec ce que nous avons sacrifié en chemin.
+Avant de la construire, nous avons cherché une réceptionniste IA en marque blanche open source dont nous pourrions nous inspirer, sans en trouver. Les produits étudiés étaient des plateformes hébergées, et les fournisseurs d'infrastructure vocale renvoyaient les agences vers des outils de tableau de bord séparés. Nous avons donc consigné nos décisions au fil du travail, dans des [ADR](https://github.com/haseeb099/RingDong/tree/main/docs/adr) et un [document d'architecture des partenaires](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md). Voici celles qui ont façonné le produit, avec ce que nous avons sacrifié en chemin.
 
 ## De quoi une réceptionniste IA en marque blanche a-t-elle besoin ?
 
@@ -36,7 +36,7 @@ L'équipe d'un partenaire a trois rôles :
 | Administrateur | Entreprises, formules, modèles, image de marque, domaine, clés API, réglages, ainsi que les administrateurs et membres de l'équipe |
 | Membre | Travailler dans les entreprises du partenaire et voir leur consommation |
 
-Nous avons d'abord essayé de lier l'accès de l'agence à des comptes utilisateurs ordinaires, puis nous y avons renoncé dans l'[ADR 0010](https://github.com/ringdong/ringdong/blob/main/docs/adr/0010-partners-make-their-own-platform-keys.md). Un accès lié à une personne cesse de fonctionner quand elle part, et il aurait plafonné une agence aux 10 entreprises qu'un compte utilisateur peut posséder. Un partenaire est une fiche en base de données qui possède ses clés, son équipe, sa marque, son domaine, son compte Stripe et son palier : un départ dans l'équipe ne casse rien.
+Nous avons d'abord essayé de lier l'accès de l'agence à des comptes utilisateurs ordinaires, puis nous y avons renoncé dans l'[ADR 0010](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0010-partners-make-their-own-platform-keys.md). Un accès lié à une personne cesse de fonctionner quand elle part, et il aurait plafonné une agence aux 10 entreprises qu'un compte utilisateur peut posséder. Un partenaire est une fiche en base de données qui possède ses clés, son équipe, sa marque, son domaine, son compte Stripe et son palier : un départ dans l'équipe ne casse rien.
 
 Les membres du partenaire ne rejoignent jamais l'équipe d'un client non plus. Ils accèdent à une entreprise par une « ouverture » valable huit heures, et chaque ouverture ajoute une ligne au journal d'audit de cette entreprise, avec le nom de la personne. Les propriétaires et administrateurs de l'entreprise voient chaque visite dans un onglet de leurs réglages. L'agence corrige la configuration d'un client sans lui emprunter son mot de passe, et le client sait qui est passé.
 
@@ -80,7 +80,7 @@ Quand une entreprise ou une réserve est épuisée sans dépassement activé, le
 
 ## Les clients paient le partenaire par Stripe Connect
 
-La facturation a son propre document, l'[ADR 0009](https://github.com/ringdong/ringdong/blob/main/docs/adr/0009-partners-bill-through-their-own-stripe.md). Il y a deux factures :
+La facturation a son propre document, l'[ADR 0009](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0009-partners-bill-through-their-own-stripe.md). Il y a deux factures :
 
 1. **Nous facturons le partenaire** pour son palier et tout dépassement de sa réserve, par Polar, comme pour nos clients directs.
 2. **Le partenaire facture ses clients** par son propre compte Stripe, connecté avec Stripe Connect. Les formules, abonnements et frais de dépassement sont des paiements directs sur le compte du partenaire. Les clients paient sur une page Stripe au nom du partenaire, Stripe envoie les factures et relance les cartes refusées, et les remboursements restent dans le tableau de bord Stripe du partenaire.
@@ -117,7 +117,7 @@ Si un partenaire cesse de payer, ses entreprises continuent de répondre pendant
 
 ## Garder White Label open source
 
-Chaque fonction partenaire se trouve dans le [dépôt public](https://github.com/ringdong/ringdong) sous licence MIT, et chacune marche sur un déploiement auto-hébergé. Chaque pièce s'active quand l'hébergeur configure ce dont elle a besoin :
+Chaque fonction partenaire se trouve dans le [dépôt public](https://github.com/haseeb099/RingDong) sous licence MIT, et chacune marche sur un déploiement auto-hébergé. Chaque pièce s'active quand l'hébergeur configure ce dont elle a besoin :
 
 | Pièce | Ce que configure l'auto-hébergeur |
 | --- | --- |
@@ -157,4 +157,4 @@ Oui. Le code est sous licence MIT, et chaque fonction partenaire marche sur vos 
 
 ## Essayez-le
 
-[Commencez sur le palier Gratuit](/fr/white-label/) pour configurer votre marque et faire une démo à un prospect, ou lisez le code sur [GitHub](https://github.com/ringdong/ringdong). Si vous comparez des programmes, notre [comparatif des plateformes d'agent vocal IA en marque blanche](/fr/blog/white-label-ai-voice-agent-platforms/) place RingDong à côté de cinq autres, et le [guide pour créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) couvre les créneaux, les prix et l'intégration des clients.
+[Commencez sur le palier Gratuit](/fr/white-label/) pour configurer votre marque et faire une démo à un prospect, ou lisez le code sur [GitHub](https://github.com/haseeb099/RingDong). Si vous comparez des programmes, notre [comparatif des plateformes d'agent vocal IA en marque blanche](/fr/blog/white-label-ai-voice-agent-platforms/) place RingDong à côté de cinq autres, et le [guide pour créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) couvre les créneaux, les prix et l'intégration des clients.

@@ -101,7 +101,7 @@ Choose RingDong when the receptionist is the main purchase. You get 30 free test
 - [CloudTalk receptionist template](https://help.cloudtalk.io/en/articles/14057883-voiceagent-templates-ai-receptionist)
 - [CloudTalk platform pricing](https://www.cloudtalk.io/pricing/)
 - [RingDong pricing](/pricing/)
-- [RingDong GitHub repository](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repository](https://github.com/haseeb099/RingDong)
 
 ## Verdict
 

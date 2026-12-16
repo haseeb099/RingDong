@@ -181,7 +181,7 @@ No. RingDong envía alertas y SMS de citas, y su recepcionista no responde con I
 
 ### ¿Puedo autoalojarlo?
 
-Sí. RingDong tiene [licencia MIT](https://github.com/ringdong/ringdong), y la [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) despliega el admin, el worker y sus almacenes de datos. Usted aporta las credenciales de OpenAI y Twilio y luego completa los pasos de correo y teléfono que indica la guía. En su propio despliegue, crea las claves de host con `pnpm platform-key:create`.
+Sí. RingDong tiene [licencia MIT](https://github.com/haseeb099/RingDong), y la [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) despliega el admin, el worker y sus almacenes de datos. Usted aporta las credenciales de OpenAI y Twilio y luego completa los pasos de correo y teléfono que indica la guía. En su propio despliegue, crea las claves de host con `pnpm platform-key:create`.
 
 ## Cree su primer negocio
 

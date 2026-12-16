@@ -96,7 +96,7 @@ Choose Vapi when you need outbound calling, your own model and voice providers, 
 
 ## Choose RingDong when
 
-Choose RingDong when your customers need calls answered, booked and summarized, and you'd rather build your product than a receptionist. It also fits when you want code you can read and run yourself: the [repository](https://github.com/ringdong/ringdong) is MIT licensed, and a [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys it with your own OpenAI and Twilio credentials.
+Choose RingDong when your customers need calls answered, booked and summarized, and you'd rather build your product than a receptionist. It also fits when you want code you can read and run yourself: the [repository](https://github.com/haseeb099/RingDong) is MIT licensed, and a [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys it with your own OpenAI and Twilio credentials.
 
 The free plan includes 30 voice minutes a month and a phone number free for 14 days, so you can hear it on your own website's content before you write any code. Voices come from GPT-Live, and RingDong doesn't clone voices. It doesn't reply to inbound texts with AI, and website chat isn't part of hosted plans.
 

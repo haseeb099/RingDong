@@ -203,7 +203,7 @@ Sve smo proverili 9. oktobra 2026. godine:
 - [CloudTalk AI Receptionist](https://www.cloudtalk.io/ai-receptionist/)
 - [Quo Sona cene](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing)
 - [RingDong cene](/sr/pricing/)
-- [RingDong GitHub repozitorijum](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repozitorijum](https://github.com/haseeb099/RingDong)
 
 ## Zaključak
 

@@ -28,7 +28,7 @@ RingDong est un réceptionniste IA open source pour les petites entreprises qui 
 - Solutions : ${absoluteUrl("/fr/solutions/")}
 - Calculateur : ${absoluteUrl("/fr/missed-call-revenue-calculator/")}
 - Blog : ${absoluteUrl("/fr/blog/")}
-- GitHub : https://github.com/ringdong/ringdong
+- GitHub : https://github.com/haseeb099/RingDong
 `
 
 export const GET = () =>

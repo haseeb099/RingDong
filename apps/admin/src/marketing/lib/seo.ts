@@ -280,7 +280,7 @@ export const softwareApplicationJsonLd = (
     "@id": absoluteUrl("/#organization"),
   },
   sameAs: BRAND_SAME_AS,
-  codeRepository: "https://github.com/ringdong/ringdong",
+  codeRepository: "https://github.com/haseeb099/RingDong",
   softwareHelp: {
     "@type": "CreativeWork",
     url: "https://docs.ringdong.example",

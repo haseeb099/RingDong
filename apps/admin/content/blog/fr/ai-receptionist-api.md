@@ -181,7 +181,7 @@ Non. RingDong envoie des alertes et des textos de rendez-vous, et sa réceptionn
 
 ### Puis-je plutôt auto-héberger ?
 
-Oui. RingDong est [sous licence MIT](https://github.com/ringdong/ringdong), et le [modèle Railway](https://docs.ringdong.example/fr/self-hosting/overview) déploie l'admin, le worker et leurs bases de données. Vous fournissez vos identifiants OpenAI et Twilio, puis vous terminez les étapes de courriel et de téléphone que le guide liste. Sur votre propre déploiement, vous créez des clés d'hébergeur avec `pnpm platform-key:create`.
+Oui. RingDong est [sous licence MIT](https://github.com/haseeb099/RingDong), et le [modèle Railway](https://docs.ringdong.example/fr/self-hosting/overview) déploie l'admin, le worker et leurs bases de données. Vous fournissez vos identifiants OpenAI et Twilio, puis vous terminez les étapes de courriel et de téléphone que le guide liste. Sur votre propre déploiement, vous créez des clés d'hébergeur avec `pnpm platform-key:create`.
 
 ## Créez votre première entreprise
 

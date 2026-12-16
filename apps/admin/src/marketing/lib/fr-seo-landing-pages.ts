@@ -113,13 +113,13 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { label: "Fonctionnalités", href: "/features/" },
       { label: "Documentation publique", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
     ],
     ctaHeading: "Essayez RingDong avec vos propres appels",
     ctaBody:
       "Commencez avec le forfait gratuit et ses 30 minutes vocales par mois, sans carte, ou lisez d’abord le code sur GitHub.",
     ctaSecondaryLabel: "Lire le code sur GitHub",
-    ctaSecondaryHref: "https://github.com/ringdong/ringdong",
+    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   }),
 
   "/solutions/after-hours-answering-service/": frenchPage(
@@ -657,7 +657,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           label: "Code source sur GitHub",
-          href: "https://github.com/ringdong/ringdong",
+          href: "https://github.com/haseeb099/RingDong",
         },
         { label: "Tarifs de l’auto-hébergement", href: "/pricing/self-hosted/" },
         { label: "Marque blanche", href: "/white-label/" },
@@ -668,7 +668,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
       ctaPrimaryLabel: "Lire le guide d’auto-hébergement",
       ctaPrimaryHref: "https://docs.ringdong.example/self-hosting/overview",
       ctaSecondaryLabel: "Voir sur GitHub",
-      ctaSecondaryHref: "https://github.com/ringdong/ringdong",
+      ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
     }
   ),
 
@@ -1798,7 +1798,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Où trouver le code source ?",
           answer:
-            "Sur GitHub, à l’adresse github.com/ringdong/ringdong. Vous pouvez le lire, ouvrir des tickets et envoyer des pull requests. Le fichier CONTRIBUTING.md du dépôt explique comment proposer un changement.",
+            "Sur GitHub, à l’adresse github.com/haseeb099/RingDong. Vous pouvez le lire, ouvrir des tickets et envoyer des pull requests. Le fichier CONTRIBUTING.md du dépôt explique comment proposer un changement.",
         },
       ],
       faqHeading: "Questions sur les réceptionnistes IA open source",
@@ -1817,14 +1817,14 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           label: "Code source sur GitHub",
-          href: "https://github.com/ringdong/ringdong",
+          href: "https://github.com/haseeb099/RingDong",
         },
       ],
       ctaHeading: "Lisez le code, puis choisissez où il tourne",
       ctaBody:
         "Commencez par le dépôt sur GitHub. Hébergez RingDong sur votre propre serveur ou essayez-le gratuitement sur RingDong Cloud.",
       ctaPrimaryLabel: "Voir le code sur GitHub",
-      ctaPrimaryHref: "https://github.com/ringdong/ringdong",
+      ctaPrimaryHref: "https://github.com/haseeb099/RingDong",
       ctaSecondaryLabel: "Lire le guide d’auto-hébergement",
       ctaSecondaryHref: "https://docs.ringdong.example/self-hosting/overview",
     }

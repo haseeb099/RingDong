@@ -68,7 +68,7 @@ Hay otra diferencia: RingDong no le hace pagar por llamadas basura. Las llamadas
 
 ## Código abierto por diseño
 
-RingDong es de [código abierto](https://github.com/ringdong/ringdong) porque las llamadas contienen datos reales de clientes, y los negocios no deberían tratar su recepción como una caja negra.
+RingDong es de [código abierto](https://github.com/haseeb099/RingDong) porque las llamadas contienen datos reales de clientes, y los negocios no deberían tratar su recepción como una caja negra.
 
 Para muchos equipos, la versión alojada es la forma más rápida de empezar. Cree una cuenta, conecte las piezas, añada el conocimiento de su negocio y póngala en marcha.
 

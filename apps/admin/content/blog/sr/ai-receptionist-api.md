@@ -180,7 +180,7 @@ Ne. RingDong šalje upozorenja i SMS poruke o terminima, a njegov recepcioner ne
 
 ### Mogu li umesto toga sam da hostujem?
 
-Možete. RingDong je [pod MIT licencom](https://github.com/ringdong/ringdong), a [Railway šablon](https://docs.ringdong.example/self-hosting/overview) postavlja admin, worker i njihova skladišta podataka. Vi unosite OpenAI i Twilio pristupne podatke, pa završavate korake za imejl i telefon koje vodič navodi. Na sopstvenoj instalaciji ključeve hosta pravite komandom `pnpm platform-key:create`.
+Možete. RingDong je [pod MIT licencom](https://github.com/haseeb099/RingDong), a [Railway šablon](https://docs.ringdong.example/self-hosting/overview) postavlja admin, worker i njihova skladišta podataka. Vi unosite OpenAI i Twilio pristupne podatke, pa završavate korake za imejl i telefon koje vodič navodi. Na sopstvenoj instalaciji ključeve hosta pravite komandom `pnpm platform-key:create`.
 
 ## Napravite svoju prvu firmu
 

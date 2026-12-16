@@ -95,7 +95,7 @@ Izaberite RingDong za 150 minuta po ceni od $30 i prekoračenje od $0.20. Na Fre
 - [Funkcije recepcionera u Reception](https://elevenlabs.io/docs/reception-ai/receptionist/overview)
 - [RingDong cene](/sr/pricing/)
 - [Open-source AI recepcioner](/sr/solutions/open-source-ai-receptionist/)
-- [RingDong GitHub repozitorijum](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repozitorijum](https://github.com/haseeb099/RingDong)
 
 Za još poređenja, pročitajte vodiče [alternativa za Rosie](/sr/blog/rosie-ai-alternative/) i [alternativa za Dialzara](/sr/blog/dialzara-alternative/).
 

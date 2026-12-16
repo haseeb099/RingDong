@@ -239,7 +239,7 @@ Sur les forfaits payants, **Le personnel répond d'abord** fait sonner un télé
 
 Chaque appel commence dans la langue par défaut de votre entreprise, et le réceptionniste change de langue quand l'appelant en parle une autre, parmi plus de 70 langues avec GPT-Live d'OpenAI.
 
-[Starter](/fr/pricing/) coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute, sans frais de mise en service. Le forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Le code est [sous licence MIT sur GitHub](https://github.com/ringdong/ringdong), et vous pouvez [l'auto-héberger](https://docs.ringdong.example/self-hosting/overview) avec vos propres comptes OpenAI et Twilio.
+[Starter](/fr/pricing/) coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute, sans frais de mise en service. Le forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Le code est [sous licence MIT sur GitHub](https://github.com/haseeb099/RingDong), et vous pouvez [l'auto-héberger](https://docs.ringdong.example/self-hosting/overview) avec vos propres comptes OpenAI et Twilio.
 
 Connaissez les limites avant de vous inscrire :
 

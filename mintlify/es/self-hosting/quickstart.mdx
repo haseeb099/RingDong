@@ -22,7 +22,7 @@ El inicio rápido funciona en macOS, en Linux y en Windows dentro de WSL 2, con 
 Ejecute esto en una terminal, desde la carpeta donde quiere instalar RingDong:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ringdong/ringdong/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 El script le pide su clave de API de OpenAI y oculta lo que escribe. Después:
@@ -37,7 +37,7 @@ La primera ejecución descarga unos 600 MB de imágenes. Para no escribir la cla
 
 ```bash
 export OPENAI_API_KEY=your_openai_api_key_here
-curl -fsSL https://raw.githubusercontent.com/ringdong/ringdong/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 Ponga el `export` en su propia línea. Una variable escrita delante de `curl` no llega al script.
@@ -135,7 +135,7 @@ Una llamada telefónica llega a su agente a través de un operador, luego de Ope
 
 1. Ejecute RingDong en un servidor con un nombre DNS y un proxy inverso que termine el HTTPS, o apunte un túnel como Cloudflare Tunnel o ngrok a `http://localhost:3000`. El proxy o el túnel debe conservar la cabecera `Host` original.
 2. En `.env`, defina `APP_BASE_URL=https://your_domain_here` y `BETTER_AUTH_USE_SECURE_COOKIES=true`. Para seguir usando también `http://localhost:3000`, defina `AUTH_TRUSTED_ORIGINS=http://localhost:3000`.
-3. Conecte OpenAI y Twilio como describe la sección "Termine de configurar las llamadas telefónicas" de [Entienda el autoalojamiento](/es/self-hosting/overview): un webhook de OpenAI, `OPENAI_WEBHOOK_SECRET`, `OPENAI_PROJECT_ID`, sus credenciales de Twilio y un trunk Elastic SIP en `TWILIO_SIP_TRUNK_SID`. Para usar Telnyx, siga la [guía del runtime de voz](https://github.com/ringdong/ringdong/blob/main/docs/voice/runtime.md#use-telnyx), en inglés.
+3. Conecte OpenAI y Twilio como describe la sección "Termine de configurar las llamadas telefónicas" de [Entienda el autoalojamiento](/es/self-hosting/overview): un webhook de OpenAI, `OPENAI_WEBHOOK_SECRET`, `OPENAI_PROJECT_ID`, sus credenciales de Twilio y un trunk Elastic SIP en `TWILIO_SIP_TRUNK_SID`. Para usar Telnyx, siga la [guía del runtime de voz](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#use-telnyx), en inglés.
 4. Vuelva a ejecutar el comando del inicio rápido y seleccione **Conectar un número de teléfono** en la página de inicio del panel.
 
 Las direcciones de los webhooks de Twilio y la dirección de redirección de Google Calendar siguen a `APP_BASE_URL`, así que no tiene que definirlas.

@@ -203,7 +203,7 @@ Todas revisadas el 9 de octubre de 2026:
 - [CloudTalk AI Receptionist](https://www.cloudtalk.io/ai-receptionist/)
 - [Precios de Quo Sona](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing)
 - [Precios de RingDong](/es/pricing/)
-- [Repositorio de RingDong en GitHub](https://github.com/ringdong/ringdong)
+- [Repositorio de RingDong en GitHub](https://github.com/haseeb099/RingDong)
 
 ## Veredicto
 

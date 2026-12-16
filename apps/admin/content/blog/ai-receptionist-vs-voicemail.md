@@ -123,7 +123,7 @@ Voicemail has spam too. Staff still spend time deleting robocalls and empty mess
 
 [RingDong](/features/) can answer every inbound call, after-hours calls, or only the calls your team misses. It can work from business knowledge, collect intake, book appointments, transfer urgent calls, and send summaries.
 
-Businesses can use the managed cloud or [self-host the open-source stack](https://github.com/ringdong/ringdong). The self-hosted route gives infrastructure control and adds operational responsibility.
+Businesses can use the managed cloud or [self-host the open-source stack](https://github.com/haseeb099/RingDong). The self-hosted route gives infrastructure control and adds operational responsibility.
 
 ## Verdict
 

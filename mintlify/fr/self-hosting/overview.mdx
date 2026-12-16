@@ -47,7 +47,7 @@ Les appels dans le navigateur fonctionnent sans ces étapes. Les appels téléph
 3. Dans Twilio, créez un trunk Elastic SIP avec l'URI d'origination `sip:votre_id_de_projet_openai@sip.api.openai.com;transport=tls`.
 4. Définissez le SID du trunk comme `TWILIO_SIP_TRUNK_SID` sur le service `worker`. Sans lui, le worker ne peut pas provisionner de numéro de téléphone.
 
-Le [guide du runtime vocal](https://github.com/ringdong/ringdong/blob/main/docs/voice/runtime.md#set-up-the-phone-path) (en anglais) explique les réglages de transfert du trunk et le déplacement des numéros existants.
+Le [guide du runtime vocal](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#set-up-the-phone-path) (en anglais) explique les réglages de transfert du trunk et le déplacement des numéros existants.
 
 #### Importez des sites Web (facultatif)
 
@@ -102,7 +102,7 @@ Activez les mises à jour automatiques de chacun dans la même section, puis dé
 
 ## Base officielle
 
-Le fichier [`docker-compose.yml`](https://github.com/ringdong/ringdong/blob/main/docker-compose.yml) du dépôt exécute :
+Le fichier [`docker-compose.yml`](https://github.com/haseeb099/RingDong/blob/main/docker-compose.yml) du dépôt exécute :
 
 - PostgreSQL avec pgvector pour les données durables, l'état d'authentification et les embeddings des connaissances
 - Redis pour les files d'attente, les limites de débit et la coordination en temps réel
@@ -141,6 +141,6 @@ Poursuivez avec le [guide de déploiement Docker Compose](/fr/self-hosting/docke
 
 Vous pouvez obtenir l'aide gratuite de la communauté ou acheter un forfait de support auprès de l'équipe RingDong :
 
-- Posez vos questions sur [Discord](https://discord.example/ringdong) et signalez les bogues dans les [issues GitHub](https://github.com/ringdong/ringdong/issues). L'aide de la communauté est gratuite.
+- Posez vos questions sur [Discord](https://discord.example/ringdong) et signalez les bogues dans les [issues GitHub](https://github.com/haseeb099/RingDong/issues). L'aide de la communauté est gratuite.
 - Achetez Support Premium ou Support Enterprise pour obtenir un support par courriel avec des délais de réponse cibles et de l'aide pour installer et mettre à niveau. La [page des tarifs de l'auto-hébergement](https://ringdong.example/fr/pricing/self-hosted/) indique les prix et le contenu de chaque forfait.
 - Si votre agence exploite le programme partenaire sur ses propres serveurs, la [page sur la marque blanche](https://ringdong.example/fr/white-label/#self-hosted-tiers) présente des forfaits de support à prix unique par agence.

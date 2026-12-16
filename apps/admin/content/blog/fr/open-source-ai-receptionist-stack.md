@@ -120,4 +120,4 @@ Commencez avec [RingDong Cloud](https://ringdong.example/) si vous voulez tester
 
 Utilisez l'[aperçu de l'auto-hébergement](https://docs.ringdong.example/self-hosting/overview) et le [guide Docker Compose](https://docs.ringdong.example/self-hosting/docker-compose) si vous voulez faire tourner la pile vous-même.
 
-Le code est public sur [GitHub](https://github.com/ringdong/ringdong). Si une pile open source pour réceptionniste IA peut aider votre entreprise ou vos déploiements clients, une étoile aide d'autres personnes à la trouver.
+Le code est public sur [GitHub](https://github.com/haseeb099/RingDong). Si une pile open source pour réceptionniste IA peut aider votre entreprise ou vos déploiements clients, une étoile aide d'autres personnes à la trouver.

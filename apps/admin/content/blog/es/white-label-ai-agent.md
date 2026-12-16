@@ -73,7 +73,7 @@ Use `owner_email` para cualquier cliente que quizá quiera su propio acceso. La 
 
 ## Ruta 3: ejecútela en sus propios servidores
 
-El [código fuente](https://github.com/ringdong/ringdong) de RingDong tiene licencia MIT, así que puede ejecutar todo el producto, funciones de socio incluidas. La [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) despliega los servicios de admin, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio, y Railway genera los secretos.
+El [código fuente](https://github.com/haseeb099/RingDong) de RingDong tiene licencia MIT, así que puede ejecutar todo el producto, funciones de socio incluidas. La [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) despliega los servicios de admin, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio, y Railway genera los secretos.
 
 Las llamadas de prueba en el navegador funcionan al terminar el despliegue. El correo, las llamadas telefónicas y la importación del sitio web necesitan cada uno más configuración, que la guía enumera. Después, usted se ocupa de las copias de seguridad, las actualizaciones y la supervisión, y paga directamente a OpenAI y Twilio. [Ejecutar White Label por su cuenta](https://docs.ringdong.example/es/self-hosting/white-label) añade DNS comodín y, de forma opcional, Stripe Connect y facturación de niveles.
 
@@ -130,4 +130,4 @@ No. La recepcionista atiende llamadas. RingDong envía alertas y SMS de citas, y
 
 ## Empiece en el nivel Free
 
-[Cree su cuenta de socio](/es/white-label/) sin tarjeta, añada su marca y envíe una demo a un cliente potencial. Si antes quiere leer el código, el [repositorio de GitHub](https://github.com/ringdong/ringdong) lo tiene todo.
+[Cree su cuenta de socio](/es/white-label/) sin tarjeta, añada su marca y envíe una demo a un cliente potencial. Si antes quiere leer el código, el [repositorio de GitHub](https://github.com/haseeb099/RingDong) lo tiene todo.

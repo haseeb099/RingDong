@@ -132,4 +132,4 @@ Start with [RingDong Cloud](https://ringdong.example/) if you want to test the p
 
 Use the [self-hosting overview](https://docs.ringdong.example/self-hosting/overview) and [Docker Compose guide](https://docs.ringdong.example/self-hosting/docker-compose) if you want to run the stack yourself.
 
-The code is public on [GitHub](https://github.com/ringdong/ringdong). If an open-source AI receptionist stack would help your business or client work, a star helps more people find it.
+The code is public on [GitHub](https://github.com/haseeb099/RingDong). If an open-source AI receptionist stack would help your business or client work, a star helps more people find it.

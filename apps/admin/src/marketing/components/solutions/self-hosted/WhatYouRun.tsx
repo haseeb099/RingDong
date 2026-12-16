@@ -9,7 +9,7 @@ const steps: Array<{ title: string; body: string; code: string }> = [
     title: "Clone the repository",
     body: "Get the code from GitHub and open its folder.",
     // Joined at render time, so link checkers don't read the newline as part of the URL.
-    code: ["git clone https://github.com/ringdong/ringdong.git", "cd ringdong"].join("\n"),
+    code: ["git clone https://github.com/haseeb099/RingDong.git", "cd ringdong"].join("\n"),
   },
   {
     title: "Generate the secrets",

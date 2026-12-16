@@ -66,7 +66,7 @@ Ako vaša agencija već plaća $297 za HighLevel, njegov put po minutu na papiru
 
 **Uplate ostaju vama.** Klijenti plaćaju na stranici za plaćanje pod imenom vaše kompanije, na vaš Stripe nalog, a RingDong ne uzima deo. Naš vodič za [pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) prolazi kroz ponude i cene.
 
-**Možete da čitate kod.** [Repozitorijum](https://github.com/ringdong/ringdong) je pod MIT licencom. [Railway šablon](https://docs.ringdong.example/self-hosting/overview) ga postavlja sa vašim OpenAI i Twilio pristupnim podacima, a vi preuzimate hostovanje i nadogradnje.
+**Možete da čitate kod.** [Repozitorijum](https://github.com/haseeb099/RingDong) je pod MIT licencom. [Railway šablon](https://docs.ringdong.example/self-hosting/overview) ga postavlja sa vašim OpenAI i Twilio pristupnim podacima, a vi preuzimate hostovanje i nadogradnje.
 
 **Možete da ga vodite iz četa.** Povežite Claude ili ChatGPT sa svojim partnerskim nalogom preko [RingDong MCP servera](https://docs.ringdong.example/white-label/mcp-for-agencies) i tražite da napravi demo ili ponudu.
 

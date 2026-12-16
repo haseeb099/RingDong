@@ -8,7 +8,7 @@
     "url": "https://ringdong.example"
   },
   "homepage": "https://docs.ringdong.example/self-hosting/quickstart",
-  "repository": "https://github.com/ringdong/ringdong",
+  "repository": "https://github.com/haseeb099/RingDong",
   "license": "MIT",
   "keywords": ["ringdong", "self-hosting", "docker", "ai-receptionist", "voice-agent"],
   "extensions": {

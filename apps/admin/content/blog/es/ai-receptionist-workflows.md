@@ -167,6 +167,6 @@ Los equipos siguen teniendo que probar llamadas, revisar transcripciones y ajust
 
 La diferencia está en dónde vive la complejidad. Su tiempo debería ir a mejorar la política de recepción, no a perseguir la misma regla por prompts, ramas de webhooks, restricciones del calendario y plantillas de alertas.
 
-Empiece con [RingDong Cloud](https://ringdong.example/) si quiere probar el producto. Use la [documentación de autoalojamiento](https://docs.ringdong.example/self-hosting/overview) si quiere ejecutarlo usted mismo. El código es público en [GitHub](https://github.com/ringdong/ringdong).
+Empiece con [RingDong Cloud](https://ringdong.example/) si quiere probar el producto. Use la [documentación de autoalojamiento](https://docs.ringdong.example/self-hosting/overview) si quiere ejecutarlo usted mismo. El código es público en [GitHub](https://github.com/haseeb099/RingDong).
 
 Si está decidiendo entre crear, comprar o conectar herramientas de flujos de trabajo a sus llamadas, lea [crear o comprar una recepcionista con IA](/es/blog/build-or-buy-ai-receptionist/) y [cómo elegir una recepcionista con IA](/es/blog/how-to-choose-an-ai-receptionist/).

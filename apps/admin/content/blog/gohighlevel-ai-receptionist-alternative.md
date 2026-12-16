@@ -66,7 +66,7 @@ If your agency already pays $297 for HighLevel, its per-minute route costs less 
 
 **You keep the payments.** Clients pay at a checkout in your company's name, into your Stripe account, and RingDong takes no share. Our guide to [starting an AI receptionist business](/blog/start-ai-receptionist-business/) walks through packages and pricing.
 
-**You can read the code.** The [repository](https://github.com/ringdong/ringdong) is MIT licensed. A [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys it with your own OpenAI and Twilio credentials, and you take on hosting and upgrades.
+**You can read the code.** The [repository](https://github.com/haseeb099/RingDong) is MIT licensed. A [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys it with your own OpenAI and Twilio credentials, and you take on hosting and upgrades.
 
 **You can run it from chat.** Connect Claude or ChatGPT to your partner through [RingDong's MCP server](https://docs.ringdong.example/white-label/mcp-for-agencies), and ask it to make a demo or create a package.
 

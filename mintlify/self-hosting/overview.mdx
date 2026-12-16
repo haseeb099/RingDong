@@ -47,7 +47,7 @@ Browser calls work without these steps. Phone calls need an OpenAI project with 
 3. In Twilio, create an Elastic SIP trunk with the origination URI `sip:your_openai_project_id@sip.api.openai.com;transport=tls`.
 4. Set the trunk's SID as `TWILIO_SIP_TRUNK_SID` on the `worker` service. The worker can't provision a phone number without it.
 
-The [voice runtime guide](https://github.com/ringdong/ringdong/blob/main/docs/voice/runtime.md#set-up-the-phone-path) covers the trunk's transfer settings and moving existing numbers.
+The [voice runtime guide](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#set-up-the-phone-path) covers the trunk's transfer settings and moving existing numbers.
 
 #### Import websites (optional)
 
@@ -102,7 +102,7 @@ Turn on auto updates for each one in the same section, then deploy the staged ch
 
 ## Official baseline
 
-The repository's [`docker-compose.yml`](https://github.com/ringdong/ringdong/blob/main/docker-compose.yml) runs:
+The repository's [`docker-compose.yml`](https://github.com/haseeb099/RingDong/blob/main/docker-compose.yml) runs:
 
 - PostgreSQL with pgvector for durable data, authentication state, and knowledge embeddings
 - Redis for queues, rate limits, and realtime coordination
@@ -141,6 +141,6 @@ Continue with the [Docker Compose deployment guide](/self-hosting/docker-compose
 
 You can get free help from the community or buy a support plan from the RingDong team:
 
-- Ask questions on [Discord](https://discord.example/ringdong) and report bugs in [GitHub issues](https://github.com/ringdong/ringdong/issues). Community help is free.
+- Ask questions on [Discord](https://discord.example/ringdong) and report bugs in [GitHub issues](https://github.com/haseeb099/RingDong/issues). Community help is free.
 - Buy Premium support or Enterprise support for email support with reply-time targets and help installing and upgrading. The [self-hosted pricing page](https://ringdong.example/pricing/self-hosted/) lists the prices and what each plan includes.
 - If your agency runs the partner program on your own servers, the [white-label page](https://ringdong.example/white-label/#self-hosted-tiers) lists support plans with one price per agency.

@@ -14,5 +14,8 @@
 export const MARKETING_CHAT_WIDGET_ORIGIN = "https://app.ringdong.example";
 export const MARKETING_CHAT_WIDGET_KEY = "wk_live_REPLACE_WITH_RINGDONG_WIDGET_KEY";
 
+/** False while the key is still the placeholder, so the site does not load a script from an unset host. */
+export const MARKETING_CHAT_WIDGET_CONFIGURED = !MARKETING_CHAT_WIDGET_KEY.includes("REPLACE");
+
 /** The keyed loader, which applies the look saved for the key in the dashboard. */
 export const MARKETING_CHAT_WIDGET_LOADER = `${MARKETING_CHAT_WIDGET_ORIGIN}/embed.js?key=${MARKETING_CHAT_WIDGET_KEY}`;

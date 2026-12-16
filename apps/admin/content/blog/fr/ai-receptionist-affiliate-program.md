@@ -190,4 +190,4 @@ Pour comprendre le produit avant de le recommander, consultez la [vue d'ensemble
 - [Programme partenaire affilié Upfirst](https://upfirst.ai/affiliate-program)
 - [Programme d'affiliation Retell AI](https://affiliate.retellai.com/)
 - [Programme de référence Smith.ai](https://smith.ai/partners/referral-affiliate-program)
-- [Dépôt GitHub RingDong](https://github.com/ringdong/ringdong)
+- [Dépôt GitHub RingDong](https://github.com/haseeb099/RingDong)

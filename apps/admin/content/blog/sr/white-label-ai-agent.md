@@ -73,7 +73,7 @@ Koristite `owner_email` za svakog kupca koji bi mogao da želi sopstvenu prijavu
 
 ## Put 3: Pokrenite ga na svojim serverima
 
-[Izvorni kod](https://github.com/ringdong/ringdong) RingDong-a je pod MIT licencom, pa možete da pokrenete ceo proizvod, sa partnerskim funkcijama. [Railway šablon](https://docs.ringdong.example/self-hosting/overview) postavlja admin, worker i migracione servise sa PostgreSQL-om, Redis-om i skladištem. Unosite OpenAI API ključ i svoje Twilio pristupne podatke, a Railway generiše tajne ključeve.
+[Izvorni kod](https://github.com/haseeb099/RingDong) RingDong-a je pod MIT licencom, pa možete da pokrenete ceo proizvod, sa partnerskim funkcijama. [Railway šablon](https://docs.ringdong.example/self-hosting/overview) postavlja admin, worker i migracione servise sa PostgreSQL-om, Redis-om i skladištem. Unosite OpenAI API ključ i svoje Twilio pristupne podatke, a Railway generiše tajne ključeve.
 
 Probni pozivi u pregledaču rade čim se postavljanje završi. Imejl, telefonski pozivi i uvoz sajta traže dodatno podešavanje, koje vodič navodi. Zatim vi vodite rezervne kopije, nadogradnje i praćenje, a OpenAI-ju i Twilio-u plaćate direktno. [Samostalno vođenje White Label programa](https://docs.ringdong.example/self-hosting/white-label) dodaje wildcard DNS i opcioni Stripe Connect i naplatu nivoa.
 
@@ -130,4 +130,4 @@ Ne. Recepcioner odgovara na pozive. RingDong šalje upozorenja i SMS poruke o te
 
 ## Počnite na nivou Free
 
-[Napravite partnerski nalog](/sr/white-label/) bez kartice, dodajte svoj brend i pošaljite jednom potencijalnom klijentu demo. Ako prvo želite da pročitate kod, [GitHub repozitorijum](https://github.com/ringdong/ringdong) ima sve.
+[Napravite partnerski nalog](/sr/white-label/) bez kartice, dodajte svoj brend i pošaljite jednom potencijalnom klijentu demo. Ako prvo želite da pročitate kod, [GitHub repozitorijum](https://github.com/haseeb099/RingDong) ima sve.

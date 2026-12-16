@@ -75,7 +75,7 @@ Utilisez `owner_email` pour tout client qui pourrait vouloir sa propre connexion
 
 ## Option 3 : la faire tourner sur vos propres serveurs
 
-Le [code source](https://github.com/ringdong/ringdong) de RingDong est sous licence MIT : vous pouvez donc faire tourner tout le produit, fonctions partenaires comprises. Le [modèle Railway](https://docs.ringdong.example/fr/self-hosting/overview) déploie les services admin, worker et migration avec PostgreSQL, Redis et un bucket de stockage. Vous saisissez une clé d'API OpenAI et vos identifiants Twilio, et Railway génère les secrets.
+Le [code source](https://github.com/haseeb099/RingDong) de RingDong est sous licence MIT : vous pouvez donc faire tourner tout le produit, fonctions partenaires comprises. Le [modèle Railway](https://docs.ringdong.example/fr/self-hosting/overview) déploie les services admin, worker et migration avec PostgreSQL, Redis et un bucket de stockage. Vous saisissez une clé d'API OpenAI et vos identifiants Twilio, et Railway génère les secrets.
 
 Les appels de test dans le navigateur fonctionnent dès la fin du déploiement. Le courriel, les appels téléphoniques et l'import de site demandent chacun plus de configuration, que le guide liste. Vous gardez ensuite la charge des sauvegardes, des mises à jour et de la surveillance, et vous payez OpenAI et Twilio directement. [Faire tourner la marque blanche vous-même](https://docs.ringdong.example/fr/self-hosting/white-label) ajoute un DNS générique et, en option, Stripe Connect et la facturation des paliers.
 
@@ -132,4 +132,4 @@ Non. La réceptionniste répond aux appels. RingDong envoie des alertes et des t
 
 ## Commencez sur le palier Gratuit
 
-[Créez votre compte partenaire](/fr/white-label/) sans carte, ajoutez votre marque et envoyez une démo à un prospect. Si vous voulez d'abord lire le code, le [dépôt GitHub](https://github.com/ringdong/ringdong) le contient en entier.
+[Créez votre compte partenaire](/fr/white-label/) sans carte, ajoutez votre marque et envoyez une démo à un prospect. Si vous voulez d'abord lire le code, le [dépôt GitHub](https://github.com/haseeb099/RingDong) le contient en entier.

@@ -123,7 +123,7 @@ El buzón de voz también recibe spam. El personal sigue perdiendo tiempo borran
 
 [RingDong](/es/features/) puede responder todas las llamadas entrantes, las de fuera de horario o solo las que su equipo no atiende. Puede trabajar con el conocimiento del negocio, recoger datos, reservar citas, transferir llamadas urgentes y enviar resúmenes.
 
-Los negocios pueden usar la nube gestionada o [autoalojar el stack de código abierto](https://github.com/ringdong/ringdong). La vía autoalojada da control sobre la infraestructura y añade responsabilidad operativa.
+Los negocios pueden usar la nube gestionada o [autoalojar el stack de código abierto](https://github.com/haseeb099/RingDong). La vía autoalojada da control sobre la infraestructura y añade responsabilidad operativa.
 
 ## Veredicto
 

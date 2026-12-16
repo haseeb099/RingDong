@@ -41,7 +41,7 @@ const targets: Record<FeatureId, FeatureTarget> = {
   api: { page: "/docs/api/" },
   selfHosting: { page: "/solutions/self-hosted-ai-receptionist/" },
   whiteLabel: { page: "/white-label/" },
-  source: { url: "https://github.com/ringdong/ringdong" },
+  source: { url: "https://github.com/haseeb099/RingDong" },
 }
 
 export const featureGroups: { id: FeatureGroupId; features: FeatureId[] }[] = [

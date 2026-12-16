@@ -109,7 +109,7 @@ Testez la cadence, les interruptions et l'accès direct à une personne avec de 
 
 [RingDong](/fr/features/) peut répondre à tous les appels, aux appels hors horaires ou seulement aux appels manqués. Il utilise les connaissances, collecte les données, réserve, transfère et envoie des résumés.
 
-Les entreprises utilisent le cloud géré ou [auto-hébergent la pile ouverte](https://github.com/ringdong/ringdong).
+Les entreprises utilisent le cloud géré ou [auto-hébergent la pile ouverte](https://github.com/haseeb099/RingDong).
 
 ## Verdict
 

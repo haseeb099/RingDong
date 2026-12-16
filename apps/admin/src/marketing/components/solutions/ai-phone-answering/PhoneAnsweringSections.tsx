@@ -151,7 +151,7 @@ export function PhoneAnsweringSections() {
         media={<TileFieldArt />}
         action={
           <>
-            <ButtonLink href="https://github.com/ringdong/ringdong" target="_blank" rel="noopener noreferrer">
+            <ButtonLink href="https://github.com/haseeb099/RingDong" target="_blank" rel="noopener noreferrer">
               View on GitHub
             </ButtonLink>
             <ButtonLink href="/solutions/self-hosted-ai-receptionist/" variant="secondary">

@@ -38,7 +38,7 @@ Run a real call test for each finalist: booking request, pricing question, angry
 
 ### RingDong: best full receptionist platform (cloud or self-hosted)
 
-**GitHub:** [ringdong/ringdong](https://github.com/ringdong/ringdong)
+**GitHub:** [ringdong/ringdong](https://github.com/haseeb099/RingDong)
 
 **License:** MIT
 
@@ -144,6 +144,6 @@ The best **open source AI phone answering service** for you is the one that matc
 - Need a slim Realtime voice agent on LiveKit → **AIReceptionist**
 - Need a home-service front desk → **Hearthline**
 
-If you want to inspect a full stack before you forward your main line, start with the [RingDong GitHub repo](https://github.com/ringdong/ringdong) or the [open-source AI receptionist stack overview](/blog/open-source-ai-receptionist-stack/).
+If you want to inspect a full stack before you forward your main line, start with the [RingDong GitHub repo](https://github.com/haseeb099/RingDong) or the [open-source AI receptionist stack overview](/blog/open-source-ai-receptionist-stack/).
 
 If you're also weighing a hosted developer platform, read our [Vapi alternative comparison](/blog/vapi-alternative/).

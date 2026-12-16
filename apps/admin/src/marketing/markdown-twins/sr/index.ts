@@ -30,7 +30,7 @@ RingDong je AI recepcioner otvorenog koda za male firme koje zavise od poziva, t
 - White-label AI recepcioner: ${absoluteUrl("/sr/white-label/")}
 - Kalkulator: ${absoluteUrl("/sr/missed-call-revenue-calculator/")}
 - Blog: ${absoluteUrl("/sr/blog/")}
-- GitHub: https://github.com/ringdong/ringdong
+- GitHub: https://github.com/haseeb099/RingDong
 `
 
 export const GET = () =>

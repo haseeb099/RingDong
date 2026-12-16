@@ -582,7 +582,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
             placement="navbar"
             lead={
               <a
-                href="https://github.com/ringdong/ringdong"
+                href="https://github.com/haseeb099/RingDong"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={copy.github}
@@ -590,7 +590,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                 className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 data-ph-capture-attribute-section="navbar"
                 data-ph-capture-attribute-action="view_github"
-                data-ph-capture-attribute-destination="https://github.com/ringdong/ringdong"
+                data-ph-capture-attribute-destination="https://github.com/haseeb099/RingDong"
               >
                 <GithubIcon className="size-[18px]" />
               </a>
@@ -734,13 +734,13 @@ export function Navbar({ locale = "en" }: NavbarProps) {
             </nav>
             <div className="flex flex-col gap-2 px-6 pt-2 pb-4">
               <a
-                href="https://github.com/ringdong/ringdong"
+                href="https://github.com/haseeb099/RingDong"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 data-ph-capture-attribute-section="mobile_navbar"
                 data-ph-capture-attribute-action="view_github"
-                data-ph-capture-attribute-destination="https://github.com/ringdong/ringdong"
+                data-ph-capture-attribute-destination="https://github.com/haseeb099/RingDong"
               >
                 <GithubIcon className="size-4" />
                 GitHub

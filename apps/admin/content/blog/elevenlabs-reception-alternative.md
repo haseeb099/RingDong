@@ -95,7 +95,7 @@ Choose RingDong for 150 minutes at $30 and a $0.20 overage rate. You can test 30
 - [Reception receptionist features](https://elevenlabs.io/docs/reception-ai/receptionist/overview)
 - [RingDong pricing](/pricing/)
 - [Open-source AI receptionist](/solutions/open-source-ai-receptionist/)
-- [RingDong GitHub repository](https://github.com/ringdong/ringdong)
+- [RingDong GitHub repository](https://github.com/haseeb099/RingDong)
 
 For more comparisons, read the [Rosie alternative](/blog/rosie-ai-alternative/) and [Dialzara alternative](/blog/dialzara-alternative/) guides.
 

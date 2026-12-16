@@ -73,7 +73,7 @@ Use `owner_email` for any customer who might want their own login. The partner c
 
 ## Route 3: Run it on your own servers
 
-RingDong's [source code](https://github.com/ringdong/ringdong) is MIT licensed, so you can run the whole product, partner features included. The [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys the admin, worker and migration services with PostgreSQL, Redis and a storage bucket. You enter an OpenAI API key and your Twilio credentials, and Railway generates the secrets.
+RingDong's [source code](https://github.com/haseeb099/RingDong) is MIT licensed, so you can run the whole product, partner features included. The [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys the admin, worker and migration services with PostgreSQL, Redis and a storage bucket. You enter an OpenAI API key and your Twilio credentials, and Railway generates the secrets.
 
 Browser test calls work once the deploy finishes. Email, phone calls and website import each need more setup, which the guide lists. You then keep the backups, upgrades and monitoring, and you pay OpenAI and Twilio directly. [Running white label yourself](https://docs.ringdong.example/self-hosting/white-label) adds wildcard DNS and optional Stripe Connect and tier billing.
 
@@ -130,4 +130,4 @@ No. The receptionist answers calls. RingDong sends alerts and appointment texts,
 
 ## Start on the Free tier
 
-[Create your partner account](/white-label/) with no card, add your brand and send one prospect a demo. If you want to read the code first, the [GitHub repository](https://github.com/ringdong/ringdong) has all of it.
+[Create your partner account](/white-label/) with no card, add your brand and send one prospect a demo. If you want to read the code first, the [GitHub repository](https://github.com/haseeb099/RingDong) has all of it.

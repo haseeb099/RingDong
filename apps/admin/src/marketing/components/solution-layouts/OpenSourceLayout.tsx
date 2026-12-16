@@ -24,7 +24,7 @@ import { getCopy, localizeHref } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 import { cn } from "@/marketing/lib/utils"
 
-const githubUrl = "https://github.com/ringdong/ringdong"
+const githubUrl = "https://github.com/haseeb099/RingDong"
 const selfHostedPath = "/solutions/self-hosted-ai-receptionist/"
 
 /** A short check list under a split card's body. */

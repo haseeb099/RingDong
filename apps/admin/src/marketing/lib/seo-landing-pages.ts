@@ -116,12 +116,12 @@ export const companyPages: SeoLandingPage[] = [
     relatedLinks: [
       { label: "Features", href: "/features/" },
       { label: "Public documentation", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
     ],
     ctaHeading: "Try RingDong on your own calls",
     ctaBody: "Start on the free plan with 30 voice minutes a month and no card, or read the code on GitHub first.",
     ctaSecondaryLabel: "Read the code on GitHub",
-    ctaSecondaryHref: "https://github.com/ringdong/ringdong",
+    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   },
 ]
 
@@ -429,7 +429,7 @@ export const solutionPages: SeoLandingPage[] = [
     relatedLinks: [
       { label: "Open-source AI receptionist", href: "/solutions/open-source-ai-receptionist/" },
       { label: "Self-hosting guide", href: "https://docs.ringdong.example/self-hosting/overview" },
-      { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
       { label: "Self-hosted pricing", href: "/pricing/self-hosted/" },
       { label: "White Label", href: "/white-label/" },
     ],
@@ -439,7 +439,7 @@ export const solutionPages: SeoLandingPage[] = [
     ctaPrimaryLabel: "Read the self-hosting guide",
     ctaPrimaryHref: "https://docs.ringdong.example/self-hosting/overview",
     ctaSecondaryLabel: "View on GitHub",
-    ctaSecondaryHref: "https://github.com/ringdong/ringdong",
+    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   },
 
   // ── Trade-specific solution pages ──────────────────────────────
@@ -1048,7 +1048,7 @@ export const solutionPages: SeoLandingPage[] = [
         href: "/solutions/self-hosted-ai-receptionist/",
       },
       { label: "How the open-source stack fits together", href: "/blog/open-source-ai-receptionist-stack/" },
-      { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
       { label: "Pricing", href: "/pricing/" },
       { label: "White Label", href: "/white-label/" },
     ],
@@ -1056,7 +1056,7 @@ export const solutionPages: SeoLandingPage[] = [
     ctaBody:
       "Start with the repository on GitHub. Host RingDong on your own server, or try it free on RingDong Cloud.",
     ctaPrimaryLabel: "View the code on GitHub",
-    ctaPrimaryHref: "https://github.com/ringdong/ringdong",
+    ctaPrimaryHref: "https://github.com/haseeb099/RingDong",
     ctaSecondaryLabel: "Read the self-hosting guide",
     ctaSecondaryHref: "https://docs.ringdong.example/self-hosting/overview",
   },

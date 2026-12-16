@@ -67,7 +67,7 @@ Prenez un mois d'historique et calculez les deux unités. Vingt longues admissio
 
 Les pages officielles d'Upfirst décrivent un service hébergé. Elles n'annoncent ni code source public ni déploiement auto-hébergé.
 
-[RingDong est open source](https://github.com/ringdong/ringdong). Vous pouvez utiliser le cloud géré, examiner le code ou déployer la pile dans votre infrastructure. Une équipe auto-hébergée choisit ses fournisseurs, ses règles de conservation, son calendrier de mises à jour et ses intégrations.
+[RingDong est open source](https://github.com/haseeb099/RingDong). Vous pouvez utiliser le cloud géré, examiner le code ou déployer la pile dans votre infrastructure. Une équipe auto-hébergée choisit ses fournisseurs, ses règles de conservation, son calendrier de mises à jour et ses intégrations.
 
 Ce contrôle demande du travail. Quelqu'un doit surveiller le système, gérer les sauvegardes et tester les appels. Upfirst retire cette charge. RingDong vous laisse choisir.
 
@@ -105,4 +105,4 @@ Choisissez RingDong pour tester la voix dans le navigateur gratuitement, accéde
 
 RingDong offre le meilleur point de départ : un test gratuit dans le navigateur, une facturation à la minute et une propriété qu'Upfirst n'annonce pas. Upfirst peut convenir aux longues conversations qui profitent de la facturation par appel.
 
-[Commencez avec RingDong gratuitement](/fr/pricing/) et chiffrez vos vrais appels. Si le contrôle compte, [consultez le code](https://github.com/ringdong/ringdong).
+[Commencez avec RingDong gratuitement](/fr/pricing/) et chiffrez vos vrais appels. Si le contrôle compte, [consultez le code](https://github.com/haseeb099/RingDong).

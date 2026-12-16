@@ -96,7 +96,7 @@ Choisissez Vapi si vous avez besoin d'appels sortants, de vos propres fournisseu
 
 ## Choisissez RingDong si
 
-Choisissez RingDong si vos clients ont besoin d'un service qui répond à leurs appels, prend les rendez-vous et résume chaque appel, et si vous préférez construire votre produit plutôt qu'une réceptionniste. Il convient aussi si vous voulez un code que vous pouvez lire et faire tourner vous-même : le [dépôt](https://github.com/ringdong/ringdong) est sous licence MIT, et un [modèle Railway](https://docs.ringdong.example/fr/self-hosting/overview) le déploie avec vos propres identifiants OpenAI et Twilio.
+Choisissez RingDong si vos clients ont besoin d'un service qui répond à leurs appels, prend les rendez-vous et résume chaque appel, et si vous préférez construire votre produit plutôt qu'une réceptionniste. Il convient aussi si vous voulez un code que vous pouvez lire et faire tourner vous-même : le [dépôt](https://github.com/haseeb099/RingDong) est sous licence MIT, et un [modèle Railway](https://docs.ringdong.example/fr/self-hosting/overview) le déploie avec vos propres identifiants OpenAI et Twilio.
 
 Le forfait Gratuit inclut 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : vous pouvez donc l'écouter sur le contenu de votre propre site avant d'écrire du code. Les voix viennent de GPT-Live, et RingDong ne clone pas de voix. Il ne répond pas aux textos entrants avec l'IA, et le clavardage du site ne fait pas partie des forfaits hébergés.
 

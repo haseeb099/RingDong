@@ -74,7 +74,7 @@ Uzmite istoriju poziva za jedan mesec i izračunajte obe jedinice. Dvadeset dugi
 
 Pregledane zvanične Upfirst stranice opisuju hostovanu uslugu. Ne navode javni izvorni kod niti samostalno hostovanu primenu.
 
-[RingDong je otvorenog koda](https://github.com/ringdong/ringdong). Možete da koristite upravljani cloud, pregledate kod ili pokrenete sistem na infrastrukturi koju kontrolišete. Tim koji sam hostuje može da upravlja svojim nalozima kod provajdera, tajnim ključevima, pravilima čuvanja podataka, vremenom nadogradnji i integracijama.
+[RingDong je otvorenog koda](https://github.com/haseeb099/RingDong). Možete da koristite upravljani cloud, pregledate kod ili pokrenete sistem na infrastrukturi koju kontrolišete. Tim koji sam hostuje može da upravlja svojim nalozima kod provajdera, tajnim ključevima, pravilima čuvanja podataka, vremenom nadogradnji i integracijama.
 
 Ta kontrola donosi posao. Neko mora da vodi primenu, prati pozive, upravlja rezervnim kopijama i testira nadogradnje. Upfirst uklanja taj teret. RingDong Vam daje izbor.
 
@@ -114,4 +114,4 @@ Izaberite RingDong za besplatno testiranje glasa u pregledaču, javni kod, samos
 
 RingDong nudi bolju polaznu tačku: besplatno testiranje u pregledaču, cene po minutu i put ka vlasništvu koji Upfirst ne navodi. Upfirst i dalje može da odgovara firmama sa dugim pozivima koje cene njegovu jezičku pokrivenost i naplatu po pozivu.
 
-[Počnite sa RingDong besplatno](/sr/pricing/) i izračunajte cenu za svoje stvarne pozive. Ako Vam je kontrola važna posle probe, [pregledajte kod na GitHubu](https://github.com/ringdong/ringdong).
+[Počnite sa RingDong besplatno](/sr/pricing/) i izračunajte cenu za svoje stvarne pozive. Ako Vam je kontrola važna posle probe, [pregledajte kod na GitHubu](https://github.com/haseeb099/RingDong).

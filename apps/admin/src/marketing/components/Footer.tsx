@@ -138,7 +138,7 @@ const footerSections = (locale: Locale) => {
           label: copy.affiliateProgram,
           href: "/affiliate-program/",
         },
-        { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
         { label: "Discord", href: "https://discord.example/ringdong" },
       ],
     },
@@ -192,12 +192,12 @@ export function Footer({ locale = "en", path }: FooterProps) {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/ringdong/ringdong"
+              href="https://github.com/haseeb099/RingDong"
               className="text-muted-foreground transition-colors hover:text-foreground"
               aria-label="GitHub"
               data-ph-capture-attribute-section="footer_social"
               data-ph-capture-attribute-action="view_github"
-              data-ph-capture-attribute-destination="https://github.com/ringdong/ringdong"
+              data-ph-capture-attribute-destination="https://github.com/haseeb099/RingDong"
             >
               <GithubIcon className="size-5" />
             </a>

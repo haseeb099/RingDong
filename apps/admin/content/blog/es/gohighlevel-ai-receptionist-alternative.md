@@ -66,7 +66,7 @@ Si su agencia ya paga $297 por HighLevel, su opción por minuto cuesta menos sob
 
 **Usted se queda con los pagos.** Los clientes pagan en un checkout a nombre de su empresa, a su cuenta de Stripe, y RingDong no se queda con ninguna parte. Nuestra guía para [crear una agencia de recepcionistas IA](/es/blog/start-ai-receptionist-business/) explica paquetes y precios.
 
-**Puede leer el código.** El [repositorio](https://github.com/ringdong/ringdong) tiene licencia MIT. Una [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) lo despliega con sus propias credenciales de OpenAI y Twilio, y usted asume el alojamiento y las actualizaciones.
+**Puede leer el código.** El [repositorio](https://github.com/haseeb099/RingDong) tiene licencia MIT. Una [plantilla de Railway](https://docs.ringdong.example/es/self-hosting/overview) lo despliega con sus propias credenciales de OpenAI y Twilio, y usted asume el alojamiento y las actualizaciones.
 
 **Puede gestionarlo desde un chat.** Conecte Claude o ChatGPT a su cuenta de socio a través del [servidor MCP de RingDong](https://docs.ringdong.example/es/white-label/mcp-for-agencies) y pídale que haga una demo o cree un paquete.
 

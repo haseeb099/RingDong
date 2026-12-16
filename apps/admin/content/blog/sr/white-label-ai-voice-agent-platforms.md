@@ -44,7 +44,7 @@ Pokušali smo da uključimo i CallFluent. Njegov sajt nam se nije učitao 27. ok
 
 **API.** Platformski ključevi koje pravite u konzoli dopiru samo do vaših firmi, preko [v1 API-ja](/sr/docs/api/) i komande `ringdong onboard`.
 
-**Kod.** [Kod je pod MIT licencom](https://github.com/ringdong/ringdong), i svaka partnerska funkcija radi na vašim serverima. [Priča o izradi](/sr/blog/white-label-ai-receptionist/) objašnjava kako program radi iznutra.
+**Kod.** [Kod je pod MIT licencom](https://github.com/haseeb099/RingDong), i svaka partnerska funkcija radi na vašim serverima. [Priča o izradi](/sr/blog/white-label-ai-receptionist/) objašnjava kako program radi iznutra.
 
 **Ograničenja.** RingDong je recepcioner, pa ne vodi odlazne kampanje i ne daje vam da dizajnirate tokove poziva za druge poslove. Zakazivanje radi samo sa Google Calendar-om, Cal.com-om i Calendly-jem.
 

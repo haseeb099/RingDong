@@ -94,7 +94,7 @@ Choisissez RingDong pour 150 minutes à 30 $ ou 500 à 100 $, avec un numéro d�
 - [Tarifs Dialzara](https://dialzara.com/pricing)
 - [Tarifs RingDong](/fr/pricing/)
 - [Affiliation RingDong](/fr/blog/ai-receptionist-affiliate-program/)
-- [Dépôt RingDong](https://github.com/ringdong/ringdong)
+- [Dépôt RingDong](https://github.com/haseeb099/RingDong)
 
 ## Verdict
 

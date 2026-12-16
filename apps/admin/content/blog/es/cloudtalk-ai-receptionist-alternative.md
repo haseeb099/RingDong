@@ -101,7 +101,7 @@ Elija RingDong si la recepcionista es la compra principal. Obtiene 30 minutos de
 - [Plantilla de recepcionista de CloudTalk](https://help.cloudtalk.io/en/articles/14057883-voiceagent-templates-ai-receptionist)
 - [Precios de la plataforma CloudTalk](https://www.cloudtalk.io/pricing/)
 - [Precios de RingDong](/es/pricing/)
-- [Repositorio de RingDong en GitHub](https://github.com/ringdong/ringdong)
+- [Repositorio de RingDong en GitHub](https://github.com/haseeb099/RingDong)
 
 ## Veredicto
 

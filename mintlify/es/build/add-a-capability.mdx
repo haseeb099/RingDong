@@ -13,8 +13,8 @@ La herramienta de ejemplo, `checkServiceArea`, le dice a quien llama si el negoc
 
 Necesita:
 
-- un clon de su bifurcación, con `pnpm install` ejecutado y la pila funcionando en local, como describe el [README del repositorio](https://github.com/ringdong/ringdong#contributing)
-- los datos que lee la herramienta. Esta guía supone una tabla `serviceAreas` con las columnas `businessId` y `postalPrefix`. Una tabla nueva necesita una migración escrita a mano que active la seguridad a nivel de fila; la sección de base de datos de [`AGENTS.md`](https://github.com/ringdong/ringdong/blob/main/AGENTS.md#database) enumera cada paso.
+- un clon de su bifurcación, con `pnpm install` ejecutado y la pila funcionando en local, como describe el [README del repositorio](https://github.com/haseeb099/RingDong#contributing)
+- los datos que lee la herramienta. Esta guía supone una tabla `serviceAreas` con las columnas `businessId` y `postalPrefix`. Una tabla nueva necesita una migración escrita a mano que active la seguridad a nivel de fila; la sección de base de datos de [`AGENTS.md`](https://github.com/haseeb099/RingDong/blob/main/AGENTS.md#database) enumera cada paso.
 
 Si la instantánea ya contiene el dato que necesita, como el horario o los empleados, léalo de `snapshot` en `createAgentTools` y omita la función del dominio. Una llamada lee la instantánea una sola vez, así que una herramienta que la usa responde más rápido.
 
@@ -135,7 +135,7 @@ Cambiar la lista `live` cambia las instrucciones de GPT-Live, así que ejecute l
 OPENAI_API_KEY=your_openai_api_key pnpm voice:eval
 ```
 
-La evaluación comprueba cómo transcurren y terminan las llamadas, y sus herramientas no llegan a ninguna base de datos. Para oír la respuesta de su herramienta, inicie una llamada de prueba en el navegador desde el panel y pregunte "¿Atienden el código H2X 1Y4?". El worker registra cada respuesta como `live.delegation`, con las herramientas que llamó en `tools`. Las [notas sobre pruebas de voz](https://github.com/ringdong/ringdong/blob/main/docs/voice/testing.md) cubren cada escenario y `pnpm voice:call`, que hace llamadas telefónicas reales.
+La evaluación comprueba cómo transcurren y terminan las llamadas, y sus herramientas no llegan a ninguna base de datos. Para oír la respuesta de su herramienta, inicie una llamada de prueba en el navegador desde el panel y pregunte "¿Atienden el código H2X 1Y4?". El worker registra cada respuesta como `live.delegation`, con las herramientas que llamó en `tools`. Las [notas sobre pruebas de voz](https://github.com/haseeb099/RingDong/blob/main/docs/voice/testing.md) cubren cada escenario y `pnpm voice:call`, que hace llamadas telefónicas reales.
 
 En una llamada, el agente da un segundo paso de modelo para formular el resultado de una herramienta. Para un resultado que GPT-Live puede decir tal cual, agregue un formateador a `FORMATTERS` en `packages/agent-core/src/live/directAnswer.ts`, y el agente se salta ese paso.
 

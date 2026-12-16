@@ -583,13 +583,13 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { label: "Funkcije", href: "/features/" },
       { label: "Javna dokumentacija", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
     ],
     ctaHeading: "Isprobajte RingDong na svojim pozivima",
     ctaBody:
       "Počnite sa besplatnim paketom i 30 minuta razgovora mesečno, bez kartice, ili prvo pročitajte kod na GitHub-u.",
     ctaSecondaryLabel: "Pročitajte kod na GitHub-u",
-    ctaSecondaryHref: "https://github.com/ringdong/ringdong",
+    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   }),
 
   "/solutions/after-hours-answering-service/": serbianPage(
@@ -1115,7 +1115,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           label: "Vodič za samostalno hostovanje",
           href: "https://docs.ringdong.example/self-hosting/overview",
         },
-        { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
         pricingLink,
         { label: "Cene za samostalno hostovanje", href: "/pricing/self-hosted/" },
         whiteLabelLink,
@@ -1126,7 +1126,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       ctaPrimaryLabel: "Pročitajte vodič za hostovanje",
       ctaPrimaryHref: "https://docs.ringdong.example/self-hosting/overview",
       ctaSecondaryLabel: "Pogledajte na GitHub-u",
-      ctaSecondaryHref: "https://github.com/ringdong/ringdong",
+      ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
     }
   ),
 
@@ -2218,7 +2218,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Gde mogu da nađem izvorni kod?",
           answer:
-            "Na GitHub-u, na adresi github.com/ringdong/ringdong. Možete ga čitati, otvarati issue-e i slati pull requestove. Fajl CONTRIBUTING.md u repozitorijumu objašnjava kako da pošaljete izmenu.",
+            "Na GitHub-u, na adresi github.com/haseeb099/RingDong. Možete ga čitati, otvarati issue-e i slati pull requestove. Fajl CONTRIBUTING.md u repozitorijumu objašnjava kako da pošaljete izmenu.",
         },
       ],
       faqHeading: "Pitanja o AI recepcionerima otvorenog koda",
@@ -2231,7 +2231,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           label: "Kako je složen open-source sistem",
           href: "/blog/open-source-ai-receptionist-stack/",
         },
-        { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
         pricingLink,
         whiteLabelLink,
       ],
@@ -2239,7 +2239,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       ctaBody:
         "Počnite od repozitorijuma na GitHub-u. Hostujte RingDong na svom serveru ili ga besplatno isprobajte na RingDong Cloud-u.",
       ctaPrimaryLabel: "Pogledajte kod na GitHub-u",
-      ctaPrimaryHref: "https://github.com/ringdong/ringdong",
+      ctaPrimaryHref: "https://github.com/haseeb099/RingDong",
       ctaSecondaryLabel: "Pročitajte vodič za hostovanje",
       ctaSecondaryHref: "https://docs.ringdong.example/self-hosting/overview",
     }

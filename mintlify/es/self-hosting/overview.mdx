@@ -47,7 +47,7 @@ Las llamadas desde el navegador funcionan sin estos pasos. Las llamadas telefón
 3. En Twilio, cree un trunk Elastic SIP con el URI de origen `sip:su_id_de_proyecto_openai@sip.api.openai.com;transport=tls`.
 4. Configure el SID del trunk como `TWILIO_SIP_TRUNK_SID` en el servicio `worker`. Sin él, el worker no puede aprovisionar números de teléfono.
 
-La [guía del runtime de voz](https://github.com/ringdong/ringdong/blob/main/docs/voice/runtime.md#set-up-the-phone-path) (en inglés) explica la configuración de transferencias del trunk y cómo mover números existentes.
+La [guía del runtime de voz](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#set-up-the-phone-path) (en inglés) explica la configuración de transferencias del trunk y cómo mover números existentes.
 
 #### Importe sitios web (opcional)
 
@@ -102,7 +102,7 @@ Active las actualizaciones automáticas de cada uno en la misma sección y luego
 
 ## Base oficial
 
-El archivo [`docker-compose.yml`](https://github.com/ringdong/ringdong/blob/main/docker-compose.yml) del repositorio ejecuta:
+El archivo [`docker-compose.yml`](https://github.com/haseeb099/RingDong/blob/main/docker-compose.yml) del repositorio ejecuta:
 
 - PostgreSQL con pgvector para los datos persistentes, el estado de autenticación y los embeddings de conocimiento
 - Redis para las colas, los límites de frecuencia y la coordinación en tiempo real
@@ -141,6 +141,6 @@ Continúe con la [guía de implementación con Docker Compose](/es/self-hosting/
 
 Puede recibir ayuda gratuita de la comunidad o contratar un plan de soporte con el equipo de RingDong:
 
-- Haga preguntas en [Discord](https://discord.example/ringdong) y reporte errores en las [incidencias de GitHub](https://github.com/ringdong/ringdong/issues). La ayuda de la comunidad es gratuita.
+- Haga preguntas en [Discord](https://discord.example/ringdong) y reporte errores en las [incidencias de GitHub](https://github.com/haseeb099/RingDong/issues). La ayuda de la comunidad es gratuita.
 - Contrate Soporte Premium o Soporte Enterprise para recibir soporte por correo electrónico con tiempos de respuesta objetivo y ayuda para instalar y actualizar. La [página de precios del autoalojamiento](https://ringdong.example/es/pricing/self-hosted/) indica los precios y lo que incluye cada plan.
 - Si su agencia ejecuta el programa de socios en sus propios servidores, la [página de marca blanca](https://ringdong.example/es/white-label/#self-hosted-tiers) muestra planes de soporte con un precio único por agencia.
