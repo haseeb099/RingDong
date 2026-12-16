@@ -69,6 +69,9 @@ const adminEnv = {
   } : {}),
   ...fullStackEnv,
   NODE_ENV: "production",
+  // The test server runs with NODE_ENV=production. cloud is the paid default;
+  // specs that need a self-hosted business set it on the row.
+  DEPLOYMENT_MODE: "cloud",
 };
 
 export default defineConfig({

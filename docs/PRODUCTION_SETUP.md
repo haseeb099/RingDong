@@ -81,7 +81,9 @@ Set `STORAGE_PROVIDER=s3`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, and `S3
 
 ## Analytics
 
-Leave `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST`, and `POSTHOG_API_KEY` empty until the project is yours. The browser and the server send nothing while the host is empty. When you turn analytics on, set the host to your ingestion endpoint, such as `https://eu.i.posthog.com` or `https://us.i.posthog.com`, and set the token to that project. Keep the host off `https://ts.lobbystack.com`.
+Leave `NEXT_PUBLIC_POSTHOG_HOST` and `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` empty until the project is yours. The browser sends nothing while the host is empty. Server error tracking, once a project key is set and `POSTHOG_HOST` is empty, uses `https://us.i.posthog.com`. Set `POSTHOG_HOST` to your ingestion host, such as `https://eu.i.posthog.com`, when the project lives there. Keep every host off `https://ts.lobbystack.com`.
+
+Set `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` in the environment that builds the admin. Those two marketing pages are prerendered, so a URL set only at runtime does not appear until the next build.
 
 ## Before the first signup
 
