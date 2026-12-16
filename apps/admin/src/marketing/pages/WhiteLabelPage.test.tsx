@@ -1,4 +1,4 @@
-import { partnerTierCatalog, partnerTierSlugs, selfHostedSupportCatalog, setupPrompts } from "@lobbystack/shared"
+import { partnerTierCatalog, partnerTierSlugs, setupPrompts } from "@lobbystack/shared"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
@@ -62,14 +62,12 @@ describe("white-label page", () => {
   it.each(SUPPORTED_LOCALES)("puts the agency's self-hosted plans behind a switch in %s", (locale) => {
     const html = render(locale)
     const support = getSelfHostedSupportCopy(locale)
-    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href)
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href ?? "")
     // Server HTML shows the hosted tiers; the self-hosted view is there, hidden only while JavaScript runs.
     expect(html).toContain(`<div class="hidden noscript:block noscript:mt-20">`)
     expect(html).toContain(support.whiteLabel.link)
     expect(html).toContain(support.whiteLabel.title)
-    expect(hrefs).toContain(selfHostedSupportCatalog.white_label.premium.checkoutUrls.annual)
-    expect(hrefs).toContain(selfHostedSupportCatalog.white_label.enterprise.checkoutUrls.annual)
-    expect(hrefs).not.toContain(selfHostedSupportCatalog.business.premium.checkoutUrls.annual)
+    expect(hrefs.some((href) => href.includes("buy.polar.sh"))).toBe(false)
   })
 
   it.each(SUPPORTED_LOCALES)("offers the white-label and partner prompts in %s, with the same English text in the Markdown twin", (locale) => {

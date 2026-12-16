@@ -10,7 +10,7 @@ import { and, eq, isNotNull, sql } from "drizzle-orm";
 
 import { assertDatabaseRole, enqueueOutbox, withBusinessTransaction } from "@lobbystack/db";
 import { accounts, passkeys, sessions, users, verifications } from "@lobbystack/db";
-import { partnerFeatures, refusesReservedEmail } from "@lobbystack/shared";
+import { partnerFeatures, refusesReservedEmail, requireEmailVerification as emailVerificationRequired } from "@lobbystack/shared";
 
 import { configuredAppOrigins } from "./app-origins";
 import { isPasskeyPath, isPasskeyRegistrationPath, passkeyAllowed, passkeyRpId } from "./passkey";
@@ -421,7 +421,7 @@ function createAuth(adapterDatabase?: Parameters<typeof drizzleAdapter>[0]) {
       // the Calendar scopes the shared client may already hold to the sign-in token.
       includeGrantedScopes: false,
       disableIdTokenSignIn: true,
-      requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === "true",
+      requireEmailVerification: emailVerificationRequired(process.env),
       // The sign-in page sends its language as additionalData; that is client input, so clamp it.
       mapProfileToUser: async () => {
         const locale = (await getOAuthState())?.preferredLocale;
@@ -434,7 +434,7 @@ function createAuth(adapterDatabase?: Parameters<typeof drizzleAdapter>[0]) {
     emailAndPassword: {
       enabled: true,
       autoSignIn: false,
-      requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === "true",
+      requireEmailVerification: emailVerificationRequired(process.env),
       onExistingUserSignUp: async ({ user }, request) => {
         const { assertEmailVerificationSendAllowed, EmailVerificationRateLimitError } = await import("./email-verification-policy");
         try {

@@ -32,16 +32,20 @@ afterEach(() => {
   mocks.posthog.has_opted_out_capturing.mockReturnValue(true);
 });
 
+function stubHost() {
+  vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com");
+}
+
 describe("client analytics initialization", () => {
   it("initializes once with the documented Next.js configuration", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
-    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://ts.lobbystack.com");
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com");
     await start();
     expect(mocks.posthog.init).toHaveBeenCalledTimes(1);
     const [token, config] = mocks.posthog.init.mock.calls[0]!;
     expect(token).toBe("fixture-key");
     expect(config).toMatchObject({
-      api_host: "https://ts.lobbystack.com",
+      api_host: "https://eu.i.posthog.com",
       ui_host: "https://us.posthog.com",
       defaults: "2026-05-30",
       autocapture: false,
@@ -60,17 +64,18 @@ describe("client analytics initialization", () => {
     });
   });
 
-  it("sends to the first-party proxy when no host is configured", async () => {
+  it("stays off when no host is configured", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "");
     await start();
-    expect(mocks.posthog.init.mock.calls[0]![1]).toMatchObject({ api_host: "https://ts.lobbystack.com" });
+    expect(mocks.posthog.init).not.toHaveBeenCalled();
   });
 
   // PostHog keeps an opt-in in localStorage and starts opted in from it, so a
   // page whose business or partner has telemetry off, such as the partner
   // console after a business that has it on, would capture its page view.
   it("withdraws an opt-in an earlier page stored, before PostHog captures this page", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     mocks.posthog.has_opted_out_capturing.mockReturnValue(false);
     await start();
@@ -79,12 +84,14 @@ describe("client analytics initialization", () => {
   });
 
   it("leaves PostHog as it is when it starts opted out", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     await start();
     expect(mocks.posthog.opt_out_capturing).not.toHaveBeenCalled();
   });
 
   it("doesn't initialize again once PostHog is loaded", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     mocks.posthog.__loaded = true;
     await start();
@@ -99,6 +106,7 @@ describe("client analytics initialization", () => {
   });
 
   it("sends browser errors to PostHog once it has started", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     const { captureBrowserError } = await import("./browser-error-reporting");
     mocks.posthog.__loaded = true;
@@ -113,6 +121,7 @@ describe("client analytics initialization", () => {
   });
 
   it("drops events while opted out and sanitizes URLs when capturing", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     await start();
     const { before_send } = initConfig();
@@ -125,6 +134,7 @@ describe("client analytics initialization", () => {
   });
 
   it("strips token and query data from initial person properties", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     mocks.posthog.has_opted_out_capturing.mockReturnValue(false);
     await start();
@@ -140,6 +150,7 @@ describe("client analytics initialization", () => {
   });
 
   it("removes nested web-vitals URLs and DOM attribution", async () => {
+    stubHost();
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     mocks.posthog.has_opted_out_capturing.mockReturnValue(false);
     await start();

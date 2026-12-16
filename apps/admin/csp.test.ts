@@ -12,7 +12,7 @@ it("allows recording fetch and playback in both emitted policies", async () => {
   vi.stubEnv("S3_BUCKET", "recordings");
   vi.stubEnv("S3_ENDPOINT", "https://t3.storageapi.dev");
   vi.stubEnv("S3_FORCE_PATH_STYLE", "false");
-  vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://ts.lobbystack.com");
+  vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com");
   vi.stubEnv("APP_BASE_URL", "https://dashboard.example");
   const headers = await nextConfig.headers!();
   const policies = [
@@ -22,7 +22,7 @@ it("allows recording fetch and playback in both emitted policies", async () => {
   for (const policy of policies) {
     expect(policy).toBeTruthy();
     for (const directive of ["script-src", "connect-src"]) {
-      expect(policy?.split(";").find(value => value.trim().startsWith(directive))?.split(" ")).toContain("https://ts.lobbystack.com");
+      expect(policy?.split(";").find(value => value.trim().startsWith(directive))?.split(" ")).toContain("https://eu.i.posthog.com");
     }
     for (const directive of ["connect-src", "media-src"]) {
       expect(policy?.split(";").find(value => value.trim().startsWith(directive))?.split(" ")).toContain("https://recordings.t3.storageapi.dev");
@@ -54,18 +54,19 @@ describe("recordingStorageSource", () => {
 });
 
 describe("posthogSources", () => {
-  it("allows the configured PostHog proxy alongside PostHog's own hosts", () => {
-    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "https://ts.lobbystack.com" })).toEqual([
-      "https://ts.lobbystack.com",
+  it("allows the configured PostHog host alongside PostHog's own hosts", () => {
+    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "https://eu.i.posthog.com" })).toEqual([
+      "https://eu.i.posthog.com",
       "https://*.posthog.com",
     ]);
   });
 
-  it("allows the SDK's default proxy when no host is configured", () => {
-    expect(posthogSources({})).toEqual(["https://ts.lobbystack.com", "https://*.posthog.com"]);
+  it("names no PostHog host when analytics is unset", () => {
+    expect(posthogSources({})).toEqual([]);
+    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "  " })).toEqual([]);
   });
 
-  it("falls back to PostHog hosts for malformed values", () => {
-    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "not a url" })).toEqual(["https://*.posthog.com"]);
+  it("names no PostHog host for a malformed value", () => {
+    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "not a url" })).toEqual([]);
   });
 });

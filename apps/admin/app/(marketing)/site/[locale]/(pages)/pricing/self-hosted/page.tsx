@@ -2,6 +2,9 @@ import { SelfHostedPricingPage, selfHostedPricingPageSeo } from "@/marketing/pag
 import { localeFrom, type LocaleParams } from "@/marketing/route-params";
 import { pageMetadata } from "@/marketing/seo/page-seo";
 
+// Checkout links are read from the process environment on each request.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: LocaleParams) {
   return pageMetadata(selfHostedPricingPageSeo(await localeFrom(params)));
 }

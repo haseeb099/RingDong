@@ -411,10 +411,11 @@ export async function captureExceptionToPostHog(
   properties: ExceptionProperties = {},
 ): Promise<void> {
   const key = postHogProjectKey();
-  if (!key || !exceptionCaptureEnabled()) return;
+  const host = process.env.POSTHOG_HOST?.trim() || process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim();
+  if (!key || !host || !exceptionCaptureEnabled()) return;
   try {
     exceptionClient ??= new PostHog(key, {
-      host: process.env.POSTHOG_HOST ?? process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
+      host,
       flushAt: 1,
       flushInterval: 0,
     });

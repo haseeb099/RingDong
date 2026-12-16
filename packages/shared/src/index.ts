@@ -54,6 +54,24 @@ export function parseDeploymentMode(value: string | undefined): DeploymentMode |
   return deploymentModes.find((mode) => mode === trimmed);
 }
 
+const PRODUCTION_DEPLOYMENT_MODE_ERROR = "DEPLOYMENT_MODE must be cloud, self_hosted_standard, or development in production. A paid multi-tenant deployment sets cloud. self_hosted_standard gives every business unlimited use and lets the first account rebrand the site.";
+
+/** Stops a production process that would otherwise boot with no explicit mode. */
+export function assertProductionDeploymentMode(source: Record<string, unknown>): void {
+  if (source.NODE_ENV !== "production") return;
+  const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
+  if (parseDeploymentMode(raw)) return;
+  throw new Error(PRODUCTION_DEPLOYMENT_MODE_ERROR);
+}
+
+/** Logged when a production process opts into unlimited self-hosted use. */
+export function deploymentModeWarning(source: Record<string, unknown>): string | null {
+  if (source.NODE_ENV !== "production") return null;
+  const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
+  if (parseDeploymentMode(raw) !== "self_hosted_standard") return null;
+  return "DEPLOYMENT_MODE=self_hosted_standard gives every business unlimited use and lets the first account rebrand the site. A paid multi-tenant deployment sets cloud.";
+}
+
 export const DEFAULT_WEB_CALL_MAX_DURATION_MS = 10 * 60 * 1000;
 export const MAX_WEB_CALL_MAX_DURATION_MS = 30 * 60 * 1000;
 /** The longest a GPT-Live phone call runs, and the most minutes one call reserves. */
@@ -703,6 +721,7 @@ export * from "./planCards";
 export * from "./planComparison";
 export { isReservedEmailDomain, normalizeAuthEmail, refusesReservedEmail } from "./auth";
 export { assertProductionSecrets } from "./productionSecrets";
+export { requireEmailVerification } from "./emailVerification";
 
 export { isBusinessOpen, isTransferPermitted, normalizeStaffFirstMode, normalizeTransferMode, shouldRingStaffFirst } from "./transferPolicy";
 export { isTransferCountry, isTransferPhone, isUsCanadaOrPuertoRicoPhone, TRANSFER_COUNTRY_CALLING_CODES, type TransferCountry } from "./transferCountries";

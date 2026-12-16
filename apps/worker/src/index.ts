@@ -2,7 +2,7 @@ import type { Server } from "node:http";
 
 import { assertDatabaseRole, businesses, createDatabaseClient, createSchemaReadiness, databaseHealthCheck, enqueueOutbox, listSchedulerBusinesses, listSummaryBackfillBusinesses, withBusinessTransaction, withDispatcherTransaction } from "@lobbystack/db";
 import { createBusinessHoursExtractor, createBusinessProfileWriter, createCallSummarizer } from "@lobbystack/agent-core";
-import { DEFAULT_EMAIL_FROM, assertProductionSecrets, isMaintenanceMode, partnerFeatureWarnings, partnerFeatures } from "@lobbystack/shared";
+import { DEFAULT_EMAIL_FROM, assertProductionDeploymentMode, assertProductionSecrets, deploymentModeWarning, isMaintenanceMode, partnerFeatureWarnings, partnerFeatures } from "@lobbystack/shared";
 import { brandChangesChannel, encodeBrandChange, listenForBrandChanges, logStartupConfig, recordPartnerTierBilling, type BrandChangePublisher } from "@lobbystack/domain";
 import { createQueue, createRedisConnection, createWorkerOptions, enqueueJob, isKnownJobType, jobQueues, type JobEnvelope, type JobQueue } from "@lobbystack/jobs";
 import { createEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
@@ -97,9 +97,9 @@ function createInstagramOperations(): WorkerDependencies["instagram"] {
 }
 
 function createProductAnalytics(): WorkerDependencies["productAnalytics"] {
-  const apiKey = process.env.POSTHOG_API_KEY;
-  if (!apiKey) return undefined;
-  const host = process.env.POSTHOG_HOST ?? "https://us.i.posthog.com";
+  const apiKey = process.env.POSTHOG_API_KEY?.trim();
+  const host = process.env.POSTHOG_HOST?.trim() || process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim();
+  if (!apiKey || !host) return undefined;
   return {
     capture: async (events) => {
       const response = await fetch(`${host.replace(/\/$/, "")}/batch/`, {
@@ -126,6 +126,9 @@ async function main(): Promise<void> {
     console.warn("Worker consumer startup is isolated by maintenance mode.");
     return;
   }
+  assertProductionDeploymentMode(process.env);
+  const modeWarning = deploymentModeWarning(process.env);
+  if (modeWarning) console.warn(`[deployment] ${modeWarning}`);
   assertProductionSecrets(process.env, [
     "ENCRYPTION_KEY",
     "OTP_HASH_SECRET",

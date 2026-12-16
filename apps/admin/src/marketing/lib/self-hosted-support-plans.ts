@@ -1,4 +1,4 @@
-import { selfHostedSupportCatalog, type SelfHostedSupportAudience } from "@lobbystack/shared"
+import { selfHostedSupportCatalog, selfHostedSupportCheckoutUrls, type SelfHostedSupportAudience } from "@lobbystack/shared"
 
 import type { BillingInterval } from "@/marketing/components/BillingIntervalSwitch"
 import type { Locale } from "@/marketing/i18n"
@@ -46,7 +46,7 @@ export function supportPlanCards(locale: Locale, audience: SelfHostedSupportAudi
     const support = selfHostedSupportCatalog[audience][slug]
     return {
       ...plan,
-      href: support.checkoutUrls,
+      href: selfHostedSupportCheckoutUrls(audience, slug),
       period: support.perBusiness ? labels.perBusiness : labels.perMonth,
       price: {
         monthly: { amount: wholeUsd(locale, support.monthlyChargeCents), note: labels.billedMonthly },

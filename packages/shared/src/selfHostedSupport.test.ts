@@ -4,6 +4,7 @@ import {
   isSelfHostedSupportProduct,
   selfHostedSupportAudiences,
   selfHostedSupportCatalog,
+  selfHostedSupportCheckoutUrls,
   selfHostedSupportProduct,
   selfHostedSupportTiers,
 } from "./selfHostedSupport";
@@ -22,12 +23,25 @@ describe("self-hosted support catalog", () => {
     expect(plans.filter(({ plan }) => plan.perBusiness).map(({ audience }) => audience)).toEqual(["business", "business"]);
   });
 
-  it("sends every plan to a distinct Polar checkout link and product", () => {
-    const urls = plans.flatMap(({ plan }) => Object.values(plan.checkoutUrls));
+  it("keeps a distinct product id for every plan", () => {
     const ids = plans.flatMap(({ plan }) => Object.values(plan.productIds));
-    expect(new Set(urls).size).toBe(8);
     expect(new Set(ids).size).toBe(8);
-    for (const url of urls) expect(url).toMatch(/^https:\/\/buy\.polar\.sh\/polar_cl_\w+$/);
+  });
+
+  it("hides checkout links until the deployment sets its own https URLs", () => {
+    expect(selfHostedSupportCheckoutUrls("business", "premium", {})).toEqual({ monthly: "", annual: "" });
+    expect(selfHostedSupportCheckoutUrls("white_label", "enterprise", {
+      SELF_HOSTED_SUPPORT_WHITE_LABEL_ENTERPRISE_MONTHLY_CHECKOUT_URL: " http://billing.example.com/month ",
+      SELF_HOSTED_SUPPORT_WHITE_LABEL_ENTERPRISE_ANNUAL_CHECKOUT_URL: "https://billing.example.com/year",
+    })).toEqual({ monthly: "", annual: "https://billing.example.com/year" });
+  });
+
+  it("recognizes a deployment's product id in place of the built-in one", () => {
+    const builtin = selfHostedSupportCatalog.business.premium.productIds.monthly;
+    const env = { SELF_HOSTED_SUPPORT_BUSINESS_PREMIUM_MONTHLY_PRODUCT_ID: "11111111-1111-4111-8111-111111111111" };
+    expect(selfHostedSupportProduct("11111111-1111-4111-8111-111111111111", env)).toEqual({ audience: "business", tier: "premium", billingInterval: "monthly" });
+    expect(selfHostedSupportProduct(builtin, env)).toBeNull();
+    expect(isSelfHostedSupportProduct(builtin)).toBe(true);
   });
 
   it("recognizes its own products and nothing else", () => {

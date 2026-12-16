@@ -46,7 +46,7 @@ When a partner's paid tier ends or a payment fails, its businesses keep answerin
 
 ## Sell self-hosted support
 
-LobbyStack Cloud sells Premium support and Enterprise support to people who run LobbyStack on their own servers. Buyers pay through Polar checkout links and need no LobbyStack account. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the eight products' IDs, prices and checkout links. The marketing site's `/pricing/self-hosted/` and `/white-label/` pages link to them, so change the catalog when you change one of these products in Polar.
+Premium support and Enterprise support are for people who run the software on their own servers. Buyers pay through Polar checkout links and need no account on the hosted service. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the prices and a built-in product ID for each plan. Checkout links are not in that file. `/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button only when the matching `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https URL from your Polar organization. Set `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product's ID, or the webhook classifies the built-in ID and ignores yours. Leave the URLs unset and the buttons stay off.
 
 | Plan | Price | Sold to |
 | --- | --- | --- |
