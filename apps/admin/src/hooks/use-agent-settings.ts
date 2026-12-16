@@ -9,7 +9,7 @@ import { requestJson } from "@/lib/request-json";
 
 /** `GET /api/agent`: the workspace's details and one agent's settings. */
 export type AgentSettings = {
-  business: { defaultLocale: RuntimeLocale; teamLocale?: RuntimeLocale | null; timezone: string; currency?: string } | null;
+  business: { defaultLocale: RuntimeLocale; teamLocale?: RuntimeLocale | null; timezone: string; currency?: string; callDisclosureEnabled?: boolean; callDisclosureText?: string | null } | null;
   profile: ({
     id?: string;
     name?: string;
@@ -45,6 +45,8 @@ export type WorkspacePatch = {
   teamLocale?: RuntimeLocale | null;
   timezone?: string;
   currency?: string;
+  callDisclosureEnabled?: boolean;
+  callDisclosureText?: string | null;
 };
 
 export function agentSettingsQueryKey(businessId: string, agentId?: string) {

@@ -313,7 +313,12 @@
       "label": "Message d'accueil",
       "placeholder": "Bonjour, merci d'avoir appelé…",
       "hint": "La première chose que dit votre agent.",
-      "notice": "Les appels sont enregistrés et pris par une IA. Selon la loi applicable, il vous revient d'en informer les appelants."
+      "notice": "Dit après l'annonce d'appel."
+    },
+    "disclosure": {
+      "label": "Annonce d'appel",
+      "hint": "Dite avant le message d'accueil. Laissez vide pour le texte standard.",
+      "enabled": "Informer les appelants"
     },
     "defaultLocale": {
       "label": "Langue des appelants",

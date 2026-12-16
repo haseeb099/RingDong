@@ -1209,6 +1209,10 @@ export async function refreshBusinessSnapshot(
       }),
       snippets: defaultKnowledge.knowledgeSnippets,
       pronunciations: storedPronunciations(business[0].pronunciations),
+      callDisclosure: {
+        enabled: business[0].callDisclosureEnabled,
+        ...(business[0].callDisclosureText ? { text: business[0].callDisclosureText } : {}),
+      },
     });
     await tx.insert(businessContextSnapshots).values({ businessId: input.businessId, version, snapshot: builtSnapshot as unknown as Record<string, unknown> });
     // Readers only use the newest row. now() is this transaction's start, the

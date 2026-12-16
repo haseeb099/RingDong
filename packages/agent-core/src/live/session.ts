@@ -1,4 +1,4 @@
-import { LIVE_MODEL, normalizeAgentVoice, type BusinessContextSnapshot, type AgentVoice } from "@lobbystack/shared";
+import { LIVE_CALLS_RECORDED, LIVE_MODEL, normalizeAgentVoice, type BusinessContextSnapshot, type AgentVoice } from "@lobbystack/shared";
 import type { BuiltInVoice, MediaSessionConfig } from "openai/resources/live/live";
 import type { SessionAcceptParams } from "openai/resources/live/sessions";
 
@@ -37,8 +37,8 @@ export function buildBrowserSessionConfig(snapshot: BusinessContextSnapshot): Me
     audio: { output: { voice: sessionVoice(snapshot) } },
     delegation: { type: "client" },
     client: { data_channel: { allowed_client_events: ["session.close"], allowed_server_events: BROWSER_SERVER_EVENTS } },
-    // Keep OpenAI's recording so the worker can copy it into our storage.
-    store: true,
+    // Keep OpenAI's recording so the worker can copy it into our storage. The spoken disclosure follows the same flag.
+    store: LIVE_CALLS_RECORDED,
   };
 }
 
@@ -49,7 +49,7 @@ export function buildPhoneSessionConfig(snapshot: BusinessContextSnapshot): Sess
     instructions: buildLiveInstructions(snapshot, "voice"),
     audio: { output: { voice: sessionVoice(snapshot) } },
     delegation: { type: "client" },
-    // Keep OpenAI's recording so the worker can copy it into our storage.
-    store: true,
+    // Keep OpenAI's recording so the worker can copy it into our storage. The spoken disclosure follows the same flag.
+    store: LIVE_CALLS_RECORDED,
   };
 }

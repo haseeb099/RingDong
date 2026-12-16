@@ -815,6 +815,19 @@
         "invalidCurrent": "Le mot de passe actuel est incorrect.",
         "failed": "Impossible de changer votre mot de passe. Réessayez."
       }
+    },
+    "privacy": {
+      "title": "Vos données",
+      "export": "Télécharger",
+      "exportFailed": "Impossible de télécharger vos données. Réessayez.",
+      "delete": "Supprimer le compte",
+      "deleteDescription": "Supprime votre connexion.",
+      "confirmLabel": "Saisissez {{email}} pour confirmer",
+      "confirm": "Supprimer le compte",
+      "deleteFailed": "Impossible de supprimer votre compte. Réessayez.",
+      "soleOwner": "Vous êtes le seul propriétaire de {{businesses}}. Supprimer votre compte les supprime aussi.",
+      "confirmBusinesses": "Supprimer le compte et les entreprises",
+      "blocked": "Ce compte ne peut pas être supprimé tant que vous êtes le seul propriétaire de {{names}}."
     }
   },
   "workspaceTeam": {

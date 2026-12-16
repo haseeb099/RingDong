@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { readAgentSettingsChange, requireActiveAgentInTransaction, saveAgentSettingsInTransaction, staffFirstBlockInTransaction, updateBusinessInTransaction, withBusinessProfile } from "@lobbystack/domain";
+import { readAgentSettingsChange, requireActiveAgentInTransaction, saveAgentSettingsInTransaction, saveCallDisclosureInTransaction, staffFirstBlockInTransaction, updateBusinessInTransaction, withBusinessProfile } from "@lobbystack/domain";
 import { agents, businesses, defaultAgentOf, inOrder } from "@lobbystack/db";
 import { isUuid, normalizeRuntimeLocale } from "@lobbystack/shared";
 import { jsonError } from "@/lib/api-helpers";
@@ -17,7 +17,7 @@ export const GET = operatorRoute(async ({ request, businessId, transaction }) =>
     const agent = agentId ? await requireActiveAgentInTransaction(tx, businessId, agentId) : undefined;
     const staffFirstBlock = await staffFirstBlockInTransaction(tx, businessId, agent?.id);
     const [business, profile] = await inOrder([
-      () => tx.select({ id: businesses.id, name: businesses.name, timezone: businesses.timezone, defaultLocale: businesses.defaultLocale, teamLocale: businesses.teamLocale, currency: businesses.currency }).from(businesses).where(eq(businesses.id, businessId)).limit(1),
+      () => tx.select({ id: businesses.id, name: businesses.name, timezone: businesses.timezone, defaultLocale: businesses.defaultLocale, teamLocale: businesses.teamLocale, currency: businesses.currency, callDisclosureEnabled: businesses.callDisclosureEnabled, callDisclosureText: businesses.callDisclosureText }).from(businesses).where(eq(businesses.id, businessId)).limit(1),
       () => agent ? [agent] : tx.select().from(agents).where(defaultAgentOf(businessId)).limit(1),
     ]);
     // The agent's settings carry the business profile (its summary columns), which every agent shares.
@@ -27,11 +27,16 @@ export const GET = operatorRoute(async ({ request, businessId, transaction }) =>
 
 export const PATCH = operatorRoute(async ({ businessId, body, transaction }) => NextResponse.json(await transaction(async (tx) => {
   // The field rules live in the domain, which the v1 API shares.
-  const { name, patch, locale, teamLocale, timezone, currency, regenerateSummary } = readAgentSettingsChange(body);
+  const { name, patch, locale, teamLocale, timezone, currency, regenerateSummary, callDisclosure } = readAgentSettingsChange(body);
 
   const business = (await tx.select({ name: businesses.name, defaultLocale: businesses.defaultLocale }).from(businesses).where(eq(businesses.id, businessId)).limit(1))[0];
   if (!business) throw jsonError("Business not found.", 404);
   const previousLocale = normalizeRuntimeLocale(business.defaultLocale);
+
+  if (callDisclosure) await saveCallDisclosureInTransaction(tx, { businessId, ...callDisclosure });
+
+  const disclosureOnly = Boolean(callDisclosure) && Object.keys(patch).length === 0 && name === undefined && locale === undefined && teamLocale === undefined && timezone === undefined && currency === undefined && !regenerateSummary;
+  if (disclosureOnly) return { ok: true };
 
   // Opening hours keep their clock times in a new zone; booked appointments keep theirs.
   if (locale !== undefined || teamLocale !== undefined || timezone !== undefined || currency !== undefined) {

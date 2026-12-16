@@ -143,4 +143,10 @@ describe("the greeting when the caller language changes", () => {
     expect((await patch({ locale: "nl" })).status).toBe(200);
     expect(fixture.insert).toHaveBeenCalledWith(expect.objectContaining({ greeting: defaultGreeting("Clinic", "nl") }));
   });
+  it("saves the call disclosure on the business and refreshes the snapshot", async () => {
+    expect((await patch({ callDisclosureEnabled: false, callDisclosureText: "We record calls." })).status).toBe(200);
+    expect(fixture.businessUpdate).toHaveBeenCalledWith(expect.objectContaining({ callDisclosureEnabled: false, callDisclosureText: "We record calls." }));
+    expect(fixture.enqueue).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ topic: "snapshot.refresh", businessId: "business" }));
+    expect(fixture.insert).not.toHaveBeenCalled();
+  });
 });

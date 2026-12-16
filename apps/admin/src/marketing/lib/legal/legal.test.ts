@@ -69,4 +69,27 @@ describe("legal documents", () => {
   it.each(kinds)("writes the Serbian %s in Latin script", (kind) => {
     expect(allText(kind, "sr")).not.toMatch(/[Ѐ-ӿ]/)
   })
+
+  it.each(translatedLocales)("%s falls back to the English legal text", (locale) => {
+    for (const kind of kinds) expect(legalDocuments[kind][locale]).toBe(legalDocuments[kind].en)
+  })
+
+  it.each(kinds)("marks the English %s as a draft and keeps the real name and address out", (kind) => {
+    const doc = legalDocuments[kind].en
+    const text = `${doc.notice ?? ""}\n${allText(kind, "en")}`
+    expect(doc.notice?.toLowerCase()).toContain("solicitor")
+    expect(text).toContain("[COMPANY LEGAL NAME]")
+    expect(text).toContain("[REGISTERED ADDRESS]")
+    expect(text).toContain("England and Wales")
+    if (kind === "privacy") {
+      expect(text).toContain("[ICO REGISTRATION NUMBER]")
+      expect(text).toContain("OpenAI")
+      expect(text).toContain("Twilio")
+      expect(text).toContain("Telnyx")
+      expect(text).toContain("Polar")
+      expect(text).toContain("[S3 STORAGE PROVIDER]")
+      expect(text).toContain("[EMAIL PROVIDER]")
+    }
+    expect(text).not.toMatch(/Morency|Côte-Saint-Luc|Montréal|Lobbystack Inc/)
+  })
 })

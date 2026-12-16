@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { agentTones, normalizeAgentVoice, AGENT_TEXT_MAX_LENGTH, type AgentTone, type AgentVoice } from "@lobbystack/shared";
+import { agentTones, normalizeAgentVoice, AGENT_TEXT_MAX_LENGTH, CALL_DISCLOSURE_MAX_LENGTH, defaultCallDisclosure, isRuntimeLocale, type AgentTone, type AgentVoice } from "@lobbystack/shared";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 
@@ -11,10 +11,11 @@ import { settingRowClassName, TextSettingRow } from "@/components/text-setting-r
 import { Button } from "@/components/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Surface } from "@/components/ui/surface";
 import { VoiceDialog, voiceName, useVoicePreview, useVoiceDescription } from "@/components/voice-dialog";
-import { useAgentSettingsQuery, useSaveAgent } from "@/hooks/use-agent-settings";
+import { useAgentSettingsQuery, useSaveAgent, useSaveWorkspace } from "@/hooks/use-agent-settings";
 
 const AGENT_NAME_MAX_LENGTH = 80;
 
@@ -39,6 +40,7 @@ export function AgentIdentitySection({ agentId, businessId, canManage }: AgentSe
   const telemetry = useTelemetry();
   const query = useAgentSettingsQuery(businessId, agentId);
   const save = useSaveAgent(businessId, agentId);
+  const saveWorkspace = useSaveWorkspace(businessId);
   const profile = query.data?.profile;
   const loading = !businessId || !agentId || query.isLoading;
   const [voice, setVoice] = useState<AgentVoice>(normalizeAgentVoice(undefined));
@@ -56,6 +58,9 @@ export function AgentIdentitySection({ agentId, businessId, canManage }: AgentSe
   const toneLabel = (value: string) => (isAgentTone(value) ? t(`agent:fields.tone.options.${TONE_KEYS[value]}`) : value);
   // A tone set through the API that isn't one of the dashboard's stays listed, under its own words.
   const toneChoices = [...(tone && !isAgentTone(tone) ? [tone] : []), ...agentTones];
+  const callerLocale = isRuntimeLocale(query.data?.business?.defaultLocale) ? query.data.business.defaultLocale : "en";
+  const disclosureOn = query.data?.business?.callDisclosureEnabled !== false;
+  const [disclosureSaving, setDisclosureSaving] = useState(false);
 
   async function saveText(setting: "name" | "greeting", value: string): Promise<boolean> {
     if (!canManage || !profile) return false;
@@ -87,6 +92,33 @@ export function AgentIdentitySection({ agentId, businessId, canManage }: AgentSe
     }
   }
 
+  async function saveDisclosureEnabled(checked: boolean) {
+    if (!canManage || loading) return;
+    setDisclosureSaving(true);
+    try {
+      await saveWorkspace({ callDisclosureEnabled: checked });
+      telemetry.track("web.agent.settings_saved", { businessId, setting: "call_disclosure" });
+      toast.success(t("agent:actions.saved"));
+    } catch {
+      toast.error(t("agent:actions.saveFailed"));
+    } finally {
+      setDisclosureSaving(false);
+    }
+  }
+
+  async function saveDisclosureText(value: string): Promise<boolean> {
+    if (!canManage) return false;
+    try {
+      await saveWorkspace({ callDisclosureText: value });
+      telemetry.track("web.agent.settings_saved", { businessId, setting: "call_disclosure_text" });
+      toast.success(t("agent:actions.saved"));
+      return true;
+    } catch {
+      toast.error(t("agent:actions.saveFailed"));
+      return false;
+    }
+  }
+
   async function saveVoice(next: AgentVoice): Promise<boolean> {
     if (!canManage || !profile) return false;
     setVoiceSaving(true);
@@ -111,6 +143,16 @@ export function AgentIdentitySection({ agentId, businessId, canManage }: AgentSe
       <Surface className="flex flex-col">
         <TextSettingRow description={t("agent:fields.name.hint")} disabled={loading || !profile} id="agent-name" label={t("agent:fields.name.label")} maxLength={AGENT_NAME_MAX_LENGTH} onSave={(value) => saveText("name", value)} placeholder={t("agent:fields.name.placeholder")} readOnly={!canManage} singleLine value={profile?.name ?? ""} />
         <TextSettingRow description={t("agent:fields.greeting.hint")} disabled={loading || !profile} id="agent-greeting" label={t("agent:fields.greeting.label")} maxLength={AGENT_TEXT_MAX_LENGTH} note={t("agent:fields.greeting.notice")} onSave={(value) => saveText("greeting", value)} placeholder={t("agent:fields.greeting.placeholder")} readOnly={!canManage} value={profile?.greeting ?? ""} />
+        <Item className={settingRowClassName} variant="default">
+          <ItemContent>
+            <ItemTitle>{t("agent:fields.disclosure.label")}</ItemTitle>
+            {loading ? <HiddenTextSkeleton className="type-body">{t("agent:fields.disclosure.hint")}</HiddenTextSkeleton> : <ItemDescription>{t("agent:fields.disclosure.hint")}</ItemDescription>}
+          </ItemContent>
+          <ItemActions>
+            {loading ? <Skeleton className="h-6 w-11 rounded-full" /> : <Switch aria-label={t("agent:fields.disclosure.enabled")} checked={disclosureOn} disabled={!canManage || disclosureSaving} onCheckedChange={(checked) => void saveDisclosureEnabled(checked)} />}
+          </ItemActions>
+        </Item>
+        <TextSettingRow allowEmpty disabled={loading} id="agent-call-disclosure" label={t("agent:fields.disclosure.label")} maxLength={CALL_DISCLOSURE_MAX_LENGTH} onSave={saveDisclosureText} placeholder={defaultCallDisclosure(callerLocale, { recording: true })} readOnly={!canManage} value={query.data?.business?.callDisclosureText ?? ""} />
         <Item className={settingRowClassName} variant="default">
           <ItemContent>
             <ItemTitle>{t("agent:fields.voice.label")}</ItemTitle>
