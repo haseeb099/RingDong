@@ -205,7 +205,7 @@ const prompts: Record<SetupPromptId, string[]> = {
     "",
     "The quickstart has no HTTPS and sends email only to Mailpit, so don't put real callers on it. To deploy for real callers:",
     "",
-    "1. On Railway, use `https://ringdong.example/deploy`. With Docker Compose, follow the Docker Compose guide: clone the repository, run `node scripts/generate-env.mjs`, set `APP_BASE_URL`, `OPENAI_API_KEY` and our Twilio credentials in `.env`, then run `docker compose --env-file .env up -d --build`.",
+    "1. On Railway, use `https://railway.example/ringdong`. With Docker Compose, follow the Docker Compose guide: clone the repository, run `node scripts/generate-env.mjs`, set `APP_BASE_URL`, `OPENAI_API_KEY` and our Twilio credentials in `.env`, then run `docker compose --env-file .env up -d --build`.",
     "2. Keep every secret in `.env` or the platform's variables. Never commit one, paste one into this chat or put one in browser code. Don't expose a stack that still has example passwords or `change-me` secrets.",
     "3. Serve the dashboard over HTTPS, as the docs describe for the path we chose.",
     "4. With Docker Compose, check `curl -fsS http://127.0.0.1:3000/api/health/ready` and `curl -fsS http://127.0.0.1:3002/health/ready`.",

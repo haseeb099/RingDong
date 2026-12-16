@@ -134,7 +134,7 @@ Mi pravimo RingDong, pa ovaj deo čitajte imajući to u vidu. Za recepcionera sa
 - **Radi na modelu koji pokreće ChatGPT Voice.** Svaki poziv koristi `gpt-live-1` sa podrazumevanim OpenAI glasom, `marin`. Ne koristi nijedan od devet glasova iz ChatGPT aplikacije, jer ih API ne nudi.
 - **Glas je jedan red koda.** Na sopstvenoj instalaciji promenite `DEFAULT_VOICE` u [`packages/agent-core/src/live/session.ts`](https://github.com/ringdong/ringdong/blob/main/packages/agent-core/src/live/session.ts) u bilo koji GPT-Live glas. Hostovani nalozi koriste `marin`; panel za sada nema izbor glasa.
 - **Otvorenog je koda, pod MIT licencom.** Pročitajte [licencu](https://github.com/ringdong/ringdong/blob/main/LICENSE), forkujte kod, promenite uputstva ili ga preprodajte.
-- **Postavlja se jednim dugmetom na Railway-ju.** [RingDong šablon za Railway](https://ringdong.example/deploy) postavlja admin, worker, servis za migracije, PostgreSQL, Redis i bucket za skladištenje. Railway generiše sve tajne ključeve i lozinke baza. Vi unosite OpenAI API ključ i Twilio pristupne podatke.
+- **Postavlja se jednim dugmetom na Railway-ju.** [RingDong šablon za Railway](https://railway.example/ringdong) postavlja admin, worker, servis za migracije, PostgreSQL, Redis i bucket za skladištenje. Railway generiše sve tajne ključeve i lozinke baza. Vi unosite OpenAI API ključ i Twilio pristupne podatke.
 
 Probni pozivi u pregledaču rade čim se postavljanje završi. Email, telefonski pozivi, uvoz sajta i Google kalendar traže dodatna podešavanja. Za telefon Vam trebaju OpenAI webhook, sa njegovom tajnom na adminu, i Twilio Elastic SIP trunk, sa njegovim ID-jem na workeru. [Vodič za hostovanje na sopstvenom serveru](https://docs.ringdong.example/self-hosting/overview) opisuje oba koraka, a [Docker Compose vodič](https://docs.ringdong.example/self-hosting/docker-compose) pokriva Vaše servere. Oba vodiča su na engleskom.
 
@@ -158,4 +158,4 @@ Samo ako mu date alat za zakazivanje. GPT-Live razgovara; Vaš server proverava 
 
 ## Čujte glas pre nego što počnete
 
-Najbrži test je poziv. Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i pitajte recepcionera o RingDong-u. Da ga probate sa svojom firmom, [napravite besplatan nalog](https://app.ringdong.example/sr/signup), ili postavite [šablon za Railway](https://ringdong.example/deploy) i hostujte ga sami. Pogledajte [cene](/sr/pricing/) kad Vam zatreba broj telefona.
+Najbrži test je poziv. Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i pitajte recepcionera o RingDong-u. Da ga probate sa svojom firmom, [napravite besplatan nalog](https://app.ringdong.example/sr/signup), ili postavite [šablon za Railway](https://railway.example/ringdong) i hostujte ga sami. Pogledajte [cene](/sr/pricing/) kad Vam zatreba broj telefona.

@@ -137,7 +137,7 @@ function fakeWorld(mode: Mode = { key: "platform", access: "all" }) {
 
   function handle(method: string, path: string, url: URL, headers: Headers, body: Row | undefined): { status: number; body: unknown } {
     const route = `${method} ${path}`;
-    const header = headers.get("ringdong-business");
+    const header = headers.get("lobbystack-business");
     const reachable = world.businesses.includes(BUSINESS) && (mode.key !== "platform" || mode.access === "all" || world.groupLinked);
     if (mode.key === "business") {
       if (route === "POST /businesses" || route === "GET /businesses" || route === "POST /billing/managed-plan") return error(403, "forbidden", "Only platform keys can call this endpoint.");

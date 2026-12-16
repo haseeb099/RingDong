@@ -44,7 +44,7 @@ describe.skipIf(!client)("migration 0220 against PostgreSQL", () => {
       await tx.insert(businesses).values([
         { id: written, slug: written, name: "Clinique Érable", timezone: "UTC", businessType: "test", defaultLocale: "fr", summary: "  Une clinique familiale à Montréal. Un examen coûte 80 $.  ", summarySource: "operator", summaryFingerprint: "f1", summaryRegenerateStatus: "completed" },
         { id: generated, slug: generated, name: "Harbor Dental", timezone: "UTC", businessType: "test", summary: "A dental clinic.", summarySource: "generated", summaryFingerprint: "f2" },
-        { id: placeholder, slug: placeholder, name: "New Shop", timezone: "UTC", businessType: "test", summary: "New Shop uses RingDong to answer calls.", summarySource: "placeholder" },
+        { id: placeholder, slug: placeholder, name: "New Shop", timezone: "UTC", businessType: "test", summary: "New Shop uses LobbyStack to answer calls.", summarySource: "placeholder" },
       ]);
 
       await tx.execute(sql.raw(migration));
@@ -75,8 +75,8 @@ describe.skipIf(!client)("migration 0220 against PostgreSQL", () => {
       const operator = (id: string, name: string, summary: string, defaultLocale = "en") => ({ id, slug: id, name, timezone: "UTC", businessType: "test", defaultLocale, summary, summarySource: "operator" as const });
       await tx.insert(businesses).values([
         operator(ids.blank, "Blank", " \t\r\n "),
-        operator(ids.signup, "Corner Shop", "Corner Shop uses RingDong to answer calls.\n"),
-        operator(ids.olderSignup, "Old Shop", "Old Shop uses RingDong to handle calls and SMS."),
+        operator(ids.signup, "Corner Shop", "Corner Shop uses LobbyStack to answer calls.\n"),
+        operator(ids.olderSignup, "Old Shop", "Old Shop uses LobbyStack to handle calls and SMS."),
         operator(ids.demo, "Demo Shop", "Demo Shop virtual receptionist"),
         operator(ids.name, "Name Only", " Name Only "),
         operator(ids.portuguese, "Clínica Bordo", "Uma clínica familiar em Lisboa.", "pt_BR"),

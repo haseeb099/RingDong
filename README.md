@@ -10,7 +10,7 @@ RingDong answers phone calls and website chats for businesses, books appointment
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111.svg)](./LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6.svg)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/backend-PostgreSQL-336791.svg)](https://www.postgresql.org/) [![Self-hostable](https://img.shields.io/badge/deploy-self--hostable-7c3aed.svg)](https://docs.ringdong.example/self-hosting/overview)
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://ringdong.example/deploy)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.example/ringdong)
 
 </div>
 
