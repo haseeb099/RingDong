@@ -110,7 +110,7 @@ describe("submitting a registration", () => {
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({ id: "registration", status: "in_review" });
     expect(fixture.begin).toHaveBeenCalledWith({ db: "app" }, expect.objectContaining({ userId: "user", businessId: "business", countryCode: "FR", carrier: "telnyx", selection: { city: "Paris" }, monthlyPriceCents: 100 }));
-    expect(fixture.submit).toHaveBeenCalledWith(expect.objectContaining({ countryCode: "FR", businessName: "Acme", label: "LobbyStack registration" }));
+    expect(fixture.submit).toHaveBeenCalledWith(expect.objectContaining({ countryCode: "FR", businessName: "Acme", label: "RingDong registration" }));
   });
 
   it("deletes the carrier's registration when the database can't record it", async () => {

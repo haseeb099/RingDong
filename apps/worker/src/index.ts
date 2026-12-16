@@ -136,7 +136,7 @@ async function main(): Promise<void> {
   if (calcomProblem) console.warn(`[calendar] ${calcomProblem}`);
   const calendlyProblem = calendlyCalendarConfigProblem(process.env);
   if (calendlyProblem) console.warn(`[calendar] ${calendlyProblem}`);
-  await initializeTelemetry({ serviceName: "lobbystack-worker" });
+  await initializeTelemetry({ serviceName: "ringdong-worker" });
   logStartupConfig("worker");
   const database = createDatabaseClient("lobbystack_worker");
   const dispatcherDatabase = createDatabaseClient("lobbystack_dispatcher");
@@ -152,9 +152,9 @@ async function main(): Promise<void> {
   await waitForSchema(schemaReadiness, state);
   // The number claims read whether this deployment bills tiers from the database, which only the environment knows.
   await recordPartnerTierBilling({ db: database.db }, { enabled: partnerFeatures(process.env).tierBilling });
-  const realtime = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+  const realtime = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "ringdong" });
   // A partner's saved brand reaches emails at once rather than when the brand cache runs out.
-  const brandChanges = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+  const brandChanges = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "ringdong" });
   // A subscribed connection runs nothing else, so the worker announces its own changes, such as a partner's domain going live, on the realtime one.
   const brandChangePublisher: BrandChangePublisher = { publish: async (change) => { await realtime.publish(brandChangesChannel(), encodeBrandChange(change)); } };
   listenForBrandChanges(brandChanges).catch((error: unknown) => console.warn(JSON.stringify({ event: "brand_changes.listen_failed", message: redactOtelExceptionText(error instanceof Error ? error.message : String(error)) })));
@@ -233,16 +233,16 @@ async function main(): Promise<void> {
   };
   const failures = createFailureReporter();
   const workers = jobQueues.map((queueName) => {
-    const meter = getMeter("lobbystack-worker");
-    const duration = meter.createHistogram("lobbystack.worker.job_duration_ms", { unit: "ms" });
-    const wait = meter.createHistogram("lobbystack.worker.job_wait_ms", { unit: "ms" });
+    const meter = getMeter("ringdong-worker");
+    const duration = meter.createHistogram("ringdong.worker.job_duration_ms", { unit: "ms" });
+    const wait = meter.createHistogram("ringdong.worker.job_wait_ms", { unit: "ms" });
     const queue = queues.get(queueName);
     if (!queue) {
       throw new Error(`Queue ${queueName} is not configured.`);
     }
     const worker = new Worker<JobEnvelope>(queueName, async (job, token) => {
       // The job span joins the trace of the request that queued the job.
-      const result = await withExtractedTraceContext(job.data.trace, async () => await withSpan(`job.${job.data.type}`, { attributes: { "messaging.system": "bullmq", "messaging.destination.name": queueName, "lobbystack.job_type": job.data.type } }, async () => {
+      const result = await withExtractedTraceContext(job.data.trace, async () => await withSpan(`job.${job.data.type}`, { attributes: { "messaging.system": "bullmq", "messaging.destination.name": queueName, "ringdong.job_type": job.data.type } }, async () => {
         state.activeJobs += 1;
         const started = performance.now();
         let outcome = "success";
@@ -272,10 +272,10 @@ async function main(): Promise<void> {
     // Node treats one as fatal. The reporter sends them to PostHog error
     // tracking and logs them, but only once per window.
     failures.attach(worker, queueName);
-    const failedJobs = getMeter("lobbystack-worker").createCounter("lobbystack.worker.jobs.failed");
+    const failedJobs = getMeter("ringdong-worker").createCounter("ringdong.worker.jobs.failed");
     worker.on("failed", (job) => failedJobs.add(1, {
       "messaging.destination.name": queueName,
-      ...(job?.data.type ? { "lobbystack.job_type": job.data.type } : {}),
+      ...(job?.data.type ? { "ringdong.job_type": job.data.type } : {}),
     }));
     return worker;
   });

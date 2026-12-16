@@ -17,13 +17,13 @@ import PartnerConsoleHome from "./page";
 const FIRST = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
 const SECOND = "0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f";
 /** The headers the proxy sets on a partner's host. */
-const onPartnerHost = (partnerId: string) => new Headers({ "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+const onPartnerHost = (partnerId: string) => new Headers({ "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": "https://bright.portal.example.test" });
 
 beforeEach(() => {
   vi.clearAllMocks();
   fixture.session = { user: { id: "user" } };
   fixture.partners = [];
-  fixture.headers = new Headers({ "x-lobbystack-brand": "host" });
+  fixture.headers = new Headers({ "x-ringdong-brand": "host" });
 });
 
 it("opens the console on the person's first partner, on the host's domain", async () => {

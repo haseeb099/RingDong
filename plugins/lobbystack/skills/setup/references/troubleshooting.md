@@ -1,4 +1,4 @@
-# Troubleshoot the LobbyStack quickstart
+# Troubleshoot the RingDong quickstart
 
 Find the case that matches what you saw, run its checks, and apply its fix. Run Compose commands from the install directory as SKILL.md step 5 describes. Read logs with `docker compose logs --tail 100 <service>`; every case below names the service to read.
 
@@ -8,7 +8,7 @@ Ask the user before anything that deletes data: `docker compose down -v`, `docke
 
 - **`Docker isn't running` or `can't reach the Docker daemon`**: see SKILL.md step 1.
 - **`OpenAI rejected the API key`**: the key is expired, revoked or mistyped. The user creates a new key at https://platform.openai.com/api-keys and either exports `OPENAI_API_KEY` before rerunning or replaces the `OPENAI_API_KEY=` line in the env file. Edit that line with a command that doesn't print the file.
-- **`A LobbyStack database already exists ... but <env file> doesn't`**: the Docker volume `lobbystack_postgres_data` survived while its env file was lost or the install moved. Run the script where the old env file is. If it's gone, the data can't be opened: with the user's consent, `docker volume rm lobbystack_postgres_data lobbystack_redis_data lobbystack_storage_data`, then rerun.
+- **`A RingDong database already exists ... but <env file> doesn't`**: the Docker volume `lobbystack_postgres_data` survived while its env file was lost or the install moved. Run the script where the old env file is. If it's gone, the data can't be opened: with the user's consent, `docker volume rm lobbystack_postgres_data lobbystack_redis_data lobbystack_storage_data`, then rerun.
 
 ## Docker Compose can't start the stack
 

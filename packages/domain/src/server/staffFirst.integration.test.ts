@@ -311,7 +311,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         });
       });
 
-      it("holds a partner's business billed outside LobbyStack too", async () => {
+      it("holds a partner's business billed outside RingDong too", async () => {
         await rollbackTest(async (tx) => {
           const [partner] = await tx.insert(partners).values({ name: "Acme", slug: `acme-${randomUUID().slice(0, 8)}` }).returning({ id: partners.id });
           const businessId = randomUUID();
@@ -383,7 +383,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("fires call.completed once, as the usual call resource", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await business(tx, { carrier: "twilio" });
-        await tx.insert(webhookEndpoints).values({ businessId, url: "https://hooks.example.com/lobbystack", events: ["call.completed"], encryptedSecret: "secret" });
+        await tx.insert(webhookEndpoints).values({ businessId, url: "https://hooks.example.com/ringdong", events: ["call.completed"], encryptedSecret: "secret" });
         await answered(tx, businessId, "+14165550134");
         await answered(tx, businessId, "+14165550134");
         const events = await tx.select({ payload: webhookEvents.payload }).from(webhookEvents).where(and(eq(webhookEvents.businessId, businessId), eq(webhookEvents.type, "call.completed")));

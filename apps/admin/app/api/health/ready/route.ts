@@ -29,12 +29,12 @@ export async function GET() {
     const ok = database.ok && schema.state === "current" && storage && redis;
     return NextResponse.json({
       ok,
-      service: "lobbystack-admin",
+      service: "ringdong-admin",
       checks: { database: database.ok ? "ok" : "failed", schema: schemaCheck(schema), storage: storage ? "ok" : "failed", redis: redis ? "ok" : "failed" },
       ...(schema.state === "behind" && schema.missingMigrations !== null ? { missingMigrations: schema.missingMigrations } : {}),
     }, { status: ok ? 200 : 503 });
   } catch {
-    return NextResponse.json({ ok: false, service: "lobbystack-admin", checks: { database: "failed", schema: "failed", storage: "failed", redis: "failed" } }, { status: 503 });
+    return NextResponse.json({ ok: false, service: "ringdong-admin", checks: { database: "failed", schema: "failed", storage: "failed", redis: "failed" } }, { status: 503 });
   }
 }
 

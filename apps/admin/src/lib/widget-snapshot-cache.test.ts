@@ -29,7 +29,7 @@ describe("admin widget snapshot cache (Redis-backed)", () => {
 
   it("shares the domain key and serialization contract with the worker", () => {
     const key = snapshotCacheKey("00000000-0000-4000-8000-000000000001");
-    expect(key).toBe("lobbystack:widget:snapshot:00000000-0000-4000-8000-000000000001");
+    expect(key).toBe("ringdong:widget:snapshot:00000000-0000-4000-8000-000000000001");
     const snapshot = {
       ...demoSnapshot,
       businessId: "00000000-0000-4000-8000-000000000001",

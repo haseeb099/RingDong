@@ -137,7 +137,7 @@ async function sellingPartner(tx: DatabaseTransaction, stripe = new FakeStripeCo
 
 type Seller = Awaited<ReturnType<typeof sellingPartner>>;
 
-/** A business the partner creates on a package, or billed outside LobbyStack, with the token of its owner's invitation. */
+/** A business the partner creates on a package, or billed outside RingDong, with the token of its owner's invitation. */
 async function soldBusiness(tx: DatabaseTransaction, seller: Seller, input: { packageId: string | null; owner?: Person }) {
   const [owner] = input.owner ? [input.owner] : await people(tx, 1);
   const { businessId, invitationId } = await createPartnerBusiness(seller.context, seller.admin, { name: "Harbor Dental", timezone: "America/Toronto", businessType: "dental", accessLevel: "full", ownerEmail: owner!.email, packageId: input.packageId });
@@ -169,7 +169,7 @@ async function entitlementOf(tx: DatabaseTransaction, seller: Seller, businessId
   return { entitlement, sqlLive: row?.live };
 }
 
-/** A subscription the partner starts in its own Stripe Dashboard, outside LobbyStack, naming a business in its metadata. */
+/** A subscription the partner starts in its own Stripe Dashboard, outside RingDong, naming a business in its metadata. */
 async function subscriptionMadeInStripe(seller: Seller, businessId: string) {
   const [priceId] = [...seller.stripe.prices].find(([, price]) => price.accountId === seller.accountId && price.recurring)!;
   const checkout = await seller.stripe.createCheckout(seller.accountId, { priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: randomUUID(), clientReferenceId: businessId, metadata: { lobbystack_business_id: businessId } });
@@ -181,7 +181,7 @@ async function subscriptionStarts(tx: DatabaseTransaction, businessId: string) {
 }
 
 describe.skipIf(!client)("choosing how a partner's business is billed", () => {
-  it("bills a new business outside LobbyStack unless an owner or admin sells it one of the partner's packages", async () => {
+  it("bills a new business outside RingDong unless an owner or admin sells it one of the partner's packages", async () => {
     await rollbackTest(async (tx) => {
       const seller = await sellingPartner(tx);
       const outside = await soldBusiness(tx, seller, { packageId: null });
@@ -273,7 +273,7 @@ describe.skipIf(!client)("choosing how a partner's business is billed", () => {
       const asOwner = (change: Partial<typeof billingAccounts.$inferInsert>) => withBusinessTransaction(seller.context.db, { userId: sold.owner.userId, businessId: sold.businessId, actorType: "operator" }, async (inner) => await inner.update(billingAccounts).set(change).where(eq(billingAccounts.businessId, sold.businessId)));
       expect(await refusal(asOwner({ stripeSubscriptionState: "active" }))).toMatchObject({ code: "42501", message: "package_billing_locked" });
       expect(await refusal(asOwner({ packageId: null }))).toMatchObject({ code: "42501", message: "package_billing_locked" });
-      // Deleting the account would leave the business billed outside LobbyStack, with no limit.
+      // Deleting the account would leave the business billed outside RingDong, with no limit.
       const deleteAsOwner = withBusinessTransaction(seller.context.db, { userId: sold.owner.userId, businessId: sold.businessId, actorType: "operator" }, async (inner) => await inner.delete(billingAccounts).where(eq(billingAccounts.businessId, sold.businessId)));
       expect(await refusal(deleteAsOwner)).toMatchObject({ code: "42501", message: "package_billing_locked" });
       expect((await entitlementOf(tx, seller, sold.businessId)).entitlement.live).toBe(false);
@@ -288,7 +288,7 @@ describe.skipIf(!client)("paying for a package from the invitation link", () => 
       const sold = await soldBusiness(tx, seller, { packageId: seller.frontDesk.packageId });
       // It names no price: only Stripe's checkout shows the owner what they pay.
       expect((await previewInvitation(seller.context, { tokenHash: sold.tokenHash }))?.payment).toEqual({ packageName: "Front desk", allowance: { voiceMinutes: 300, chats: 1000 }, status: "awaiting_payment", canPay: true });
-      // Without Stripe Connect the business is billed outside LobbyStack, so the link only signs in.
+      // Without Stripe Connect the business is billed outside RingDong, so the link only signs in.
       expect((await previewInvitation({ db: seller.context.db }, { tokenHash: sold.tokenHash }))?.payment).toBeNull();
 
       const first = await startInvitationCheckout(seller.context, { tokenHash: sold.tokenHash, partnerId: seller.partnerId, ...returnUrls(sold.token) });
@@ -367,7 +367,7 @@ describe.skipIf(!client)("the package's subscription", () => {
       const stripe = new FakeStripeConnect();
       const seller = await sellingPartner(tx, stripe);
       const sold = await soldBusiness(tx, seller, { packageId: seller.frontDesk.packageId });
-      // The partner bills the business outside LobbyStack while Stripe makes the checkout.
+      // The partner bills the business outside RingDong while Stripe makes the checkout.
       const create = stripe.createCheckout.bind(stripe);
       let meanwhile: (() => Promise<unknown>) | null = async () => await setPartnerBusinessBilling(seller.context, seller.owner, { businessId: sold.businessId, packageId: null });
       stripe.createCheckout = async (accountId, input) => {
@@ -510,7 +510,7 @@ describe.skipIf(!client)("the package's subscription", () => {
     });
   });
 
-  it("bills every partner business outside LobbyStack on a deployment without Stripe Connect", async () => {
+  it("bills every partner business outside RingDong on a deployment without Stripe Connect", async () => {
     await rollbackTest(async (tx) => {
       const seller = await sellingPartner(tx);
       const sold = await soldBusiness(tx, seller, { packageId: seller.frontDesk.packageId });
@@ -550,7 +550,7 @@ describe.skipIf(!client)("a partner's business's billing page", () => {
     });
   });
 
-  it("is only for owners and admins of a partner's business, and says when the partner bills it outside LobbyStack", async () => {
+  it("is only for owners and admins of a partner's business, and says when the partner bills it outside RingDong", async () => {
     await rollbackTest(async (tx) => {
       const seller = await sellingPartner(tx);
       const sold = await soldBusiness(tx, seller, { packageId: null });

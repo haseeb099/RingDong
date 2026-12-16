@@ -11,7 +11,7 @@ import { POST as portal } from "./portal/route";
 import { GET } from "./route";
 
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
-const onPartnerHost = { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://acme.portal.example.test" };
+const onPartnerHost = { "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": "https://acme.portal.example.test" };
 const call = (handler: (request: Request) => Promise<Response>, path: string, method: string, headers: Record<string, string> = onPartnerHost) => handler(new Request(`https://acme.portal.example.test${path}`, { method, headers }));
 
 beforeEach(() => {
@@ -47,8 +47,8 @@ it("opens the partner's customer portal, which returns to the billing page", asy
 });
 
 it("opens neither on the host's own domain, where no partner's business shows", async () => {
-  expect((await call(checkout, "/api/package-billing/checkout", "POST", { "x-lobbystack-brand": "host" })).status).toBe(404);
-  expect((await call(portal, "/api/package-billing/portal", "POST", { "x-lobbystack-brand": "host" })).status).toBe(404);
+  expect((await call(checkout, "/api/package-billing/checkout", "POST", { "x-ringdong-brand": "host" })).status).toBe(404);
+  expect((await call(portal, "/api/package-billing/portal", "POST", { "x-ringdong-brand": "host" })).status).toBe(404);
   expect(fixture.checkout).not.toHaveBeenCalled();
   expect(fixture.portal).not.toHaveBeenCalled();
 });

@@ -26,7 +26,7 @@ async function removeFixtures(database: ReturnType<typeof migrator>, email: stri
 }
 
 async function newOwner(page: Page, testInfo: TestInfo, email: string): Promise<string> {
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto("/en/signup");
   await page.locator('input[type="email"]').fill(email);

@@ -49,7 +49,7 @@ import { hashReplacementPassword } from "./password";
 const partnerId = randomUUID();
 const acme = "http://acme.partners.localhost:3000";
 // What the proxy hands on for a request to acme's subdomain.
-const acmeHeaders = { host: "acme.partners.localhost:3000", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": acme };
+const acmeHeaders = { host: "acme.partners.localhost:3000", "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": acme };
 const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const createdEmails: string[] = [];
 let nextIp = 1;
@@ -79,7 +79,7 @@ async function userWithPassword(): Promise<{ email: string; current: string }> {
   const email = newEmail();
   const current = password();
   const hash = await hashReplacementPassword(current);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "ringdong-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   return { email, current };
 }

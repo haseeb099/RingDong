@@ -1,19 +1,19 @@
 ---
 title: "Onboard a business from the command line"
-description: "Describe a business in one file, and let the lobbystack command set up its knowledge, agent, plan, phone number and owner."
+description: "Describe a business in one file, and let the ringdong command set up its knowledge, agent, plan, phone number and owner."
 sidebarTitle: "Command line"
 contentType: "How-to"
 ---
 
-The `lobbystack` command works with LobbyStack through the [API](/api/overview). `lobbystack onboard` reads one file that describes a business and makes the business match it. It creates the business, adds its knowledge, sets up the agent and services, picks a plan, claims a phone number, and sends the owner a link to take over. When you change the file and run it again, it changes only what differs.
+The `ringdong` command works with RingDong through the [API](/api/overview). `ringdong onboard` reads one file that describes a business and makes the business match it. It creates the business, adds its knowledge, sets up the agent and services, picks a plan, claims a phone number, and sends the owner a link to take over. When you change the file and run it again, it changes only what differs.
 
 ## Install the command
 
-The command is part of the [LobbyStack repository](https://github.com/lobbystack/lobbystack). You need Node.js 26 and pnpm 10.
+The command is part of the [RingDong repository](https://github.com/ringdong/ringdong). You need Node.js 26 and pnpm 10.
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/ringdong/ringdong.git
+cd ringdong
 pnpm install
 pnpm --filter "@lobbystack/cli..." build
 ```
@@ -21,18 +21,18 @@ pnpm --filter "@lobbystack/cli..." build
 The build is one file, `packages/cli/dist/bin.js`, which runs with Node.js alone. Copy it anywhere, or point an alias at it:
 
 ```bash
-alias lobbystack="node $PWD/packages/cli/dist/bin.js"
+alias ringdong="node $PWD/packages/cli/dist/bin.js"
 ```
 
 ## Sign in
 
-`lobbystack login` checks a key and saves it, with the dashboard's address, as a profile:
+`ringdong login` checks a key and saves it, with the dashboard's address, as a profile:
 
 ```bash
-lobbystack login --url https://app.lobbystack.com --key-stdin < key.txt
+ringdong login --url https://app.ringdong.example --key-stdin < key.txt
 ```
 
-`--key-stdin` keeps the key out of your shell history. On a self-hosted deployment, use your `APP_BASE_URL`. `lobbystack whoami` shows the key in use and its business.
+`--key-stdin` keeps the key out of your shell history. On a self-hosted deployment, use your `APP_BASE_URL`. `ringdong whoami` shows the key in use and its business.
 
 Which key you use decides what `onboard` can do:
 
@@ -106,14 +106,14 @@ owner:
 | `onboarding` | Onboarding finishes once nothing it needs is missing, unless the key has group access, or belongs to a partner and the business has an owner or an invitation to one: then it stays open for the owner. `skip_number: true` finishes it without a number, `complete` sets whether it finishes, and `source` records where the business came from. |
 | `owner` | The `email` of the person who will own the business. They get a link to claim it. With a partner's key, they get an invitation to sign in on the partner's dashboard instead, sent as the key creates the business. A partner's key can leave `owner` out. |
 
-The command never deletes what the file leaves out. To remove a service, a rule or knowledge, use the dashboard or the other `lobbystack` commands.
+The command never deletes what the file leaves out. To remove a service, a rule or knowledge, use the dashboard or the other `ringdong` commands.
 
 ## Preview the changes
 
 `--plan` prints what a run would change, and changes nothing:
 
 ```bash
-lobbystack onboard acme.yaml --plan
+ringdong onboard acme.yaml --plan
 ```
 
 ```text
@@ -134,7 +134,7 @@ A mistake in the file, or a document that's missing or outside the manifest's fo
 ## Run it
 
 ```bash
-lobbystack onboard acme.yaml
+ringdong onboard acme.yaml
 ```
 
 Each line says what a step did:
@@ -174,7 +174,7 @@ The command keeps the IDs it makes in a state file next to the manifest, such as
 
 - After a failure, the next run picks up where the last one stopped. It sends the same requests again, so it gets back the business, number or checkout it already made instead of a second one.
 - Files are uploaded once. When a file's contents, title or tags change, the next run uploads the new version and deletes the old one. A file you move within the folder keeps its upload.
-- A document or website that couldn't be read is read once more on the next run. If it fails the same way again, the command reports it, and `lobbystack knowledge retry <id>` reads it again once it's fixed.
+- A document or website that couldn't be read is read once more on the next run. If it fails the same way again, the command reports it, and `ringdong knowledge retry <id>` reads it again once it's fixed.
 - A state file made against one dashboard is refused against another. Pass `--state <path>` to keep one per dashboard.
 
 Without a state file, a platform key won't create a business when you already onboarded one with the same name. Put that business's ID in `business.id` to set it up, or give the new business another name. Once its owner claims a business, `GET /businesses` stops listing it, even for a key with access to every business, so keep the state file, or copy the ID the first run prints into `business.id`.
@@ -186,44 +186,44 @@ Without a state file, a platform key won't create a business when you already on
 | `0` | The business matches the file. |
 | `1` | The API or the network failed, or a number claim or a website read failed. Run it again later. |
 | `2` | The file or an option needs changes, or a question was answered no or couldn't be asked: pass `--yes` in scripts. |
-| `3` | LobbyStack refused the key, or the key lacks a scope. |
+| `3` | RingDong refused the key, or the key lacks a scope. |
 | `4` | Not finished: the rest waits on a payment or the owner's claim. |
 
 `--json` prints the business ID, the state file, every change and what the run waits on as JSON instead.
 
 ## Other commands
 
-`lobbystack` has a command for every API endpoint, grouped like the API: `lobbystack services list`, `lobbystack knowledge upload`, `lobbystack numbers search`, and so on. `lobbystack --help` lists the groups, and `--help` after any command lists its options. With a partner's key, eight more groups run the [Partner endpoints](/api/authentication#partner-endpoints): `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` and `payments`. For example, `lobbystack demos list` lists your prospect demos.
+`ringdong` has a command for every API endpoint, grouped like the API: `ringdong services list`, `ringdong knowledge upload`, `ringdong numbers search`, and so on. `ringdong --help` lists the groups, and `--help` after any command lists its options. With a partner's key, eight more groups run the [Partner endpoints](/api/authentication#partner-endpoints): `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` and `payments`. For example, `ringdong demos list` lists your prospect demos.
 
 An option that turns something on or off takes `true`, `false` or no value. `--active`, `--active true` and `--active=true` turn it on, and `--no-active`, `--active false` and `--active=false` turn it off:
 
 ```bash
-lobbystack services update <service_id> --active false
+ringdong services update <service_id> --active false
 ```
 
-If the command still needs an argument, a `true` or `false` after the option fills it: `lobbystack services add --active false` adds a service named `false`. Put the argument first, as in `lobbystack services add Haircut --active false`.
+If the command still needs an argument, a `true` or `false` after the option fills it: `ringdong services add --active false` adds a service named `false`. Put the argument first, as in `ringdong services add Haircut --active false`.
 
-`lobbystack agents list` shows the business's agents. `lobbystack receptionist` and `lobbystack rules` change the default agent. `lobbystack rules add --channel sms` adds a rule for texts only, and `lobbystack rules list` shows each rule's channel.
+`ringdong agents list` shows the business's agents. `ringdong receptionist` and `ringdong rules` change the default agent. `ringdong rules add --channel sms` adds a rule for texts only, and `ringdong rules list` shows each rule's channel.
 
 ### Check what the agent knows
 
-`lobbystack knowledge search` looks a question up the way the agent does on a call and prints what it would read: passages of your website and files, with each page's address, and the text entries and FAQs that match, best match first. `lobbystack knowledge questions` lists what callers asked that the agent couldn't answer. Answer one with `lobbystack knowledge answer`, which saves your answer as a shared FAQ, or take it off the list with `lobbystack knowledge dismiss`:
+`ringdong knowledge search` looks a question up the way the agent does on a call and prints what it would read: passages of your website and files, with each page's address, and the text entries and FAQs that match, best match first. `ringdong knowledge questions` lists what callers asked that the agent couldn't answer. Answer one with `ringdong knowledge answer`, which saves your answer as a shared FAQ, or take it off the list with `ringdong knowledge dismiss`:
 
 ```bash
-lobbystack knowledge search "How much is a water heater install?"
-lobbystack knowledge questions
-lobbystack knowledge answer <question_id> "Yes, on Saturdays from 9 to 3."
+ringdong knowledge search "How much is a water heater install?"
+ringdong knowledge questions
+ringdong knowledge answer <question_id> "Yes, on Saturdays from 9 to 3."
 ```
 
-`lobbystack messages done <message_id>` marks a message handled. `lobbystack calls recording <call_id>` prints a link that downloads the call's recording for 5 minutes. `lobbystack knowledge source <source_id>` shows the text LobbyStack read from a page or file, and `lobbystack knowledge sources --parent-id <source_id>` lists the pages a website's read saved.
+`ringdong messages done <message_id>` marks a message handled. `ringdong calls recording <call_id>` prints a link that downloads the call's recording for 5 minutes. `ringdong knowledge source <source_id>` shows the text RingDong read from a page or file, and `ringdong knowledge sources --parent-id <source_id>` lists the pages a website's read saved.
 
 ### Buy a number for another agent
 
-`lobbystack numbers search-extra` lists numbers you can buy for another agent, each with its monthly price. Extra numbers need the extra phone numbers add-on, which bills monthly apart from the plan. The first time, run `lobbystack billing extra-numbers --wait` and send the page it prints to whoever pays. Then buy a number at the price the search showed:
+`ringdong numbers search-extra` lists numbers you can buy for another agent, each with its monthly price. Extra numbers need the extra phone numbers add-on, which bills monthly apart from the plan. The first time, run `ringdong billing extra-numbers --wait` and send the page it prints to whoever pays. Then buy a number at the price the search showed:
 
 ```bash
-lobbystack numbers search-extra --country CA
-lobbystack numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
+ringdong numbers search-extra --country CA
+ringdong numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
 ```
 
-`--accept-monthly-price-cents` has to match the offer's price, or the API refuses the purchase. Send `null` for an offer with no price, as on a self-hosted server. `lobbystack numbers list` shows each number's agent and monthly price. `--kind toll_free` searches toll-free numbers in the US and Canada, which cost $2.15 a month.
+`--accept-monthly-price-cents` has to match the offer's price, or the API refuses the purchase. Send `null` for an offer with no price, as on a self-hosted server. `ringdong numbers list` shows each number's agent and monthly price. `--kind toll_free` searches toll-free numbers in the US and Canada, which cost $2.15 a month.

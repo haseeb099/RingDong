@@ -34,7 +34,7 @@ test("an owner opens a caller's reschedule request from Home and picks another o
   const email = `${prefix}-${randomUUID()}@example.invalid`;
   const businessId = randomUUID();
   try {
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

@@ -38,7 +38,7 @@ describe("business use", () => {
   it("checks the key can act on the business, then saves it in the profile", async () => {
     const dir = await tempDir();
     try {
-      const path = join(dir.path, "lobbystack", "config.json");
+      const path = join(dir.path, "ringdong", "config.json");
       await writeConfig(path, { current: "default", profiles: { default: { url: "https://app.example.com", key: KEY } } });
       const api = fakeApi({ "GET /api/v1/business": { body: { data: { id: BUSINESS, name: "Acme Dental" } } } });
       const result = await runCli(["business", "use", BUSINESS], { fetch: api.fetch, configHome: dir.path, env: { LOBBYSTACK_URL: "", LOBBYSTACK_API_KEY: "", LOBBYSTACK_BUSINESS: "" } });
@@ -124,7 +124,7 @@ describe("contact PINs", () => {
     expect(api.sent[0]!.body).toEqual({ contact_ids: [ana], length: 4 });
     expect(result.out).toMatch(/Ana\s+\+14165550134\s+4806/);
     expect(result.out).toContain("These PINs aren't shown again");
-    expect(result.out).toContain("3 contacts with a phone number still have no PIN. To give them one, run lobbystack contacts generate-pins --all.");
+    expect(result.out).toContain("3 contacts with a phone number still have no PIN. To give them one, run ringdong contacts generate-pins --all.");
   });
 
   it("keeps going with --all until every contact with a phone number has a PIN", async () => {

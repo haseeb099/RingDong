@@ -17,7 +17,7 @@ import { disableWebhookEndpointsInTransaction } from "./webhooks";
 // table alone can't be checked against guessed keys. Keys carry 192 random
 // bits, so a slow password hash adds nothing and would break indexed lookup.
 const KEY_PATTERN = /^lsk_[0-9a-f]{8}_[A-Za-z0-9_-]{32}$/;
-const PEPPER_LABEL = "lobbystack:api-key-hash:v1";
+const PEPPER_LABEL = "ringdong:api-key-hash:v1";
 
 type Environment = Readonly<Record<string, string | undefined>>;
 

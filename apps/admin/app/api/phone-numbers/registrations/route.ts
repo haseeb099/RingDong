@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const price = await getTelephony().carriers[carrier]?.inventory?.getPhoneNumberMonthlyPrice({ countryCode, kind }).catch(() => null);
     const { id } = await beginNumberRegistration(domain, { userId, businessId, countryCode, carrier, selection: readSelection(form.get("selection")), ...(price ? { monthlyPriceCents: price.monthlyCents } : {}), ipCountry: trustedClientCountry(request), browserTimezone: requestBrowserTimezone(request), deviceHash: requestTrialDeviceHash(request) });
     try {
-      const submission = await readSubmission(form, requirements, { label: `LobbyStack ${id}`, ...(carrier === "twilio" ? { statusCallbackUrl: registrationStatusCallbackUrl({ businessId, registrationId: id }) } : {}) });
+      const submission = await readSubmission(form, requirements, { label: `RingDong ${id}`, ...(carrier === "twilio" ? { statusCallbackUrl: registrationStatusCallbackUrl({ businessId, registrationId: id }) } : {}) });
       const registration = await registrar.submit(submission);
       try {
         await recordNumberRegistrationSubmitted(domain, { userId, businessId, registrationId: id, registration });

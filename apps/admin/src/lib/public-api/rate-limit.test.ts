@@ -45,7 +45,7 @@ describe("per-key rate limiting", () => {
     const store: RateLimitStore = { async increment(key, ttl) { const [[, count]] = (await redis!.multi().incr(key).expire(key, ttl).exec()) as [[null, number]]; return count; } };
     const apiKeyId = `test-${Date.now()}`;
     const results = [];
-    for (let index = 0; index < 4; index += 1) results.push(await checkApiRateLimit(store, { apiKeyId, limit: 3, prefix: "lobbystack-test" }));
+    for (let index = 0; index < 4; index += 1) results.push(await checkApiRateLimit(store, { apiKeyId, limit: 3, prefix: "ringdong-test" }));
     expect(results.map((result) => result.allowed)).toEqual([true, true, true, false]);
   });
 });

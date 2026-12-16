@@ -7,11 +7,11 @@ import { isPasskeyPath, passkeyAllowed, passkeyRpId } from "./passkey";
 
 describe("passkeyRpId", () => {
   it("is the hostname of APP_BASE_URL", () => {
-    expect(passkeyRpId({ APP_BASE_URL: "https://app.lobbystack.com/some/path" })).toBe("app.lobbystack.com");
+    expect(passkeyRpId({ APP_BASE_URL: "https://app.ringdong.example/some/path" })).toBe("app.ringdong.example");
   });
 
   it("lets PASSKEY_RP_ID name it, for a tunnel or a parent domain", () => {
-    expect(passkeyRpId({ APP_BASE_URL: "https://b584.ngrok-free.app", PASSKEY_RP_ID: " lobbystack.com " })).toBe("lobbystack.com");
+    expect(passkeyRpId({ APP_BASE_URL: "https://b584.ngrok-free.app", PASSKEY_RP_ID: " ringdong.example " })).toBe("ringdong.example");
   });
 
   it("falls back to localhost without a usable base URL", () => {
@@ -32,8 +32,8 @@ describe("isPasskeyPath", () => {
 
 describe("passkeyAllowed", () => {
   it("is for the host's own domain only", () => {
-    expect(passkeyAllowed(new Headers({ "x-lobbystack-brand": "host" }))).toBe(true);
-    expect(passkeyAllowed(new Headers({ "x-lobbystack-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-lobbystack-brand-origin": "https://acme.partners.example" }))).toBe(false);
+    expect(passkeyAllowed(new Headers({ "x-ringdong-brand": "host" }))).toBe(true);
+    expect(passkeyAllowed(new Headers({ "x-ringdong-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-ringdong-brand-origin": "https://acme.partners.example" }))).toBe(false);
     expect(passkeyAllowed(new Headers())).toBe(false);
   });
 });

@@ -127,7 +127,7 @@ const footerSections = (locale: Locale) => {
       links: [
         {
           label: copy.helpCenter,
-          href: "https://docs.lobbystack.com/introduction",
+          href: "https://docs.ringdong.example/introduction",
         },
         { label: copy.blog, href: "/blog/" },
         {
@@ -138,15 +138,15 @@ const footerSections = (locale: Locale) => {
           label: copy.affiliateProgram,
           href: "/affiliate-program/",
         },
-        { label: "GitHub", href: "https://github.com/lobbystack/lobbystack" },
-        { label: "Discord", href: "https://discord.gg/WKX4wCTTpJ" },
+        { label: "GitHub", href: "https://github.com/ringdong/ringdong" },
+        { label: "Discord", href: "https://discord.example/ringdong" },
       ],
     },
     {
       title: copy.company,
       links: [
         { label: copy.about, href: "/about/" },
-        { label: copy.contact, href: "mailto:support@lobbystack.com" },
+        { label: copy.contact, href: "mailto:support@ringdong.example" },
         { label: copy.privacy, href: "/privacy/" },
         { label: copy.cookiePolicy, href: "/cookie-policy/" },
         { label: copy.terms, href: "/terms/" },
@@ -181,10 +181,10 @@ export function Footer({ locale = "en", path }: FooterProps) {
             className="flex items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <img
-              src="/lobbystack-logo.svg"
-              alt="LobbyStack"
-              width={155}
-              height={43}
+              src="/brand/wordmark.svg"
+              alt="RingDong"
+              width={168}
+              height={32}
               decoding="async"
               className="h-7 w-auto"
             />
@@ -192,22 +192,22 @@ export function Footer({ locale = "en", path }: FooterProps) {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/lobbystack/lobbystack"
+              href="https://github.com/ringdong/ringdong"
               className="text-muted-foreground transition-colors hover:text-foreground"
               aria-label="GitHub"
               data-ph-capture-attribute-section="footer_social"
               data-ph-capture-attribute-action="view_github"
-              data-ph-capture-attribute-destination="https://github.com/lobbystack/lobbystack"
+              data-ph-capture-attribute-destination="https://github.com/ringdong/ringdong"
             >
               <GithubIcon className="size-5" />
             </a>
             <a
-              href="https://discord.gg/WKX4wCTTpJ"
+              href="https://discord.example/ringdong"
               className="text-muted-foreground transition-colors hover:text-foreground"
               aria-label="Discord"
               data-ph-capture-attribute-section="footer_social"
               data-ph-capture-attribute-action="join_discord"
-              data-ph-capture-attribute-destination="https://discord.gg/WKX4wCTTpJ"
+              data-ph-capture-attribute-destination="https://discord.example/ringdong"
             >
               <Icon icon={discordIcon} className="size-5" id="footer-discord" ssr />
             </a>
@@ -246,7 +246,7 @@ export function Footer({ locale = "en", path }: FooterProps) {
       <div className="mx-auto max-w-site px-6 pb-8">
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <p>
-            © {new Date().getFullYear()} LobbyStack. {copy.rights}
+            © {new Date().getFullYear()} RingDong. {copy.rights}
           </p>
           <nav
             aria-label={languageLabels[locale]}

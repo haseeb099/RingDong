@@ -190,10 +190,10 @@ describe("buildLiveInstructions", () => {
   });
 
   it("leaves out the placeholder summary a new business starts with", () => {
-    for (const summary of ["Maple Clinic uses LobbyStack to answer calls.", "lobbystack uses LobbyStack to handle calls and SMS."]) {
-      expect(live({ ...demoSnapshot, summary })).not.toContain("uses LobbyStack");
+    for (const summary of ["Maple Clinic uses RingDong to answer calls.", "ringdong uses RingDong to handle calls and SMS."]) {
+      expect(live({ ...demoSnapshot, summary })).not.toContain("uses RingDong");
       expect(live({ ...demoSnapshot, summary })).not.toContain("About the business");
-      expect(buildAgentInstructions({ ...demoSnapshot, summary }, { channel: "voice" })).not.toContain("uses LobbyStack");
+      expect(buildAgentInstructions({ ...demoSnapshot, summary }, { channel: "voice" })).not.toContain("uses RingDong");
     }
   });
 
@@ -326,7 +326,7 @@ describe("what the receptionist answers", () => {
     expect(buildAgentInstructions(demoSnapshot, { channel: "web_chat" })).toContain("- Decline tasks unrelated to the business in one sentence, such as code");
   });
 
-  // On a LobbyStack call on 2026-12-01, GPT-Live declined "which LLM do you use?"
+  // On a RingDong call on 2026-12-01, GPT-Live declined "which LLM do you use?"
   // three times as off topic. On 2026-12-05, with a profile saying "uses OpenAI's
   // GPT-Live voice technology", it said it had no model name to share.
   it("treats questions about the receptionist as questions about the business, answers them in any wording, and names no platform itself", () => {
@@ -335,7 +335,7 @@ describe("what the receptionist answers", () => {
     for (const channel of backendChannels) expect(buildAgentInstructions(demoSnapshot, { channel })).toContain(`- ${aboutYou}: that's a question its information doesn't answer.`);
     for (const [, prompt] of prompts()) expect(prompt).not.toContain("name a model or a company only when");
     const partner = { ...demoSnapshot, displayName: "Northwind Answering" };
-    for (const prompt of [buildAgentInstructions(partner, { channel: "web_chat" }), live(partner)]) expect(prompt).not.toMatch(/LobbyStack|OpenAI|GPT/);
+    for (const prompt of [buildAgentInstructions(partner, { channel: "web_chat" }), live(partner)]) expect(prompt).not.toMatch(/RingDong|OpenAI|GPT/);
   });
 
   it("answers a plain conclusion from a fact, and prefers the business's own price over an example", () => {

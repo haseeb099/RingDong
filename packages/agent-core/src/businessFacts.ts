@@ -37,10 +37,10 @@ export function describeClosure(closure: UpcomingClosure, timezone: string): str
   return `${format(closure.from)} to ${format(closure.to)}${closure.reason ? ` (${closure.reason})` : ""}`;
 }
 
-// New businesses start with a profile like "Acme uses LobbyStack to answer
+// New businesses start with a profile like "Acme uses RingDong to answer
 // calls." (older ones: "...to handle calls and SMS."). It says nothing about
 // the business, and GPT-Live would repeat it, so callers never hear it.
-const PLACEHOLDER_PROFILE = /\buses LobbyStack to (?:answer calls|handle calls and SMS)\.?$/i;
+const PLACEHOLDER_PROFILE = /\buses RingDong to (?:answer calls|handle calls and SMS)\.?$/i;
 
 /** The business profile, which the snapshot keeps as its summary, or undefined while it's still the placeholder. */
 export function businessProfile(snapshot: Pick<BusinessContextSnapshot, "summary">): string | undefined {

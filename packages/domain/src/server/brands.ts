@@ -232,7 +232,7 @@ export type BrandChangeSubscriber = {
 };
 
 /** The Redis channel brand changes go out on, under the deployment's Redis prefix. */
-export function brandChangesChannel(prefix = process.env.REDIS_PREFIX ?? "lobbystack"): string {
+export function brandChangesChannel(prefix = process.env.REDIS_PREFIX ?? "ringdong"): string {
   return `${prefix}:brand-changes`;
 }
 

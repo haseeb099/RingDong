@@ -3,7 +3,7 @@
 //
 // Each one comes from a NEXT_PUBLIC_ variable, which Next.js writes into the
 // admin's build, so a change takes a rebuild. Whatever a deployment leaves
-// unset, or sets to something unusable, links to LobbyStack's own.
+// unset, or sets to something unusable, links to RingDong's own.
 
 /** The variables that point the app's outside links at a deployment's own pages and inbox. */
 export const BRAND_LINK_ENVIRONMENT = {
@@ -18,17 +18,22 @@ export type BrandLinkVariable = (typeof BRAND_LINK_ENVIRONMENT)[keyof typeof BRA
 
 export type BrandLinkEnvironment = Partial<Record<BrandLinkVariable, string | undefined>>;
 
-export const LOBBYSTACK_SITE_URL = "https://lobbystack.com";
-export const LOBBYSTACK_DOCS_URL = "https://docs.lobbystack.com";
+/** Placeholder site until the deployment sets NEXT_PUBLIC_LANDING_SITE_URL. */
+export const LOBBYSTACK_SITE_URL = "https://ringdong.example";
+/** Placeholder docs until the deployment sets NEXT_PUBLIC_DOCS_SITE_URL. */
+export const LOBBYSTACK_DOCS_URL = "https://docs.ringdong.example";
 
-/** LobbyStack's address for each place the app gives one. NEXT_PUBLIC_CONTACT_EMAIL replaces all three. */
+/**
+ * Placeholder addresses until the deployment sets NEXT_PUBLIC_CONTACT_EMAIL,
+ * which replaces all three. The names of these constants are historical.
+ */
 export const LOBBYSTACK_CONTACT_EMAILS = {
   /** The dashboard's feedback form. */
-  support: "support@lobbystack.com",
+  support: "support@ringdong.example",
   /** The Enterprise plan's contact button. */
-  sales: "hello@lobbystack.ai",
-  /** The SMS HELP replies, worded as LobbyStack registered them with carriers. */
-  sms: "hello@lobbystack.com",
+  sales: "hello@ringdong.example",
+  /** The SMS HELP replies. Register the same wording with the carrier before sending SMS. */
+  sms: "support@ringdong.example",
 } as const;
 
 export type ContactPurpose = keyof typeof LOBBYSTACK_CONTACT_EMAILS;
@@ -42,7 +47,7 @@ export type BrandLinks = {
   privacyUrl: string | null;
   /** The docs, without a trailing slash. */
   docsUrl: string;
-  /** The one address for everything, or null for LobbyStack's address for each purpose. */
+  /** The one address for everything, or null for RingDong's address for each purpose. */
   contactEmail: string | null;
 };
 
@@ -85,7 +90,7 @@ const normalizers: Record<BrandLinkVariable, (value: unknown) => string | null> 
   NEXT_PUBLIC_CONTACT_EMAIL: normalizeEmailAddress,
 };
 
-/** Each link from the environment, else LobbyStack's. */
+/** Each link from the environment, else RingDong's. */
 export function resolveBrandLinks(environment: BrandLinkEnvironment): BrandLinks {
   return {
     siteUrl: normalizeSiteUrl(environment.NEXT_PUBLIC_LANDING_SITE_URL) ?? LOBBYSTACK_SITE_URL,
@@ -96,7 +101,7 @@ export function resolveBrandLinks(environment: BrandLinkEnvironment): BrandLinks
   };
 }
 
-/** The variables that are set but hold nothing usable, so LobbyStack's link stands in for them. */
+/** The variables that are set but hold nothing usable, so RingDong's link stands in for them. */
 export function invalidBrandLinkVariables(environment: BrandLinkEnvironment): BrandLinkVariable[] {
   return (Object.keys(normalizers) as BrandLinkVariable[]).filter((name) => Boolean(environment[name]?.trim()) && normalizers[name](environment[name]) === null);
 }
@@ -121,7 +126,7 @@ export function brandLinks(): BrandLinks {
   return resolveBrandLinks(brandLinkEnvironment());
 }
 
-/** The address to give for one purpose: the deployment's own, else LobbyStack's for that purpose. */
+/** The address to give for one purpose: the deployment's own, else RingDong's for that purpose. */
 export function contactEmailFor(links: Pick<BrandLinks, "contactEmail">, purpose: ContactPurpose): string {
   return links.contactEmail ?? LOBBYSTACK_CONTACT_EMAILS[purpose];
 }

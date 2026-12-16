@@ -48,7 +48,7 @@ test("an owner who finishes onboarding gets a welcome email whose button opens t
     expect((await finished).ok()).toBe(true);
 
     // The worker sends the welcome as soon as onboarding finishes.
-    await expect.poll(async () => (await emailsTo(owner.email)).map((email) => email.Subject), { timeout: 60_000 }).toContain("Welcome to LobbyStack");
+    await expect.poll(async () => (await emailsTo(owner.email)).map((email) => email.Subject), { timeout: 60_000 }).toContain("Welcome to RingDong");
     const [email] = await emailsTo(owner.email);
     const message = await (await fetch(`${mailpit}/api/v1/message/${email!.ID}`)).json() as { HTML: string; Text: string };
     expect(message.Text).toContain("1. Hear your agent");

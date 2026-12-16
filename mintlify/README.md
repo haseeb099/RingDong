@@ -1,6 +1,6 @@
-# LobbyStack Mintlify docs
+# RingDong Mintlify docs
 
-This directory contains the source for [docs.lobbystack.com](https://docs.lobbystack.com/).
+This directory contains the source for [docs.ringdong.example](https://docs.ringdong.example/).
 
 Mintlify is configured in the dashboard to read this repository with **Docs are in a subdirectory** enabled and the docs path set to:
 

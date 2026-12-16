@@ -32,7 +32,7 @@ beforeEach(() => {
   fixture.partners = [];
   fixture.businesses = [{ businessId: "business", capabilities: ["activity", "setup", "team", "billing", "api_keys", "mcp"] }];
   fixture.opened = null;
-  fixture.headers = new Headers({ "x-lobbystack-brand": "host" });
+  fixture.headers = new Headers({ "x-ringdong-brand": "host" });
   fixture.agents = [{ id: "agent-1", name: "Front desk", isDefault: true, createdAt: new Date("2026-01-01T00:00:00Z") }];
 });
 
@@ -73,7 +73,7 @@ it("links the account menu to the partner console only for someone on a partner'
 
 it("on a partner's host, links to the console and sends someone there only for that partner's team", async () => {
   const PARTNER = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
-  fixture.headers = new Headers({ "x-lobbystack-brand": `partner:${PARTNER}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  fixture.headers = new Headers({ "x-ringdong-brand": `partner:${PARTNER}`, "x-ringdong-brand-origin": "https://bright.portal.example.test" });
   const shell = async () => ((await DashboardLayout({ children: null })) as ReactElement<{ children: ReactElement<{ partnerConsole: boolean }> }>).props.children.props.partnerConsole;
   fixture.partners = [{ partnerId: "0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f" }];
   expect(await shell()).toBe(false);
@@ -84,7 +84,7 @@ it("on a partner's host, links to the console and sends someone there only for t
 });
 
 it("on a partner's host, shows someone with no business there the no-businesses page instead of the host's onboarding", async () => {
-  fixture.headers = new Headers({ "x-lobbystack-brand": "partner:5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11", "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  fixture.headers = new Headers({ "x-ringdong-brand": "partner:5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11", "x-ringdong-brand-origin": "https://bright.portal.example.test" });
   fixture.onboarding = { stage: "create_business", businessId: null };
   await expect(DashboardLayout({ children: null })).rejects.toMatchObject({ to: "/no-businesses" });
   // Someone with a business there onboards in it as usual.

@@ -39,7 +39,7 @@ async function main(): Promise<void> {
 
     await new Promise((resolve) => setTimeout(resolve, 300));
     const stored = (await auth.db.select({ accountPassword: accounts.password }).from(accounts).where(eq(accounts.userId, userId)).limit(1))[0];
-    assert(stored?.accountPassword?.startsWith("lobbystack-scrypt-v1:"), "Legacy password was not rehashed after sign-in.");
+    assert(stored?.accountPassword?.startsWith("ringdong-scrypt-v1:"), "Legacy password was not rehashed after sign-in.");
 
     const session = await fetch(`${adminBaseUrl}/api/auth/get-session`, { headers: { cookie } });
     const sessionBody = await session.json() as { user?: { id?: string } } | null;

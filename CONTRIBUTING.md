@@ -1,6 +1,6 @@
-# Contribute to LobbyStack
+# Contribute to RingDong
 
-LobbyStack accepts focused fixes and features that preserve tenant isolation, provider boundaries, and the live call path. This guide explains the repository expectations and required checks.
+RingDong accepts focused fixes and features that preserve tenant isolation, provider boundaries, and the live call path. This guide explains the repository expectations and required checks.
 
 ## Follow the architecture boundaries
 
@@ -30,7 +30,7 @@ pnpm dev
 
 Mock providers support routine development without live Twilio, AI, calendar, or email credentials.
 
-Local development keeps recordings and uploads under `.lobbystack/storage`. Set `STORAGE_PROVIDER=s3` to test an S3-compatible service.
+Local development keeps recordings and uploads under `.ringdong/storage`. Set `STORAGE_PROVIDER=s3` to test an S3-compatible service.
 
 ## Verify your change
 

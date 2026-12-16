@@ -289,7 +289,7 @@ describe.skipIf(!client)("business templates", () => {
       expect(recorded.created).toEqual([{ actorUserId: acme.admin.userId, payload: { partnerId: acme.partnerId, accessLevel: "activity", packageId: null, ownerInvitationId: invitationId, templateId: saved.templateId } }]);
       expect(recorded.service[0]).toEqual({ actorUserId: acme.admin.userId, payload: { actor: "partner_member", partnerId: acme.partnerId } });
 
-      // Applying it again changes nothing, as a rerun of lobbystack onboard doesn't.
+      // Applying it again changes nothing, as a rerun of ringdong onboard doesn't.
       const stored = await withBusinessTransaction(acme.context.db, { userId: acme.admin.userId, actorType: "operator" }, async (inner) => await loadBusinessTemplateInTransaction(inner, { partnerId: acme.partnerId, templateId: saved.templateId }));
       const again = await applyStoredBusinessTemplate(setup, { partnerId: acme.partnerId, userId: acme.admin.userId, businessId: pier, template: stored, keep: { name: "Pier Dental", timezone: "America/Vancouver" } });
       expect(again.changes.filter((change) => change.action !== "unchanged")).toEqual([]);

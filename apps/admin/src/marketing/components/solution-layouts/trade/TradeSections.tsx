@@ -107,7 +107,7 @@ export function TradeExampleCall({ details }: SectionProps) {
           className="mt-4"
           summary="Read the whole call"
           lines={details.call}
-          speakerLabels={{ caller: "Caller", lobbystack: "LobbyStack" }}
+          speakerLabels={{ caller: "Caller", ringdong: "RingDong" }}
           outcome={details.outcome}
           footnote={exampleCallFootnote(details)}
         />
@@ -124,7 +124,7 @@ const actionIcons: Record<CallAction, LucideIcon> = {
   "Ends the call": PhoneOff,
 }
 
-/** The call rules, grouped by what LobbyStack does, as a 2×2 grid of cards. */
+/** The call rules, grouped by what RingDong does, as a 2×2 grid of cards. */
 export function TradeCallRules({ details }: SectionProps) {
   return (
     <section className={sectionSpacing} id="call-handling">
@@ -230,7 +230,7 @@ export function TradeDashboard({ locale }: SectionProps) {
         <AppFrame className="mt-12">
           <Screenshot
             shot={dashboardShot(locale)}
-            alt="LobbyStack dashboard home with this month's calls, follow-ups, upcoming appointments, and recent calls"
+            alt="RingDong dashboard home with this month's calls, follow-ups, upcoming appointments, and recent calls"
           />
         </AppFrame>
       </div>
@@ -246,7 +246,7 @@ export function TradeSetup({ details }: SectionProps) {
     },
     {
       title: "Call it yourself",
-      body: "Call your LobbyStack number with a made-up emergency, then with a routine job. Change the rules until both calls go the way you want.",
+      body: "Call your RingDong number with a made-up emergency, then with a routine job. Change the rules until both calls go the way you want.",
     },
     {
       title: "Forward your number",
@@ -282,7 +282,7 @@ function monthlyPrice(locale: Locale, cents: number) {
   }).format(cents / 100)
 }
 
-/** LobbyStack beside a live answering service, styled like the pricing page's table. */
+/** RingDong beside a live answering service, styled like the pricing page's table. */
 export function TradeCompare({ details, locale }: SectionProps) {
   const starter = monthlyPrice(locale, billingPlanCatalog.starter.monthlyChargeCents)
   const pro = monthlyPrice(locale, billingPlanCatalog.pro.monthlyChargeCents)
@@ -324,7 +324,7 @@ export function TradeCompare({ details, locale }: SectionProps) {
         <SectionTitle
           centered
           eyebrow="Compare"
-          intro="A live answering service puts an operator on the line. LobbyStack answers with AI and hands calls to your team when your rules say so."
+          intro="A live answering service puts an operator on the line. RingDong answers with AI and hands calls to your team when your rules say so."
           className="max-w-3xl"
         >
           {`AI and live ${details.noun} answering services compared`}
@@ -332,7 +332,7 @@ export function TradeCompare({ details, locale }: SectionProps) {
         <div
           className="relative mt-12 overflow-x-auto rounded-2xl border border-border/60"
           role="region"
-          aria-label={`LobbyStack compared with a live ${details.noun} answering service`}
+          aria-label={`RingDong compared with a live ${details.noun} answering service`}
           tabIndex={0}
         >
           <table className="w-full min-w-[640px] text-sm">
@@ -345,7 +345,7 @@ export function TradeCompare({ details, locale }: SectionProps) {
                   scope="col"
                   className="w-[39%] bg-beige-strong/60 px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em] text-foreground"
                 >
-                  LobbyStack
+                  RingDong
                 </th>
                 <th scope="col" className="px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em] text-foreground">
                   Live answering service

@@ -119,7 +119,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   usage.reserveAlertSmsUsage.mockResolvedValue({ allowed: true, usageEventId: "usage-1" });
   usage.correctAlertSmsUsage.mockResolvedValue("usage-1");
-  rows.branding.deploymentAppName.mockResolvedValue("LobbyStack");
+  rows.branding.deploymentAppName.mockResolvedValue("RingDong");
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
@@ -278,7 +278,7 @@ describe("codes", () => {
     kinds.verificationCode.ready(); usage.correctAlertSmsUsage.mockResolvedValue("usage-final");
     const sender = providers();
     await expect(deliverOutbound(context, sender, { ...kinds.verificationCode.delivery, locale: "fr" })).resolves.toEqual({ status: "completed", entityId: "attempt-1" });
-    expect(sender.twilio.sendSms).toHaveBeenCalledWith({ ...smsTarget, body: "LobbyStack : votre code de vérification est 482913. Il expire dans 10 minutes." });
+    expect(sender.twilio.sendSms).toHaveBeenCalledWith({ ...smsTarget, body: "RingDong : votre code de vérification est 482913. Il expire dans 10 minutes." });
     expect(usage.reserveAlertSmsUsage).toHaveBeenCalledWith(context, { businessId, sourceKey: "alert_sms:phone_verification:attempt-1", estimatedSegments: 1 });
     // No status callback reports segments for a code, so the estimate is final.
     expect(usage.correctAlertSmsUsage).toHaveBeenCalledWith(context, { businessId, sourceKey: "alert_sms:phone_verification:attempt-1", segments: 1 });
@@ -377,7 +377,7 @@ describe("notifications", () => {
 });
 
 describe("the opt-in confirmation", () => {
-  const confirmation = { contactId: "contact-1", body: "LobbyStack sends appointment texts for Axum Barbershop. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help." };
+  const confirmation = { contactId: "contact-1", body: "RingDong sends appointment texts for Axum Barbershop. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help." };
   const claimedAt = new Date("2030-01-01T00:00:00Z");
   const optInKey = `alert_sms:opt_in:contact-1:${claimedAt.getTime()}`;
   function readyWithOptIn() {

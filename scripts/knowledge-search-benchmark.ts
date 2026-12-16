@@ -3,7 +3,7 @@
 //
 //   pnpm knowledge:benchmark                    keyword search only, as CI runs it
 //   pnpm knowledge:benchmark --hybrid           with real embeddings (AI_EMBEDDING_* or OPENAI_API_KEY)
-//   pnpm knowledge:benchmark --stored           pages as the LobbyStack business's index stored them, before page text was cleaned
+//   pnpm knowledge:benchmark --stored           pages as the RingDong business's index stored them, before page text was cleaned
 //   pnpm knowledge:benchmark --cases            each case's place and top results
 //   pnpm knowledge:benchmark --hybrid --phrasings <file>
 //                                               with the restatements the agent's delegation model passes to
@@ -83,12 +83,12 @@ async function modelRestatements(file: string): Promise<Map<string, string[]>> {
     const environment = liveDelegationEnvironment(process.env);
     const { model } = agentModelId(environment);
     const client = new OpenAI({ apiKey: environment.AI_CHAT_API_KEY ?? process.env.OPENAI_API_KEY });
-    const about = corpus.pages.find((page) => page.url === "https://lobbystack.com/about")!.markdown.split("\n\n").slice(0, 2).join(" ");
+    const about = corpus.pages.find((page) => page.url === "https://ringdong.example/about")!.markdown.split("\n\n").slice(0, 2).join(" ");
     for (const testCase of missing) {
       const response = await client.responses.create({
         model,
         reasoning: { effort: (environment.AI_CHAT_REASONING_EFFORT as "low" | undefined) ?? "low" },
-        instructions: `You answer calls for LobbyStack. ${about}\nSpeak English unless the caller asks to switch or clearly speaks another language.\nLook up the caller's question with searchKnowledge.`,
+        instructions: `You answer calls for RingDong. ${about}\nSpeak English unless the caller asks to switch or clearly speaks another language.\nLook up the caller's question with searchKnowledge.`,
         input: testCase.question,
         tools: [{ type: "function", name: "searchKnowledge", description: SEARCH_KNOWLEDGE_DESCRIPTION, parameters: z.toJSONSchema(searchKnowledgeInput) as Record<string, unknown>, strict: false }],
         tool_choice: { type: "function", name: "searchKnowledge" },

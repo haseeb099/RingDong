@@ -13,7 +13,7 @@ export type SnapshotCacheClient = {
 };
 
 export function snapshotCacheKey(businessId: string): string {
-  return `${process.env.REDIS_PREFIX ?? "lobbystack"}:widget:snapshot:${businessId}`;
+  return `${process.env.REDIS_PREFIX ?? "ringdong"}:widget:snapshot:${businessId}`;
 }
 
 export function deserializeSnapshot(raw: string | null | undefined): BusinessContextSnapshot | null {

@@ -64,7 +64,7 @@ it("passes wildcard trusted origins through to Better Auth next to APP_BASE_URL 
   vi.stubEnv("AUTH_TRUSTED_ORIGINS", " *.example.test , https://app.example.test, myapp://callback,not a url");
   const { getAuth } = await import("./auth"); getAuth();
   const host = ["https://app.example.test", "*.example.test", "myapp://callback", "not a url"];
-  expect(mocks.config.trustedOrigins(new Request("https://app.example.test/api/auth/sign-in/email", { headers: { "x-lobbystack-brand": "host" } }))).toEqual(host);
+  expect(mocks.config.trustedOrigins(new Request("https://app.example.test/api/auth/sign-in/email", { headers: { "x-ringdong-brand": "host" } }))).toEqual(host);
   // Better Auth asks without a request when it starts.
   expect(mocks.config.trustedOrigins()).toEqual(host);
 });
@@ -74,8 +74,8 @@ it("trusts only the partner's own origin on its host, and nothing on a host the 
   vi.stubEnv("AUTH_TRUSTED_ORIGINS", "*.example.test");
   const { getAuth } = await import("./auth"); getAuth();
   const partner = new Request("https://acme.portal.test/api/auth/sign-in/email", { headers: {
-    "x-lobbystack-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11",
-    "x-lobbystack-brand-origin": "https://acme.portal.test",
+    "x-ringdong-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11",
+    "x-ringdong-brand-origin": "https://acme.portal.test",
   } });
   expect(mocks.config.trustedOrigins(partner)).toEqual(["https://acme.portal.test"]);
   expect(mocks.config.trustedOrigins(new Request("https://unknown.test/api/auth/sign-in/email"))).toEqual([]);
@@ -153,7 +153,7 @@ it("removes the account's passkeys on a password reset", async () => {
 it("links a partner's auth emails to the partner's host the proxy resolved", async () => {
   vi.stubEnv("APP_BASE_URL", "https://app.example.test");
   const { getAuth } = await import("./auth"); getAuth();
-  const partner = { "x-lobbystack-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-lobbystack-brand-origin": "https://acme.portal.test" };
+  const partner = { "x-ringdong-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-ringdong-brand-origin": "https://acme.portal.test" };
   mocks.select.mockResolvedValue([{ email: "owner@example.invalid", preferredLocale: "fr" }]);
   await mocks.config.emailAndPassword.onExistingUserSignUp({ user: { id: "user-1", email: "owner@example.invalid", emailVerified: true } }, new Request("https://acme.portal.test/api/auth/sign-up/email", { headers: partner }));
   await mocks.config.emailVerification.sendVerificationEmail(

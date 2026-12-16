@@ -64,12 +64,12 @@ describe("normalizeEmailAddress", () => {
 });
 
 describe("resolveBrandLinks", () => {
-  it("links to LobbyStack's site, docs and addresses when nothing is set", () => {
+  it("links to RingDong's site, docs and addresses when nothing is set", () => {
     const links = resolveBrandLinks({});
-    expect(links).toEqual({ siteUrl: "https://lobbystack.com", termsUrl: null, privacyUrl: null, docsUrl: "https://docs.lobbystack.com", contactEmail: null });
-    expect(contactEmailFor(links, "support")).toBe("support@lobbystack.com");
-    expect(contactEmailFor(links, "sales")).toBe("hello@lobbystack.ai");
-    expect(contactEmailFor(links, "sms")).toBe("hello@lobbystack.com");
+    expect(links).toEqual({ siteUrl: "https://ringdong.example", termsUrl: null, privacyUrl: null, docsUrl: "https://docs.ringdong.example", contactEmail: null });
+    expect(contactEmailFor(links, "support")).toBe("support@ringdong.example");
+    expect(contactEmailFor(links, "sales")).toBe("hello@ringdong.example");
+    expect(contactEmailFor(links, "sms")).toBe("support@ringdong.example");
   });
 
   it("uses the deployment's own links and one address for every purpose", () => {
@@ -92,9 +92,9 @@ describe("resolveBrandLinks", () => {
     }
   });
 
-  it("falls back to LobbyStack's link for an empty or unusable value, and names the unusable ones", () => {
+  it("falls back to RingDong's link for an empty or unusable value, and names the unusable ones", () => {
     const environment = { NEXT_PUBLIC_LANDING_SITE_URL: "acme.example", NEXT_PUBLIC_DOCS_SITE_URL: "", NEXT_PUBLIC_CONTACT_EMAIL: "support at acme" };
-    expect(resolveBrandLinks(environment)).toMatchObject({ siteUrl: "https://lobbystack.com", docsUrl: "https://docs.lobbystack.com", contactEmail: null });
+    expect(resolveBrandLinks(environment)).toMatchObject({ siteUrl: "https://ringdong.example", docsUrl: "https://docs.ringdong.example", contactEmail: null });
     expect(invalidBrandLinkVariables(environment)).toEqual(["NEXT_PUBLIC_LANDING_SITE_URL", "NEXT_PUBLIC_CONTACT_EMAIL"]);
     expect(invalidBrandLinkVariables({ NEXT_PUBLIC_LANDING_SITE_URL: "https://acme.example", NEXT_PUBLIC_TERMS_URL: "  " })).toEqual([]);
   });
@@ -104,6 +104,6 @@ describe("brandLinks", () => {
   it("reads the deployment's variables from the environment", () => {
     vi.stubEnv("NEXT_PUBLIC_LANDING_SITE_URL", "https://acme.example/");
     vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "support@acme.example");
-    expect(brandLinks()).toMatchObject({ siteUrl: "https://acme.example", docsUrl: "https://docs.lobbystack.com", contactEmail: "support@acme.example" });
+    expect(brandLinks()).toMatchObject({ siteUrl: "https://acme.example", docsUrl: "https://docs.ringdong.example", contactEmail: "support@acme.example" });
   });
 });

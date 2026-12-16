@@ -76,8 +76,8 @@ describe("OutboxDispatcher", () => {
     const queues = new Map(["critical", "default", "bulk", "maintenance"].map((name) => [name, {} as never]));
     await new OutboxDispatcher({} as Database, queues).dispatchOnce();
     expect(mocks.markOutboxPublished).toHaveBeenCalledWith(expect.anything(), row);
-    expect(mocks.counterAdds.some((entry) => entry.name === "lobbystack.outbox.published")).toBe(false);
-    expect(mocks.histogramRecords).toContainEqual({ name: "lobbystack.outbox.publish_duration_ms", attributes: { topic: "notification.dispatch", outcome: "fenced" } });
+    expect(mocks.counterAdds.some((entry) => entry.name === "ringdong.outbox.published")).toBe(false);
+    expect(mocks.histogramRecords).toContainEqual({ name: "ringdong.outbox.publish_duration_ms", attributes: { topic: "notification.dispatch", outcome: "fenced" } });
   });
 
   it("retries polling after a transient database failure", async () => {

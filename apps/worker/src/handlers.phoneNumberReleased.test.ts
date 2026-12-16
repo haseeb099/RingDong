@@ -47,7 +47,7 @@ describe("phoneNumber.reclaim release", () => {
 describe("notification.productUpdates", () => {
   it("posts the changelog entries the worker was given to the business's bell", async () => {
     const businessId = randomUUID();
-    const entries: ProductUpdateEntry[] = [{ slug: "multiple-agents", pubDate: "2026-11-11T00:00:00.000Z", dashboardHref: "/agents", copy: { en: { title: "T", description: "D", href: "https://lobbystack.com/changelog/" } } }];
+    const entries: ProductUpdateEntry[] = [{ slug: "multiple-agents", pubDate: "2026-11-11T00:00:00.000Z", dashboardHref: "/agents", copy: { en: { title: "T", description: "D", href: "https://ringdong.example/changelog/" } } }];
     const domain = { db: {} as never };
     await expect(handleJob(job("notification.productUpdates", businessId), { domain, productUpdates: entries })).resolves.toEqual({ status: "completed", entityId: `${businessId}:1` });
     expect(postProductUpdates).toHaveBeenCalledWith(domain, { businessId, entries });

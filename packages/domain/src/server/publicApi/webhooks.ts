@@ -30,10 +30,10 @@ import { loadAppointmentResource, loadCallResource, loadContactResource, loadMes
 import { assertWebhookUrlAllowed } from "./webhookNetwork";
 import { decryptWebhookSecret, encryptWebhookSecret, generateWebhookSecret, type WebhookSender } from "./webhookTransport";
 
-const meter = getMeter("lobbystack-webhooks");
-const emitFailures = meter.createCounter("lobbystack.webhooks.emit_failures", { unit: "{event}" });
-const deliveryAttempts = meter.createCounter("lobbystack.webhooks.delivery_attempts", { unit: "{attempt}" });
-const endpointsDisabled = meter.createCounter("lobbystack.webhooks.endpoints_disabled", { unit: "{endpoint}" });
+const meter = getMeter("ringdong-webhooks");
+const emitFailures = meter.createCounter("ringdong.webhooks.emit_failures", { unit: "{event}" });
+const deliveryAttempts = meter.createCounter("ringdong.webhooks.delivery_attempts", { unit: "{attempt}" });
+const endpointsDisabled = meter.createCounter("ringdong.webhooks.endpoints_disabled", { unit: "{endpoint}" });
 
 /**
  * Who is managing an endpoint: a signed-in owner or admin, or an API key or
@@ -262,7 +262,7 @@ export async function sendWebhookTestEvent(context: DomainContext, input: { busi
     if (!endpoint) throw notFound("Webhook endpoint");
     const eventId = randomUUID();
     const createdAt = new Date();
-    await tx.insert(webhookEvents).values({ id: eventId, businessId: input.businessId, type: WEBHOOK_TEST_EVENT_TYPE, payload: buildEventPayload({ id: eventId, type: WEBHOOK_TEST_EVENT_TYPE, businessId: input.businessId, createdAt, data: { endpoint_id: endpoint.id, message: "This is a test event from LobbyStack." } }), createdAt });
+    await tx.insert(webhookEvents).values({ id: eventId, businessId: input.businessId, type: WEBHOOK_TEST_EVENT_TYPE, payload: buildEventPayload({ id: eventId, type: WEBHOOK_TEST_EVENT_TYPE, businessId: input.businessId, createdAt, data: { endpoint_id: endpoint.id, message: "This is a test event from RingDong." } }), createdAt });
     const deliveryId = await queueDelivery(tx, { businessId: input.businessId, endpointId: endpoint.id, eventId });
     return { event_id: eventId, delivery_id: deliveryId };
   });
@@ -393,7 +393,7 @@ export async function processWebhookDelivery(
       eventKind: "webhookDisabled",
       eventKey: `webhookDisabled:${endpoint.id}:${at.getTime()}`,
       subject: "A webhook endpoint was turned off",
-      body: `LobbyStack stopped sending events to ${new URL(endpoint.url).host} after every delivery failed for about a day. Fix the endpoint, then turn it back on in Integrations > Webhooks.`,
+      body: `RingDong stopped sending events to ${new URL(endpoint.url).host} after every delivery failed for about a day. Fix the endpoint, then turn it back on in Integrations > Webhooks.`,
     });
     endpointsDisabled.add(1);
     return { outcome: "failed" as const, endpointDisabled: true };

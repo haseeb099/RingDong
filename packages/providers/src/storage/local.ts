@@ -149,7 +149,7 @@ export class LocalStorageProvider {
       headers: {
         "content-type": input.contentType,
         "content-length": String(input.length),
-        ...(input.checksum ? { "x-lobbystack-checksum-sha256": input.checksum } : {}),
+        ...(input.checksum ? { "x-ringdong-checksum-sha256": input.checksum } : {}),
       },
     };
   }

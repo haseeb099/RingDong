@@ -34,7 +34,7 @@ test("an owner creates a contact, books them an appointment, and both show in th
   const email = `${prefix}-${randomUUID()}@example.invalid`;
   const businessId = randomUUID();
   try {
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

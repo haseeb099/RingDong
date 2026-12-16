@@ -34,7 +34,7 @@ declare global {
   }
 }
 
-const TURNSTILE_SCRIPT_ID = "lobbystack-turnstile-script";
+const TURNSTILE_SCRIPT_ID = "ringdong-turnstile-script";
 const TURNSTILE_SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__lobbystackTurnstileLoaded&render=explicit";
 

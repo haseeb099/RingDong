@@ -10,7 +10,7 @@ import { agentRules, agents, auditLogs, businesses, businessInvitations, createD
 import { createPartnerPlatformKey, forgetCachedBrands, revokePartnerPlatformKey, signUpPartner, type DomainContext, type PartnerMemberActor } from "@lobbystack/domain";
 import { apiOperations, type ApiOperation } from "@lobbystack/shared";
 
-// lobbystack onboard with a partner's platform key, end to end: the CLI, run
+// ringdong onboard with a partner's platform key, end to end: the CLI, run
 // through its own test harness, sends its requests to the admin's v1 route
 // handlers, which resolve the key and act on PostgreSQL with RLS, under the
 // lobbystack_worker role as the admin does, and lobbystack_app where the
@@ -98,7 +98,7 @@ afterAll(async () => {
   await Promise.all([migrator?.pool.end(), app?.pool.end(), worker?.pool.end()]);
 });
 
-describe.skipIf(!setup.testUrl)("lobbystack onboard with a partner's platform key, through the admin's v1 routes", () => {
+describe.skipIf(!setup.testUrl)("ringdong onboard with a partner's platform key, through the admin's v1 routes", () => {
   it("creates the partner's business with its owner's invitation, sets it up, changes nothing on a rerun, and stops once the key is revoked", async () => {
     for (const [name, value] of Object.entries(environment)) vi.stubEnv(name, value);
     try {
@@ -111,7 +111,7 @@ describe.skipIf(!setup.testUrl)("lobbystack onboard with a partner's platform ke
       const owner: PartnerMemberActor = { kind: "member", partnerId, userId: ownerId, role: "owner" };
       const { key, platformKey } = await createPartnerPlatformKey(appContext(), owner, { name: "Client onboarding", scopes: ["businesses:create", "business:read", "business:write", "knowledge:read", "knowledge:write", "team:manage"] });
 
-      const directory = await mkdtemp(join(tmpdir(), "lobbystack-onboard-"));
+      const directory = await mkdtemp(join(tmpdir(), "ringdong-onboard-"));
       made.directories.push(directory);
       const manifest = join(directory, "harbor.yaml");
       const clientEmail = `owner-${randomUUID()}@harbor.example`;

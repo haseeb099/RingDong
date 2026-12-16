@@ -148,9 +148,9 @@ describe.skipIf(!testUrl)("platform keys against PostgreSQL with RLS", () => {
 
   it("lets a key with access all reach any active business", async () => {
     const context = { db: worker!.db };
-    await requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "lobbystack", access: "all" });
+    await requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "ringdong", access: "all" });
     await admin!.db.update(businesses).set({ status: "suspended" }).where(eq(businesses.id, businessB));
-    await expectApiError(requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "lobbystack", access: "all" }), 404, "not_found");
+    await expectApiError(requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "ringdong", access: "all" }), 404, "not_found");
     await admin!.db.update(businesses).set({ status: "active" }).where(eq(businesses.id, businessB));
   });
 

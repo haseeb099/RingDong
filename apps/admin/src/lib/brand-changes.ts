@@ -35,7 +35,7 @@ export function listenForBrandChangesOnce(): void {
     protocol: 2,
     lazyConnect: true,
     maxRetriesPerRequest: null,
-    connectionName: `${process.env.REDIS_PREFIX ?? "lobbystack"}:admin-brands`,
+    connectionName: `${process.env.REDIS_PREFIX ?? "ringdong"}:admin-brands`,
   });
   subscriber.on("error", () => undefined);
   listenForBrandChanges(subscriber).catch((error: unknown) => {

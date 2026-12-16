@@ -40,7 +40,7 @@ export async function PUT(request: Request) {
     if (request.headers.get("content-type") !== claims.contentType) {
       return Response.json({ error: "Uploaded object metadata does not match the signed request." }, { status: 400 });
     }
-    if (claims.checksum && request.headers.get("x-lobbystack-checksum-sha256") !== claims.checksum) {
+    if (claims.checksum && request.headers.get("x-ringdong-checksum-sha256") !== claims.checksum) {
       return Response.json({ error: "Uploaded object checksum does not match the signed request." }, { status: 400 });
     }
     await storage.putObjectStream({

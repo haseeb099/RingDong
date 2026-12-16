@@ -165,18 +165,18 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
       const fixture = await seed(tx, { appName: null, logo: png });
       await fixture.as("lobbystack_app");
       const brand = await resolveHostBrand(fixture.context, "desk.example.test");
-      expect(brand).toMatchObject({ name: "LobbyStack", logoUrl: `/api/branding/logo?v=${logoVersion}` });
+      expect(brand).toMatchObject({ name: "RingDong", logoUrl: `/api/branding/logo?v=${logoVersion}` });
       const logo = await brandLogo(fixture.context, brand!);
       expect(logo && new Uint8Array(logo.bytes)).toEqual(png);
       expect(logo).toMatchObject({ contentType: "image/png", version: logoVersion });
     });
   });
 
-  it("keeps LobbyStack until something is saved, and lets the environment win field by field", async () => {
+  it("keeps RingDong until something is saved, and lets the environment win field by field", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, null);
       await fixture.as("lobbystack_app");
-      expect(await resolveHostBrand(fixture.context, "desk.example.test")).toMatchObject({ name: "LobbyStack", logoUrl: null });
+      expect(await resolveHostBrand(fixture.context, "desk.example.test")).toMatchObject({ name: "RingDong", logoUrl: null });
 
       await tx.execute(sql`reset role`);
       await tx.execute(sql`insert into public.deployment_branding (id, app_name, logo, logo_content_type) values (1, 'Acme Desk', ${Buffer.from(png)}::bytea, 'image/png')`);
@@ -191,7 +191,7 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: png });
       vi.stubEnv("DEPLOYMENT_MODE", "cloud");
       await fixture.as("lobbystack_worker");
-      expect(await brandForBusiness(fixture.context, fixture.directId)).toMatchObject({ name: "LobbyStack", logoUrl: null });
+      expect(await brandForBusiness(fixture.context, fixture.directId)).toMatchObject({ name: "RingDong", logoUrl: null });
     });
   });
 
@@ -199,10 +199,10 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, null);
       await fixture.as("lobbystack_app");
-      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("LobbyStack");
+      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("RingDong");
       await fixture.elsewhere(() => tx.execute(sql`insert into public.deployment_branding (id, app_name) values (1, 'Acme Desk')`));
       // Within the cache's life a process keeps its answer; clearing it shows the save.
-      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("LobbyStack");
+      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("RingDong");
       forgetCachedBrands();
       expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("Acme Desk");
     });
@@ -307,7 +307,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
       await fixture.as("lobbystack_app");
       const redis = fakeSubscriber();
       await listenForBrandChanges(redis.subscriber);
-      expect(redis.subscribed).toEqual(["lobbystack:brand-changes"]);
+      expect(redis.subscribed).toEqual(["ringdong:brand-changes"]);
 
       // A hostname nobody has yet stays a miss after a partner takes it, until the change is announced.
       const later = `later-${fixture.partnerId.slice(0, 6)}.portal.example.test`;

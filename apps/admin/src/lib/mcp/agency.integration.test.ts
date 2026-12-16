@@ -52,7 +52,7 @@ import { getAuth } from "../auth";
 import { getDatabase } from "../databases";
 import { decideConsent } from "../oauth-consent";
 import { hashReplacementPassword } from "../password";
-import { createLobbyStackMcpHttpHandler } from "./handler";
+import { createRingDongMcpHttpHandler } from "./handler";
 
 const base = "http://localhost:3000";
 const resource = `${base}/api/mcp`;
@@ -81,7 +81,7 @@ async function signedInPerson(): Promise<Person> {
   const email = `agency-it-${userId.slice(0, 8)}@example.com`;
   const password = `Pw-${randomBytes(12).toString("base64url")}9!`;
   const hash = await hashReplacementPassword(password);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Agency Person", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Agency Person", passwordHash: hash, passwordAlgorithm: "ringdong-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   cleanup.users.push(userId);
   const response = await auth("/sign-in/email", { method: "POST", headers: { "content-type": "application/json", origin: base, "x-forwarded-for": `198.51.100.${1 + (signIns++ % 250)}` }, body: JSON.stringify({ email, password }) });
@@ -135,7 +135,7 @@ async function agencyGrant(person: Person, partnerId: string, scopes: string[]):
   return String(((await response.json()) as { access_token: string }).access_token);
 }
 
-const mcpHandler = setup.testUrl ? createLobbyStackMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), partnerLimit: async () => undefined, log: () => undefined }) : undefined;
+const mcpHandler = setup.testUrl ? createRingDongMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), partnerLimit: async () => undefined, log: () => undefined }) : undefined;
 
 async function mcp(token: string): Promise<Client> {
   const client = new Client({ name: "agency-integration", version: "1.0.0" });

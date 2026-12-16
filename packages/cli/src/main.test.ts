@@ -12,7 +12,7 @@ const platformMe = { api_key: { id: "0b7c1d2e-3f40-4a51-8b62-7c83d94ea5b6", name
 const key = "lsp_1a2b3c4d_abcdefghijklmnopqrstuvwxyzABCDEF";
 
 let dir: string;
-beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "lobbystack-cli-")); });
+beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "ringdong-cli-")); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
 function api(handler: (url: URL, init: RequestInit) => { status: number; body: unknown }) {
@@ -29,10 +29,10 @@ async function run(argv: string[], options: { fetch?: typeof fetch; env?: NodeJS
   return { code, out: out.join("\n"), err: err.join("\n") };
 }
 
-const savedConfig = async () => JSON.parse(await readFile(join(dir, "lobbystack", "config.json"), "utf8")) as unknown;
+const savedConfig = async () => JSON.parse(await readFile(join(dir, "ringdong", "config.json"), "utf8")) as unknown;
 const accepted = () => api(() => ({ status: 200, body: { data: platformMe } }));
 
-describe("lobbystack", () => {
+describe("ringdong", () => {
   it("logs in only with a key the API accepts, and saves it as the profile in use", async () => {
     const fetch = accepted();
     const login = await run(["login", "--url", "https://app.example.com/", "--key", key, "--profile", "staging"], { fetch });
@@ -111,12 +111,12 @@ describe("lobbystack", () => {
   });
 
   it("explains usage mistakes and a missing login with their own exit codes", async () => {
-    expect((await run([])).out).toContain("Usage: lobbystack <command>");
+    expect((await run([])).out).toContain("Usage: ringdong <command>");
     expect(await run(["frobnicate"])).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("There's no frobnicate command") });
-    expect(await run(["whoami", "--nope"])).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Usage: lobbystack whoami") });
+    expect(await run(["whoami", "--nope"])).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Usage: ringdong whoami") });
     expect(await run(["login", "--url", "https://app.example.com"])).toMatchObject({ code: exitCodes.invalid });
     expect(await run(["whoami"])).toMatchObject({ code: exitCodes.auth, err: expect.stringContaining("Log in first") });
-    expect((await run(["login", "--help"])).out).toContain("Usage: lobbystack login");
+    expect((await run(["login", "--help"])).out).toContain("Usage: ringdong login");
     const failed = await run(["whoami", "--json"], { fetch: api(() => ({ status: 500, body: { error: { code: "internal_error", message: "Something went wrong on our side." } } })), env: { LOBBYSTACK_URL: "https://app.example.com", LOBBYSTACK_API_KEY: key } });
     expect(failed.code).toBe(exitCodes.failed);
     expect(JSON.parse(failed.err)).toEqual({ error: { message: "Something went wrong on our side.", exit_code: exitCodes.failed, status: 500, code: "internal_error", details: [] } });

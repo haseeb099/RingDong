@@ -41,7 +41,7 @@ it("passes the steps and the choice to the partner operation, which checks them"
 });
 
 it("acts only on the host's partner on a partner's host, and passes the domain's refusals through", async () => {
-  const headers = { "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "https://other.portal.example.test" };
+  const headers = { "x-ringdong-brand": `partner:${otherPartnerId}`, "x-ringdong-brand-origin": "https://other.portal.example.test" };
   expect((await GET(new Request(`http://localhost:3000/api/partner/setup?partnerId=${partnerId}`, { headers }))).status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   expect((await patch({ stepIds: ["brand"], skipped: true }, "")).status).toBe(400);

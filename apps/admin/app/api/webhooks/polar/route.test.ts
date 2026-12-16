@@ -63,7 +63,7 @@ it("resolves legacy references by default, and not once the setting is false", a
 });
 
 it("leaves legacy references alone on staging unless the setting is true", async () => {
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.ringdong.example");
   expect(await (await POST(request("legacy-business"))).json()).toEqual({ accepted: true, ignored: true });
   expect(mocks.lookup).not.toHaveBeenCalled();
   vi.stubEnv("POLAR_ACCEPT_LEGACY_BUSINESS_IDS", "true");
@@ -109,7 +109,7 @@ it("reports a 500 with the error, the event type and Polar's delivery id", async
 it("keeps only the log line for an unresolved delivery in staging", async () => {
   // Staging's own endpoint gets every production subscription event from the
   // shared Polar organization and can resolve none of them.
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.ringdong.example");
   mocks.lookup.mockResolvedValue([]);
   expect(await (await POST(request())).json()).toEqual({ accepted: true, ignored: true });
   expect(await (await POST(request("legacy-business", { id: "delivery-2" }))).json()).toEqual({ accepted: true, ignored: true });
@@ -119,7 +119,7 @@ it("keeps only the log line for an unresolved delivery in staging", async () => 
 });
 
 it("reports a 500 in staging too", async () => {
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.ringdong.example");
   const failure = new Error("connection refused");
   mocks.lookup.mockRejectedValueOnce(failure);
   expect((await POST(request())).status).toBe(500);

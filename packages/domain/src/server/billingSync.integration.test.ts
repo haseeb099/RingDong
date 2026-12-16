@@ -150,7 +150,7 @@ describe.skipIf(!testUrl)("migration 0234", () => {
     await rollbackTest(async (tx) => {
       const house = await businessWith(tx, { plan: "pro", subscriptionState: "active", subscriptionId: "sub-house" });
       const other = await businessWith(tx, { plan: "pro", subscriptionState: "active", subscriptionId: "sub-other" });
-      await tx.update(businesses).set({ slug: "lobbystack-mp35s9y1" }).where(eq(businesses.id, house));
+      await tx.update(businesses).set({ slug: "ringdong-mp35s9y1" }).where(eq(businesses.id, house));
       // The migration again, now that a business has the slug. It's idempotent.
       await tx.execute(sql.raw(readFileSync(fileURLToPath(new URL("../../../db/migrations/0234_billing_plan_kept_by_hand.sql", import.meta.url)), "utf8")));
       const flag = async (businessId: string) => (await tx.select({ kept: billingAccounts.planKeptByHand }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)))[0]?.kept;

@@ -22,7 +22,7 @@ export type WidgetSession = {
   defaultLocale: RuntimeLocale;
   config: WidgetConfig;
   visitorId?: string;
-  /** LobbyStack's own chat on lobbystack.com, whose calls follow the landing demo's country rule. */
+  /** RingDong's own chat on ringdong.example, whose calls follow the landing demo's country rule. */
   hostSiteWidget: boolean;
 };
 

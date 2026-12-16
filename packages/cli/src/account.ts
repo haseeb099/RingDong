@@ -8,9 +8,9 @@ import { userAgent } from "./version";
 // Logging in, and the profiles that hold a dashboard address and an API key.
 
 const loginUsage = [
-  "lobbystack login --url <dashboard URL> --key <API key> [--profile <name>] [--business <id>]",
-  "lobbystack login --url <dashboard URL> --key-stdin [--profile <name>] [--business <id>]",
-  "lobbystack login [--profile <name>] [--business <id>], with LOBBYSTACK_URL and LOBBYSTACK_API_KEY set",
+  "ringdong login --url <dashboard URL> --key <API key> [--profile <name>] [--business <id>]",
+  "ringdong login --url <dashboard URL> --key-stdin [--profile <name>] [--business <id>]",
+  "ringdong login [--profile <name>] [--business <id>], with LOBBYSTACK_URL and LOBBYSTACK_API_KEY set",
 ].join("\n");
 
 export const login: Command = {
@@ -37,14 +37,14 @@ export const login: Command = {
     config.profiles[name] = { url: base, key, ...(business ? { business } : {}) };
     config.current = name;
     await writeConfig(path, config);
-    const pick = me.platform && !me.business ? " It's a platform key: pick a business with lobbystack business use <id>, or pass --business." : "";
+    const pick = me.platform && !me.business ? " It's a platform key: pick a business with ringdong business use <id>, or pass --business." : "";
     print(output, { profile: name, url: base, ...me }, () => `Logged in to ${base} with ${me.api_key.name} (${me.api_key.prefix}). Commands now use the ${name} profile.${me.business ? ` Business: ${me.business.name}.` : ""}${pick}`);
   },
 };
 
 export const logout: Command = {
   summary: "Forget a profile and the API key saved with it.",
-  usage: "lobbystack logout [--profile <name>]",
+  usage: "ringdong logout [--profile <name>]",
   async run({ output, values, configPath: path }) {
     const config = await readConfig(path);
     const name = stringValue(values, "profile") ?? config.current ?? DEFAULT_PROFILE;
@@ -58,7 +58,7 @@ export const logout: Command = {
 
 export const whoami: Command = {
   summary: "Show the API key in use, its business and its scopes.",
-  usage: "lobbystack whoami [--profile <name>] [--business <id>]",
+  usage: "ringdong whoami [--profile <name>] [--business <id>]",
   operations: ["getMe"],
   async run({ output, connect }) {
     const { client, connection } = await connect();
@@ -74,7 +74,7 @@ export const whoami: Command = {
   },
 };
 
-const profilesUsage = "lobbystack profiles\nlobbystack profiles use <name>";
+const profilesUsage = "ringdong profiles\nlobbystack profiles use <name>";
 
 export const profiles: Command = {
   summary: "List the saved profiles, or pick the one commands use.",

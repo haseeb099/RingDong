@@ -8,8 +8,8 @@ import { captureExceptionToPostHog, emitErrorLog, redactOtelExceptionText, telem
 // operators the failure is still happening.
 const REPORT_COOLDOWN_MS = 5 * 60_000;
 const MAX_TEXT_LENGTH = 200;
-const DISTINCT_ID = "system:lobbystack-worker";
-const LOGGER_NAME = "lobbystack-worker";
+const DISTINCT_ID = "system:ringdong-worker";
+const LOGGER_NAME = "ringdong-worker";
 
 type Properties = Record<string, string | number | boolean | null | undefined>;
 type Capture = (error: Error, distinctId: string, properties: Properties) => Promise<void>;
@@ -72,7 +72,7 @@ function failureError(name: string, message: string, original: unknown): Error {
 
 function serviceProperties(): Properties {
   return {
-    service: "lobbystack-worker",
+    service: "ringdong-worker",
     environment: process.env.RAILWAY_ENVIRONMENT_NAME ?? process.env.NODE_ENV,
     release: telemetryRelease(),
   };

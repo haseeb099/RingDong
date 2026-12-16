@@ -57,7 +57,7 @@ async function userWithPassword(): Promise<{ email: string; current: string }> {
   const email = `revoke-it-${userId.slice(0, 8)}@example.com`;
   const current = password();
   const hash = await hashReplacementPassword(current);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "ringdong-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   createdUsers.push(userId);
   return { email, current };

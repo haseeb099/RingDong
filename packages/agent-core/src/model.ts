@@ -206,7 +206,7 @@ const OPENAI_RESPONSES_PROVIDER = "openai.responses";
  * OpenAI's limit. Never derived from the caller or visitor.
  */
 export function businessSafetyIdentifier(businessId: string): string {
-  return createHash("sha256").update(`lobbystack-business:${businessId}`).digest("hex");
+  return createHash("sha256").update(`ringdong-business:${businessId}`).digest("hex");
 }
 
 /**

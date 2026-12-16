@@ -220,7 +220,7 @@ export async function handleApiRequest<Id extends ApiOperationId>(request: Reque
       let identity: { actingUserId: string } | { partnerId: string };
       if (platformKey.partnerId === undefined) {
         const ownerId = await (dependencies.resolvePlatformOwner ?? ((email) => resolvePlatformKeyOwner(context, email)))(platformKey.ownerEmail);
-        if (!ownerId) return (status = 403, apiError(403, "key_owner_inactive", "This platform key's owner_email has no verified LobbyStack account. Sign up with that email and verify it, or change owner_email in PLATFORM_API_KEYS."));
+        if (!ownerId) return (status = 403, apiError(403, "key_owner_inactive", "This platform key's owner_email has no verified RingDong account. Sign up with that email and verify it, or change owner_email in PLATFORM_API_KEYS."));
         identity = { actingUserId: ownerId };
       } else {
         identity = { partnerId: platformKey.partnerId };
