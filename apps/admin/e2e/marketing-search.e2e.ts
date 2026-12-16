@@ -21,16 +21,26 @@ async function openSearch(page: Page, path: string) {
     if (message.type() === "error") problems.push(message.text());
   });
   page.on("pageerror", (error) => problems.push(error.message));
-  await page.exposeFunction("reportViolation", (text: string) => problems.push(text));
+  // Record violations in the page. exposeFunction and page.evaluate use eval, which this policy blocks.
   await page.addInitScript(() => {
+    const list = document.createElement("script");
+    list.id = "csp-problems";
+    list.type = "application/json";
+    list.textContent = "[]";
+    document.documentElement.appendChild(list);
     document.addEventListener("securitypolicyviolation", (event) => {
-      (window as unknown as { reportViolation: (text: string) => void }).reportViolation(
-        `CSP ${event.violatedDirective} blocked ${event.blockedURI}`,
-      );
+      const current = JSON.parse(list.textContent || "[]") as string[];
+      current.push(`CSP ${event.violatedDirective} blocked ${event.blockedURI}`);
+      list.textContent = JSON.stringify(current);
     });
   });
   await page.goto(`${site}${path}`);
   return problems;
+}
+
+async function cspProblems(page: Page): Promise<string[]> {
+  const text = await page.locator("#csp-problems").textContent();
+  return text ? JSON.parse(text) as string[] : [];
 }
 
 for (const [path, placeholder, query, headerLinks] of [
@@ -44,7 +54,8 @@ for (const [path, placeholder, query, headerLinks] of [
     // Pagefind lists the pages it found as options under the box.
     const results = page.getByRole("listbox");
     await expect(results.getByRole("option").first()).toBeVisible();
-    expect(problems.filter((text) => /Content Security Policy|CSP |WebAssembly|pagefind/i.test(text))).toEqual([]);
+    const reported = [...problems, ...(await cspProblems(page))];
+    expect(reported.filter((text) => /Content Security Policy|CSP |WebAssembly|pagefind/i.test(text))).toEqual([]);
 
     // Excerpts quote the page's own content, not the site header.
     const excerpts = results.locator(".pf-searchbox-result-excerpt:not(.pf-skeleton)");
