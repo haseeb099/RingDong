@@ -44,7 +44,7 @@ Webhooks and new calls failed from 03:41 to 03:54. Polar and Twilio retry webhoo
 
 ## Differences from the plan
 
-- **One server.** The plan's second server became the existing VPS. A 1 GB memory cap on `openseo` and caps on every staging service keep production's headroom; see [Memory on the shared server](../deployment/dokploy.md#memory-on-the-shared-server).
+- **One server.** The plan's second server became the existing VPS. A 1 GB memory cap on `openseo` and caps on every staging service keep production's headroom.
 - **Release path after the cutover.** Phase 1 didn't ship first, so the cutover images went to a registry on the server by hand. GitLab CI took over releases with `80d48885` later on 2026-10-21: staging runs its images, and production moves to them with its first `release-production` run. See [Release a commit to Dokploy](../deployment/dokploy-release.md).
 - **No GitHub access.** `lobbystack/lobbystack` on GitHub no longer resolves from the developer machine, and production releases came from GitLab.
 - **Railway worker stopped instead of paused.** Railway can't run the worker in maintenance mode, because the mode fails its health check.
@@ -58,4 +58,4 @@ Webhooks and new calls failed from 03:41 to 03:54. Polar and Twilio retry webhoo
 
 ## Still on Railway
 
-The Railway project stays frozen as a rollback until 2026-11-04. Its production admin runs in maintenance mode, its worker and staging deployments are stopped, and its databases and buckets still hold the data from 03:51. Staging's files also stay in the Railway bucket `parity-certification-ec5lxi` until staging gets an R2 key. [Roll back to Railway](../deployment/dokploy.md#roll-back-to-railway) lists the steps.
+The Railway project stays frozen as a rollback until 2026-11-04. Its production admin runs in maintenance mode, its worker and staging deployments are stopped, and its databases and buckets still hold the data from 03:51. Staging's files also stay in the Railway bucket `parity-certification-ec5lxi` until staging gets an R2 key. That rollback was LobbyStack's. RingDong rolls an image back by redeploying the previous tag, as [Releases](../deployment/dokploy-release.md#roll-back-to-the-previous-release) describes.

@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'haseeb099/RingDong'
     strategy:
       fail-fast: true
       matrix:

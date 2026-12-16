@@ -41,8 +41,8 @@ From a clone, run `./scripts/quickstart.sh` instead. Open `http://localhost:3000
 
 Or let your coding agent set it up:
 
-- **Claude Code**: `/plugin marketplace add lobbystack/lobbystack`, then `/plugin install lobbystack@lobbystack`
-- **Codex**: `codex plugin marketplace add lobbystack/lobbystack`, then `codex plugin add lobbystack@lobbystack`
+- **Claude Code**: `/plugin marketplace add haseeb099/RingDong`, then `/plugin install lobbystack@RingDong`
+- **Codex**: `codex plugin marketplace add haseeb099/RingDong`, then `codex plugin add lobbystack@RingDong`
 
 The [quickstart guide](https://docs.lobbystack.com/self-hosting/quickstart) covers phone numbers, Windows and production.
 

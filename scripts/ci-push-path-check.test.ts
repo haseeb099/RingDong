@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { LINEAR_TIME_TEST_TIMEOUT_MS, expectLinearTime } from "../packages/shared/src/linearTime.testing";
-import { checkPushPath, ExpressionError, gitWorkflows, reduceExpression, runCli } from "./ci-push-path-check.mjs";
+import { checkPushPath, ExpressionError, gitWorkflows, isAcceptedPushPath, PUBLISH_CUTOVER_DIFFERENCES, reduceExpression, runCli } from "./ci-push-path-check.mjs";
 
 type Workflow = Record<string, any>;
 type Tree = Record<string, Workflow>;
@@ -333,6 +333,13 @@ describe("checkPushPath", () => {
 
     expect(result.differences).toEqual([]);
     expect(result.followed.length).toBeGreaterThan(0);
+  });
+
+  it("accepts only the recorded RingDong publish cutover", () => {
+    expect(isAcceptedPushPath([])).toBe(true);
+    expect(isAcceptedPushPath([...PUBLISH_CUTOVER_DIFFERENCES])).toBe(true);
+    expect(isAcceptedPushPath(PUBLISH_CUTOVER_DIFFERENCES.slice(0, 4))).toBe(false);
+    expect(isAcceptedPushPath([...PUBLISH_CUTOVER_DIFFERENCES, "ci.yml → extra"])).toBe(false);
   });
 });
 

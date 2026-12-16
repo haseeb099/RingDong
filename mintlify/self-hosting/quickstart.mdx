@@ -106,15 +106,15 @@ Set these before you run the script. It saves them in `.env` for later runs:
 The LobbyStack plugin teaches your coding agent to install the quickstart, check that it's healthy, troubleshoot it, and add a phone number later. In Claude Code, run:
 
 ```text
-/plugin marketplace add lobbystack/lobbystack
-/plugin install lobbystack@lobbystack
+/plugin marketplace add haseeb099/RingDong
+/plugin install lobbystack@RingDong
 ```
 
 In Codex, run in your terminal:
 
 ```bash
-codex plugin marketplace add lobbystack/lobbystack
-codex plugin add lobbystack@lobbystack
+codex plugin marketplace add haseeb099/RingDong
+codex plugin add lobbystack@RingDong
 ```
 
 Then ask your agent to set up LobbyStack. In Claude Code, `/lobbystack:setup` runs the same skill. Your agent can't type into the script's hidden key prompt, so either export `OPENAI_API_KEY` before you start the agent, or run the quickstart command yourself when the agent asks. Don't paste your key into the chat.
