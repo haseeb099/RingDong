@@ -1,3 +1,5 @@
+This report describes a LobbyStack staging project. RingDong does not use it. See [Deploy RingDong on Railway](railway.md).
+
 ---
 meta:
   title: Review staging environment repairs

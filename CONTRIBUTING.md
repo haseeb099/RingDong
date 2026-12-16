@@ -47,7 +47,7 @@ Run `pnpm db:check` and `pnpm db:verify-rls` after changing migrations, roles, o
 
 CI runs the replacement validation (`replacement-pr / replacement-validate`, about 30 minutes) on a pull request that changes the shared packages, scripts, worker source, `apps/admin/src/lib`, database init scripts, dependencies, or the CI workflows. The `replacement-changes` job in `.github/workflows/ci.yml` lists the paths. Every push to `main` runs it too, before a release.
 
-After you edit a workflow in `.github/workflows`, run `node scripts/ci-push-path-check.mjs` to confirm that pushes to `main` still release. It checks `ci.yml` and each reusable workflow that a push to `main` calls from it, directly or through another workflow.
+After you edit a workflow in `.github/workflows`, run `node scripts/ci-push-path-check.mjs` to confirm that pushes to `main` on `haseeb099/RingDong` still publish images. It checks `ci.yml` and each reusable workflow that a push to `main` calls from it, directly or through another workflow.
 
 ## Follow the code style
 

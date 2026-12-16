@@ -1,4 +1,8 @@
-# Serve lobbystack.com from the admin app
+# Serve the marketing site from the admin app
+
+The hostnames, Cloudflare zone and cache-purge token below are LobbyStack's. RingDong does not use them. Set `MARKETING_HOSTS` to your own domains, and publish images with [the image workflow](dokploy-release.md). [Run RingDong in production](../operations/running-ringdong.md) covers backups and monitoring.
+
+
 
 The admin app serves the marketing site on every hostname listed in `MARKETING_HOSTS`, and the dashboard on the host's other hostnames and on partners' domains. Any hostname outside those gets a 404, as [Which brand a hostname gets](../branding.md#which-brand-a-hostname-gets) describes. An image built without the marketing site serves the dashboard on the `MARKETING_HOSTS` hostnames instead. This guide explains how requests reach the marketing pages, how to run and check them, how Cloudflare caches them, and how to roll back a bad release.
 

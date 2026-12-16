@@ -13,9 +13,9 @@ name: lobbystack
 x-images:
   # LOBBYSTACK_IMAGE_PREFIX and LOBBYSTACK_VERSION pick other images, such as a
   # release tag instead of latest, or images you built yourself.
-  admin: &admin-image ${LOBBYSTACK_IMAGE_PREFIX:-ghcr.io/lobbystack/lobbystack}-admin:${LOBBYSTACK_VERSION:-latest}
-  worker: &worker-image ${LOBBYSTACK_IMAGE_PREFIX:-ghcr.io/lobbystack/lobbystack}-worker:${LOBBYSTACK_VERSION:-latest}
-  migrator: &migrator-image ${LOBBYSTACK_IMAGE_PREFIX:-ghcr.io/lobbystack/lobbystack}-migrator:${LOBBYSTACK_VERSION:-latest}
+  admin: &admin-image ${LOBBYSTACK_IMAGE_PREFIX:-ghcr.io/haseeb099/ringdong}-admin:${LOBBYSTACK_VERSION:-latest}
+  worker: &worker-image ${LOBBYSTACK_IMAGE_PREFIX:-ghcr.io/haseeb099/ringdong}-worker:${LOBBYSTACK_VERSION:-latest}
+  migrator: &migrator-image ${LOBBYSTACK_IMAGE_PREFIX:-ghcr.io/haseeb099/ringdong}-migrator:${LOBBYSTACK_VERSION:-latest}
 
 # Settings the admin and the worker both read.
 x-runtime-env: &runtime-env

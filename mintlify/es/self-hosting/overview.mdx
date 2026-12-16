@@ -21,9 +21,9 @@ El [inicio rápido](/es/self-hosting/quickstart) ejecuta LobbyStack a partir de 
 
 ## Implemente en Railway
 
-La [plantilla de LobbyStack para Railway](https://railway.com/deploy/lobbystack) implementa los servicios de administración, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Railway genera todos los secretos y las contraseñas de las bases de datos. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio. Luego crea su cuenta en el dominio de administración y sigue los pasos de abajo.
+Cree los servicios de administración, worker y migración a partir de `ghcr.io/haseeb099/ringdong-admin:latest`, `ghcr.io/haseeb099/ringdong-worker:latest` y `ghcr.io/haseeb099/ringdong-migrator:latest`, con PostgreSQL, Redis y un bucket de almacenamiento. Railway puede generar los secretos de `.railway/template.ts`. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio. Luego crea su cuenta en el dominio de administración y sigue los pasos de abajo.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/lobbystack)
+`https://railway.com/deploy/lobbystack` instala las imágenes de LobbyStack y las actualiza cada noche. Use los tres nombres de imagen de arriba.
 
 ### Después de implementar
 
@@ -88,17 +88,17 @@ El panel solo responde en el nombre de host de `APP_BASE_URL`, los orígenes exa
 
 ### Mantenga su implementación al día
 
-La plantilla ejecuta las imágenes `latest` de `admin`, `worker` y `migrate`, que LobbyStack publica en GitHub Container Registry después de cada cambio en su rama `main`. Railway vuelve a implementar cada servicio con la nueva imagen entre las 02:00 y las 06:00 UTC, cuando la detecta. Sus comprobaciones pueden tardar unas horas, así que una actualización puede esperar hasta la noche siguiente. Para cambiar el horario o desactivar las actualizaciones, abra la sección **Settings** del servicio y seleccione **Configure Auto Updates** en **Source**. Para actualizar de inmediato, vuelva a implementar los tres servicios.
+Este repositorio publica `latest` de `admin`, `worker` y `migrate` en `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` y `ghcr.io/haseeb099/ringdong-migrator` después de cada cambio en `main` que pasa la CI. Railway no vuelve a implementar según un horario. Deje **Configure Auto Updates** desactivado y vuelva a implementar `migrate`, luego `admin` y `worker`, cuando quiera las imágenes nuevas.
 
 Railway actualiza cada servicio por separado, así que `admin` o `worker` pueden arrancar con una imagen nueva antes de que `migrate` actualice la base de datos. La nueva implementación espera a `migrate`, y Railway mantiene la anterior en servicio. Si `migrate` no termina en 5 minutos, Railway marca la nueva implementación como fallida y conserva la anterior. Vuelva a implementar `admin` y `worker` cuando `migrate` termine, o espere a la siguiente imagen.
 
 Una implementación creada antes de diciembre de 2026 ejecuta imágenes de Docker Hub que ya no reciben actualizaciones. Para cambiarla, abra la sección **Settings** de cada servicio de la lista y cambie su imagen de origen:
 
-- `migrate`: `ghcr.io/lobbystack/lobbystack-migrator:latest`
-- `admin`: `ghcr.io/lobbystack/lobbystack-admin:latest`
-- `worker`: `ghcr.io/lobbystack/lobbystack-worker:latest`
+- `migrate`: `ghcr.io/haseeb099/ringdong-migrator:latest`
+- `admin`: `ghcr.io/haseeb099/ringdong-admin:latest`
+- `worker`: `ghcr.io/haseeb099/ringdong-worker:latest`
 
-Active las actualizaciones automáticas de cada uno en la misma sección y luego implemente los cambios pendientes.
+Deje las actualizaciones automáticas desactivadas y luego implemente los cambios pendientes.
 
 ## Base oficial
 

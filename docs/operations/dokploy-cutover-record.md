@@ -1,5 +1,9 @@
 # Dokploy cutover record, 2026-10-21
 
+This record describes LobbyStack's servers, project ids and buckets. RingDong does not use them. See [Run RingDong in production](running-ringdong.md).
+
+
+
 Production moved from Railway to Dokploy on the OVH VPS behind `deploy.lobbystack.com`, and staging followed the same day. This record lists what moved, how, what changed from the [migration plan](dokploy-migration-plan.md), and what still points at Railway. Times are UTC.
 
 ## Source and target

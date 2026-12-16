@@ -1,5 +1,9 @@
 # Serve partners' domains
 
+`receptionistportal.com`, the Dokploy server and the Cloudflare zone in this page are LobbyStack's. RingDong does not use them. Point partner domains at your own admin, and follow [Deploy RingDong on Railway](railway.md) for the services.
+
+
+
 Partners reach their dashboards on a subdomain of the partner base domain, such as `acme.receptionistportal.com`. They can also connect a subdomain of their own website, such as `app.acmeagency.com`: on a paid tier while the deployment sells tiers, and on any tier otherwise. This page covers what you set up once per deployment: Cloudflare for SaaS and Traefik on the cloud's Dokploy server, and Caddy on a self-hosted Compose server. After that, the admin and the worker add, check and remove each partner's domain on their own, as [A partner's own domain](../branding.md#a-partners-own-domain) describes.
 
 ## On the cloud

@@ -1,20 +1,32 @@
-# Deploy LobbyStack on Railway
+# Deploy RingDong on Railway
 
-LobbyStack's own production and staging moved to Dokploy on 2026-10-21; see [Deploy LobbyStack on Dokploy](dokploy.md). The Railway project stays frozen as a rollback until 2026-11-04: its admin runs in maintenance mode and its worker and staging services are stopped. Don't deploy to it or apply `.railway/railway.ts` in that time. This page still describes a Railway deployment for self-hosters and for that rollback.
+RingDong runs from images this repository builds. Create the services in your own Railway project. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and turns on a nightly update. Do not use it.
 
-## Self-hosting template images
+## Images
 
-The [LobbyStack Railway template](https://railway.com/deploy/lobbystack) runs the `latest` images that `.github/workflows/public-images.yml` pushes to `ghcr.io/lobbystack/lobbystack-{migrator,admin,worker}` after each commit to `main` that passes CI. A new deploy gets the image from the latest merge, with no publishing step. An existing deployment updates when its owner redeploys, or by itself through Railway's image auto-updates (**Settings > Source > Configure Auto Updates**), which the template turns on for `migrate`, `admin` and `worker` between 02:00 and 06:00 UTC.
+`.github/workflows/public-images.yml` builds `admin`, `worker` and `migrator` and pushes them to GitHub Container Registry under the repository owner. On this repository the names are:
 
-Railway updates each service on its own, so a new admin or worker can start before `migrate` has applied the migrations its image needs. Until then, the admin's `/api/health/ready` and the worker's `/health/ready` answer 503 and report the schema as `behind`. The new worker takes no jobs and no calls, and Railway keeps the previous admin and worker serving. The new admin and worker check the database again every 5 seconds, and take over once `migrate` finishes.
+| Service | Image |
+| --- | --- |
+| migrate | `ghcr.io/haseeb099/ringdong-migrator:latest` |
+| admin | `ghcr.io/haseeb099/ringdong-admin:latest` |
+| worker | `ghcr.io/haseeb099/ringdong-worker:latest` |
 
-The template sets a 300-second health check timeout. If `migrate` hasn't run by then, Railway marks the new admin or worker deployment failed and the previous one keeps serving. The next image pushed to `latest` tries again, or you can redeploy admin and worker after `migrate` finishes. Railway caps the timeout at 3,600 seconds in its settings, which can't cover a gap of several hours between services, so the template keeps 300 seconds. See [Railway's health checks](https://docs.railway.com/reference/healthchecks).
+A push to `main` that passes CI tags each image `latest`, `main` and `sha-<short sha>`. A published GitHub release also tags that version, such as `1.2.0` and `1.2`.
 
-Deployments made before 2026-12-01 still point at the `morencyr/lobbystack-*` images on Docker Hub, which no longer get updates. On each of the three services, change **Settings > Source** to the matching `ghcr.io/lobbystack/lobbystack-*:latest` image, turn on auto-updates, and deploy the staged changes. `.railway/README.md` covers how to change the template itself.
+The workflow logs in to `ghcr.io` with `GITHUB_TOKEN` and requests `packages: write`. In the repository settings, under **Actions > General > Workflow permissions**, choose **Read and write permissions**. After the first successful run, open each package and set its visibility. A public package lets Railway and Docker pull it with no credentials. A private package needs a GitHub token with `read:packages` as registry credentials on the Railway service.
+
+`.railway/template.ts` names the same three images and sets `autoUpdates` to null. Railway's CLI cannot apply a template, so create the services in the dashboard, or publish your own template from that file. Leave **Settings > Source > Configure Auto Updates** off. Redeploy `migrate`, then `admin` and `worker`, when you want a new build.
+
+If a service still points at `ghcr.io/lobbystack/lobbystack-*:latest` or `morencyr/lobbystack-*` on Docker Hub, change **Settings > Source** to the matching `ghcr.io/haseeb099/ringdong-*:latest` image, leave auto-updates off, and deploy.
+
+Railway starts each service on its own, so a new admin or worker can start before `migrate` has applied the migrations its image needs. Until then, the admin's `/api/health/ready` and the worker's `/health/ready` answer 503 and report the schema as `behind`. The new worker takes no jobs and no calls, and Railway keeps the previous admin and worker serving. The new admin and worker check the database again every 5 seconds, and take over once `migrate` finishes.
+
+The template sets a 300-second health check timeout. If `migrate` hasn't run by then, Railway marks the new admin or worker deployment failed and the previous one keeps serving. Redeploy admin and worker after `migrate` finishes. Railway caps the timeout at 3,600 seconds, which can't cover a gap of several hours between services, so the template keeps 300 seconds. See [Railway's health checks](https://docs.railway.com/reference/healthchecks).
 
 ## Infrastructure as Code
 
-Manage the project with Railway Infrastructure as Code in `.railway/railway.ts`. The definition adopts the isolated parity staging environment: admin, worker, a separate migrator, PostgreSQL 16 with pgvector, Redis 7, two persistent volumes, and a private bucket. See `.railway/README.md` for explicit environment selection and plan/apply commands.
+`.railway/railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. `.railway/template.ts` is the service graph for a new RingDong project: admin, worker, a separate migrator, PostgreSQL 16 with pgvector, Redis 7, two persistent volumes, and a private bucket. See `.railway/README.md`.
 
 Legacy `apps/*/railway.json` files have been removed. Do not reintroduce per-service Config as Code. Review every IaC plan before applying, and preserve existing credentials with `preserve()`; never export secrets into source.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts LobbyStack on this machine from prebuilt images, with only an OpenAI API key.
 #
-#   curl -fsSL https://raw.githubusercontent.com/lobbystack/lobbystack/main/scripts/quickstart.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 #
 # Piped like this, it creates ./lobbystack, downloads docker-compose.quickstart.yml
 # into it and keeps its settings in ./lobbystack/.env. Run from a clone
@@ -19,7 +19,7 @@
 #   LOBBYSTACK_MAIL_PORT     Mailpit port on 127.0.0.1. Defaults to 8025.
 #   LOBBYSTACK_VERSION       Image tag, such as 1.2.0. Defaults to latest.
 #   LOBBYSTACK_IMAGE_PREFIX  Image name before -admin, -worker and -migrator.
-#                            Defaults to ghcr.io/lobbystack/lobbystack.
+#                            Defaults to ghcr.io/haseeb099/ringdong.
 #   LOBBYSTACK_PULL          always (the default), missing, or never.
 #   LOBBYSTACK_PROJECT       Docker Compose project name. Defaults to lobbystack.
 #   LOBBYSTACK_REPO_RAW      Where the piped install downloads the compose file from.
@@ -27,7 +27,7 @@
 set -euo pipefail
 
 COMPOSE_NAME="docker-compose.quickstart.yml"
-REPO_RAW="${LOBBYSTACK_REPO_RAW:-https://raw.githubusercontent.com/lobbystack/lobbystack/main}"
+REPO_RAW="${LOBBYSTACK_REPO_RAW:-https://raw.githubusercontent.com/haseeb099/RingDong/main}"
 HEALTH_TIMEOUT_SECONDS="${LOBBYSTACK_HEALTH_TIMEOUT:-600}"
 
 if [[ -t 1 ]]; then

@@ -14,7 +14,7 @@ LobbyStack answers phone calls and website chats for businesses, books appointme
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-111111.svg)](./LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6.svg)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/backend-PostgreSQL-336791.svg)](https://www.postgresql.org/) [![Self-hostable](https://img.shields.io/badge/deploy-self--hostable-7c3aed.svg)](https://docs.lobbystack.com/self-hosting/overview)
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/lobbystack)
+Deploy from this repository's images: `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator`. The [Railway guide](docs/deployment/railway.md) lists the services. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and updates them every night.
 
 </div>
 
@@ -34,7 +34,7 @@ LobbyStack answers phone calls and website chats for businesses, books appointme
 You need Docker and an OpenAI API key.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/lobbystack/lobbystack/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 From a clone, run `./scripts/quickstart.sh` instead. Open `http://localhost:3000`, sign up with the code that arrives in Mailpit at `http://localhost:8025`, and talk to your agent in a browser test call.
@@ -136,6 +136,20 @@ LobbyStack is a TypeScript monorepo on PostgreSQL and Redis:
 | **LobbyStack hosts it** | [LobbyStack Cloud](https://lobbystack.com/pricing/): free with 30 minutes a month, then $30 or $100 a month | [White Label](https://lobbystack.com/white-label/): free, then $49, $199 or $499 a month |
 
 Annual billing takes 20% off each paid plan. Self-hosters get community help on [Discord](https://discord.gg/WKX4wCTTpJ) and GitHub, and pay their own OpenAI and carrier bills.
+
+## Deploy
+
+GitHub Actions builds three images and pushes them to `ghcr.io/haseeb099` after each push to `main` that passes CI:
+
+- `ghcr.io/haseeb099/ringdong-admin`
+- `ghcr.io/haseeb099/ringdong-worker`
+- `ghcr.io/haseeb099/ringdong-migrator`
+
+Tags on `main` are `latest`, `main` and `sha-<short sha>`. A published GitHub release also tags that version.
+
+Point Railway or Docker Compose at those images and redeploy when you want a new build. The workflows do not update a running deployment on a schedule, and they do not pull LobbyStack's images. [Deploy RingDong on Railway](docs/deployment/railway.md) is the service list. [Run RingDong in production](docs/operations/running-ringdong.md) covers error monitoring, an uptime check on `/api/health/ready`, backups (including a separate copy of `ENCRYPTION_KEY`) and adding LobbyStack as a second git remote.
+
+In the repository settings, under **Actions > General > Workflow permissions**, choose **Read and write permissions** so CI can push packages. After the first run, set each package public if Railway or Docker should pull it without a token. A private package needs a `read:packages` credential on the host.
 
 ## Contributing
 

@@ -1,5 +1,9 @@
 # Move LobbyStack from Railway to Dokploy
 
+This plan describes LobbyStack's servers. RingDong does not follow it. See [Deploy RingDong on Railway](../deployment/railway.md).
+
+
+
 **Status:** done on 2026-10-21. The [Dokploy cutover record](dokploy-cutover-record.md) lists what happened and how it differed from this plan, and [Deploy LobbyStack on Dokploy](../deployment/dokploy.md) describes the running setup. Phase 1, the release path, is done: releases ran on GitLab CI from 2026-10-21 and moved back to GitHub Actions on 2026-10-22, when the GitHub account was recovered. Moving staging's files to R2 is still open.
 
 This plan moves production and staging from Railway to the Dokploy host at `deploy.lobbystack.com`, which also keeps running the Dokploy panel and `openseo`. Production keeps `app.lobbystack.com`, so Twilio, Polar, OpenAI and Google keep their webhook and redirect URLs. The cutover takes one maintenance window of about 30 minutes, and phone calls fail during it. Railway stays frozen for 14 days as the rollback target.

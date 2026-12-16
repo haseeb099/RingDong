@@ -26,7 +26,7 @@ Done when `docker info` succeeds and `docker compose version` reports v2 or late
 Look for one before you make a new one:
 
 - a `lobbystack/` directory with `.env` and `docker-compose.quickstart.yml`, from the one-line install, usually in the user's home or the directory they name;
-- a clone of `lobbystack/lobbystack` with `.env.quickstart` at its root;
+- a clone of `haseeb099/RingDong` with `.env.quickstart` at its root;
 - running containers: `docker ps --filter label=com.docker.compose.project=lobbystack`.
 
 Rerunning the script on an existing install is safe: it keeps the secrets, the database and the saved key, pulls newer images and restarts what changed. That is also how the user updates.
@@ -44,7 +44,7 @@ The script reads `OPENAI_API_KEY` from its environment, then from the install's 
 From the directory that should contain `lobbystack/`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/lobbystack/lobbystack/main/scripts/quickstart.sh | bash
+curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
 ```
 
 From a clone of the repository, run `./scripts/quickstart.sh` at its root instead.

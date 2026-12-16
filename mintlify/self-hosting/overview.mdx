@@ -21,9 +21,9 @@ The [quickstart](/self-hosting/quickstart) runs LobbyStack from prebuilt images 
 
 ## Deploy on Railway
 
-The [LobbyStack Railway template](https://railway.com/deploy/lobbystack) deploys the admin, worker, and migration services with PostgreSQL, Redis, and a storage bucket. Railway generates every secret and database password. You enter an OpenAI API key and your Twilio credentials, then create your account on the admin domain and finish the steps in [After deploying](#after-deploying).
+Create admin, worker and migration services from `ghcr.io/haseeb099/ringdong-admin:latest`, `ghcr.io/haseeb099/ringdong-worker:latest` and `ghcr.io/haseeb099/ringdong-migrator:latest`, with PostgreSQL, Redis and a storage bucket. Railway can generate the secrets listed in `.railway/template.ts`. You enter an OpenAI API key and your Twilio credentials, then create your account on the admin domain and finish the steps in [After deploying](#after-deploying).
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/lobbystack)
+`https://railway.com/deploy/lobbystack` installs LobbyStack's images and updates them every night. Use the three image names above instead.
 
 ### After deploying
 
@@ -88,17 +88,17 @@ The dashboard answers only on the hostname in `APP_BASE_URL`, the exact origins 
 
 ### Keep your deployment up to date
 
-The template runs the `latest` images of `admin`, `worker` and `migrate`, which LobbyStack publishes to GitHub Container Registry after each change to its `main` branch. Railway redeploys each service with the new image between 02:00 and 06:00 UTC, once it sees the new image. Its checks can lag a few hours, so an update can wait until the next night. To change the window or turn updates off, open the service's **Settings**, then select **Configure Auto Updates** under **Source**. To update right away, redeploy the three services.
+This repository publishes `latest` for `admin`, `worker` and `migrate` to `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator` after each change to `main` that passes CI. Railway does not redeploy on a schedule. Leave **Configure Auto Updates** off, and redeploy `migrate`, then `admin` and `worker`, when you want the new images.
 
 Railway updates each service on its own, so `admin` or `worker` can start on a new image before `migrate` has updated the database. The new deployment waits for `migrate`, and Railway keeps the previous one running. If `migrate` hasn't finished within 5 minutes, Railway marks the new deployment failed and keeps the previous one. Redeploy `admin` and `worker` once `migrate` finishes, or wait for the next image.
 
 A deployment made before December 2026 runs images from Docker Hub that no longer get updates. To switch it, open the **Settings** of each service below and change its source image:
 
-- `migrate`: `ghcr.io/lobbystack/lobbystack-migrator:latest`
-- `admin`: `ghcr.io/lobbystack/lobbystack-admin:latest`
-- `worker`: `ghcr.io/lobbystack/lobbystack-worker:latest`
+- `migrate`: `ghcr.io/haseeb099/ringdong-migrator:latest`
+- `admin`: `ghcr.io/haseeb099/ringdong-admin:latest`
+- `worker`: `ghcr.io/haseeb099/ringdong-worker:latest`
 
-Turn on auto updates for each one in the same section, then deploy the staged changes.
+Leave auto updates off, then deploy the staged changes.
 
 ## Official baseline
 

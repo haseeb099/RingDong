@@ -643,6 +643,11 @@ async function main() {
     console.log("Usage: pnpm release:dokploy [ref] [--env <name>] [--tag <tag>] [--allow-older] [--build-only] [--skip-superseded] [--no-prune]\nSee docs/deployment/dokploy-release.md.");
     return;
   }
+  if (process.env.ALLOW_LOBBYSTACK_DOKPLOY_RELEASE !== "1") {
+    throw new Error(
+      "This command deploys LobbyStack's Dokploy project at deploy.lobbystack.com and pushes ghcr.io/lobbystack/lobbystack. RingDong publishes ghcr.io/haseeb099/ringdong-{admin,worker,migrator} from .github/workflows/public-images.yml. See docs/deployment/railway.md.",
+    );
+  }
   const apiKey = process.env.DOKPLOY_API_KEY;
   if (!apiKey) throw new Error("Set DOKPLOY_API_KEY to a Dokploy API key. See docs/deployment/dokploy-release.md.");
   const config: Config = {

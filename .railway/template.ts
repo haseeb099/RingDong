@@ -1,7 +1,8 @@
-// Declares the published LobbyStack template (railway.com/deploy/lobbystack). Railway's CLI and
-// API can't apply to a template, so make each change in the dashboard template editor and keep
-// this file in step with it. In the template, generated secrets use ${{secret(64)}}; preserve()
-// marks them here. `randomString()` in the SDK is a public hash, so it must never produce a secret.
+// RingDong's Railway service graph. Railway's CLI and API can't apply to a template, so create
+// the services in the dashboard (or publish your own template) and keep this file in step with it.
+// Do not use railway.com/deploy/lobbystack: that template installs LobbyStack's images.
+// In the template, generated secrets use ${{secret(64)}}; preserve() marks them here.
+// `randomString()` in the SDK is a public hash, so it must never produce a secret.
 import { bucket, defineRailway, image, preserve, project, service, volume } from "railway/iac";
 
 const TEMPLATE_ID = "c85ce52d-09f7-434e-a3ee-be1da2755622";
@@ -9,19 +10,16 @@ const TEMPLATE_ID = "c85ce52d-09f7-434e-a3ee-be1da2755622";
 export default defineRailway((ctx) => {
   // A template ID never matches a linked project, so `railway config apply` always stops here.
   if (ctx.projectId !== TEMPLATE_ID) {
-    throw new Error(`This file declares Railway template ${TEMPLATE_ID}. Change the template in the dashboard template editor.`);
+    throw new Error(`This file is RingDong's service graph. It is not LobbyStack template ${TEMPLATE_ID}. Create your own Railway services from ghcr.io/haseeb099/ringdong-migrator, ghcr.io/haseeb099/ringdong-admin and ghcr.io/haseeb099/ringdong-worker. See docs/deployment/railway.md.`);
   }
-  // The generic images .github/workflows/public-images.yml pushes to GHCR after each main commit
-  // that passes CI. Each service redeploys when `latest` moves, inside a nightly 02:00-06:00 UTC window.
+  // Images .github/workflows/public-images.yml pushes after each main commit that passes CI.
+  // autoUpdates is null: Railway must not pull a new image on a nightly schedule.
   const images = {
-    migrate: "ghcr.io/lobbystack/lobbystack-migrator:latest",
-    admin: "ghcr.io/lobbystack/lobbystack-admin:latest",
-    worker: "ghcr.io/lobbystack/lobbystack-worker:latest",
+    migrate: "ghcr.io/haseeb099/ringdong-migrator:latest",
+    admin: "ghcr.io/haseeb099/ringdong-admin:latest",
+    worker: "ghcr.io/haseeb099/ringdong-worker:latest",
   };
-  const autoUpdates = {
-    type: "patch" as const,
-    schedule: [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, startHour: 2, endHour: 6 })),
-  };
+  const imageSource = { autoUpdates: null };
   const region = "us-east4-eqdc4a";
   const postgresVolume = volume("postgres-data", { region, sizeMB: 5000 });
   const redisVolume = volume("redis-volume", { region, sizeMB: 1000 });
@@ -87,7 +85,7 @@ export default defineRailway((ctx) => {
   };
 
   const migrate = service("migrate", {
-    source: image(images.migrate, { autoUpdates }),
+    source: image(images.migrate, imageSource),
     start: "sh -c 'node_modules/.bin/tsx dist/cli.js migrate && node_modules/.bin/tsx dist/cli.js bootstrap && node_modules/.bin/tsx dist/cli.js check && VERIFY_RLS_BEHAVIOR=true node_modules/.bin/tsx dist/cli.js verify-rls'",
     replicas: { [region]: 1 },
     deploy: { restartPolicyType: "NEVER" },
@@ -107,7 +105,7 @@ export default defineRailway((ctx) => {
 
   // admin owns the shared application secrets; worker references them.
   const admin = service("admin", {
-    source: image(images.admin, { autoUpdates }),
+    source: image(images.admin, imageSource),
     healthcheck: "/api/health/ready",
     healthcheckTimeout: 300,
     replicas: { [region]: 1 },
@@ -177,7 +175,7 @@ export default defineRailway((ctx) => {
   });
 
   const worker = service("worker", {
-    source: image(images.worker, { autoUpdates }),
+    source: image(images.worker, imageSource),
     healthcheck: "/health/ready",
     healthcheckTimeout: 300,
     replicas: { [region]: 1 },
