@@ -1,0 +1,6 @@
+# API keys are stored as an HMAC-SHA256 lookup of a 192-bit value, and rate-limit
+# buckets are named with SHA-256. Neither is a password store. This query suite
+# does not apply in-source suppression comments.
+query-filters:
+  - exclude:
+      id: js/insufficient-password-hash

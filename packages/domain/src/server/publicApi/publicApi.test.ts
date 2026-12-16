@@ -30,7 +30,7 @@ describe("API keys", () => {
     const { key } = generateApiKey();
     const pepperA = apiKeyPepper({ ENCRYPTION_KEY: "secret-a" });
     const pepperB = apiKeyPepper({ ENCRYPTION_KEY: "secret-b" });
-    expect(hashApiKey(key, pepperA)).toBe(createHmac("sha256", pepperA).update(key).digest("hex")); // lgtm[js/insufficient-password-hash] Same HMAC as hashApiKey, checked here.
+    expect(hashApiKey(key, pepperA)).toBe(createHmac("sha256", pepperA).update(key).digest("hex"));
     expect(hashApiKey(key, pepperA)).not.toBe(hashApiKey(key, pepperB));
     expect(() => apiKeyPepper({ NODE_ENV: "production" })).toThrow(/ENCRYPTION_KEY/);
   });
