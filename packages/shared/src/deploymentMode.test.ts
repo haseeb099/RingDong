@@ -17,7 +17,8 @@ describe("production deployment mode", () => {
     expect(() => assertProductionDeploymentMode({ NODE_ENV: "production", DEPLOYMENT_MODE: "saas" })).toThrow(/DEPLOYMENT_MODE must be cloud/);
     expect(() => assertProductionDeploymentMode({ NODE_ENV: "production", DEPLOYMENT_MODE: " cloud " })).not.toThrow();
     expect(() => assertProductionDeploymentMode({ NODE_ENV: "production", DEPLOYMENT_MODE: "self_hosted_standard" })).not.toThrow();
-    expect(() => assertProductionDeploymentMode({ NODE_ENV: "development" })).not.toThrow();
+    expect(() => assertProductionDeploymentMode({ NODE_ENV: "production", DEPLOYMENT_MODE: "development" })).toThrow(/must be cloud or self_hosted_standard/);
+    expect(() => assertProductionDeploymentMode({ NODE_ENV: "development", DEPLOYMENT_MODE: "development" })).not.toThrow();
   });
 
   it("warns when production opts into unlimited self-hosted use", () => {

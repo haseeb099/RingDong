@@ -6,10 +6,9 @@
  * customer with a hosted plan or a partner tier, but it never sells either.
  *
  * Checkout links and product IDs are per deployment. The prices below are the
- * catalog. Links stay empty until SELF_HOSTED_SUPPORT_*_CHECKOUT_URL is set,
- * and a product ID in SELF_HOSTED_SUPPORT_*_PRODUCT_ID replaces the built-in
- * one for that slot. The built-in IDs name one Polar catalog; a new deployment
- * sets its own before it publishes a checkout link.
+ * catalog. Links stay empty until SELF_HOSTED_SUPPORT_*_CHECKOUT_URL is set.
+ * A webhook matches a support product only when SELF_HOSTED_SUPPORT_*_PRODUCT_ID
+ * is that product. Nothing is recognized while those variables are unset.
  */
 
 export const selfHostedSupportAudiences = ["business", "white_label"] as const;
@@ -24,13 +23,8 @@ export type SelfHostedSupportPlan = {
   monthlyChargeCents: number;
   annualChargeCents: number;
   annualEffectiveMonthlyChargeCents: number;
-  /** The Polar products, one per billing interval. Checkout links are separate and come from the environment. */
-  productIds: { monthly: string; annual: string };
 };
 
-// Built-in product IDs. A deployment that sells its own support sets
-// SELF_HOSTED_SUPPORT_*_PRODUCT_ID, which replaces the matching ID here.
-// Checkout links are never taken from this catalog.
 export const selfHostedSupportCatalog = {
   business: {
     premium: {
@@ -38,20 +32,12 @@ export const selfHostedSupportCatalog = {
       monthlyChargeCents: 2_500,
       annualChargeCents: 24_000,
       annualEffectiveMonthlyChargeCents: 2_000,
-      productIds: {
-        monthly: "2dc10b8c-7288-4c85-a915-c78e69a13af9",
-        annual: "799478d8-e5ac-4f0b-ab3b-74593be0c246",
-      },
     },
     enterprise: {
       perBusiness: true,
       monthlyChargeCents: 10_000,
       annualChargeCents: 96_000,
       annualEffectiveMonthlyChargeCents: 8_000,
-      productIds: {
-        monthly: "ed726acb-327b-4354-98b4-ed6ed537bfca",
-        annual: "32b99616-10d6-4310-b3b5-fba546f3ef9a",
-      },
     },
   },
   white_label: {
@@ -60,20 +46,12 @@ export const selfHostedSupportCatalog = {
       monthlyChargeCents: 19_900,
       annualChargeCents: 190_800,
       annualEffectiveMonthlyChargeCents: 15_900,
-      productIds: {
-        monthly: "11ab2d02-a724-4b17-aab5-5ed26808b774",
-        annual: "161b76f8-a620-4973-99a3-2d8a0b4c7b40",
-      },
     },
     enterprise: {
       perBusiness: false,
       monthlyChargeCents: 49_900,
       annualChargeCents: 478_800,
       annualEffectiveMonthlyChargeCents: 39_900,
-      productIds: {
-        monthly: "477c31bd-3070-4398-847a-53e9394ff647",
-        annual: "bd6b5806-2304-4cc6-913c-95c9c2560ee4",
-      },
     },
   },
 } as const satisfies Record<SelfHostedSupportAudience, Record<SelfHostedSupportTier, SelfHostedSupportPlan>>;
@@ -124,9 +102,8 @@ export function selfHostedSupportCheckoutUrls(
   };
 }
 
-function resolvedProductId(audience: SelfHostedSupportAudience, tier: SelfHostedSupportTier, billingInterval: BillingInterval, env: SupportEnv): string {
-  const override = env[`${supportSettingPrefix[audience][tier][billingInterval]}_PRODUCT_ID`]?.trim();
-  return override || selfHostedSupportCatalog[audience][tier].productIds[billingInterval];
+function configuredProductId(audience: SelfHostedSupportAudience, tier: SelfHostedSupportTier, billingInterval: BillingInterval, env: SupportEnv): string {
+  return env[`${supportSettingPrefix[audience][tier][billingInterval]}_PRODUCT_ID`]?.trim() ?? "";
 }
 
 /** The support plan a Polar product sells, or null for any other product. */
@@ -135,7 +112,8 @@ export function selfHostedSupportProduct(productId: string | undefined | null, e
   for (const audience of selfHostedSupportAudiences) {
     for (const tier of selfHostedSupportTiers) {
       for (const billingInterval of ["monthly", "annual"] as const) {
-        if (resolvedProductId(audience, tier, billingInterval, env) === productId) return { audience, tier, billingInterval };
+        const configured = configuredProductId(audience, tier, billingInterval, env);
+        if (configured && configured === productId) return { audience, tier, billingInterval };
       }
     }
   }

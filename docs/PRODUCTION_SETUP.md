@@ -1,6 +1,6 @@
 # Production setup
 
-Use this checklist before a paid multi-tenant deployment takes a signup or a payment. Set the values on the admin and the worker. A production process refuses to start when `DEPLOYMENT_MODE` is missing or names something other than `cloud`, `self_hosted_standard`, or `development`.
+Use this checklist before a paid multi-tenant deployment takes a signup or a payment. Set the values on the admin and the worker. A production process refuses to start when `DEPLOYMENT_MODE` is missing, `development`, or any value other than `cloud` or `self_hosted_standard`.
 
 ## Mode and sign-up
 
@@ -37,7 +37,7 @@ Optional products are in [Configure Polar billing](providers/polar.md):
 - `POLAR_EXTRA_NUMBERS_PRODUCT_ID` for metered extra numbers
 - six `POLAR_PARTNER_*` products, priced from `partnerTierCatalog` in `packages/shared/src/billing.ts`: Starter $49 per month or $468 per year, Growth $199 per month or $1,908 per year, Scale $499 per month or $4,788 per year
 
-`/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button when `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https link from your Polar organization. Set the matching `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product. The built-in IDs in `packages/shared/src/selfHostedSupport.ts` belong to another catalog. Leave the URLs empty when you do not sell those plans. The buttons then stay off.
+`/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button when `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https link from your Polar organization. Set the matching `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product so the webhook treats it as support. Leave the URLs empty when you do not sell those plans. The buttons then stay off.
 
 ## Turnstile
 

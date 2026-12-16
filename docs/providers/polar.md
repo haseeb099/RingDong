@@ -46,7 +46,7 @@ When a partner's paid tier ends or a payment fails, its businesses keep answerin
 
 ## Sell self-hosted support
 
-Premium support and Enterprise support are for people who run the software on their own servers. Buyers pay through Polar checkout links and need no account on the hosted service. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the prices and a built-in product ID for each plan. Checkout links are not in that file. `/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button only when the matching `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https URL from your Polar organization. Set `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product's ID, or the webhook classifies the built-in ID and ignores yours. Leave the URLs unset and the buttons stay off.
+Premium support and Enterprise support are for people who run the software on their own servers. Buyers pay through Polar checkout links and need no account on the hosted service. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the prices. Checkout links and product IDs come from the environment. `/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button only when the matching `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https URL from your Polar organization. Set `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product's ID so the webhook treats the purchase as support. Leave the URLs unset and the buttons stay off.
 
 | Plan | Price | Sold to |
 | --- | --- | --- |

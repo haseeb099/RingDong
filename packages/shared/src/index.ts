@@ -54,13 +54,14 @@ export function parseDeploymentMode(value: string | undefined): DeploymentMode |
   return deploymentModes.find((mode) => mode === trimmed);
 }
 
-const PRODUCTION_DEPLOYMENT_MODE_ERROR = "DEPLOYMENT_MODE must be cloud, self_hosted_standard, or development in production. A paid multi-tenant deployment sets cloud. self_hosted_standard gives every business unlimited use and lets the first account rebrand the site.";
+const PRODUCTION_DEPLOYMENT_MODE_ERROR = "DEPLOYMENT_MODE must be cloud or self_hosted_standard in production. A paid multi-tenant deployment sets cloud. self_hosted_standard gives every business unlimited use and lets the first account rebrand the site. development is for local work.";
 
-/** Stops a production process that would otherwise boot with no explicit mode. */
+/** Stops a production process whose mode is missing or is not a production mode. */
 export function assertProductionDeploymentMode(source: Record<string, unknown>): void {
   if (source.NODE_ENV !== "production") return;
   const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
-  if (parseDeploymentMode(raw)) return;
+  const mode = parseDeploymentMode(raw);
+  if (mode === "cloud" || mode === "self_hosted_standard") return;
   throw new Error(PRODUCTION_DEPLOYMENT_MODE_ERROR);
 }
 
