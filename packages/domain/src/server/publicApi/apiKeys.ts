@@ -45,6 +45,7 @@ export function generateApiKey(): GeneratedApiKey {
 }
 
 export function hashApiKey(key: string, pepper: Buffer = apiKeyPepper()): string {
+  // codeql[js/insufficient-password-hash] 192-bit keys. This HMAC is the indexed lookup, not a password store.
   return createHmac("sha256", pepper).update(key).digest("hex");
 }
 
