@@ -9,9 +9,9 @@ import { configuredAppOrigins } from "./app-origins";
 // origin.
 
 /** The brand the proxy resolved the request to: `host`, or `partner:<partner id>`. Absent when it resolved none. */
-export const BRAND_HEADER = "x-ringdong-brand";
+export const BRAND_HEADER = "x-ringtoz-brand";
 /** On a partner's host, the origin the visitor used, such as https://acme.receptionistportal.com. */
-export const BRAND_ORIGIN_HEADER = "x-ringdong-brand-origin";
+export const BRAND_ORIGIN_HEADER = "x-ringtoz-brand-origin";
 
 const BRAND_HEADERS = [BRAND_HEADER, BRAND_ORIGIN_HEADER] as const;
 

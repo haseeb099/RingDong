@@ -196,7 +196,7 @@ describe("page events", () => {
 });
 
 describe("sensitive analytics routes", () => {
-  it.each(["/login", "/signup", "/forgot-password", "/reset-password/token", "/check-in/token", "/confirm-email-change", "/accept-invite", "/claim-demo", "/demo/private-token", "/demos", "/embed/ringdong-landing"])(
+  it.each(["/login", "/signup", "/forgot-password", "/reset-password/token", "/check-in/token", "/confirm-email-change", "/accept-invite", "/claim-demo", "/demo/private-token", "/demos", "/embed/ringtoz-landing"])(
     "treats %s as sensitive",
     path => expect(isSensitiveAnalyticsRoute(path)).toBe(true),
   );
@@ -410,7 +410,7 @@ describe("a partner's pages", () => {
   });
 
   it("leave the host's own pages starting it as before", async () => {
-    const { fetchMock } = renderUnder({ appName: "RingDong", logoUrl: null, final: true });
+    const { fetchMock } = renderUnder({ appName: "RINGTOZ", logoUrl: null, final: true });
     expect(initializeClientAnalytics).toHaveBeenCalled();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/auth/get-session", expect.anything()));
   });

@@ -4,9 +4,9 @@ import { isLocale, type Locale } from "@/marketing/i18n/config"
  * Remembers the language a visitor picks in the language switcher. The
  * marketing proxy (`src/marketing/proxy.ts`) reads this cookie before
  * `Accept-Language`, so an explicit choice keeps winning on later visits. The name matches the dashboard's locale cookie; this one is
- * host-only on ringdong.example, so it never reaches app.ringdong.example.
+ * host-only on ringtoz.com, so it never reaches app.ringtoz.com.
  */
-export const LOCALE_COOKIE = "ringdong.locale"
+export const LOCALE_COOKIE = "ringtoz.locale"
 export const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365
 
 /** Marks a language switcher link with the locale it switches to. */

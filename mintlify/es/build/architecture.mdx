@@ -1,11 +1,11 @@
 ---
-title: "Entienda cómo está construido RingDong"
-description: "Vea qué entorno de ejecución y qué paquete hacen cada cosa en el repositorio de RingDong, cómo pasan por ellos una llamada y un chat del sitio web, y dónde cambiar el código cuando construye sobre él."
+title: "Entienda cómo está construido RINGTOZ"
+description: "Vea qué entorno de ejecución y qué paquete hacen cada cosa en el repositorio de RINGTOZ, cómo pasan por ellos una llamada y un chat del sitio web, y dónde cambiar el código cuando construye sobre él."
 sidebarTitle: "Arquitectura"
 contentType: "Conceptual"
 ---
 
-RingDong es un monorrepositorio de TypeScript con licencia MIT que usted puede bifurcar, autoalojar y revender. Esta página explica qué hace cada entorno de ejecución, cómo pasan por el código una llamada y un chat, y qué paquete cambiar para cada tipo de trabajo. Para ejecutar RingDong primero, siga el [inicio rápido del autoalojamiento](/es/self-hosting/quickstart).
+RINGTOZ es un monorrepositorio de TypeScript con licencia MIT que usted puede bifurcar, autoalojar y revender. Esta página explica qué hace cada entorno de ejecución, cómo pasan por el código una llamada y un chat, y qué paquete cambiar para cada tipo de trabajo. Para ejecutar RINGTOZ primero, siga el [inicio rápido del autoalojamiento](/es/self-hosting/quickstart).
 
 ## Entornos de ejecución y paquetes
 
@@ -20,7 +20,7 @@ Dos aplicaciones se ejecutan en producción. Los paquetes guardan el código que
 | `packages/db` | El esquema de Drizzle, las migraciones SQL escritas a mano, los roles de la base de datos y la seguridad a nivel de fila |
 | `packages/providers` | Los adaptadores para Twilio, Telnyx, calendarios, correo, almacenamiento y embeddings |
 | `packages/shared` | Los tipos, los idiomas, los catálogos de facturación y la instantánea del negocio |
-| `packages/cli` | El comando `ringdong`, que solo habla con RingDong a través de la API v1 |
+| `packages/cli` | El comando `ringdong`, que solo habla con RINGTOZ a través de la API v1 |
 | `packages/embed` | El script de carga que agrega el widget a un sitio web |
 
 El archivo [`AGENTS.md` del repositorio](https://github.com/haseeb099/RingDong/blob/main/AGENTS.md) enumera los comandos y las reglas que sigue cada paquete.
@@ -48,7 +48,7 @@ El agente parte de una instantánea del negocio: su horario, sus cierres, sus se
 
 ## Cómo transcurre una llamada telefónica
 
-OpenAI aloja el audio de la llamada, así que RingDong nunca lo retransmite. El admin inicia la llamada y el worker la gestiona:
+OpenAI aloja el audio de la llamada, así que RINGTOZ nunca lo retransmite. El admin inicia la llamada y el worker la gestiona:
 
 ```mermaid
 sequenceDiagram
@@ -89,7 +89,7 @@ Una llamada en el navegador envía su oferta WebRTC a `/api/voice/live/session`.
 
 ## Los modelos del agente
 
-La voz funciona con OpenAI GPT-Live, que termina las conexiones SIP y WebRTC. RingDong todavía no admite otros modelos de voz. El [ADR 0008](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0008-gpt-live-voice.md) explica la elección.
+La voz funciona con OpenAI GPT-Live, que termina las conexiones SIP y WebRTC. RINGTOZ todavía no admite otros modelos de voz. El [ADR 0008](https://github.com/haseeb099/RingDong/blob/main/docs/adr/0008-gpt-live-voice.md) explica la elección.
 
 El núcleo del agente funciona con cualquier endpoint compatible con OpenAI. Tres grupos de variables eligen sus modelos:
 
@@ -103,7 +103,7 @@ Los endpoints distintos de los de OpenAI usan chat completions. La [referencia d
 
 ## Dónde encajan los socios
 
-Un socio revende RingDong con su propia marca, y cada negocio pertenece al anfitrión o a un socio. El admin elige la marca del socio según el nombre de host de cada solicitud. Los socios venden paquetes a sus negocios a través de su propia cuenta de Stripe con Stripe Connect, y el anfitrión puede venderles niveles a los socios a través de Polar. Las [notas sobre la arquitectura de socios](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md) definen los módulos, y [Aloje la marca blanca en sus propios servidores](/es/self-hosting/white-label) activa cada parte.
+Un socio revende RINGTOZ con su propia marca, y cada negocio pertenece al anfitrión o a un socio. El admin elige la marca del socio según el nombre de host de cada solicitud. Los socios venden paquetes a sus negocios a través de su propia cuenta de Stripe con Stripe Connect, y el anfitrión puede venderles niveles a los socios a través de Polar. Las [notas sobre la arquitectura de socios](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md) definen los módulos, y [Aloje la marca blanca en sus propios servidores](/es/self-hosting/white-label) activa cada parte.
 
 ## Dónde cambiar cada cosa
 

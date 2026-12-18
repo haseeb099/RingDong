@@ -48,7 +48,7 @@ const pageCopy = {
       },
       {
         title: "Open-source stack",
-        body: "How RingDong packages calls, booking, transcripts, dashboards, billing, and self-hosting in one receptionist stack.",
+        body: "How RINGTOZ packages calls, booking, transcripts, dashboards, billing, and self-hosting in one receptionist stack.",
         href: "/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -101,7 +101,7 @@ const pageCopy = {
       },
       {
         title: "Pile open source",
-        body: "Comment RingDong regroupe appels, réservation, transcriptions, tableaux de bord, facturation et auto-hébergement.",
+        body: "Comment RINGTOZ regroupe appels, réservation, transcriptions, tableaux de bord, facturation et auto-hébergement.",
         href: "/fr/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -154,7 +154,7 @@ const pageCopy = {
       },
       {
         title: "Stack de código abierto",
-        body: "Cómo RingDong reúne llamadas, reservas, transcripciones, paneles, facturación y autoalojamiento en un solo stack de recepción.",
+        body: "Cómo RINGTOZ reúne llamadas, reservas, transcripciones, paneles, facturación y autoalojamiento en un solo stack de recepción.",
         href: "/es/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -207,7 +207,7 @@ const pageCopy = {
       },
       {
         title: "Rešenje otvorenog koda",
-        body: "Kako RingDong objedinjuje pozive, zakazivanje, transkripte, kontrolne table, naplatu i samostalno hostovanje u jednom sistemu.",
+        body: "Kako RINGTOZ objedinjuje pozive, zakazivanje, transkripte, kontrolne table, naplatu i samostalno hostovanje u jednom sistemu.",
         href: "/sr/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -357,7 +357,7 @@ export async function BlogIndexPage({ locale }: { locale: Locale }) {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <span className="font-heading text-4xl text-muted-foreground/30">RingDong</span>
+                        <span className="font-heading text-4xl text-muted-foreground/30">RINGTOZ</span>
                       </div>
                     )}
                   </div>

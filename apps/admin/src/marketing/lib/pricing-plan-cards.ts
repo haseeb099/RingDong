@@ -4,7 +4,7 @@ import type { PlanCard } from "@/marketing/components/system/PlanCards"
 import type { Locale } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 
-const enterpriseContactHref = "mailto:support@ringdong.example?subject=RingDong%20enterprise%20inquiry"
+const enterpriseContactHref = "mailto:hello@ringtoz.com?subject=RINGTOZ%20enterprise%20inquiry"
 
 /**
  * The direct plans as plan cards, for the pricing page and the homepage

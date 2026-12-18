@@ -1,6 +1,6 @@
 ---
 title: "Aloje la marca blanca en sus propios servidores"
-description: "Active la marca blanca en un RingDong autoalojado: subdominios de socios y DNS comodín, dominios propios de los socios con Caddy, Traefik o Cloudflare for SaaS, Stripe Connect, niveles de Polar, registro de socios y Turnstile."
+description: "Active la marca blanca en un RINGTOZ autoalojado: subdominios de socios y DNS comodín, dominios propios de los socios con Caddy, Traefik o Cloudflare for SaaS, Stripe Connect, niveles de Polar, registro de socios y Turnstile."
 sidebarTitle: "Marca blanca"
 contentType: "How-to"
 ---
@@ -77,7 +77,7 @@ Los socios apuntan su CNAME al origen de respaldo. Si define tanto Cloudflare fo
 
 ### Traefik
 
-Traefik solo enruta los nombres de host para los que tiene un router, así que los nombres de host de los socios necesitan un router más que capture todos los demás. Traefik no emite certificados para nombres de host que no ha visto, así que combínelo con Cloudflare for SaaS, que sirve los certificados de los socios delante de él. Así funciona la nube de RingDong en Dokploy. Agregue un archivo de configuración dinámica, como `partner-hosts.yml`, en el directorio que vigila Traefik:
+Traefik solo enruta los nombres de host para los que tiene un router, así que los nombres de host de los socios necesitan un router más que capture todos los demás. Traefik no emite certificados para nombres de host que no ha visto, así que combínelo con Cloudflare for SaaS, que sirve los certificados de los socios delante de él. Así funciona la nube de RINGTOZ en Dokploy. Agregue un archivo de configuración dinámica, como `partner-hosts.yml`, en el directorio que vigila Traefik:
 
 ```yaml partner-hosts.yml
 http:
@@ -148,7 +148,7 @@ La facturación de niveles solo se activa cuando los seis productos están defin
 
 ### Gestione socios sin niveles
 
-Deje vacíos los productos `POLAR_PARTNER_*`, y los socios no le pagan nada a través de RingDong. Sus consolas no muestran la página **Facturación**, y nada limita los minutos, los chats ni los números de teléfono de sus negocios.
+Deje vacíos los productos `POLAR_PARTNER_*`, y los socios no le pagan nada a través de RINGTOZ. Sus consolas no muestran la página **Facturación**, y nada limita los minutos, los chats ni los números de teléfono de sus negocios.
 
 Para limitar lo que comparten cada mes los negocios de un socio, fije su bolsa desde una copia del repositorio, con `DATABASE_URL` apuntando a su base de datos:
 

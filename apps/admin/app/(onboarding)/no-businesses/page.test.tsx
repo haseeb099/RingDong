@@ -17,7 +17,7 @@ vi.mock("@/components/no-businesses-surface", () => ({ NoBusinessesSurface: () =
 import NoBusinessesPage from "./page";
 
 beforeEach(() => {
-  fixture.headers = new Headers({ "x-ringdong-brand": `partner:${PARTNER}`, "x-ringdong-brand-origin": "https://bright.portal.example.test" });
+  fixture.headers = new Headers({ "x-ringtoz-brand": `partner:${PARTNER}`, "x-ringtoz-brand-origin": "https://bright.portal.example.test" });
   fixture.state = { businessId: null, stage: "create_business", steps: [] };
   fixture.partners = [];
   fixture.released = false;
@@ -48,6 +48,6 @@ it("sends anyone it doesn't fit on: to their business, to the partner's console,
   // Another partner's team doesn't count on this partner's host.
   fixture.partners = [{ partnerId: "0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f" }];
   await expect(NoBusinessesPage()).resolves.toBeTruthy();
-  fixture.headers = new Headers({ "x-ringdong-brand": "host" });
+  fixture.headers = new Headers({ "x-ringtoz-brand": "host" });
   await expect(NoBusinessesPage()).rejects.toMatchObject({ to: "/" });
 });

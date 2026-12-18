@@ -1,9 +1,9 @@
 ---
 title: "How we built an open source white label AI receptionist"
 seoTitle: "How We Built an Open Source White Label AI Receptionist"
-description: "A white label AI receptionist lets an agency sell call answering under its own brand. Here are the decisions behind RingDong's, and the trade-offs we accepted."
+description: "A white label AI receptionist lets an agency sell call answering under its own brand. Here are the decisions behind RINGTOZ's, and the trade-offs we accepted."
 pubDate: 2026-10-27T10:00:00-04:00
-author: "RingDong Team"
+author: "RINGTOZ Team"
 category: "Product updates"
 featured: false
 coverImage: "/illustrations/white-label-ai-receptionist-hero.webp"
@@ -12,7 +12,7 @@ locale: "en"
 canonicalSlug: "white-label-ai-receptionist"
 ---
 
-A **white label AI receptionist** is an AI phone receptionist that an agency sells to its clients under the agency's own name. It answers the client's calls, books appointments and transfers urgent callers. The client signs in at the agency's address, sees the agency's logo and pays the agency's price. RingDong's version, [White Label](/white-label/), shipped on October 27, 2026, and its code is MIT licensed.
+A **white label AI receptionist** is an AI phone receptionist that an agency sells to its clients under the agency's own name. It answers the client's calls, books appointments and transfers urgent callers. The client signs in at the agency's address, sees the agency's logo and pays the agency's price. RINGTOZ's version, [White Label](/white-label/), shipped on October 27, 2026, and its code is MIT licensed.
 
 Before we built it, we looked for an open source white label AI receptionist to learn from and couldn't find one. The products we studied were hosted platforms, and the voice infrastructure vendors pointed agencies to separate dashboard tools. So we wrote down our own decisions as we went, in [ADRs](https://github.com/haseeb099/RingDong/tree/main/docs/adr) and a [partner architecture doc](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md). Below are the decisions that shaped the product, with the places where we gave something up.
 
@@ -42,7 +42,7 @@ Partner members also never join a client's team. They reach a business through a
 
 ## Every request resolves to one brand
 
-The second decision was branding, and it touched more code than anything else. Every request and every email now resolves to one brand: the host's (RingDong on our cloud) or a partner's.
+The second decision was branding, and it touched more code than anything else. Every request and every email now resolves to one brand: the host's (RINGTOZ on our cloud) or a partner's.
 
 A partner sets a name, logo, favicon, brand color, and its own terms, privacy and support links. Those show on:
 
@@ -51,11 +51,11 @@ A partner sets a name, logo, favicon, brand color, and its own terms, privacy an
 - invitations, alerts and other emails, which go out under the partner's name
 - the website widget's script, served from the partner's domain
 
-Each partner starts on a subdomain of `receptionistportal.com`, a neutral domain with no RingDong name in it. On a paid tier, a partner can connect a subdomain of its own website, such as `app.acmeagency.com`. On our cloud, those custom domains go through Cloudflare for SaaS: the partner adds a CNAME and a TXT record, and Cloudflare issues the certificate. A self-hosted deployment uses Caddy's on-demand TLS instead. Before Caddy issues a certificate, it asks an endpoint in the app, which approves only the host's own domain and verified partner domains.
+Each partner starts on a subdomain of `receptionistportal.com`, a neutral domain with no RINGTOZ name in it. On a paid tier, a partner can connect a subdomain of its own website, such as `app.acmeagency.com`. On our cloud, those custom domains go through Cloudflare for SaaS: the partner adds a CNAME and a TXT record, and Cloudflare issues the certificate. A self-hosted deployment uses Caddy's on-demand TLS instead. Before Caddy issues a certificate, it asks an endpoint in the app, which approves only the host's own domain and verified partner domains.
 
-A few places still show RingDong, and we chose to say so on the [White Label page](/white-label/) instead of hiding it:
+A few places still show RINGTOZ, and we chose to say so on the [White Label page](/white-label/) instead of hiding it:
 
-- **Texts.** Every business texts from our verified toll-free number. Carriers expect that number's verified brand in the first text and in HELP replies, so those name RingDong next to the business. Every other text names only the business.
+- **Texts.** Every business texts from our verified toll-free number. Carriers expect that number's verified brand in the first text and in HELP replies, so those name RINGTOZ next to the business. Every other text names only the business.
 - **Google sign-in.** It would show our Google app's name, so partner domains offer email and password sign-in only.
 - **Google Calendar.** Its consent screen shows our app's name. The callback returns to the partner's domain.
 
@@ -87,7 +87,7 @@ Billing got its own record, [ADR 0009](https://github.com/haseeb099/RingDong/blo
 
 We considered two other models. In the first, the product sends no client bills and agencies invoice from their own tools. That's simpler for us, but a small agency would need billing software before it could sell anything. In the second, we collect from clients and pay agencies their share. That would have made us responsible for every client's tax, refunds and failed payments. Polar sells as the merchant of record, so a Polar invoice can't carry an agency's name anyway.
 
-A partner's **package** has a name, a monthly price, an allowance of minutes and chats, and an optional one-time setup fee. Per client, the partner can turn on overage at its own rate per minute and per chat, up to a monthly cap. A partner can also mark a business "billed outside RingDong" and invoice it however it likes.
+A partner's **package** has a name, a monthly price, an allowance of minutes and chats, and an optional one-time setup fee. Per client, the partner can turn on overage at its own rate per minute and per chat, up to a monthly cap. A partner can also mark a business "billed outside RINGTOZ" and invoice it however it likes.
 
 The trade-off: a client's subscription lives on the partner's Stripe account. If a partner disconnects Stripe, we can't move those subscriptions, and the partner sets up its own tax collection.
 
@@ -105,7 +105,7 @@ Agencies sell the same setup many times, so we built three tools for repeat work
 
 An agency has to trust that the platform won't take its clients. So a business stays with its partner, and only the partner can release it.
 
-When a partner releases a business, its owner keeps the setup and starts paying RingDong directly on our Free plan. The release also:
+When a partner releases a business, its owner keeps the setup and starts paying RINGTOZ directly on our Free plan. The release also:
 
 - ends every open the partner's staff had on the business
 - turns off the webhooks the partner's keys or people set up, so calls and contacts stop going to the agency
@@ -121,12 +121,12 @@ Every partner feature is in the [public repository](https://github.com/haseeb099
 
 | Piece | What a self-hoster configures |
 | --- | --- |
-| Client billing | Stripe Connect keys. Without them, every business is billed outside RingDong. |
+| Client billing | Stripe Connect keys. Without them, every business is billed outside RINGTOZ. |
 | Tier billing | Polar products. Without them, a host can set each partner's pool with `pnpm partner-pool:set`, or leave it unlimited. |
 | Partner subdomains | A partner base domain |
 | Custom domains | Caddy's on-demand TLS, or Cloudflare for SaaS |
 
-This cost us time. Every feature needed a path for "this provider isn't configured," and a test for it. We think it's worth it: an agency that outgrows our cloud, or needs its clients' call records in its own database, can move the whole program to its own servers. The [self-hosting guide for White Label](https://docs.ringdong.example/self-hosting/white-label) covers the setup, and the [MIT license post](/blog/ringdong-mit-license-ai-receptionist-resellers/) explains what the license lets you do with the code.
+This cost us time. Every feature needed a path for "this provider isn't configured," and a test for it. We think it's worth it: an agency that outgrows our cloud, or needs its clients' call records in its own database, can move the whole program to its own servers. The [self-hosting guide for White Label](https://docs.ringtoz.com/self-hosting/white-label) covers the setup, and the [MIT license post](/blog/ringtoz-mit-license-ai-receptionist-resellers/) explains what the license lets you do with the code.
 
 ## What White Label doesn't do yet
 
@@ -143,18 +143,18 @@ These are on the list after v1:
 
 It's an AI receptionist that an agency or reseller sells to clients under its own brand. The client signs in at the agency's address, sees the agency's logo and pays the agency, while the platform runs the calls underneath.
 
-### How much does RingDong White Label cost?
+### How much does RINGTOZ White Label cost?
 
 The Free tier costs $0 and includes 30 voice minutes and 50 chats a month, plus one 14-day trial number. Paid tiers cost $49, $199 and $499 a month, as of October 2026, each with a larger shared pool and included phone numbers.
 
-### Can I self-host RingDong White Label?
+### Can I self-host RINGTOZ White Label?
 
-Yes. The code is MIT licensed, and every partner feature works on your own servers once you configure Stripe Connect, a partner domain and TLS for custom domains. RingDong charges no license fee.
+Yes. The code is MIT licensed, and every partner feature works on your own servers once you configure Stripe Connect, a partner domain and TLS for custom domains. RINGTOZ charges no license fee.
 
-### Do my clients ever see the RingDong name?
+### Do my clients ever see the RINGTOZ name?
 
-On sign-in, the dashboard, emails and the widget, they see your brand. The first text to each customer and HELP replies name RingDong, as carriers require, and the Google Calendar consent screen shows our app's name.
+On sign-in, the dashboard, emails and the widget, they see your brand. The first text to each customer and HELP replies name RINGTOZ, as carriers require, and the Google Calendar consent screen shows our app's name.
 
 ## Try it
 
-[Start on the Free tier](/white-label/) to set up your brand and run a demo for a prospect, or read the code on [GitHub](https://github.com/haseeb099/RingDong). If you're comparing programs, our [comparison of white label AI voice agent platforms](/blog/white-label-ai-voice-agent-platforms/) puts RingDong next to five others, and the [guide to starting an AI receptionist business](/blog/start-ai-receptionist-business/) covers niches, pricing and onboarding.
+[Start on the Free tier](/white-label/) to set up your brand and run a demo for a prospect, or read the code on [GitHub](https://github.com/haseeb099/RingDong). If you're comparing programs, our [comparison of white label AI voice agent platforms](/blog/white-label-ai-voice-agent-platforms/) puts RINGTOZ next to five others, and the [guide to starting an AI receptionist business](/blog/start-ai-receptionist-business/) covers niches, pricing and onboarding.

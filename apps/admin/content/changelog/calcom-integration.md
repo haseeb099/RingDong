@@ -9,6 +9,6 @@ category: "Product"
 
 You can now connect Cal.com from **Integrations**. Pick an event type, and each appointment your AI receptionist books appears in Cal.com as a booking of that type. Your other Cal.com bookings, and the calendars Cal.com checks, block those times for callers.
 
-Changes you make in Cal.com come back to RingDong. Cancel a booking there and RingDong cancels the appointment. Move one and RingDong moves the appointment and its reminder. You get an alert either way, and you tell the caller about a new time.
+Changes you make in Cal.com come back to RINGTOZ. Cancel a booking there and RINGTOZ cancels the appointment. Move one and RINGTOZ moves the appointment and its reminder. You get an alert either way, and you tell the caller about a new time.
 
-Cal.com gets the caller's name and phone number plus a stand-in email address, so it doesn't email callers. Their real email goes in the booking's notes for your team. To connect your account, start from the [integrations guide](https://docs.ringdong.example/integrations/overview).
+Cal.com gets the caller's name and phone number plus a stand-in email address, so it doesn't email callers. Their real email goes in the booking's notes for your team. To connect your account, start from the [integrations guide](https://docs.ringtoz.com/integrations/overview).

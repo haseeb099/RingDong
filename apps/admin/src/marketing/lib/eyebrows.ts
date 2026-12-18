@@ -53,7 +53,7 @@ export function eyebrow(locale: Locale, key: EyebrowKey): string {
 export const bespokeEyebrows = {
   hero: "Solution",
   problem: "The problem",
-  solution: "How RingDong helps",
+  solution: "How RINGTOZ helps",
   useCases: "Use cases",
   howItWorks: "How it works",
   comparison: "Compare",

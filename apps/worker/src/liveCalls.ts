@@ -18,7 +18,7 @@ import {
   type OpenLiveCall,
 } from "@lobbystack/domain";
 import { renewVoicePresenceGateway, updateVoicePresence } from "@lobbystack/jobs";
-import { LIVE_CALLS_RECORDED, MAX_PHONE_CALL_MS, normalizeAppointmentChangePolicy, runtimeLocales, spokenCallOpening, type RuntimeLocale } from "@lobbystack/shared";
+import { MAX_PHONE_CALL_MS, normalizeAppointmentChangePolicy, runtimeLocales, snapshotWithSpokenOpening, type RuntimeLocale } from "@lobbystack/shared";
 import OpenAI from "openai";
 
 import { recordLiveCallLatency, recordLiveDelegation, recordLiveDelegationGeneration } from "./liveCallTelemetry";
@@ -482,7 +482,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       };
       // A recovered call, or one with a saved transcript, is already under
       // way, so the greeting fallback must not fire.
-      const greeting = spokenCallOpening({ greeting: snapshot.greeting, locale: snapshot.defaultLocale, ...(snapshot.callDisclosure ? { disclosure: snapshot.callDisclosure } : {}), recording: LIVE_CALLS_RECORDED });
+      const greeting = snapshotWithSpokenOpening(snapshot).greeting;
       return { agent, callerDone, callerLeaving, language: liveLanguage(snapshot), ...(phone && normalizeAppointmentChangePolicy(snapshot.appointmentChangePolicy).verificationMode === "passcode_required" ? { maskKeypad: true } : {}), ...(recovery || saved > 0 ? {} : { greeting }) };
     });
 

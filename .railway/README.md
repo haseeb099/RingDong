@@ -1,6 +1,6 @@
 # Railway infrastructure
 
-`railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. Do not run `railway config apply` against that project. [Deploy RingDong on Railway](../docs/deployment/railway.md) is the deployment this repository publishes.
+`railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. Do not run `railway config apply` against that project. [Deploy RINGTOZ on Railway](../docs/deployment/railway.md) is the deployment this repository publishes.
 
 `railway.ts` owns the resources for the LobbyStack project (`lobbystack`, id `af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6`) in the `staging` and `production` environments. It rejects any other project or environment. It uses the pinned `railway/iac` software development kit (SDK), not legacy per-service Config as Code.
 
@@ -38,11 +38,11 @@ After you apply the production source rollout, the parser should report no produ
 
 ## Services
 
-`template.ts` is the service graph for a RingDong Railway project. Railway's CLI and API can't apply a template, so create the services in your own Railway account and keep this file in step with them. Do not deploy [railway.com/deploy/lobbystack](https://railway.com/deploy/lobbystack). That template id (`c85ce52d-09f7-434e-a3ee-be1da2755622`) is LobbyStack's, and it installs their images.
+`template.ts` is the service graph for a RINGTOZ Railway project. Railway's CLI and API can't apply a template, so create the services in your own Railway account and keep this file in step with them. Do not deploy [railway.com/deploy/lobbystack](https://railway.com/deploy/lobbystack). That template id (`c85ce52d-09f7-434e-a3ee-be1da2755622`) is LobbyStack's, and it installs their images.
 
 `migrate`, `admin` and `worker` run `ghcr.io/haseeb099/ringdong-migrator:latest`, `ghcr.io/haseeb099/ringdong-admin:latest` and `ghcr.io/haseeb099/ringdong-worker:latest`. `public-images.yml` pushes those images after each commit to `main` that passes its checks. `autoUpdates` is null, so Railway does not redeploy on a nightly schedule. Redeploy when you want a new build.
 
-Railway updates the three services in no fixed order when you redeploy them. A new `admin` or `worker` reports not ready until `migrate` has applied its image's migrations, so Railway keeps the previous deployment serving until then. A deployment still waiting after 300 seconds (`healthcheckTimeout`) fails, the previous one keeps serving, and you redeploy again after `migrate` finishes. [Deploy RingDong on Railway](../docs/deployment/railway.md#images) explains the timeout.
+Railway updates the three services in no fixed order when you redeploy them. A new `admin` or `worker` reports not ready until `migrate` has applied its image's migrations, so Railway keeps the previous deployment serving until then. A deployment still waiting after 300 seconds (`healthcheckTimeout`) fails, the previous one keeps serving, and you redeploy again after `migrate` finishes. [Deploy RINGTOZ on Railway](../docs/deployment/railway.md#images) explains the timeout.
 
 If a service still runs `ghcr.io/lobbystack/lobbystack-*:latest` or `morencyr/lobbystack-*` from Docker Hub, open **Settings > Source** and set the matching `ghcr.io/haseeb099/ringdong-*:latest` image. Leave auto-updates off, then deploy.
 

@@ -54,7 +54,7 @@ function Steps({ carrier, how, e164, mode }: { carrier: Carrier; how: Forwarding
 }
 
 /**
- * How to forward the owner's line to their RingDong number, carrier by
+ * How to forward the owner's line to their RINGTOZ number, carrier by
  * carrier. With `onConfirm`, an It works button follows the steps, for
  * carriers that strip the header that would tell us forwarding works.
  */

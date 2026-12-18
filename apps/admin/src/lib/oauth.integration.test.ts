@@ -42,7 +42,7 @@ import { listOAuthGrants, revokeOAuthGrant } from "@lobbystack/domain";
 
 import { getAuth } from "./auth";
 import { getDatabase } from "./databases";
-import { createRingDongMcpHttpHandler } from "./mcp/handler";
+import { createRINGTOZMcpHttpHandler } from "./mcp/handler";
 import { handWrittenMcpTools, mcpTools } from "./mcp/tools";
 import { authorizationServerMetadataResponse } from "./mcp/oauth-metadata";
 import { decideConsent } from "./oauth-consent";
@@ -124,7 +124,7 @@ async function grant(businessId: string, scopes: string[]): Promise<{ access: st
   return { access: String(issued.body.access_token), refresh: String(issued.body.refresh_token) };
 }
 
-const mcpHandler = setup.testUrl ? createRingDongMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
+const mcpHandler = setup.testUrl ? createRINGTOZMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
 
 async function mcp(accessToken: string): Promise<Client> {
   const client = new Client({ name: "oauth-integration", version: "1.0.0" });

@@ -4,7 +4,7 @@ export const openSourceReceptionistFaqs: FaqItem[] = [
   {
     question: "What is an open-source AI receptionist?",
     answer:
-      "An open-source AI receptionist answers your business's phone calls and publishes its code, so anyone can read it, change it and run it on their own server. RingDong is one, under the MIT License. It answers questions, books appointments, takes messages and transfers callers to a person.",
+      "An open-source AI receptionist answers your business's phone calls and publishes its code, so anyone can read it, change it and run it on their own server. RINGTOZ is one, under the MIT License. It answers questions, books appointments, takes messages and transfers callers to a person.",
   },
   {
     question: "Why does open source matter for an AI receptionist?",
@@ -12,29 +12,29 @@ export const openSourceReceptionistFaqs: FaqItem[] = [
       "Your receptionist talks to your customers and stores their names, numbers and recordings. With the code public, you or your developer can check what it says, what it saves and where the data goes before you send it real calls. That check matters most when you work under privacy rules or answer calls for clients.",
   },
   {
-    question: "Can I self-host RingDong?",
+    question: "Can I self-host RINGTOZ?",
     answer:
       "Yes. The Docker Compose guide runs it on one server with 2 vCPU and 4 GB of RAM, and the Railway template sets up the services and databases for you. You bring your own Twilio and OpenAI accounts. The self-hosted AI receptionist page walks through the install.",
   },
   {
     question: "Can I change the AI prompts and call flows?",
     answer:
-      "Yes. The instructions and tools live in the packages/agent-core workspace. Edit the greeting, the intake questions, the booking steps or the transfer rules in your fork, then deploy it. On RingDong Cloud you change the same behavior from the dashboard's AI settings and rules.",
+      "Yes. The instructions and tools live in the packages/agent-core workspace. Edit the greeting, the intake questions, the booking steps or the transfer rules in your fork, then deploy it. On RINGTOZ Cloud you change the same behavior from the dashboard's AI settings and rules.",
   },
   {
     question: "Does open source mean less support?",
     answer:
-      "No. On RingDong Cloud, Starter includes email support and Pro gets priority email. If you self-host, you get the guides at docs.ringdong.example and the GitHub issue tracker. For help from our team, buy a Premium support or Enterprise support plan.",
+      "No. On RINGTOZ Cloud, Starter includes email support and Pro gets priority email. If you self-host, you get the guides at docs.ringtoz.com and the GitHub issue tracker. For help from our team, buy a Premium support or Enterprise support plan.",
   },
   {
     question: "Is my call data safe in an open-source project?",
     answer:
-      "Your call data stays wherever you run RingDong. When you self-host, recordings, transcripts and contacts stay in your own PostgreSQL database and storage, and you set the backups and retention. Twilio and OpenAI still process the live call audio under your accounts. On RingDong Cloud, RingDong stores that data for you. In both cases you can read the code to see what it saves.",
+      "Your call data stays wherever you run RINGTOZ. When you self-host, recordings, transcripts and contacts stay in your own PostgreSQL database and storage, and you set the backups and retention. Twilio and OpenAI still process the live call audio under your accounts. On RINGTOZ Cloud, RINGTOZ stores that data for you. In both cases you can read the code to see what it saves.",
   },
   {
     question: "How is it different from a closed-source AI receptionist?",
     answer:
-      "A closed-source vendor keeps its prompts, routing and data handling private, so you can change only what its settings page allows. With RingDong you can read the whole stack, fork it and change any part of it.",
+      "A closed-source vendor keeps its prompts, routing and data handling private, so you can change only what its settings page allows. With RINGTOZ you can read the whole stack, fork it and change any part of it.",
   },
   {
     question: "Where can I find the source code?",

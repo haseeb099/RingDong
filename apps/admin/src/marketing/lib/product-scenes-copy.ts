@@ -38,7 +38,7 @@ export type ProductScenesCopy = {
 const en: ProductScenesCopy = {
   incomingCall: "Incoming call",
   teamUnavailable: "Team unavailable",
-  lobbystackAnswers: "RingDong answers",
+  lobbystackAnswers: "RINGTOZ answers",
   booksOrMessages: "Books or takes a message",
   scheduleVisit: "Schedule a visit",
   appointmentBooked: "Appointment booked",
@@ -74,7 +74,7 @@ const en: ProductScenesCopy = {
 const fr: ProductScenesCopy = {
   incomingCall: "Appel entrant",
   teamUnavailable: "Équipe indisponible",
-  lobbystackAnswers: "RingDong répond",
+  lobbystackAnswers: "RINGTOZ répond",
   booksOrMessages: "Réserve ou prend un message",
   scheduleVisit: "Planifier une visite",
   appointmentBooked: "Rendez-vous réservé",
@@ -110,7 +110,7 @@ const fr: ProductScenesCopy = {
 const es: ProductScenesCopy = {
   incomingCall: "Llamada entrante",
   teamUnavailable: "Equipo no disponible",
-  lobbystackAnswers: "RingDong contesta",
+  lobbystackAnswers: "RINGTOZ contesta",
   booksOrMessages: "Reserva o toma un mensaje",
   scheduleVisit: "Programar una visita",
   appointmentBooked: "Cita reservada",
@@ -146,7 +146,7 @@ const es: ProductScenesCopy = {
 const sr: ProductScenesCopy = {
   incomingCall: "Dolazni poziv",
   teamUnavailable: "Tim nije dostupan",
-  lobbystackAnswers: "RingDong odgovara",
+  lobbystackAnswers: "RINGTOZ odgovara",
   booksOrMessages: "Zakazuje ili prima poruku",
   scheduleVisit: "Zakaži posetu",
   appointmentBooked: "Termin zakazan",

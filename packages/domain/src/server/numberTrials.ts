@@ -39,7 +39,7 @@ const NUMBER_COUNTRIES: NumberCountry[] = ["US", "CA", "PR", "GB", "AU", "NZ"];
 /**
  * Countries we sell numbers in. The US, Canada and Puerto Rico need no
  * registration; the others need what the country's carrier asks for, such as
- * the regulatory bundle Twilio approved for RingDong and its address, or a
+ * the regulatory bundle Twilio approved for RINGTOZ and its address, or a
  * Telnyx requirement group. See docs/voice/runtime.md.
  */
 export function numberCountries(env: NodeJS.ProcessEnv = process.env): NumberCountry[] {

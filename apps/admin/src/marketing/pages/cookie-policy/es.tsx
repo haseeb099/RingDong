@@ -6,30 +6,30 @@ const updatedAt = "26 de septiembre de 2026"
 const cookieRows = [
   {
     category: "Necesaria",
-    source: "RingDong",
+    source: "RINGTOZ",
     name: "ringdong.cookieConsent.v1",
     duration: "Hasta que el usuario la elimine",
     purpose:
       "Almacena si usted aceptó o rechazó las cookies analíticas opcionales.",
-    storage: "Almacenamiento local en ringdong.example",
+    storage: "Almacenamiento local en ringtoz.com",
   },
   {
     category: "Necesaria",
-    source: "RingDong",
+    source: "RINGTOZ",
     name: "ringdong.webVoiceVisitorId",
     duration: "Hasta que el usuario la elimine",
     purpose:
       "Ayuda a vincular las sesiones de la demo de voz web cuando usted decide iniciar una llamada desde el navegador.",
-    storage: "Almacenamiento local en ringdong.example",
+    storage: "Almacenamiento local en ringtoz.com",
   },
   {
     category: "Necesaria",
-    source: "RingDong",
-    name: "ringdong.locale",
+    source: "RINGTOZ",
+    name: "ringtoz.locale",
     duration: "1 año",
     purpose:
       "Recuerda el idioma que usted elige en el pie de página para mostrárselo en su próxima visita.",
-    storage: "Cookie en ringdong.example",
+    storage: "Cookie en ringtoz.com",
   },
   {
     category: "Necesaria",
@@ -38,7 +38,7 @@ const cookieRows = [
     duration: "De la sesión a 1 año, según la cookie",
     purpose:
       "Contribuye a la seguridad, la detección de bots, el enrutamiento del tráfico y la prevención de abusos.",
-    storage: "Cookie en ringdong.example o en dominios gestionados por Cloudflare",
+    storage: "Cookie en ringtoz.com o en dominios gestionados por Cloudflare",
   },
   {
     category: "Analíticas y de rendimiento",
@@ -47,7 +47,7 @@ const cookieRows = [
     duration: "Varía según el identificador y la configuración del navegador",
     purpose:
       "Mide las visitas a páginas, los clics en llamadas a la acción, el uso de funciones, los errores y el rendimiento del sitio después de que usted acepte las cookies opcionales.",
-    storage: "Cookie o almacenamiento local en ringdong.example",
+    storage: "Cookie o almacenamiento local en ringtoz.com",
   },
   {
     category: "Analíticas y de rendimiento",
@@ -62,9 +62,9 @@ const cookieRows = [
 
 export function cookiePolicySeoEs(): MarketingPageSeo {
   return {
-    title: "Política de cookies - RingDong",
+    title: "Política de cookies - RINGTOZ",
     description:
-      "Política de cookies de RingDong: cookies necesarias, almacenamiento analítico, controles del navegador y preferencias de cookies.",
+      "Política de cookies de RINGTOZ: cookies necesarias, almacenamiento analítico, controles del navegador y preferencias de cookies.",
     canonicalPath: "/es/cookie-policy/",
     locale: "es",
     noindex: true,
@@ -78,10 +78,10 @@ export function cookiePolicySeoEs(): MarketingPageSeo {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": absoluteUrl("/es/cookie-policy/#webpage"),
-        name: "Política de cookies - RingDong",
+        name: "Política de cookies - RINGTOZ",
         url: absoluteUrl("/es/cookie-policy/"),
         description:
-          "Política de cookies de RingDong: cookies necesarias, almacenamiento analítico, controles del navegador y preferencias de cookies.",
+          "Política de cookies de RINGTOZ: cookies necesarias, almacenamiento analítico, controles del navegador y preferencias de cookies.",
       },
     ],
   }
@@ -102,10 +102,10 @@ export function CookiePolicyMainEs() {
           <p
             className="mt-6 max-w-3xl text-lg leading-[1.6] text-muted-foreground"
           >
-            La presente Política de cookies explica cómo RingDong Inc.
-            (“RingDong”, “nosotros”, “nuestro” o “nos”) utiliza las cookies y
+            La presente Política de cookies explica cómo [COMPANY LEGAL NAME]
+            (“RINGTOZ”, “nosotros”, “nuestro” o “nos”) utiliza las cookies y
             tecnologías similares cuando usted visita nuestro sitio web o
-            interactúa con los servicios de RingDong.
+            interactúa con los servicios de RINGTOZ.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
             Esta página se ofrece con fines de transparencia y debe leerse junto
@@ -156,7 +156,7 @@ export function CookiePolicyMainEs() {
             <h3>Tecnologías propias</h3>
             <p>
               Las cookies propias y el almacenamiento local propio los instala
-              RingDong en nuestros propios dominios. Pueden recordar su elección
+              RINGTOZ en nuestros propios dominios. Pueden recordar su elección
               sobre las cookies, contribuir a las funciones básicas del sitio web
               y ayudar a hacer funcionar las funciones que usted decide utilizar.
             </p>
@@ -213,7 +213,7 @@ export function CookiePolicyMainEs() {
               imprescindibles para las funciones básicas del sitio, la seguridad,
               la prevención de abusos, el recuerdo de su elección de privacidad y
               el funcionamiento de las funciones que usted decide utilizar. No se
-              pueden desactivar desde el banner de cookies de RingDong.
+              pueden desactivar desde el banner de cookies de RINGTOZ.
             </p>
           </section>
 
@@ -245,14 +245,14 @@ export function CookiePolicyMainEs() {
           <section id="dashboard">
             <h2>6. El panel y el widget para sitios web</h2>
             <p>
-              Cuando usted inicia sesión en el panel de RingDong, instalamos
+              Cuando usted inicia sesión en el panel de RINGTOZ, instalamos
               cookies necesarias que mantienen su sesión iniciada y protegen su
               cuenta. El panel utiliza el análisis de producto de PostHog
               únicamente mientras el análisis de producto esté activado en su
               configuración, y nunca en las páginas marcadas como confidenciales.
             </p>
             <p>
-              Cuando un negocio coloca el widget de chat y llamadas de RingDong
+              Cuando un negocio coloca el widget de chat y llamadas de RINGTOZ
               en su sitio web, el widget almacena un identificador aleatorio del
               visitante en el almacenamiento local
               (<strong>ringdong.visitorId.*</strong>) para que una conversación
@@ -295,8 +295,8 @@ export function CookiePolicyMainEs() {
             <h2>9. Contacto</h2>
             <p>
               Envíe sus preguntas sobre esta Política de cookies o sobre nuestras
-              prácticas de privacidad a RingDong Inc. en
-              <a href="mailto:support@ringdong.example">support@ringdong.example</a>.
+              prácticas de privacidad a [COMPANY LEGAL NAME] en
+              <a href="mailto:hello@ringtoz.com">hello@ringtoz.com</a>.
             </p>
           </section>
         </article>

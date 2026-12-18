@@ -77,7 +77,7 @@ function Row({ icon, title, detail, end }: { icon: ReactNode; title: string; det
   )
 }
 
-/** Your business number fanning out to the three forwarding rules, then to RingDong. */
+/** Your business number fanning out to the three forwarding rules, then to RINGTOZ. */
 function ForwardingScene({ locale }: SceneProps) {
   const t = getSolutionScenesCopy(locale)
   return (
@@ -113,7 +113,7 @@ function ForwardingScene({ locale }: SceneProps) {
   )
 }
 
-/** A day split into the hours your team answers and the hours RingDong does. */
+/** A day split into the hours your team answers and the hours RINGTOZ does. */
 function CoverageScene({ locale }: SceneProps) {
   const t = getSolutionScenesCopy(locale)
   const rows = [
@@ -162,7 +162,7 @@ function CoverageScene({ locale }: SceneProps) {
   )
 }
 
-/** The calls that came in overnight, each with what RingDong did. */
+/** The calls that came in overnight, each with what RINGTOZ did. */
 function OvernightScene({ locale }: SceneProps) {
   const t = getSolutionScenesCopy(locale)
   const times = [time(locale, 18, 12), time(locale, 22, 40), time(locale, 1, 18), time(locale, 4, 5)]

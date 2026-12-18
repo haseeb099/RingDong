@@ -382,7 +382,7 @@ describe.skipIf(!client)("claim links", () => {
 });
 
 describe.skipIf(!client)("billing a partner's business", () => {
-  it("bills it outside RingDong with no usage limit, and gives it a live entitlement in SQL too", async () => {
+  it("bills it outside RINGTOZ with no usage limit, and gives it a live entitlement in SQL too", async () => {
     await rollbackTest(async (tx) => {
       const acme = await partner(tx, "Acme Reception");
       const [owner] = await people(tx, 1);

@@ -8,7 +8,7 @@ import type { z } from "zod";
 import { CliError } from "./errors";
 import { readUploadFile, type UploadFile } from "./upload";
 
-// The file ringdong onboard reads, from the path given. The schema lives in
+// The file ringtoz onboard reads, from the path given. The schema lives in
 // packages/shared with the logic that applies it, which the partner console
 // uses for templates as well.
 

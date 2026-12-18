@@ -1,6 +1,6 @@
-# Run RingDong in production
+# Run RINGTOZ in production
 
-[Deploy RingDong on Railway](../deployment/railway.md) names the images and the services. This page is what you add around that deployment before customers use it: error reports, an uptime check, backups, and a remote for LobbyStack's security fixes.
+[Deploy RINGTOZ on Railway](../deployment/railway.md) names the images and the services. This page is what you add around that deployment before customers use it: error reports, an uptime check, backups, and a remote for LobbyStack's security fixes.
 
 ## Error monitoring
 

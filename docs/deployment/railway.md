@@ -1,6 +1,6 @@
-# Deploy RingDong on Railway
+# Deploy RINGTOZ on Railway
 
-RingDong runs from images this repository builds. Create the services in your own Railway project. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and turns on a nightly update. Do not use it.
+RINGTOZ runs from images this repository builds. Create the services in your own Railway project. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and turns on a nightly update. Do not use it.
 
 ## Images
 
@@ -26,7 +26,7 @@ The template sets a 300-second health check timeout. If `migrate` hasn't run by 
 
 ## Infrastructure as Code
 
-`.railway/railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. `.railway/template.ts` is the service graph for a new RingDong project: admin, worker, a separate migrator, PostgreSQL 16 with pgvector, Redis 7, two persistent volumes, and a private bucket. See `.railway/README.md`.
+`.railway/railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. `.railway/template.ts` is the service graph for a new RINGTOZ project: admin, worker, a separate migrator, PostgreSQL 16 with pgvector, Redis 7, two persistent volumes, and a private bucket. See `.railway/README.md`.
 
 Legacy `apps/*/railway.json` files have been removed. Do not reintroduce per-service Config as Code. Review every IaC plan before applying, and preserve existing credentials with `preserve()`; never export secrets into source.
 

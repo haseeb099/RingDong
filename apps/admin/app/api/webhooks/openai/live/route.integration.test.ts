@@ -23,7 +23,7 @@ const setup = vi.hoisted(() => {
     process.env.APP_BASE_URL = "https://desk.example.test";
     process.env.LIVE_PROTOTYPE_ENABLED = "true";
     process.env.TWILIO_AUTH_TOKEN = "twilio-test-token";
-    // Billed outside RingDong, whatever the developer's environment says.
+    // Billed outside RINGTOZ, whatever the developer's environment says.
     delete process.env.STRIPE_CONNECT_SECRET_KEY;
     delete process.env.STRIPE_CONNECT_WEBHOOK_SECRET;
   }

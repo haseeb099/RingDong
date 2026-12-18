@@ -335,7 +335,7 @@ describe("checkPushPath", () => {
     expect(result.followed.length).toBeGreaterThan(0);
   });
 
-  it("accepts only the recorded RingDong publish cutover", () => {
+  it("accepts only the recorded RINGTOZ publish cutover", () => {
     expect(isAcceptedPushPath([])).toBe(true);
     expect(isAcceptedPushPath([...PUBLISH_CUTOVER_DIFFERENCES])).toBe(true);
     expect(isAcceptedPushPath(PUBLISH_CUTOVER_DIFFERENCES.slice(0, 4))).toBe(false);

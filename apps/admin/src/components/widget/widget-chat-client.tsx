@@ -693,7 +693,7 @@ function VoiceButton({ businessSlug, visitorId, sessionToken, parentOrigin, onSt
   // widget session token and the embedding page's origin as proof of access.
   const { status, errorKey, remoteAudioRef, transcript, startCall, endCall } = useWebVoiceCall({
     businessSlug,
-    widgetId: "ringdong-widget",
+    widgetId: "ringtoz-widget",
     getStartPayload: async () => ({ visitorId }),
     getHeaders: () => ({ ...(sessionToken ? { authorization: `Bearer ${sessionToken}` } : {}), ...(parentOrigin ? { "x-widget-parent-origin": parentOrigin } : {}) }),
   });

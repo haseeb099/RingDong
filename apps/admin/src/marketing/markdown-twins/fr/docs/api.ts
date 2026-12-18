@@ -1,9 +1,9 @@
 import { markdownResponse } from "@/marketing/lib/markdown-response"
 import { absoluteUrl } from "@/marketing/lib/seo"
 
-const markdown = `# Documentation API publique RingDong
+const markdown = `# Documentation API publique RINGTOZ
 
-RingDong expose des ressources publiques de découverte pour les agents et intégrateurs.
+RINGTOZ expose des ressources publiques de découverte pour les agents et intégrateurs.
 
 ## Ressources
 
@@ -21,7 +21,7 @@ export const GET = () =>
   markdownResponse({
     markdown,
     canonical: absoluteUrl("/fr/docs/api/"),
-    title: "Documentation API publique RingDong",
+    title: "Documentation API publique RINGTOZ",
     description:
-      "Ressources de découverte lisibles par machine pour les agents et intégrateurs qui visitent RingDong.",
+      "Ressources de découverte lisibles par machine pour les agents et intégrateurs qui visitent RINGTOZ.",
   })

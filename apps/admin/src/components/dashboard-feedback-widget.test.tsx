@@ -29,7 +29,7 @@ vi.mock("react-i18next", () => ({
         "feedback.trigger": "Feedback",
         "feedback.title": "Send feedback",
         "feedback.label": "Feedback message",
-        "feedback.placeholder": "Have an idea to improve RingDong? Tell the team.",
+        "feedback.placeholder": "Have an idea to improve RINGTOZ? Tell the team.",
         "feedback.helpText": "Need help?",
         "feedback.helpCenter": "Help Center",
         "feedback.contactLink": "Contact us",
@@ -77,9 +77,9 @@ describe("DashboardFeedbackDialog", () => {
 
     expect(screen.getByLabelText("Feedback message")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Send feedback" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("mailto:support@ringdong.example");
+    expect(screen.getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("mailto:hello@ringtoz.com");
     const docsLink = screen.getByRole("link", { name: "see docs." });
-    expect(docsLink.getAttribute("href")).toBe("https://docs.ringdong.example");
+    expect(docsLink.getAttribute("href")).toBe("https://docs.ringtoz.com");
     expect(docsLink.getAttribute("target")).toBe("_blank");
   });
 

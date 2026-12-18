@@ -47,7 +47,8 @@ const MAX_DEPTH = 10;
 const PUSH = {
   "github.event_name": "push",
   "github.ref": "refs/heads/main",
-  "github.repository": "haseeb099/RingDong",};
+  "github.repository": "haseeb099/RingDong",
+};
 
 // Against the LobbyStack main this repository was copied from, a push to main
 // on haseeb099/RingDong differs in these five places and no others. That
@@ -558,7 +559,7 @@ export function gitWorkflows(baseRef, headRef) {
  * @param {(side: "base" | "head", path: string) => object | null} load
  * @param {{ title?: string, log?: (line: string) => void, error?: (line: string) => void }} [options]
  * @returns {number} 0 when the push path is unchanged or matches the recorded
- *   RingDong publish cutover, 1 on any other difference, and 2 when the check
+ *   RINGTOZ publish cutover, 1 on any other difference, and 2 when the check
  *   can't finish.
  */
 export function runCli(load, { title, log = console.log, error = console.error } = {}) {
@@ -582,7 +583,7 @@ export function runCli(load, { title, log = console.log, error = console.error }
   log(`\n${failures} difference(s) on the push path:`);
   for (const difference of differences) log(`  ${difference}`);
   if (isAcceptedPushPath(differences)) {
-    log("\nPush path matches the recorded RingDong publish cutover.");
+    log("\nPush path matches the recorded RINGTOZ publish cutover.");
     return 0;
   }
   return 1;

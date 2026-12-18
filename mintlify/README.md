@@ -1,6 +1,6 @@
-# RingDong Mintlify docs
+# RINGTOZ Mintlify docs
 
-This directory contains the source for [docs.ringdong.example](https://docs.ringdong.example/).
+This directory contains the source for [docs.ringtoz.com](https://docs.ringtoz.com/).
 
 Mintlify is configured in the dashboard to read this repository with **Docs are in a subdirectory** enabled and the docs path set to:
 

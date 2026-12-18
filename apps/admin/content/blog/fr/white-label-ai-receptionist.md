@@ -1,9 +1,9 @@
 ---
 title: "Comment nous avons construit une réceptionniste IA en marque blanche open source"
 seoTitle: "Réceptionniste IA en marque blanche : notre code ouvert"
-description: "Une réceptionniste IA en marque blanche permet à une agence de vendre la prise d'appels sous son nom. Voici les choix derrière celle de RingDong, et leurs compromis."
+description: "Une réceptionniste IA en marque blanche permet à une agence de vendre la prise d'appels sous son nom. Voici les choix derrière celle de RINGTOZ, et leurs compromis."
 pubDate: 2026-10-27T10:00:00-04:00
-author: "Équipe RingDong"
+author: "Équipe RINGTOZ"
 category: "Mises à jour produit"
 featured: false
 coverImage: "/illustrations/white-label-ai-receptionist-hero.webp"
@@ -12,7 +12,7 @@ locale: "fr"
 canonicalSlug: "white-label-ai-receptionist"
 ---
 
-Une **réceptionniste IA en marque blanche** est une réceptionniste téléphonique IA qu'une agence vend à ses clients sous son propre nom. Elle répond aux appels du client, prend les rendez-vous et transfère les appels urgents. Le client se connecte à l'adresse de l'agence, voit le logo de l'agence et paie le prix fixé par l'agence. La version de RingDong, [White Label](/fr/white-label/), est sortie le 27 octobre 2026, et son code est sous licence MIT.
+Une **réceptionniste IA en marque blanche** est une réceptionniste téléphonique IA qu'une agence vend à ses clients sous son propre nom. Elle répond aux appels du client, prend les rendez-vous et transfère les appels urgents. Le client se connecte à l'adresse de l'agence, voit le logo de l'agence et paie le prix fixé par l'agence. La version de RINGTOZ, [White Label](/fr/white-label/), est sortie le 27 octobre 2026, et son code est sous licence MIT.
 
 Avant de la construire, nous avons cherché une réceptionniste IA en marque blanche open source dont nous pourrions nous inspirer, sans en trouver. Les produits étudiés étaient des plateformes hébergées, et les fournisseurs d'infrastructure vocale renvoyaient les agences vers des outils de tableau de bord séparés. Nous avons donc consigné nos décisions au fil du travail, dans des [ADR](https://github.com/haseeb099/RingDong/tree/main/docs/adr) et un [document d'architecture des partenaires](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md). Voici celles qui ont façonné le produit, avec ce que nous avons sacrifié en chemin.
 
@@ -42,7 +42,7 @@ Les membres du partenaire ne rejoignent jamais l'équipe d'un client non plus. I
 
 ## Chaque requête correspond à une seule marque
 
-La deuxième décision portait sur l'image de marque, et elle a touché plus de code que toute autre. Chaque requête et chaque courriel correspondent désormais à une seule marque : celle de l'hébergeur (RingDong sur notre cloud) ou celle d'un partenaire.
+La deuxième décision portait sur l'image de marque, et elle a touché plus de code que toute autre. Chaque requête et chaque courriel correspondent désormais à une seule marque : celle de l'hébergeur (RINGTOZ sur notre cloud) ou celle d'un partenaire.
 
 Un partenaire définit son nom, son logo, son favicon, sa couleur, et ses propres liens vers ses conditions, sa politique de confidentialité et son assistance. Ils apparaissent sur :
 
@@ -51,11 +51,11 @@ Un partenaire définit son nom, son logo, son favicon, sa couleur, et ses propre
 - les invitations, alertes et autres courriels, envoyés au nom du partenaire
 - le script du widget du site, servi depuis le domaine du partenaire
 
-Chaque partenaire commence sur un sous-domaine de `receptionistportal.com`, un domaine neutre qui ne contient pas le nom RingDong. Sur un palier payant, un partenaire peut brancher un sous-domaine de son propre site, comme `app.acmeagency.com`. Sur notre cloud, ces domaines personnalisés passent par Cloudflare for SaaS : le partenaire ajoute un enregistrement CNAME et un enregistrement TXT, et Cloudflare émet le certificat. Un déploiement auto-hébergé utilise plutôt le TLS à la demande de Caddy. Avant d'émettre un certificat, Caddy interroge un point d'accès de l'application, qui n'approuve que le domaine de l'hébergeur et les domaines de partenaires vérifiés.
+Chaque partenaire commence sur un sous-domaine de `receptionistportal.com`, un domaine neutre qui ne contient pas le nom RINGTOZ. Sur un palier payant, un partenaire peut brancher un sous-domaine de son propre site, comme `app.acmeagency.com`. Sur notre cloud, ces domaines personnalisés passent par Cloudflare for SaaS : le partenaire ajoute un enregistrement CNAME et un enregistrement TXT, et Cloudflare émet le certificat. Un déploiement auto-hébergé utilise plutôt le TLS à la demande de Caddy. Avant d'émettre un certificat, Caddy interroge un point d'accès de l'application, qui n'approuve que le domaine de l'hébergeur et les domaines de partenaires vérifiés.
 
-Le nom RingDong reste visible à quelques endroits, et nous avons choisi de le dire sur la [page White Label](/fr/white-label/) plutôt que de le cacher :
+Le nom RINGTOZ reste visible à quelques endroits, et nous avons choisi de le dire sur la [page White Label](/fr/white-label/) plutôt que de le cacher :
 
-- **Textos.** Chaque entreprise envoie ses textos depuis notre numéro sans frais vérifié. Les opérateurs attendent la marque vérifiée de ce numéro dans le premier texto et dans les réponses HELP, qui nomment donc RingDong à côté de l'entreprise. Les autres textos ne nomment que l'entreprise.
+- **Textos.** Chaque entreprise envoie ses textos depuis notre numéro sans frais vérifié. Les opérateurs attendent la marque vérifiée de ce numéro dans le premier texto et dans les réponses HELP, qui nomment donc RINGTOZ à côté de l'entreprise. Les autres textos ne nomment que l'entreprise.
 - **Connexion Google.** Elle afficherait le nom de notre application Google, donc les domaines des partenaires n'offrent que la connexion par courriel et mot de passe.
 - **Google Agenda.** Son écran de consentement affiche le nom de notre application. Le retour se fait sur le domaine du partenaire.
 
@@ -87,7 +87,7 @@ La facturation a son propre document, l'[ADR 0009](https://github.com/haseeb099/
 
 Nous avons étudié deux autres modèles. Dans le premier, le produit n'envoie aucune facture aux clients et les agences facturent avec leurs propres outils. C'est plus simple pour nous, mais une petite agence devrait se doter d'un logiciel de facturation avant de vendre quoi que ce soit. Dans le second, nous encaissons les clients et reversons leur part aux agences. Nous serions alors responsables des taxes, remboursements et paiements refusés de chaque client. De toute façon, Polar vend en tant que marchand officiel : une facture Polar ne peut pas porter le nom d'une agence.
 
-Une **formule** de partenaire a un nom, un prix mensuel, une allocation de minutes et de clavardages, et des frais d'installation uniques facultatifs. Pour chaque client, le partenaire peut activer le dépassement à son propre tarif par minute et par clavardage, jusqu'à un plafond mensuel. Il peut aussi marquer une entreprise comme « facturée hors de RingDong » et la facturer comme il veut.
+Une **formule** de partenaire a un nom, un prix mensuel, une allocation de minutes et de clavardages, et des frais d'installation uniques facultatifs. Pour chaque client, le partenaire peut activer le dépassement à son propre tarif par minute et par clavardage, jusqu'à un plafond mensuel. Il peut aussi marquer une entreprise comme « facturée hors de RINGTOZ » et la facturer comme il veut.
 
 Le compromis : l'abonnement d'un client vit sur le compte Stripe du partenaire. Si un partenaire déconnecte Stripe, nous ne pouvons pas déplacer ces abonnements, et le partenaire configure lui-même la collecte des taxes.
 
@@ -105,7 +105,7 @@ Les **clés de plateforme** permettent au code de l'agence de créer des entrepr
 
 Une agence doit pouvoir compter sur le fait que la plateforme ne lui prendra pas ses clients. Une entreprise reste donc chez son partenaire, et seul le partenaire peut la céder à son propriétaire.
 
-Quand un partenaire cède une entreprise, son propriétaire garde la configuration et commence à payer RingDong directement, sur notre forfait Gratuit. La cession :
+Quand un partenaire cède une entreprise, son propriétaire garde la configuration et commence à payer RINGTOZ directement, sur notre forfait Gratuit. La cession :
 
 - met fin à toutes les ouvertures de l'équipe du partenaire sur l'entreprise
 - désactive les webhooks créés par les clés ou les membres du partenaire, pour que les appels et contacts n'aillent plus à l'agence
@@ -121,12 +121,12 @@ Chaque fonction partenaire se trouve dans le [dépôt public](https://github.com
 
 | Pièce | Ce que configure l'auto-hébergeur |
 | --- | --- |
-| Facturation des clients | Des clés Stripe Connect. Sans elles, chaque entreprise est facturée hors de RingDong. |
+| Facturation des clients | Des clés Stripe Connect. Sans elles, chaque entreprise est facturée hors de RINGTOZ. |
 | Facturation des paliers | Des produits Polar. Sans eux, l'hébergeur peut fixer la réserve de chaque partenaire avec `pnpm partner-pool:set`, ou la laisser illimitée. |
 | Sous-domaines des partenaires | Un domaine de base pour les partenaires |
 | Domaines personnalisés | Le TLS à la demande de Caddy, ou Cloudflare for SaaS |
 
-Cela nous a coûté du temps. Chaque fonction a demandé un chemin pour le cas « ce fournisseur n'est pas configuré », et un test pour ce cas. Nous pensons que ça en vaut la peine : une agence qui dépasse notre cloud, ou qui doit garder les dossiers d'appel de ses clients dans sa propre base, peut déplacer tout le programme sur ses serveurs. Le [guide d'auto-hébergement de White Label](https://docs.ringdong.example/fr/self-hosting/white-label) couvre la configuration, et l'[article sur la licence MIT](/fr/blog/ringdong-mit-license-ai-receptionist-resellers/) explique ce que la licence vous permet de faire avec le code.
+Cela nous a coûté du temps. Chaque fonction a demandé un chemin pour le cas « ce fournisseur n'est pas configuré », et un test pour ce cas. Nous pensons que ça en vaut la peine : une agence qui dépasse notre cloud, ou qui doit garder les dossiers d'appel de ses clients dans sa propre base, peut déplacer tout le programme sur ses serveurs. Le [guide d'auto-hébergement de White Label](https://docs.ringtoz.com/fr/self-hosting/white-label) couvre la configuration, et l'[article sur la licence MIT](/fr/blog/ringtoz-mit-license-ai-receptionist-resellers/) explique ce que la licence vous permet de faire avec le code.
 
 ## Ce que White Label ne fait pas encore
 
@@ -143,18 +143,18 @@ Ces éléments viendront après la v1 :
 
 C'est une réceptionniste IA qu'une agence ou un revendeur vend à ses clients sous sa propre marque. Le client se connecte à l'adresse de l'agence, voit son logo et paie l'agence, pendant que la plateforme gère les appels en coulisse.
 
-### Combien coûte RingDong White Label ?
+### Combien coûte RINGTOZ White Label ?
 
 Le palier Gratuit coûte 0 $ et comprend 30 minutes vocales et 50 clavardages par mois, plus un numéro d'essai de 14 jours. Les paliers payants coûtent 49 $, 199 $ et 499 $ par mois, en octobre 2026, chacun avec une réserve partagée plus grande et des numéros inclus.
 
-### Puis-je auto-héberger RingDong White Label ?
+### Puis-je auto-héberger RINGTOZ White Label ?
 
-Oui. Le code est sous licence MIT, et chaque fonction partenaire marche sur vos serveurs une fois Stripe Connect, un domaine de partenaire et le TLS des domaines personnalisés configurés. RingDong ne facture aucune licence.
+Oui. Le code est sous licence MIT, et chaque fonction partenaire marche sur vos serveurs une fois Stripe Connect, un domaine de partenaire et le TLS des domaines personnalisés configurés. RINGTOZ ne facture aucune licence.
 
-### Mes clients voient-ils parfois le nom RingDong ?
+### Mes clients voient-ils parfois le nom RINGTOZ ?
 
-À la connexion, dans le tableau de bord, les courriels et le widget, ils voient votre marque. Le premier texto envoyé à chaque client et les réponses HELP nomment RingDong, comme l'exigent les opérateurs, et l'écran de consentement de Google Agenda affiche le nom de notre application.
+À la connexion, dans le tableau de bord, les courriels et le widget, ils voient votre marque. Le premier texto envoyé à chaque client et les réponses HELP nomment RINGTOZ, comme l'exigent les opérateurs, et l'écran de consentement de Google Agenda affiche le nom de notre application.
 
 ## Essayez-le
 
-[Commencez sur le palier Gratuit](/fr/white-label/) pour configurer votre marque et faire une démo à un prospect, ou lisez le code sur [GitHub](https://github.com/haseeb099/RingDong). Si vous comparez des programmes, notre [comparatif des plateformes d'agent vocal IA en marque blanche](/fr/blog/white-label-ai-voice-agent-platforms/) place RingDong à côté de cinq autres, et le [guide pour créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) couvre les créneaux, les prix et l'intégration des clients.
+[Commencez sur le palier Gratuit](/fr/white-label/) pour configurer votre marque et faire une démo à un prospect, ou lisez le code sur [GitHub](https://github.com/haseeb099/RingDong). Si vous comparez des programmes, notre [comparatif des plateformes d'agent vocal IA en marque blanche](/fr/blog/white-label-ai-voice-agent-platforms/) place RINGTOZ à côté de cinq autres, et le [guide pour créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) couvre les créneaux, les prix et l'intégration des clients.

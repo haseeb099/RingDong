@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { buildBrowserSessionConfig } from "@lobbystack/agent-core/live/session";
 import { withCallLanguage } from "@lobbystack/agent-core/live/callLanguage";
 import { businessHasPhoneNumber, checkWebCallRoom, recordBrowserCallRefused, finishLiveCall, getBusinessSnapshotForAgent, getWebVoiceBillingAllowance, recordProspectDemoCallError, recordProspectDemoCallStarted, recordVoiceSnapshotLoaded, startLiveWebCall } from "@lobbystack/domain";
-import { isUuid, runtimeLocales, type RuntimeLocale } from "@lobbystack/shared";
+import { isUuid, runtimeLocales, snapshotWithSpokenOpening, type RuntimeLocale } from "@lobbystack/shared";
 import { asApiResponse, readJson } from "@/lib/api-helpers";
 import { browserCallAllowedForRequest, coveredBrowserCall } from "@/lib/browser-call-country";
 import { createWorkerDomainContext } from "@/lib/domain-context";
@@ -31,7 +31,7 @@ function parse(body: unknown): LiveWebCallRequest | undefined {
   const agentId = text("agentId", 64);
   if (agentId && !isUuid(agentId)) return undefined;
   // Only the landing site's demo lets a visitor choose the language the agent speaks.
-  const language = widgetId === "ringdong-landing" ? (runtimeLocales as readonly string[]).find((locale) => locale === value.language) as RuntimeLocale | undefined : undefined;
+  const language = widgetId === "ringtoz-landing" ? (runtimeLocales as readonly string[]).find((locale) => locale === value.language) as RuntimeLocale | undefined : undefined;
   const optional = { language, businessSlug: text("businessSlug", 128), visitorId: text("visitorId", 128), pageUrl: text("pageUrl"), prospectDemoToken: text("prospectDemoToken", 512), agentId };
   return { sdp, widgetId, ...Object.fromEntries(Object.entries(optional).filter(([, entry]) => entry !== undefined)) };
 }
@@ -125,9 +125,9 @@ export async function POST(request: Request) {
     if (billing && !billing.allowed) return denied(402, billing.errorCode ?? "voice_limit_reached", cors);
     if (atLimit) return denied(429, "concurrent_call_limit_reached", cors);
     if (!loadedSnapshot) return denied(409, "snapshot_missing", cors);
-    const snapshot = withCallLanguage(loadedSnapshot, body.language);
+    const snapshot = snapshotWithSpokenOpening(withCallLanguage(loadedSnapshot, body.language));
     // The widget offers voice only to businesses with a phone number. That number can be another agent's.
-    if (access.widgetId === "ringdong-widget" && !businessHasPhoneNumber(snapshot)) return denied(403, "voice_unavailable", cors);
+    if (access.widgetId === "ringtoz-widget" && !businessHasPhoneNumber(snapshot)) return denied(403, "voice_unavailable", cors);
     if (covered === "dashboard_test_call") {
       const { allowed, country } = browserCallAllowedForRequest(request, covered, { businessHasPhoneNumber: businessHasPhoneNumber(snapshot) });
       if (!allowed) return await refusedForCountry(domain, { businessId: access.businessId, call: covered, country }, cors);

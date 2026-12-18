@@ -60,7 +60,7 @@ describe("trade page details", () => {
       if (!page) throw new Error(`Missing page ${slug}`)
       const markdown = landingPageMarkdown(page)
       for (const line of details.call) {
-        const speaker = line.speaker === "caller" ? "Caller" : "RingDong"
+        const speaker = line.speaker === "caller" ? "Caller" : "RINGTOZ"
         expect(markdown, slug).toContain(`- ${line.at} **${speaker}:** ${line.text}`)
       }
       for (const { action, rows } of routingGroups(details)) {

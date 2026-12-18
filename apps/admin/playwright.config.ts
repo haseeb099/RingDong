@@ -52,7 +52,7 @@ const adminEnv = {
   // The trial journey sends Cloudflare's country next to its test header.
   TRUSTED_CLIENT_COUNTRY_HEADER: "cf-ipcountry",
   // The setup prompts journey opens the marketing site, which this hostname serves.
-  MARKETING_HOSTS: "ringdong.localhost",
+  MARKETING_HOSTS: "ringtoz.localhost",
   // The first-visit intro cards open only for a browser with the opt-in
   // cookie (e2e/fixtures/page-intros.ts), so other specs never wait behind one.
   PAGE_INTROS_E2E_OPT_IN: "true",

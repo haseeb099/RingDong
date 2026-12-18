@@ -65,7 +65,7 @@ export async function submitFeedback(
           template: "feedback_submission",
           feedbackSubmissionId: submission.id,
           to: recipientEmail,
-          subject: `RingDong feedback from ${safeSubjectText(businessName ?? user.name ?? user.email)}`,
+          subject: `RINGTOZ feedback from ${safeSubjectText(businessName ?? user.name ?? user.email)}`,
           variables: { body: message },
           // Feedback reaches the host's own inbox, whichever brand the sender uses.
           brand: HOST_EMAIL_BRAND,

@@ -10,11 +10,11 @@ description: ${meta.description}
 url: ${absoluteUrl("/sr/")}
 ---
 
-# RingDong
+# RINGTOZ
 
-RingDong je AI recepcioner otvorenog koda za male firme koje zavise od poziva, termina i brzog odgovora.
+RINGTOZ je AI recepcioner otvorenog koda za male firme koje zavise od poziva, termina i brzog odgovora.
 
-## Šta RingDong radi
+## Šta RINGTOZ radi
 
 - Odgovara na dolazne pozive 24 sata dnevno.
 - Koristi znanje o Vašoj firmi da odgovori na česta pitanja.

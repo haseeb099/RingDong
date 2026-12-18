@@ -118,7 +118,7 @@ async function partner(tx: DatabaseTransaction, name: string) {
 
 type Partner = Awaited<ReturnType<typeof partner>>;
 
-/** A business the partner bills outside RingDong, whose owner accepted the invitation. */
+/** A business the partner bills outside RINGTOZ, whose owner accepted the invitation. */
 async function business(tx: DatabaseTransaction, seller: Partner, name: string): Promise<{ businessId: string; owner: Person }> {
   const [owner] = await people(tx, 1);
   // A name of its own, so its slug never waits on another suite's business of the same name.

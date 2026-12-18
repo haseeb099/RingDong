@@ -877,7 +877,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
       // Setting it again changes nothing.
       await setManagedPlanForApi(context, operator);
       expect(await audited("api.billing.managed_plan_set")).toBe(1);
-      // RingDong bills a managed plan, so it can't be bought through Polar.
+      // RINGTOZ bills a managed plan, so it can't be bought through Polar.
       await expectApiError(createCheckoutForApi(context, caller, { plan: "pro", interval: "monthly" }, { available: true }), 409, "conflict");
 
       // Ending it puts the business on the free plan. The account keeps its managed source for the finance export.
@@ -1349,10 +1349,10 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     const audited = async (eventType: string) => (await admin!.db.select({ id: auditLogs.id }).from(auditLogs).where(and(eq(auditLogs.businessId, businessId), eq(auditLogs.eventType, eventType)))).length;
     const resolve = async (key: string) => (await worker!.db.execute<{ business_id: string }>(sql`select business_id from app.resolve_business_by_widget_key(${createHash("sha256").update(key).digest("hex")})`)).rows[0]?.business_id;
     try {
-      const created = await createWidgetKeyForApi(context, caller, { label: "Main site", allowed_origins: ["https://example.com/contact", "https://example.com"], config: { color: "#112233", position: "bottom-left", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.ringdong.example" });
+      const created = await createWidgetKeyForApi(context, caller, { label: "Main site", allowed_origins: ["https://example.com/contact", "https://example.com"], config: { color: "#112233", position: "bottom-left", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.ringtoz.com" });
       expect(apiWidgetKeyCreatedSchema.safeParse(created).success).toBe(true);
       expect(created).toMatchObject({ label: "Main site", status: "active", allowed_origins: ["https://example.com"], config: { color: "#112233", position: "bottom-left", lead_form: { enabled: true, require_email: true } } });
-      expect(created.embed_snippet).toBe(`<script src="https://app.ringdong.example/embed.js?key=${encodeURIComponent(created.key)}" data-widget-key="${created.key}" defer></script>`);
+      expect(created.embed_snippet).toBe(`<script src="https://app.ringtoz.com/embed.js?key=${encodeURIComponent(created.key)}" data-widget-key="${created.key}" defer></script>`);
       // The widget finds the business by the key's hash, and the dashboard can show the script tag again.
       expect(await resolve(created.key)).toBe(businessId);
       expect((await admin!.db.select({ keyValue: widgetKeys.keyValue }).from(widgetKeys).where(eq(widgetKeys.id, created.id)))[0]?.keyValue).toBe(created.key);

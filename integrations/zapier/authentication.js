@@ -9,7 +9,7 @@ const test = async (z, bundle) => {
   const me = response.data.data;
   // A platform key (lsp_) acts on many businesses and has none of its own here.
   if (!me.business) {
-    throw new z.errors.Error('This is a RingDong platform key. Zapier needs an API key from Settings > API keys, which starts with lsk_.', 'platform_key', 400);
+    throw new z.errors.Error('This is a RINGTOZ platform key. Zapier needs an API key from Settings > API keys, which starts with lsk_.', 'platform_key', 400);
   }
   return {
     business_id: me.business.id,
@@ -30,16 +30,16 @@ module.exports = {
       type: 'password',
       required: true,
       helpText:
-        'In RingDong, go to **Settings > API keys** and create a key for Zapier. It starts with `lsk_`. Any key connects; give it the scopes for the steps you plan to use. Triggers need `webhooks:manage` plus the read scope for their data, such as `calls:read` for new calls. [Learn more](https://docs.ringdong.example/api/authentication).',
+        'In RINGTOZ, go to **Settings > API keys** and create a key for Zapier. It starts with `lsk_`. Any key connects; give it the scopes for the steps you plan to use. Triggers need `webhooks:manage` plus the read scope for their data, such as `calls:read` for new calls. [Learn more](https://docs.ringtoz.com/api/authentication).',
     },
     {
       key: 'baseUrl',
-      label: 'RingDong URL',
+      label: 'RINGTOZ URL',
       type: 'string',
       required: false,
       default: DEFAULT_BASE_URL,
       helpText:
-        'Leave as is for RingDong Cloud. If you host RingDong yourself, enter the address you use to sign in, for example `https://ringdong.yourcompany.com`.',
+        'Leave as is for RINGTOZ Cloud. If you host RINGTOZ yourself, enter the address you use to sign in, for example `https://ringdong.yourcompany.com`.',
     },
   ],
   test,

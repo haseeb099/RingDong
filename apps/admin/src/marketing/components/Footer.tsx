@@ -127,7 +127,7 @@ const footerSections = (locale: Locale) => {
       links: [
         {
           label: copy.helpCenter,
-          href: "https://docs.ringdong.example/introduction",
+          href: "https://docs.ringtoz.com/introduction",
         },
         { label: copy.blog, href: "/blog/" },
         {
@@ -139,14 +139,14 @@ const footerSections = (locale: Locale) => {
           href: "/affiliate-program/",
         },
         { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
-        { label: "Discord", href: "https://discord.example/ringdong" },
+        { label: "Discord", href: "https://discord.example/ringtoz" },
       ],
     },
     {
       title: copy.company,
       links: [
         { label: copy.about, href: "/about/" },
-        { label: copy.contact, href: "mailto:support@ringdong.example" },
+        { label: copy.contact, href: "mailto:hello@ringtoz.com" },
         { label: copy.privacy, href: "/privacy/" },
         { label: copy.cookiePolicy, href: "/cookie-policy/" },
         { label: copy.terms, href: "/terms/" },
@@ -182,7 +182,7 @@ export function Footer({ locale = "en", path }: FooterProps) {
           >
             <img
               src="/brand/wordmark.svg"
-              alt="RingDong"
+              alt="RINGTOZ"
               width={168}
               height={32}
               decoding="async"
@@ -202,12 +202,12 @@ export function Footer({ locale = "en", path }: FooterProps) {
               <GithubIcon className="size-5" />
             </a>
             <a
-              href="https://discord.example/ringdong"
+              href="https://discord.example/ringtoz"
               className="text-muted-foreground transition-colors hover:text-foreground"
               aria-label="Discord"
               data-ph-capture-attribute-section="footer_social"
               data-ph-capture-attribute-action="join_discord"
-              data-ph-capture-attribute-destination="https://discord.example/ringdong"
+              data-ph-capture-attribute-destination="https://discord.example/ringtoz"
             >
               <Icon icon={discordIcon} className="size-5" id="footer-discord" ssr />
             </a>
@@ -246,7 +246,7 @@ export function Footer({ locale = "en", path }: FooterProps) {
       <div className="mx-auto max-w-site px-6 pb-8">
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <p>
-            © {new Date().getFullYear()} RingDong. {copy.rights}
+            © {new Date().getFullYear()} RINGTOZ. {copy.rights}
           </p>
           <nav
             aria-label={languageLabels[locale]}

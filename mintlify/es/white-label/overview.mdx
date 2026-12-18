@@ -1,20 +1,20 @@
 ---
 title: "Revenda un agente con IA de marca blanca"
-description: "Venda el agente con IA de RingDong a sus clientes con su propia marca, gestione a cada cliente desde la consola de socios y cóbreles a través de su propia cuenta de pagos."
+description: "Venda el agente con IA de RINGTOZ a sus clientes con su propia marca, gestione a cada cliente desde la consola de socios y cóbreles a través de su propia cuenta de pagos."
 sidebarTitle: "Resumen de la marca blanca"
 contentType: "Conceptual"
 ---
 
 import PartnerPrompt from "/snippets/es/setup-prompts/partner.mdx";
 
-La marca blanca le permite vender el agente con IA de RingDong a los negocios que atiende, con el nombre de su empresa. Sus clientes inician sesión en su dirección, ven su logotipo, reciben correos de usted y le pagan directamente. Usted configura y da soporte a cada cliente desde la consola de socios, y le paga a RingDong un nivel mensual por los minutos y chats que comparten sus clientes.
+La marca blanca le permite vender el agente con IA de RINGTOZ a los negocios que atiende, con el nombre de su empresa. Sus clientes inician sesión en su dirección, ven su logotipo, reciben correos de usted y le pagan directamente. Usted configura y da soporte a cada cliente desde la consola de socios, y le paga a RINGTOZ un nivel mensual por los minutos y chats que comparten sus clientes.
 
 Estas páginas usan cuatro términos para las partes implicadas:
 
 - **Socio**: su empresa, la que revende
 - **Negocio**: cada cliente que usted configura, con su propio agente, su número de teléfono y su equipo
 - **Propietario**: la persona del negocio que inicia sesión y gestiona su agente
-- **Anfitrión**: la empresa que opera el despliegue, que es RingDong en `app.ringdong.example`
+- **Anfitrión**: la empresa que opera el despliegue, que es RINGTOZ en `app.ringtoz.com`
 
 <Note>
   En un despliegue autoalojado, el anfitrión es la empresa que lo opera. Su dominio, sus precios y su configuración deciden cuáles de las funciones siguientes obtiene usted.
@@ -35,7 +35,7 @@ El agente atiende a quienes llaman y a los visitantes del sitio web en nombre de
 
 ## Lo que gestiona desde la consola de socios
 
-En la consola de socios, usted y su equipo gestionan todos sus negocios. Ábrala en `https://app.ringdong.example/partner`, o en `/partner` en su propia dirección. Cada página cubre una tarea, y su [rol](/es/white-label/team) decide lo que puede hacer en ella:
+En la consola de socios, usted y su equipo gestionan todos sus negocios. Ábrala en `https://app.ringtoz.com/partner`, o en `/partner` en su propia dirección. Cada página cubre una tarea, y su [rol](/es/white-label/team) decide lo que puede hacer en ella:
 
 | Página | Para qué sirve | Quién puede usarla |
 | --- | --- | --- |
@@ -56,32 +56,32 @@ La página **Facturación** aparece cuando el anfitrión vende niveles o fija su
 
 _La página Negocios muestra cada negocio con su propietario, su acceso, su facturación y su uso de este mes._
 
-## Cómo funciona la facturación entre sus clientes, usted y RingDong
+## Cómo funciona la facturación entre sus clientes, usted y RINGTOZ
 
-Sus negocios le pagan a usted, y usted le paga a RingDong, en dos facturas separadas:
+Sus negocios le pagan a usted, y usted le paga a RINGTOZ, en dos facturas separadas:
 
 ```mermaid
 flowchart TD
   business["Cada negocio"] -- "Paquete, cuota de alta y excedente, en su cuenta de pagos" --> partner["Usted, el socio"]
-  partner -- "Nivel, excedente de la bolsa y números adicionales, con Polar" --> host["RingDong"]
+  partner -- "Nivel, excedente de la bolsa y números adicionales, con Polar" --> host["RINGTOZ"]
 ```
 
-Usted fija sus propios precios. Un [paquete](/es/white-label/packages) es un precio mensual, una cuota de alta opcional y los minutos y chats que incluye cada mes. Cada negocio paga su paquete en una página de pago a nombre de su empresa, y el dinero llega a su cuenta de pagos. RingDong no se queda con ninguna parte de esos pagos. También puede facturar usted mismo a un negocio, fuera de RingDong.
+Usted fija sus propios precios. Un [paquete](/es/white-label/packages) es un precio mensual, una cuota de alta opcional y los minutos y chats que incluye cada mes. Cada negocio paga su paquete en una página de pago a nombre de su empresa, y el dinero llega a su cuenta de pagos. RINGTOZ no se queda con ninguna parte de esos pagos. También puede facturar usted mismo a un negocio, fuera de RINGTOZ.
 
-Usted le paga a RingDong un [nivel](/es/white-label/tiers). Cada nivel tiene un precio mensual y una bolsa de minutos y chats que comparten todos sus negocios. Pasada la bolsa, sus negocios siguen respondiendo y usted paga las tarifas de excedente de su nivel, hasta un límite mensual que usted elige. Gratis no cuesta nada y no necesita tarjeta.
+Usted le paga a RINGTOZ un [nivel](/es/white-label/tiers). Cada nivel tiene un precio mensual y una bolsa de minutos y chats que comparten todos sus negocios. Pasada la bolsa, sus negocios siguen respondiendo y usted paga las tarifas de excedente de su nivel, hasta un límite mensual que usted elige. Gratis no cuesta nada y no necesita tarjeta.
 
 Una llamada o un chat se descuenta del paquete del negocio, si tiene uno, y de su bolsa. En cuanto un negocio llega a cualquiera de los dos límites, sus llamadas se desvían a su número de transferencia o al teléfono de su propietario.
 
-## Dónde sigue apareciendo el nombre de RingDong
+## Dónde sigue apareciendo el nombre de RINGTOZ
 
-Algunos lugares nombran a RingDong, porque funcionan con las cuentas de RingDong:
+Algunos lugares nombran a RINGTOZ, porque funcionan con las cuentas de RINGTOZ:
 
-- **Inicio de sesión**: sus direcciones ofrecen correo y contraseña, sin **Continuar con Google**, porque la pantalla de Google nombraría la aplicación de RingDong.
-- **Google Calendar e Instagram**: sus pantallas de consentimiento nombran a RingDong cuando un negocio los conecta, y luego devuelven a la persona a su dirección.
-- **Mensajes de texto**: los SMS salen del número verificado de RingDong. El primer SMS de cita que recibe un cliente y la respuesta a HELP nombran a RingDong y al negocio. El SMS con el código que verifica el teléfono de una persona nombra a RingDong. Los demás SMS nombran solo al negocio.
-- **La consola en el dominio de RingDong**: `app.ringdong.example/partner` muestra la marca de RingDong. En su dirección, la consola muestra la suya.
+- **Inicio de sesión**: sus direcciones ofrecen correo y contraseña, sin **Continuar con Google**, porque la pantalla de Google nombraría la aplicación de RINGTOZ.
+- **Google Calendar e Instagram**: sus pantallas de consentimiento nombran a RINGTOZ cuando un negocio los conecta, y luego devuelven a la persona a su dirección.
+- **Mensajes de texto**: los SMS salen del número verificado de RINGTOZ. El primer SMS de cita que recibe un cliente y la respuesta a HELP nombran a RINGTOZ y al negocio. El SMS con el código que verifica el teléfono de una persona nombra a RINGTOZ. Los demás SMS nombran solo al negocio.
+- **La consola en el dominio de RINGTOZ**: `app.ringtoz.com/partner` muestra la marca de RINGTOZ. En su dirección, la consola muestra la suya.
 
-RingDong no contacta a sus negocios y nunca les envía sus correos de marketing, de configuración inicial ni del fundador.
+RINGTOZ no contacta a sus negocios y nunca les envía sus correos de marketing, de configuración inicial ni del fundador.
 
 ## Empiece a revender
 
@@ -103,7 +103,7 @@ La configuración lleva cinco pasos, y puede facturar usted mismo a su primer ne
     Cree su primer negocio e invite a su propietario. Consulte [Cree y gestione los negocios de sus clientes](/es/white-label/businesses).
   </Step>
   <Step title="Elija un nivel">
-    Quédese en Gratis mientras lo prueba, y luego elija un nivel de pago para tener más minutos, más números de teléfono y su propio dominio. Consulte [Elija un nivel y gestione lo que paga a RingDong](/es/white-label/tiers).
+    Quédese en Gratis mientras lo prueba, y luego elija un nivel de pago para tener más minutos, más números de teléfono y su propio dominio. Consulte [Elija un nivel y gestione lo que paga a RINGTOZ](/es/white-label/tiers).
   </Step>
 </Steps>
 

@@ -45,11 +45,11 @@ describe("deployment branding in the page", () => {
     let answer: ((response: Response) => void) | undefined;
     const fetchMock = vi.fn(() => new Promise<Response>((resolve) => { answer = resolve; }));
     vi.stubGlobal("fetch", fetchMock);
-    const icon = renderedHead("Sign in | RingDong", DEFAULT_ICON);
+    const icon = renderedHead("Sign in | RINGTOZ", DEFAULT_ICON);
     renderWith({ ...DEFAULT_BRANDING_SNAPSHOT, final: false });
 
     // Nothing names the deployment until the server says what it's called.
-    expect(screen.queryByLabelText("RingDong")).toBeNull();
+    expect(screen.queryByLabelText("RINGTOZ")).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith(BRANDING_API_PATH, expect.objectContaining({ cache: "no-store" }));
     await act(async () => answer!(Response.json({ appName: "Acme Desk", logoUrl: "/api/branding/logo?v=abc" })));
 
@@ -60,7 +60,7 @@ describe("deployment branding in the page", () => {
     expect(icon.getAttribute("href")).toBe("/api/branding/logo?v=abc");
 
     // Next.js rewrites the head on navigation; the name follows.
-    document.title = "Create an account | RingDong";
+    document.title = "Create an account | RINGTOZ";
     await waitFor(() => expect(document.title).toBe("Create an account | Acme Desk"));
   });
 
@@ -75,16 +75,16 @@ describe("deployment branding in the page", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("drops RingDong's mark when a name is saved without a logo", async () => {
+  it("drops RINGTOZ's mark when a name is saved without a logo", async () => {
     vi.stubGlobal("fetch", vi.fn());
-    const icon = renderedHead("Onboarding | RingDong", DEFAULT_ICON);
+    const icon = renderedHead("Onboarding | RINGTOZ", DEFAULT_ICON);
     function Save() {
       const { setBranding } = useBranding();
       return <button onClick={() => setBranding({ appName: "Acme Desk", logoUrl: null })} type="button">save</button>;
     }
     const i18n = createI18nInstance({ locale: "en" });
     render(<I18nextProvider i18n={i18n}><BrandingProvider i18n={i18n} initial={DEFAULT_BRANDING_SNAPSHOT}><BrandMark /><Save /></BrandingProvider></I18nextProvider>);
-    expect(screen.getByLabelText("RingDong").querySelector("img")).not.toBeNull();
+    expect(screen.getByLabelText("RINGTOZ").querySelector("img")).not.toBeNull();
     await act(async () => screen.getByRole("button", { name: "save" }).click());
     expect(screen.getByLabelText("Acme Desk").querySelector("img")).toBeNull();
     await waitFor(() => expect(document.title).toBe("Onboarding | Acme Desk"));
@@ -94,6 +94,6 @@ describe("deployment branding in the page", () => {
   it("falls back to the default when the server can't say", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
     renderWith({ ...DEFAULT_BRANDING_SNAPSHOT, final: false });
-    expect(await screen.findByLabelText("RingDong")).toBeTruthy();
+    expect(await screen.findByLabelText("RINGTOZ")).toBeTruthy();
   });
 });

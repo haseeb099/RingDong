@@ -1,10 +1,10 @@
 ---
 title: "Alternative à Quo Sona pour répondre aux appels"
-seoTitle: "Alternative à Quo Sona : RingDong ou Sona"
-description: "Comparez Quo Sona et RingDong : crédits d'appels, système téléphonique requis, messages, réservation, transfert, code source et auto-hébergement."
+seoTitle: "Alternative à Quo Sona : RINGTOZ ou Sona"
+description: "Comparez Quo Sona et RINGTOZ : crédits d'appels, système téléphonique requis, messages, réservation, transfert, code source et auto-hébergement."
 pubDate: 2026-07-30T10:20:00-04:00
 updatedDate: 2026-07-30T10:20:00-04:00
-author: "Équipe RingDong"
+author: "Équipe RINGTOZ"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/quo-sona-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "fr"
 canonicalSlug: "quo-sona-alternative"
 ---
 
-Une **alternative à Quo Sona** peut répondre, réserver et transférer sans forfait Quo payant. RingDong inclut 30 minutes gratuites par mois et 150 minutes pour 30 $. Sona offre environ 10 appels sans coût d'option, puis 25 $ pour 40 crédits, mais exige un abonnement Quo.
+Une **alternative à Quo Sona** peut répondre, réserver et transférer sans forfait Quo payant. RINGTOZ inclut 30 minutes gratuites par mois et 150 minutes pour 30 $. Sona offre environ 10 appels sans coût d'option, puis 25 $ pour 40 crédits, mais exige un abonnement Quo.
 
-Sona se concentre sur la réponse, les prospects, les messages et les résumés dans Quo. RingDong ajoute réservation, relais humain, alertes SMS, dossiers complets, code public et déploiement géré ou auto-hébergé.
+Sona se concentre sur la réponse, les prospects, les messages et les résumés dans Quo. RINGTOZ ajoute réservation, relais humain, alertes SMS, dossiers complets, code public et déploiement géré ou auto-hébergé.
 
-## Sona et RingDong
+## Sona et RINGTOZ
 
-| Critère | Quo Sona | RingDong |
+| Critère | Quo Sona | RINGTOZ |
 | --- | --- | --- |
 | Quota sans option payante | Environ 10 appels, mais Quo payant est requis | 30 minutes vocales par mois, sans carte, numéro de téléphone gratuit pendant 14 jours |
 | Entrée payante | 25 $ pour 40 appels | 30 $ pour 150 minutes |
@@ -30,13 +30,13 @@ Sona se concentre sur la réponse, les prospects, les messages et les résumés 
 
 Prix et fonctions vérifiés le 30 juillet 2026.
 
-## RingDong termine le travail au lieu de prendre seulement un message
+## RINGTOZ termine le travail au lieu de prendre seulement un message
 
-Les pages Sona consultées mettent en avant les réponses et la collecte de prospects ou messages. Elles n'annoncent pas l'exécution directe des rendez-vous. RingDong vérifie les disponibilités, applique les règles, réserve ou modifie, transfère une urgence et conserve le résultat.
+Les pages Sona consultées mettent en avant les réponses et la collecte de prospects ou messages. Elles n'annoncent pas l'exécution directe des rendez-vous. RINGTOZ vérifie les disponibilités, applique les règles, réserve ou modifie, transfère une urgence et conserve le résultat.
 
-RingDong fonctionne aussi sans abonnement Quo. Gratuit donne 30 minutes par mois pour tester ces actions. Starter fournit 150 minutes pour 30 $, avec alertes SMS et 20 tentatives de transfert incluses.
+RINGTOZ fonctionne aussi sans abonnement Quo. Gratuit donne 30 minutes par mois pour tester ces actions. Starter fournit 150 minutes pour 30 $, avec alertes SMS et 20 tentatives de transfert incluses.
 
-Sona convient à une équipe déjà engagée dans Quo qui veut des messages dans sa boîte partagée. RingDong convient à celle qui veut accomplir plus de travail et rester portable entre fournisseurs.
+Sona convient à une équipe déjà engagée dans Quo qui veut des messages dans sa boîte partagée. RINGTOZ convient à celle qui veut accomplir plus de travail et rester portable entre fournisseurs.
 
 ## Sona s'intègre à Quo
 
@@ -44,7 +44,7 @@ Quo regroupe numéros partagés, appels, SMS et collaboration. Sona s'insère da
 
 Une équipe déjà sur Quo voit les résultats de l'IA avec les appels et messages humains, sans autre tableau de bord.
 
-RingDong reste extérieur à une suite téléphonique. Il répond, collecte, réserve, modifie, transfère et conserve le dossier.
+RINGTOZ reste extérieur à une suite téléphonique. Il répond, collecte, réserve, modifie, transfère et conserve le dossier.
 
 ## Les crédits peuvent déclencher la route de secours
 
@@ -52,19 +52,19 @@ Sona affiche environ 10 appels gratuits, puis 25 $ pour 40 appels, 49 $ pour 100
 
 La documentation indique que Sona suit la route de secours quand les crédits sont épuisés, sauf si les dépassements sont activés. Testez cette route et créez une alerte avant la fin du quota.
 
-RingDong mesure les minutes. Comparez la durée totale aux crédits d'appels de Sona.
+RINGTOZ mesure les minutes. Comparez la durée totale aux crédits d'appels de Sona.
 
 ## Testez la réservation
 
 Les pages de Sona consultées mettent l'accent sur la réponse, les connaissances, les prospects, les messages et les résumés. Elles n'annoncent pas l'exécution directe des rendez-vous.
 
-RingDong place la réservation et les modifications au cœur des workflows. Une version récente de Sona ou une intégration peut offrir plus que ces pages. Demandez une démonstration avec absence de disponibilité, déplacement et panne de calendrier.
+RINGTOZ place la réservation et les modifications au cœur des workflows. Une version récente de Sona ou une intégration peut offrir plus que ces pages. Demandez une démonstration avec absence de disponibilité, déplacement et panne de calendrier.
 
 ## Exemple d'équipe immobilière
 
 Une équipe de cinq courtiers utilise les numéros partagés Quo. Les appelants posent des questions sur une propriété ou demandent un courtier.
 
-Sona convient si la collecte de messages dans Quo couvre le besoin. RingDong convient si l'équipe veut réserver des consultations, recueillir les coordonnées hors de Quo ou contrôler son déploiement.
+Sona convient si la collecte de messages dans Quo couvre le besoin. RINGTOZ convient si l'équipe veut réserver des consultations, recueillir les coordonnées hors de Quo ou contrôler son déploiement.
 
 ## Testez les limites du workflow Sona
 
@@ -72,27 +72,27 @@ Demandez à Sona de router un appel par bureau, langue et employé. Appelez ensu
 
 Si la réservation compte, testez votre calendrier. Confirmez les durées, les délais tampons, les modifications, les annulations et la route de secours lorsque le calendrier refuse une demande.
 
-Rejouez le scénario dans RingDong. Comparez le temps de configuration et le dossier remis au personnel. Sona profite de son intégration à Quo. RingDong fonctionne sans Quo et peut tourner sur une infrastructure que vous contrôlez.
+Rejouez le scénario dans RINGTOZ. Comparez le temps de configuration et le dossier remis au personnel. Sona profite de son intégration à Quo. RINGTOZ fonctionne sans Quo et peut tourner sur une infrastructure que vous contrôlez.
 
-Vérifiez aussi la portabilité du numéro et l'export des dossiers avant de migrer. Demandez le format des transcriptions, des résumés et des contacts. Une équipe qui quitte Quo doit savoir quels historiques elle conserve. Une équipe qui auto-héberge RingDong doit prévoir ses propres sauvegardes et exports.
+Vérifiez aussi la portabilité du numéro et l'export des dossiers avant de migrer. Demandez le format des transcriptions, des résumés et des contacts. Une équipe qui quitte Quo doit savoir quels historiques elle conserve. Une équipe qui auto-héberge RINGTOZ doit prévoir ses propres sauvegardes et exports.
 
 ## Choisissez Sona si
 
 Choisissez Sona si vous utilisez Quo et voulez répondre et capter des prospects dans le même espace.
 
-## Choisissez RingDong si
+## Choisissez RINGTOZ si
 
-Choisissez RingDong pour la réservation directe, le relais, un vrai test gratuit sans achat Quo, le code public ou l'auto-hébergement.
+Choisissez RINGTOZ pour la réservation directe, le relais, un vrai test gratuit sans achat Quo, le code public ou l'auto-hébergement.
 
 ## Sources
 
 - [Produit Quo Sona](https://www.quo.com/sona)
 - [Tarifs et crédits Sona](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing)
-- [Fonctions RingDong](/fr/features/)
-- [Tarifs RingDong](/fr/pricing/)
+- [Fonctions RINGTOZ](/fr/features/)
+- [Tarifs RINGTOZ](/fr/pricing/)
 
 ## Verdict
 
-RingDong offre le réceptionniste le plus complet et portable. Sona reste une option pratique pour prendre des messages chez les équipes engagées dans Quo, mais ajoute un coût et garde le workflow dans cette suite.
+RINGTOZ offre le réceptionniste le plus complet et portable. Sona reste une option pratique pour prendre des messages chez les équipes engagées dans Quo, mais ajoute un coût et garde le workflow dans cette suite.
 
-[Commencez avec RingDong gratuitement](/fr/pricing/) et testez-le sur un numéro de téléphone gratuit pendant 14 jours avant de choisir un forfait payant.
+[Commencez avec RINGTOZ gratuitement](/fr/pricing/) et testez-le sur un numéro de téléphone gratuit pendant 14 jours avant de choisir un forfait payant.

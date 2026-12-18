@@ -128,7 +128,7 @@ describe.skipIf(!testUrl)("calendar backfill against dedicated PostgreSQL roles"
     });
   });
 
-  it("does not let RingDong's own event on a shared calendar block other staff or its reschedule", async () => {
+  it("does not let RINGTOZ's own event on a shared calendar block other staff or its reschedule", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, userId, serviceId, secondStaffId, book } = await workspace(tx);
       await tx.insert(businessHours).values(Array.from({ length: 7 }, (_, dayOfWeek) => ({ businessId, dayOfWeek, openMinutes: 0, closeMinutes: 1440 })));
@@ -148,7 +148,7 @@ describe.skipIf(!testUrl)("calendar backfill against dedicated PostgreSQL roles"
     });
   });
 
-  it("keeps blocking a RingDong event someone moved in the calendar", async () => {
+  it("keeps blocking a RINGTOZ event someone moved in the calendar", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, userId, serviceId, book } = await workspace(tx);
       await tx.insert(businessHours).values(Array.from({ length: 7 }, (_, dayOfWeek) => ({ businessId, dayOfWeek, openMinutes: 0, closeMinutes: 1440 })));
@@ -164,7 +164,7 @@ describe.skipIf(!testUrl)("calendar backfill against dedicated PostgreSQL roles"
     });
   });
 
-  it("recognizes RingDong's own Cal.com booking by its uid and keeps the time it holds past the appointment busy", async () => {
+  it("recognizes RINGTOZ's own Cal.com booking by its uid and keeps the time it holds past the appointment busy", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, userId, serviceId, firstStaffId, secondStaffId, book } = await workspace(tx);
       await tx.insert(businessHours).values(Array.from({ length: 7 }, (_, dayOfWeek) => ({ businessId, dayOfWeek, openMinutes: 0, closeMinutes: 1440 })));

@@ -1,10 +1,10 @@
 ---
 title: "Alternativa za Smith.ai: AI i ljudska podrška"
-seoTitle: "Alternativa za Smith.ai: RingDong ili Smith.ai"
-description: "Uporedite RingDong i Smith.ai: AI obrada poziva, rezervna podrška živih agenata, cene, zakazivanje, prilagođavanje, izvorni kod i samostalno hostovanje."
+seoTitle: "Alternativa za Smith.ai: RINGTOZ ili Smith.ai"
+description: "Uporedite RINGTOZ i Smith.ai: AI obrada poziva, rezervna podrška živih agenata, cene, zakazivanje, prilagođavanje, izvorni kod i samostalno hostovanje."
 pubDate: 2026-07-30T11:30:00-04:00
 updatedDate: 2026-07-30T11:30:00-04:00
-author: "RingDong tim"
+author: "RINGTOZ tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/smith-ai-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "sr"
 canonicalSlug: "smith-ai-alternative"
 ---
 
-**Alternativa za Smith.ai** može da spusti ulaznu plaćenu cenu sa $150 na $30 kada Vaš tim sam preuzima hitne slučajeve. RingDong uključuje 150 minuta razgovora na paketu Starter i 30 besplatnih minuta. Smith.ai Pro počinje od $150 za 75 poziva.
+**Alternativa za Smith.ai** može da spusti ulaznu plaćenu cenu sa $150 na $30 kada Vaš tim sam preuzima hitne slučajeve. RINGTOZ uključuje 150 minuta razgovora na paketu Starter i 30 besplatnih minuta. Smith.ai Pro počinje od $150 za 75 poziva.
 
-Smith.ai kombinuje AI sa pristupom mreži recepcionera iz Severne Amerike. RingDong firmama daje zakazivanje, prebacivanje na čoveka, SMS obaveštenja, transkripte, rezimee, javni kod i samostalno hostovanje, bez naplate spoljnog sloja osoblja.
+Smith.ai kombinuje AI sa pristupom mreži recepcionera iz Severne Amerike. RINGTOZ firmama daje zakazivanje, prebacivanje na čoveka, SMS obaveštenja, transkripte, rezimee, javni kod i samostalno hostovanje, bez naplate spoljnog sloja osoblja.
 
-## RingDong i Smith.ai ukratko
+## RINGTOZ i Smith.ai ukratko
 
-| Oblast | Smith.ai AI Receptionist | RingDong |
+| Oblast | Smith.ai AI Receptionist | RINGTOZ |
 | --- | --- | --- |
 | Besplatno uključeno | 25 poziva; potrebna kartica | 30 minuta razgovora mesečno, bez kartice, broj telefona besplatno 14 dana |
 | Plaćeni ulazni paket | Pro od $150 za 75 poziva | Starter za $30 sa 150 minuta |
@@ -31,13 +31,13 @@ Smith.ai kombinuje AI sa pristupom mreži recepcionera iz Severne Amerike. RingD
 
 Cene i funkcije su proverene 30. jula 2026.
 
-## RingDong ne naplaćuje mrežu recepcionera koja Vam ne treba
+## RINGTOZ ne naplaćuje mrežu recepcionera koja Vam ne treba
 
 Smith.ai mreža živih agenata donosi stvarnu vrednost firmi u kojoj niko nije dostupan da primi težak poziv. Kupci treba da potvrde koja prebacivanja paket uključuje i koji zadaci provere ili zakazivanja od strane živih agenata dodaju naplatu po pozivu.
 
-Mnoge male firme već imaju vlasnika, dispečera ili dežurnog zaposlenog za hitne poslove. RingDong obrađuje rutinska pitanja i zakazivanja, a zatim pozive kojima je potrebna procena prebacuje na broj te osobe. Paket Free omogućava timu da pre plaćanja testira 30 minuta takvih razgovora mesečno.
+Mnoge male firme već imaju vlasnika, dispečera ili dežurnog zaposlenog za hitne poslove. RINGTOZ obrađuje rutinska pitanja i zakazivanja, a zatim pozive kojima je potrebna procena prebacuje na broj te osobe. Paket Free omogućava timu da pre plaćanja testira 30 minuta takvih razgovora mesečno.
 
-RingDong i tok rada ostavlja dostupnim za pregled. Timovi mogu da kontrolišu provajdere, čuvanje podataka, promptove i infrastrukturu, umesto da čekaju da Enterprise nivo otključa dublje prilagođavanje.
+RINGTOZ i tok rada ostavlja dostupnim za pregled. Timovi mogu da kontrolišu provajdere, čuvanje podataka, promptove i infrastrukturu, umesto da čekaju da Enterprise nivo otključa dublje prilagođavanje.
 
 ## Smith.ai prodaje upravljanu pokrivenost, a ne samo softver
 
@@ -45,15 +45,15 @@ Smith.ai godinama gradi službu recepcionera. Njegov AI proizvod navodi prijem p
 
 Taj model usluge odgovara advokatskim kancelarijama, konsultantskim firmama i drugim delatnostima u kojima težak poziv možda zahteva obučenu osobu izvan osoblja same firme. Može i da smanji posao oko pravljenja rasporeda dežurstava.
 
-RingDong preusmerava poziv na broj koji podesite, ili na zaposlenog koga pozivalac traži po imenu, a osoba koja se javi ne dobija prethodno nikakav rezime. Vaš tim može da pročita transkript i rezime na kontrolnoj tabli. RingDong ne uključuje recepcionere spoljne firme. Razgovor sa čovekom vodi Vaše osoblje ili partner za javljanje koga izaberete.
+RINGTOZ preusmerava poziv na broj koji podesite, ili na zaposlenog koga pozivalac traži po imenu, a osoba koja se javi ne dobija prethodno nikakav rezime. Vaš tim može da pročita transkript i rezime na kontrolnoj tabli. RINGTOZ ne uključuje recepcionere spoljne firme. Razgovor sa čovekom vodi Vaše osoblje ili partner za javljanje koga izaberete.
 
 ## Cena uključuje različite modele rada
 
 Smith.ai navodi 25 poziva na besplatnom nivou. Pro počinje od $150 za 75 poziva, uz objavljenu osnovnu cenu od $2 po pozivu. Enterprise počinje od $500 za 300 poziva, uz objavljenu osnovnu cenu od $1.67 po pozivu.
 
-RingDong navodi 30 besplatnih minuta razgovora mesečno, 150 minuta za $30 i 500 minuta za $100. Potrošnja iznad uključenih minuta naplaćuje se po ceni minuta iz paketa.
+RINGTOZ navodi 30 besplatnih minuta razgovora mesečno, 150 minuta za $30 i 500 minuta za $100. Potrošnja iznad uključenih minuta naplaćuje se po ceni minuta iz paketa.
 
-Smith.ai košta više na objavljenim ulaznim nivoima, ali čisto poređenje cena propušta njegov sloj usluge. Kapacitet živih agenata, upravljano uvođenje i zrela služba recepcije imaju svoju cenu. RingDong snižava ulaznu cenu softvera i glasa, a od Vašeg tima traži da preuzme eskalacije.
+Smith.ai košta više na objavljenim ulaznim nivoima, ali čisto poređenje cena propušta njegov sloj usluge. Kapacitet živih agenata, upravljano uvođenje i zrela služba recepcije imaju svoju cenu. RINGTOZ snižava ulaznu cenu softvera i glasa, a od Vašeg tima traži da preuzme eskalacije.
 
 Procenite tri broja:
 
@@ -67,9 +67,9 @@ Ti brojevi pokazuju da li manje košta upravljana hibridna usluga ili AI sistem 
 
 Javne Smith.ai cene stavljaju prilagođene AI promptove i neograničene prilagođene tokove rada u Enterprise. Kupac sa standardnim prijemom podataka i usmeravanjem može da koristi niže nivoe. Firma sa neobičnim pravilima treba da potvrdi tačan paket.
 
-RingDong objavljuje svoj kod. Tehnički tim može da pregleda putanju poziva, menja tokove rada, koristi sopstvene naloge kod provajdera u samostalno hostovanoj primeni i podesi kontrole čuvanja podataka. Cena toga je inženjerski i operativni rad.
+RINGTOZ objavljuje svoj kod. Tehnički tim može da pregleda putanju poziva, menja tokove rada, koristi sopstvene naloge kod provajdera u samostalno hostovanoj primeni i podesi kontrole čuvanja podataka. Cena toga je inženjerski i operativni rad.
 
-Smith.ai preuzima veći deo tog rada. RingDong uklanja veći deo granica platforme.
+Smith.ai preuzima veći deo tog rada. RINGTOZ uklanja veći deo granica platforme.
 
 ## Primer prijema u advokatskoj kancelariji
 
@@ -77,7 +77,7 @@ Kancelarija za porodično pravo prima rutinske zahteve za konsultacije, pitanja 
 
 Smith.ai može da odgovara kancelariji ako želi pristup spoljnom recepcioneru nakon što AI kvalifikuje poziv. Kancelarija treba da pita kako agenti dobijaju kontekst, koji pozivi pokreću prebacivanje i šta uključuje svaka naplata živog agenta.
 
-RingDong može da odgovara kancelariji ako zaposleni moraju da vode sve osetljive razgovore, a AI treba samo da prikupi odobrene podatke, zakaže konsultacije ili preusmeri hitne pozivaoce. Samostalno hostovanje može da bude važno i kada kancelarija postavlja stroga pravila za čuvanje podataka i pristup.
+RINGTOZ može da odgovara kancelariji ako zaposleni moraju da vode sve osetljive razgovore, a AI treba samo da prikupi odobrene podatke, zakaže konsultacije ili preusmeri hitne pozivaoce. Samostalno hostovanje može da bude važno i kada kancelarija postavlja stroga pravila za čuvanje podataka i pristup.
 
 Oba sistema traže pažljiva uputstva. AI ne sme da daje pravne savete, obećava ishod ili otkriva podatke o klijentima. Živi čovek treba da poštuje iste granice. Usluge uživo i AI usluge za prijem klijenata u kancelarijama poredimo u vodiču o [uslugama odgovaranja na pozive za advokatske kancelarije](/sr/blog/law-firm-answering-service/).
 
@@ -85,19 +85,19 @@ Oba sistema traže pažljiva uputstva. AI ne sme da daje pravne savete, obećava
 
 Izaberite Smith.ai ako je upravljana rezervna podrška živih agenata suština kupovine. Odgovara i timovima koji žele da dobavljač preuzme veći deo rada recepcije i mogu da opravdaju cenu po pozivu.
 
-## Izaberite RingDong ako
+## Izaberite RINGTOZ ako
 
-Izaberite RingDong ako Vaše osoblje može da preuzme eskalacije i želite 30 besplatnih minuta mesečno, plaćeni ulaz od $30, zakazivanje i prebacivanje na zaposlenog, javni kod, kontrolu nad provajderima ili samostalno hostovanje.
+Izaberite RINGTOZ ako Vaše osoblje može da preuzme eskalacije i želite 30 besplatnih minuta mesečno, plaćeni ulaz od $30, zakazivanje i prebacivanje na zaposlenog, javni kod, kontrolu nad provajderima ili samostalno hostovanje.
 
 ## Izvori
 
 - [Smith.ai AI Receptionist](https://smith.ai/ai-receptionist)
 - [Smith.ai AI cene](https://smith.ai/pricing/ai-receptionist)
-- [RingDong cene](/sr/pricing/)
-- [RingDong samostalno hostovanje](https://docs.ringdong.example/self-hosting/overview)
+- [RINGTOZ cene](/sr/pricing/)
+- [RINGTOZ samostalno hostovanje](https://docs.ringtoz.com/self-hosting/overview)
 
 ## Zaključak
 
-RingDong je isplativiji za firmu koja već ima ljude za izuzetke. Smith.ai opravdava višu cenu samo kada spoljna mreža recepcionera rešava problem sa osobljem koji morate da rešite kupovinom.
+RINGTOZ je isplativiji za firmu koja već ima ljude za izuzetke. Smith.ai opravdava višu cenu samo kada spoljna mreža recepcionera rešava problem sa osobljem koji morate da rešite kupovinom.
 
-[Isprobajte RingDong besplatno](https://app.ringdong.example/sr/signup) na svojih pet najtežih poziva pre nego što se obavežete na ulazni paket od $150.
+[Isprobajte RINGTOZ besplatno](https://app.ringtoz.com/sr/signup) na svojih pet najtežih poziva pre nego što se obavežete na ulazni paket od $150.

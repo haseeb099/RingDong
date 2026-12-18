@@ -3,7 +3,7 @@ import type { LegalDocument } from "./types"
 export const privacyEn: LegalDocument = {
   updated: "Last updated: 16 December 2026",
   h1: "Privacy Policy",
-  intro: `This Privacy Policy describes how [COMPANY LEGAL NAME] ("RingDong", "we", "us") handles personal data when you use the RingDong website, the hosted service, or support. A lawyer must review it before launch.`,
+  intro: `This Privacy Policy describes how [COMPANY LEGAL NAME] ("RINGTOZ", "we", "us") handles personal data when you use the RINGTOZ website, the hosted service, or support. A lawyer must review it before launch.`,
   notice: "Draft for review by a solicitor qualified in England and Wales before launch. Square brackets are placeholders, including the ICO registration number. Do not publish this policy until that review is done and the placeholders are filled in.",
   sections: [
     {
@@ -11,8 +11,8 @@ export const privacyEn: LegalDocument = {
       nav: "Who we are",
       title: "1. Who we are",
       blocks: [
-        `1.1 The controller for personal data about our customers, their users, website visitors, and people who contact us is [COMPANY LEGAL NAME], [REGISTERED ADDRESS]. Our ICO registration number is [ICO REGISTRATION NUMBER]. Contact: [SUPPORT EMAIL].`,
-        `1.2 When a business uses RingDong to speak with its callers, website visitors, or customers, that business decides why that personal data is used. We process it as that business's processor. The business's own privacy notice applies to those people. This policy covers our role as controller for account, billing, and website data, and it summarises our role as processor.`,
+        `1.1 The controller for personal data about our customers, their users, website visitors, and people who contact us is [COMPANY LEGAL NAME], [REGISTERED ADDRESS]. Our ICO registration number is [ICO REGISTRATION NUMBER]. Contact: hello@ringtoz.com.`,
+        `1.2 When a business uses RINGTOZ to speak with its callers, website visitors, or customers, that business decides why that personal data is used. We process it as that business's processor. The business's own privacy notice applies to those people. This policy covers our role as controller for account, billing, and website data, and it summarises our role as processor.`,
       ],
     },
     {
@@ -78,7 +78,7 @@ export const privacyEn: LegalDocument = {
         `6.1 If we are the controller, you can ask to access, correct, erase, or restrict your personal data, and you can object to processing based on legitimate interests. You can ask for a copy in a portable format. You can withdraw consent where we rely on it.`,
         `6.2 The account page has a JSON download of your account data and a control to delete your login. If you are the only owner of a business, deleting the login also deletes that business when you confirm it. If a partner runs the business, or you are the only owner of a partner, the page tells you the account cannot be deleted until that changes.`,
         `6.3 If you are a caller, contact the business you called. We help that business respond to requests about data we process for it.`,
-        `6.4 You can complain to the Information Commissioner's Office (ico.org.uk). We would like the chance to help first: [SUPPORT EMAIL].`,
+        `6.4 You can complain to the Information Commissioner's Office (ico.org.uk). We would like the chance to help first: hello@ringtoz.com.`,
       ],
     },
     {
@@ -95,7 +95,7 @@ export const privacyEn: LegalDocument = {
       nav: "Contact",
       title: "8. Contact and changes",
       blocks: [
-        `Questions about this policy: [COMPANY LEGAL NAME], [REGISTERED ADDRESS], [SUPPORT EMAIL], ICO registration [ICO REGISTRATION NUMBER].`,
+        `Questions about this policy: [COMPANY LEGAL NAME], [REGISTERED ADDRESS], hello@ringtoz.com, ICO registration [ICO REGISTRATION NUMBER].`,
         `We will post a new date on this page when the policy changes. If a change materially affects how we use account data, we will also email the account address.`,
       ],
     },

@@ -6,7 +6,7 @@ export const GET = () =>
   markdownResponse({
     markdown: affiliateProgramMarkdown("en"),
     canonical: absoluteUrl("/affiliate-program/"),
-    title: "RingDong Affiliate Program | Earn 20% Commission",
+    title: "RINGTOZ Affiliate Program | Earn 20% Commission",
     description:
-      "Refer businesses to hosted RingDong plans and earn 20% of their payments for 12 months. Referrals save 5% at signup. PayPal payouts monthly.",
+      "Refer businesses to hosted RINGTOZ plans and earn 20% of their payments for 12 months. Referrals save 5% at signup. PayPal payouts monthly.",
   })

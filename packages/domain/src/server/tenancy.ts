@@ -219,7 +219,7 @@ async function insertBusinessRowsInTransaction(tx: DatabaseTransaction, input: N
       slug: attempt === 0 ? baseSlug : `${baseSlug}-${randomBytes(6).toString("hex")}`,
       timezone,
       currency: defaultCurrencyForTimezone(timezone),
-      summary: `${name} uses RingDong to answer calls.`,
+      summary: `${name} uses RINGTOZ to answer calls.`,
       businessType: input.businessType,
       // A self-hosted server's businesses get its unlimited plan, not the cloud's free one. Any other mode, development included, keeps them cloud, as before:
       // every mode but cloud skips billing and the paid-plan check on numbers.

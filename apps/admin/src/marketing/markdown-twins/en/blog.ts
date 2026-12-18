@@ -24,6 +24,6 @@ ${posts
     canonical: absoluteUrl("/blog/"),
     title: "AI Receptionist Blog and Product Updates",
     description:
-      "Read RingDong product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
+      "Read RINGTOZ product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
   })
 }

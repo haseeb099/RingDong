@@ -177,11 +177,11 @@ describe.skipIf(!testUrl)("each channel answers as its own agent", () => {
 
   it("test call: records the agent the operator chose, with no agent meaning the default", async () => {
     await withTwoAgents(async ({ tx, businessId, agentA, agentB }, db) => {
-      const chosen = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "ringdong-dashboard-test-call", billable: false, agentId: agentB });
+      const chosen = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "ringtoz-dashboard-test-call", billable: false, agentId: agentB });
       expect(chosen.agentId).toBe(agentB);
       expect((await callRow(tx, chosen.callId)).agentId).toBe(agentB);
       expect(await conversationAgent(tx, chosen.conversationId)).toBe(agentB);
-      expect((await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "ringdong-dashboard-test-call", billable: false })).agentId).toBe(agentA);
+      expect((await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "ringtoz-dashboard-test-call", billable: false })).agentId).toBe(agentA);
     });
   });
 
@@ -266,7 +266,7 @@ describe.skipIf(!testUrl)("each channel answers as its own agent", () => {
 
   it("archived mid-call: a call under way finishes as its agent, and nothing new does", async () => {
     await withTwoAgents(async ({ tx, businessId, agentA, agentB, numberB }, db) => {
-      const call = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "ringdong-dashboard-test-call", billable: false, agentId: agentB });
+      const call = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "ringtoz-dashboard-test-call", billable: false, agentId: agentB });
       await asMigrator(tx, async () => {
         await tx.update(phoneNumbers).set({ agentId: agentA }).where(eq(phoneNumbers.id, numberB));
         await tx.update(agents).set({ archivedAt: new Date() }).where(eq(agents.id, agentB));

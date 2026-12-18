@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { defaultCallDisclosure, LIVE_CALLS_RECORDED, runtimeLocales, spokenCallOpening } from "./index";
+import { defaultCallDisclosure, LIVE_CALLS_RECORDED, runtimeLocales, snapshotWithSpokenOpening, spokenCallOpening } from "./index";
 
 describe("spoken call disclosure", () => {
   it("is on by default and names the recording while calls are recorded", () => {
@@ -26,6 +26,12 @@ describe("spoken call disclosure", () => {
       disclosure: { enabled: true, text: "  This is an automated line. " },
       recording: true,
     })).toBe("This is an automated line. Hello.");
+  });
+
+  it("puts that same opening into the snapshot the live session quotes", () => {
+    const snapshot = { greeting: "Thanks for calling Maple.", defaultLocale: "en", callDisclosure: { enabled: true } };
+    expect(snapshotWithSpokenOpening(snapshot).greeting).toBe(spokenCallOpening({ ...snapshot, disclosure: snapshot.callDisclosure, recording: true }));
+    expect(snapshot.greeting).toBe("Thanks for calling Maple.");
   });
 
   it("stays quiet only when the business turns it off", () => {

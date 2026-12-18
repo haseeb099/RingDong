@@ -7,8 +7,8 @@ import { MARKETING_CHAT_WIDGET_KEY } from "../src/marketing/lib/chat-widget";
 // Until then the homepage must not request the loader. The dashboard never loads it.
 
 const app = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
-const site = `http://ringdong.localhost:${new URL(app).port || "13000"}`;
-const PRODUCTION_LOADER = "https://app.ringdong.example/embed.js**";
+const site = `http://ringtoz.localhost:${new URL(app).port || "13000"}`;
+const PRODUCTION_LOADER = "https://app.ringtoz.com/embed.js**";
 
 async function serveLoaderLocally(page: Page): Promise<string[]> {
   const requested: string[] = [];

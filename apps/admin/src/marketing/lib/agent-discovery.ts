@@ -82,83 +82,83 @@ export const apiCatalog = {
         {
           href: absoluteUrl("/openapi.json"),
           type: "application/vnd.oai.openapi+json",
-          title: "RingDong public agent-discovery OpenAPI description",
+          title: "RINGTOZ public agent-discovery OpenAPI description",
         },
       ],
       "service-doc": [
         {
           href: absoluteUrl("/docs/api/"),
           type: "text/html",
-          title: "RingDong public API documentation",
+          title: "RINGTOZ public API documentation",
         },
       ],
       describedby: [
         {
           href: absoluteUrl("/llms.txt"),
           type: "text/plain",
-          title: "RingDong LLM context",
+          title: "RINGTOZ LLM context",
         },
         {
           href: absoluteUrl("/schemamap.xml"),
           type: "application/xml",
-          title: "RingDong schema map",
+          title: "RINGTOZ schema map",
         },
         {
           href: absoluteUrl("/schema/page.json"),
           type: "application/ld+json",
-          title: "RingDong page schema graph",
+          title: "RINGTOZ page schema graph",
         },
         {
           href: absoluteUrl("/schema/post.json"),
           type: "application/ld+json",
-          title: "RingDong blog schema graph",
+          title: "RINGTOZ blog schema graph",
         },
         {
           href: absoluteUrl("/index.md"),
           type: "text/markdown",
-          title: "RingDong homepage markdown summary",
+          title: "RINGTOZ homepage markdown summary",
         },
         {
           href: absoluteUrl("/features.md"),
           type: "text/markdown",
-          title: "RingDong features markdown summary",
+          title: "RINGTOZ features markdown summary",
         },
         {
           href: absoluteUrl("/pricing.md"),
           type: "text/markdown",
-          title: "RingDong pricing markdown summary",
+          title: "RINGTOZ pricing markdown summary",
         },
         {
           href: absoluteUrl("/pricing/self-hosted.md"),
           type: "text/markdown",
-          title: "RingDong self-hosted plans markdown summary",
+          title: "RINGTOZ self-hosted plans markdown summary",
         },
         {
           href: absoluteUrl("/affiliate-program.md"),
           type: "text/markdown",
-          title: "RingDong affiliate program markdown summary",
+          title: "RINGTOZ affiliate program markdown summary",
         },
         {
           href: absoluteUrl("/white-label.md"),
           type: "text/markdown",
-          title: "RingDong white-label partner program markdown summary",
+          title: "RINGTOZ white-label partner program markdown summary",
         },
         {
           href: absoluteUrl("/features/mcp.md"),
           type: "text/markdown",
-          title: "RingDong MCP server markdown summary",
+          title: "RINGTOZ MCP server markdown summary",
         },
         {
           href: absoluteUrl("/missed-call-revenue-calculator/index.md"),
           type: "text/markdown",
-          title: "RingDong missed call revenue calculator markdown",
+          title: "RINGTOZ missed call revenue calculator markdown",
         },
       ],
       status: [
         {
           href: absoluteUrl("/api/status"),
           type: "application/json",
-          title: "RingDong public API status",
+          title: "RINGTOZ public API status",
         },
       ],
     },
@@ -168,10 +168,10 @@ export const apiCatalog = {
 export const openApiDocument = {
   openapi: "3.1.0",
   info: {
-    title: "RingDong Public Agent Discovery API",
+    title: "RINGTOZ Public Agent Discovery API",
     version: "0.1.0",
     description:
-      "Public discovery endpoints for agents, crawlers, and integrators visiting ringdong.example.",
+      "Public discovery endpoints for agents, crawlers, and integrators visiting ringtoz.com.",
   },
   servers: [{ url: SITE_URL }],
   paths: {
@@ -258,11 +258,11 @@ export const openApiDocument = {
     },
     "/feed.xml": {
       get: {
-        summary: "Get the RingDong RSS feed",
+        summary: "Get the RINGTOZ RSS feed",
         operationId: "getRssFeed",
         responses: {
           "200": {
-            description: "RSS 2.0 feed for RingDong blog posts.",
+            description: "RSS 2.0 feed for RINGTOZ blog posts.",
             content: {
               "application/rss+xml": {
                 schema: { type: "string" },
@@ -326,7 +326,7 @@ export const openApiDocument = {
         operationId: "getHomepageMarkdown",
         responses: {
           "200": {
-            description: "Markdown summary of RingDong's homepage.",
+            description: "Markdown summary of RINGTOZ's homepage.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -342,7 +342,7 @@ export const openApiDocument = {
         operationId: "getFeaturesMarkdown",
         responses: {
           "200": {
-            description: "Markdown summary of RingDong's public features.",
+            description: "Markdown summary of RINGTOZ's public features.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -359,7 +359,7 @@ export const openApiDocument = {
         responses: {
           "200": {
             description:
-              "Markdown summary of RingDong's plans, included limits, plan features, and overage rates.",
+              "Markdown summary of RINGTOZ's plans, included limits, plan features, and overage rates.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -376,7 +376,7 @@ export const openApiDocument = {
         responses: {
           "200": {
             description:
-              "Markdown summary of RingDong's self-hosted plans: the free Complete edition and the Premium and Enterprise support plans, with prices and checkout links.",
+              "Markdown summary of RINGTOZ's self-hosted plans: the free Complete edition and the Premium and Enterprise support plans, with prices and checkout links.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -393,7 +393,7 @@ export const openApiDocument = {
         responses: {
           "200": {
             description:
-              "Markdown summary of the RingDong partner program: branding, the partner console, packages billed on the partner's Stripe, and partner tiers.",
+              "Markdown summary of the RINGTOZ partner program: branding, the partner console, packages billed on the partner's Stripe, and partner tiers.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -410,7 +410,7 @@ export const openApiDocument = {
         responses: {
           "200": {
             description:
-              "Markdown summary of the RingDong MCP server: the server URL, sign-in and consent, the tools and the scopes they need, and how to connect Claude, ChatGPT and other MCP clients.",
+              "Markdown summary of the RINGTOZ MCP server: the server URL, sign-in and consent, the tools and the scopes they need, and how to connect Claude, ChatGPT and other MCP clients.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -427,7 +427,7 @@ export const openApiDocument = {
         responses: {
           "200": {
             description:
-              "Markdown summary of the RingDong Affiliate Program terms, payouts, and onboarding.",
+              "Markdown summary of the RINGTOZ Affiliate Program terms, payouts, and onboarding.",
             content: {
               "text/markdown": {
                 schema: { type: "string" },
@@ -493,7 +493,7 @@ export const openApiDocument = {
 
 export const publicStatus = {
   status: "ok",
-  service: "ringdong.example public discovery",
+  service: "ringtoz.com public discovery",
   documentation: absoluteUrl("/docs/api/"),
 }
 
@@ -512,73 +512,73 @@ export const mcpServerCard = {
       {
         name: "get-site-summary",
         description:
-          "Return a concise overview of RingDong, useful links, and public documentation URLs.",
+          "Return a concise overview of RINGTOZ, useful links, and public documentation URLs.",
       },
       {
         name: "get-navigation-links",
         description:
-          "Return public RingDong navigation links grouped by features, pricing, documentation, or legal pages.",
+          "Return public RINGTOZ navigation links grouped by features, pricing, documentation, or legal pages.",
       },
       {
         name: "get-pricing",
         description:
-          "Return public RingDong pricing plan names, starting prices, included limits, overage rates, and links.",
+          "Return public RINGTOZ pricing plan names, starting prices, included limits, overage rates, and links.",
       },
       {
         name: "get-features",
         description:
-          "Return key public RingDong features, including call answering, booking, workflows, transfers, alerts, dashboard, and reporting.",
+          "Return key public RINGTOZ features, including call answering, booking, workflows, transfers, alerts, dashboard, and reporting.",
       },
       {
         name: "get-agent-discovery",
         description:
-          "Return machine-readable discovery resources exposed by ringdong.example.",
+          "Return machine-readable discovery resources exposed by ringtoz.com.",
       },
     ],
     resources: [
       {
         uri: absoluteUrl("/llms.txt"),
-        name: "RingDong LLM context",
+        name: "RINGTOZ LLM context",
         mimeType: "text/plain",
       },
       {
         uri: absoluteUrl("/features.md"),
-        name: "RingDong features markdown summary",
+        name: "RINGTOZ features markdown summary",
         mimeType: "text/markdown",
       },
       {
         uri: absoluteUrl("/pricing.md"),
-        name: "RingDong pricing markdown summary",
+        name: "RINGTOZ pricing markdown summary",
         mimeType: "text/markdown",
       },
       {
         uri: absoluteUrl("/pricing/self-hosted.md"),
-        name: "RingDong self-hosted plans markdown summary",
+        name: "RINGTOZ self-hosted plans markdown summary",
         mimeType: "text/markdown",
       },
       {
         uri: absoluteUrl("/affiliate-program.md"),
-        name: "RingDong affiliate program markdown summary",
+        name: "RINGTOZ affiliate program markdown summary",
         mimeType: "text/markdown",
       },
       {
         uri: absoluteUrl("/white-label.md"),
-        name: "RingDong white-label partner program markdown summary",
+        name: "RINGTOZ white-label partner program markdown summary",
         mimeType: "text/markdown",
       },
       {
         uri: absoluteUrl("/features/mcp.md"),
-        name: "RingDong MCP server markdown summary",
+        name: "RINGTOZ MCP server markdown summary",
         mimeType: "text/markdown",
       },
       {
         uri: absoluteUrl("/openapi.json"),
-        name: "RingDong public OpenAPI description",
+        name: "RINGTOZ public OpenAPI description",
         mimeType: "application/vnd.oai.openapi+json",
       },
       {
         uri: absoluteUrl("/missed-call-revenue-calculator/index.md"),
-        name: "RingDong missed call revenue calculator markdown",
+        name: "RINGTOZ missed call revenue calculator markdown",
         mimeType: "text/markdown",
       },
     ],
@@ -586,14 +586,14 @@ export const mcpServerCard = {
   },
 }
 
-export const lobbystackDiscoverySkill = `# RingDong Discovery
+export const lobbystackDiscoverySkill = `# RINGTOZ Discovery
 
-Use this skill when an agent needs a concise, machine-readable orientation to RingDong's public website, documentation, and open-source project resources.
+Use this skill when an agent needs a concise, machine-readable orientation to RINGTOZ's public website, documentation, and open-source project resources.
 
 ## Resources
 
 - Website: ${absoluteUrl("/")}
-- Product docs: https://docs.ringdong.example/introduction
+- Product docs: https://docs.ringtoz.com/introduction
 - API catalog: ${absoluteUrl("/.well-known/api-catalog")}
 - OpenAPI description: ${absoluteUrl("/openapi.json")}
 - LLM context: ${absoluteUrl("/llms.txt")}
@@ -611,7 +611,7 @@ Use this skill when an agent needs a concise, machine-readable orientation to Ri
 1. Start with ${absoluteUrl("/llms.txt")} for a compact product overview.
 2. Use ${absoluteUrl("/.well-known/api-catalog")} to discover public machine-readable resources.
 3. Use ${absoluteUrl("/features.md")}, ${absoluteUrl("/pricing.md")}, ${absoluteUrl("/affiliate-program.md")}, and ${absoluteUrl("/white-label.md")} for clean markdown summaries of the public site.
-4. Use https://docs.ringdong.example/introduction for product setup and self-hosting documentation.
+4. Use https://docs.ringtoz.com/introduction for product setup and self-hosting documentation.
 5. Use ${absoluteUrl("/pricing/")} for canonical pricing details and ${absoluteUrl("/features/")} for canonical capability descriptions.
 `
 
@@ -619,12 +619,12 @@ export const agentSkillsIndex = {
   $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
   skills: [
     {
-      name: "ringdong-discovery",
+      name: "ringtoz-discovery",
       type: "skill-md",
       description:
-        "Find RingDong public docs, API discovery metadata, pricing, features, and open-source resources.",
+        "Find RINGTOZ public docs, API discovery metadata, pricing, features, and open-source resources.",
       url: absoluteUrl(
-        "/.well-known/agent-skills/ringdong-discovery/SKILL.md"
+        "/.well-known/agent-skills/ringtoz-discovery/SKILL.md"
       ),
       digest: `sha256:${createHash("sha256")
         .update(lobbystackDiscoverySkill)
@@ -645,11 +645,11 @@ description: ${DEFAULT_DESCRIPTION}
 url: ${absoluteUrl("/")}
 ---
 
-# RingDong
+# RINGTOZ
 
 ${DEFAULT_DESCRIPTION}
 
-## What RingDong Does
+## What RINGTOZ Does
 
 - Answers inbound calls around the clock.
 - Uses business knowledge to answer common questions.
@@ -672,7 +672,7 @@ ${DEFAULT_DESCRIPTION}
 - White-label program markdown: ${absoluteUrl("/white-label.md")}
 - MCP server markdown: ${absoluteUrl("/features/mcp.md")}
 - Calculator markdown: ${absoluteUrl("/missed-call-revenue-calculator/index.md")}
-- Documentation: https://docs.ringdong.example/introduction
+- Documentation: https://docs.ringtoz.com/introduction
 - API catalog: ${absoluteUrl("/.well-known/api-catalog")}
 - OpenAPI: ${absoluteUrl("/openapi.json")}
 - Agent skills: ${absoluteUrl("/.well-known/agent-skills/index.json")}
@@ -692,13 +692,13 @@ ${DEFAULT_DESCRIPTION}
 
 export const featuresMarkdown = `---
 title: AI Receptionist Features for Calls and Booking
-description: Public feature summary for RingDong's AI receptionist.
+description: Public feature summary for RINGTOZ's AI receptionist.
 url: ${absoluteUrl("/features/")}
 ---
 
-# RingDong Features
+# RINGTOZ Features
 
-RingDong is an open-source AI receptionist for call-heavy small businesses. It answers phone calls, books appointments, captures caller details, and transfers calls to a human when needed.
+RINGTOZ is an open-source AI receptionist for call-heavy small businesses. It answers phone calls, books appointments, captures caller details, and transfers calls to a human when needed.
 
 ## Core Capabilities
 
@@ -725,13 +725,13 @@ Free includes 30 voice minutes a month and a phone number free for 14 days. Star
 
 export const pricingMarkdown = `---
 title: AI Receptionist Pricing for Small Businesses
-description: Public pricing summary for RingDong's Free, Starter, Pro, and Enterprise plans.
+description: Public pricing summary for RINGTOZ's Free, Starter, Pro, and Enterprise plans.
 url: ${absoluteUrl("/pricing/")}
 ---
 
-# RingDong Pricing
+# RINGTOZ Pricing
 
-RingDong has Free, Starter, Pro, and Enterprise options. Plans scale by usage instead of locking the basic receptionist features behind higher tiers.
+RINGTOZ has Free, Starter, Pro, and Enterprise options. Plans scale by usage instead of locking the basic receptionist features behind higher tiers.
 
 ## Plans
 
@@ -768,7 +768,7 @@ Starter is $30/month or $288/year and includes 150 voice minutes. Pro is $100/mo
 
 ### Do spam calls count toward usage?
 
-No. RingDong excludes spam calls from usage, so wrong numbers, robocalls, and spam calls do not count against included voice minutes or paid-plan overages.
+No. RINGTOZ excludes spam calls from usage, so wrong numbers, robocalls, and spam calls do not count against included voice minutes or paid-plan overages.
 
 ### Are calls under 10 seconds charged?
 
@@ -778,18 +778,18 @@ No. Calls under 10 seconds are excluded from usage and do not count against incl
 export const affiliateProgramMarkdown = (locale: Locale) => {
   if (locale === "es") {
     return `---
-title: Programa de afiliados de RingDong | 20% de comisión
-description: Resumen público del programa de afiliados de RingDong.
+title: Programa de afiliados de RINGTOZ | 20% de comisión
+description: Resumen público del programa de afiliados de RINGTOZ.
 url: ${absoluteUrl("/es/affiliate-program/")}
 ---
 
-# Programa de afiliados de RingDong
+# Programa de afiliados de RINGTOZ
 
-Recomiende los planes alojados de RingDong a clientes de pago y gane una comisión.
+Recomiende los planes alojados de RINGTOZ a clientes de pago y gane una comisión.
 
 ## Condiciones del programa
 
-| Condición | RingDong |
+| Condición | RINGTOZ |
 | --- | --- |
 | Comisión | 20% |
 | Duración | Primeros 12 meses tras la atribución |
@@ -797,11 +797,11 @@ Recomiende los planes alojados de RingDong a clientes de pago y gane una comisi�
 | Pago mínimo | USD $100 |
 | Método de pago | PayPal |
 
-Los negocios referidos obtienen un 5% de descuento en los planes alojados de RingDong cuando se registran con su enlace.
+Los negocios referidos obtienen un 5% de descuento en los planes alojados de RINGTOZ cuando se registran con su enlace.
 
 ## Qué genera comisión
 
-Solo gana comisión por los pagos de planes alojados de RingDong. El autoalojamiento sin una suscripción de pago a RingDong no genera comisión.
+Solo gana comisión por los pagos de planes alojados de RINGTOZ. El autoalojamiento sin una suscripción de pago a RINGTOZ no genera comisión.
 
 ## Cómo empezar
 
@@ -817,18 +817,18 @@ Agencias, consultores, creadores y operadores que recomiendan herramientas a peq
 
   if (locale === "sr") {
     return `---
-title: RingDong program preporuka | Provizija od 20%
-description: Javni pregled RingDong programa preporuka.
+title: RINGTOZ program preporuka | Provizija od 20%
+description: Javni pregled RINGTOZ programa preporuka.
 url: ${absoluteUrl("/sr/affiliate-program/")}
 ---
 
-# RingDong program preporuka
+# RINGTOZ program preporuka
 
-Preporučite hostovane RingDong pakete klijentima koji plaćaju i zaradite proviziju.
+Preporučite hostovane RINGTOZ pakete klijentima koji plaćaju i zaradite proviziju.
 
 ## Uslovi programa
 
-| Uslov | RingDong |
+| Uslov | RINGTOZ |
 | --- | --- |
 | Provizija | 20% |
 | Trajanje | Prvih 12 meseci nakon pripisivanja |
@@ -836,11 +836,11 @@ Preporučite hostovane RingDong pakete klijentima koji plaćaju i zaradite provi
 | Minimalna isplata | USD $100 |
 | Način isplate | PayPal |
 
-Preporučene firme dobijaju 5% popusta na hostovane RingDong pakete kada se registruju preko Vašeg linka.
+Preporučene firme dobijaju 5% popusta na hostovane RINGTOZ pakete kada se registruju preko Vašeg linka.
 
 ## Šta donosi proviziju
 
-Proviziju zarađujete samo na uplatama za hostovane RingDong pakete. Samostalno hostovanje bez plaćene RingDong pretplate ne donosi proviziju.
+Proviziju zarađujete samo na uplatama za hostovane RINGTOZ pakete. Samostalno hostovanje bez plaćene RINGTOZ pretplate ne donosi proviziju.
 
 ## Kako da počnete
 
@@ -856,18 +856,18 @@ Agencijama, konsultantima, kreatorima i operaterima koji preporučuju alate mali
 
   if (locale === "fr") {
     return `---
-title: Programme d'affiliation RingDong | 20 % de commission
-description: Résumé public du programme d'affiliation RingDong.
+title: Programme d'affiliation RINGTOZ | 20 % de commission
+description: Résumé public du programme d'affiliation RINGTOZ.
 url: ${absoluteUrl("/fr/affiliate-program/")}
 ---
 
-# Programme d'affiliation RingDong
+# Programme d'affiliation RINGTOZ
 
-Parrainez des clients payants vers les forfaits hébergés RingDong et touchez une commission.
+Parrainez des clients payants vers les forfaits hébergés RINGTOZ et touchez une commission.
 
 ## Conditions du programme
 
-| Terme | RingDong |
+| Terme | RINGTOZ |
 | --- | --- |
 | Commission | 20 % |
 | Durée | 12 premiers mois après attribution |
@@ -875,11 +875,11 @@ Parrainez des clients payants vers les forfaits hébergés RingDong et touchez u
 | Paiement minimum | 100 $ US |
 | Mode de paiement | PayPal |
 
-Les entreprises parrainées obtiennent 5 % de rabais sur les forfaits hébergés RingDong lorsqu'elles s'inscrivent via votre lien.
+Les entreprises parrainées obtiennent 5 % de rabais sur les forfaits hébergés RINGTOZ lorsqu'elles s'inscrivent via votre lien.
 
 ## Ce qui paie une commission
 
-Vous touchez une commission uniquement sur les paiements de forfaits hébergés RingDong. L'auto-hébergement sans abonnement payant ne paie pas de commission.
+Vous touchez une commission uniquement sur les paiements de forfaits hébergés RINGTOZ. L'auto-hébergement sans abonnement payant ne paie pas de commission.
 
 ## Comment commencer
 
@@ -894,18 +894,18 @@ Agences, consultants, créateurs et opérateurs qui recommandent des outils aux 
   }
 
   return `---
-title: RingDong Affiliate Program | Earn 20% Commission
-description: Public summary of the RingDong Affiliate Program.
+title: RINGTOZ Affiliate Program | Earn 20% Commission
+description: Public summary of the RINGTOZ Affiliate Program.
 url: ${absoluteUrl("/affiliate-program/")}
 ---
 
-# RingDong Affiliate Program
+# RINGTOZ Affiliate Program
 
-Refer paying customers to hosted RingDong plans and earn commission.
+Refer paying customers to hosted RINGTOZ plans and earn commission.
 
 ## Program terms
 
-| Term | RingDong |
+| Term | RINGTOZ |
 | --- | --- |
 | Commission | 20% |
 | Duration | First 12 months after attribution |
@@ -913,11 +913,11 @@ Refer paying customers to hosted RingDong plans and earn commission.
 | Minimum payout | USD $100 |
 | Payout method | PayPal |
 
-Referred businesses get 5% off hosted RingDong plans when they sign up through your link.
+Referred businesses get 5% off hosted RINGTOZ plans when they sign up through your link.
 
 ## What pays commission
 
-You earn commission on hosted RingDong plan payments only. Self-hosting without a paid RingDong subscription does not pay commission.
+You earn commission on hosted RINGTOZ plan payments only. Self-hosting without a paid RINGTOZ subscription does not pay commission.
 
 ## How to get started
 
@@ -932,7 +932,7 @@ Agencies, consultants, creators, and operators who recommend tools to small busi
 }
 
 export const calculatorMarkdown = `---
-title: Missed Call Revenue Calculator for Contractors - RingDong
+title: Missed Call Revenue Calculator for Contractors - RINGTOZ
 description: Estimate weekly, monthly, and annual revenue at risk from missed contractor calls. Calculate how much you could recover with a 24/7 receptionist.
 url: ${absoluteUrl("/missed-call-revenue-calculator/")}
 ---
@@ -996,9 +996,9 @@ The same formula works across home services, but the risk looks different by tra
 
 ## What to do next
 
-Stop letting new leads go to voicemail, because they rarely leave one. RingDong provides an AI receptionist that works 24/7 to plug your revenue leak:
+Stop letting new leads go to voicemail, because they rarely leave one. RINGTOZ provides an AI receptionist that works 24/7 to plug your revenue leak:
 
-If the calculator shows meaningful revenue at risk, the next step is to answer more calls without pulling technicians off the work they are already doing. RingDong combines AI phone answering, after-hours answering, and AI appointment scheduling so new leads can be captured when your team is busy.
+If the calculator shows meaningful revenue at risk, the next step is to answer more calls without pulling technicians off the work they are already doing. RINGTOZ combines AI phone answering, after-hours answering, and AI appointment scheduling so new leads can be captured when your team is busy.
 
 - Answers every call instantly
 - Captures follow-up details automatically
@@ -1031,7 +1031,7 @@ Start with a conservative estimate and rerun the calculator with a second scenar
 No. Count them in your missed call total only if you lower the opportunity rate to account for them. The calculator is meant to estimate lost job revenue, so spam, vendors, wrong numbers, and non-buying calls should not be treated as real opportunities.
 
 ### Will an AI receptionist replace my office manager?
-No. RingDong handles the repetitive frontline work: answering basic questions, collecting intake details, and booking appointments. Your office manager can focus on complex dispatching, ordering parts, and customer service.
+No. RINGTOZ handles the repetitive frontline work: answering basic questions, collecting intake details, and booking appointments. Your office manager can focus on complex dispatching, ordering parts, and customer service.
 
 ### Is this the same as an answering service ROI calculator?
 It is closely related. This calculator shows the revenue that may be at risk from missed calls. To think about ROI, compare that estimate with the monthly cost of an answering service or AI receptionist that can answer, qualify, and book more of those calls.

@@ -11,7 +11,7 @@ vi.mock("@/lib/fixed-window-limit", () => ({ enforceFixedWindow: fixture.limit, 
 import { POST } from "./route";
 
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
-const onPartnerHost = { "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": "https://acme.portal.example.test" };
+const onPartnerHost = { "x-ringtoz-brand": `partner:${partnerId}`, "x-ringtoz-brand-origin": "https://acme.portal.example.test" };
 const post = (body: unknown, headers: Record<string, string> = onPartnerHost) => POST(new Request("https://acme.portal.example.test/api/team/accept/checkout", { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) }));
 
 beforeEach(() => {
@@ -34,7 +34,7 @@ it("opens the invitation's checkout on the partner's host, with Stripe sending t
 });
 
 it("names no partner on the host's own domain, which the domain refuses", async () => {
-  await post({ token: "invite-token" }, { "x-ringdong-brand": "host" });
+  await post({ token: "invite-token" }, { "x-ringtoz-brand": "host" });
   expect(fixture.start).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ partnerId: null }));
 });
 

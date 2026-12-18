@@ -1,6 +1,6 @@
 # Dokploy cutover record, 2026-10-21
 
-This record describes LobbyStack's servers, project ids and buckets. RingDong does not use them. See [Run RingDong in production](running-ringdong.md).
+This record describes LobbyStack's servers, project ids and buckets. RINGTOZ does not use them. See [Run RINGTOZ in production](running-ringtoz.md).
 
 
 
@@ -58,4 +58,4 @@ Webhooks and new calls failed from 03:41 to 03:54. Polar and Twilio retry webhoo
 
 ## Still on Railway
 
-The Railway project stays frozen as a rollback until 2026-11-04. Its production admin runs in maintenance mode, its worker and staging deployments are stopped, and its databases and buckets still hold the data from 03:51. Staging's files also stay in the Railway bucket `parity-certification-ec5lxi` until staging gets an R2 key. That rollback was LobbyStack's. RingDong rolls an image back by redeploying the previous tag, as [Releases](../deployment/dokploy-release.md#roll-back-to-the-previous-release) describes.
+The Railway project stays frozen as a rollback until 2026-11-04. Its production admin runs in maintenance mode, its worker and staging deployments are stopped, and its databases and buckets still hold the data from 03:51. Staging's files also stay in the Railway bucket `parity-certification-ec5lxi` until staging gets an R2 key. That rollback was LobbyStack's. RINGTOZ rolls an image back by redeploying the previous tag, as [Releases](../deployment/dokploy-release.md#roll-back-to-the-previous-release) describes.

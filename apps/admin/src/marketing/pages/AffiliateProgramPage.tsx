@@ -21,10 +21,10 @@ const pageTitles: Record<Locale, string> = {
   sr: "Program preporuka",
 }
 const imageAlts: Record<Locale, string> = {
-  en: "RingDong Affiliate Program",
-  fr: "Programme d'affiliation RingDong",
-  es: "Programa de afiliados de RingDong",
-  sr: "RingDong program preporuka",
+  en: "RINGTOZ Affiliate Program",
+  fr: "Programme d'affiliation RINGTOZ",
+  es: "Programa de afiliados de RINGTOZ",
+  sr: "RINGTOZ program preporuka",
 }
 const affiliateOgImage =
   "/illustrations/open-source-ai-receptionist-affiliate-program-hero.webp"

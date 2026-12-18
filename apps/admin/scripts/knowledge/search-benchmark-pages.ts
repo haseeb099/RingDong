@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url"
 import { markdownTwin, markdownTwinPaths } from "@/marketing/markdown-twins"
 import { landingPageMarkdown, seoLandingPages } from "@/marketing/lib/seo-landing-pages"
 
-const SITE = "https://ringdong.example"
+const SITE = "https://ringtoz.com"
 // Index pages and the calculator, which hold little a caller asks about.
 const SKIPPED = new Set(["changelog", "blog", "docs/api", "missed-call-revenue-calculator/index"])
 

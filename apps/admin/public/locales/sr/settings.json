@@ -1093,11 +1093,11 @@
     "phoneVerification": {
       "phone": {
         "title": "Vaš broj mobilnog telefona",
-        "consent": "Slanjem koda pristajete da primate RingDong upozorenja putem SMS-a. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć."
+        "consent": "Slanjem koda pristajete da primate RINGTOZ upozorenja putem SMS-a. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć."
       },
       "confirm": {
         "title": "Uključite SMS upozorenja",
-        "consent": "Uključivanjem pristajete da primate RingDong upozorenja putem SMS-a na Vaš potvrđeni broj. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć.",
+        "consent": "Uključivanjem pristajete da primate RINGTOZ upozorenja putem SMS-a na Vaš potvrđeni broj. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć.",
         "turnOn": "Uključi"
       },
       "fields": {

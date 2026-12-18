@@ -4,12 +4,12 @@ export const selfHostedFaqs: FaqItem[] = [
   {
     question: "What is a self-hosted AI receptionist?",
     answer:
-      "A self-hosted AI receptionist runs on a server you control instead of the vendor's. It still answers your calls, books appointments and takes messages, but the dashboard, the database and the recordings live on your machine. RingDong is open source under the MIT License, so you can install it yourself.",
+      "A self-hosted AI receptionist runs on a server you control instead of the vendor's. It still answers your calls, books appointments and takes messages, but the dashboard, the database and the recordings live on your machine. RINGTOZ is open source under the MIT License, so you can install it yourself.",
   },
   {
-    question: "Is RingDong open source?",
+    question: "Is RINGTOZ open source?",
     answer:
-      "Yes. RingDong uses the MIT License. You can read, fork, change, share and deploy the code. Keep the copyright and permission notice with copies or substantial portions of it.",
+      "Yes. RINGTOZ uses the MIT License. You can read, fork, change, share and deploy the code. Keep the copyright and permission notice with copies or substantial portions of it.",
   },
   {
     question: "What do I need to self-host it?",
@@ -24,7 +24,7 @@ export const selfHostedFaqs: FaqItem[] = [
   {
     question: "What does self-hosting cost?",
     answer:
-      "RingDong charges no license fee for self-hosting. You pay your hosting provider, Twilio for numbers and call minutes, and OpenAI for the calls, each on your own account. Count the hours your team will spend on updates, backups and monitoring before you compare it with a Cloud plan.",
+      "RINGTOZ charges no license fee for self-hosting. You pay your hosting provider, Twilio for numbers and call minutes, and OpenAI for the calls, each on your own account. Count the hours your team will spend on updates, backups and monitoring before you compare it with a Cloud plan.",
   },
   {
     question: "How do updates work?",
@@ -37,9 +37,9 @@ export const selfHostedFaqs: FaqItem[] = [
       "Self-hosting puts the app and the business data it stores on infrastructure you control. Twilio, OpenAI, your host and any integration you connect still process parts of each call, so review how each one handles data and complete your own privacy and compliance review.",
   },
   {
-    question: "Can an agency self-host RingDong for its clients?",
+    question: "Can an agency self-host RINGTOZ for its clients?",
     answer:
-      "Yes. The MIT License lets agencies change and distribute RingDong for client work, and the white-label partner features work on a self-hosted install. The RingDong name, logos and branding stay under separate trademark rights.",
+      "Yes. The MIT License lets agencies change and distribute RINGTOZ for client work, and the white-label partner features work on a self-hosted install. The RINGTOZ name, logos and branding stay under separate trademark rights.",
   },
   {
     question: "Do you offer support for self-hosted installs?",

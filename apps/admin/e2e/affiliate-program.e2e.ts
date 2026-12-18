@@ -121,7 +121,7 @@ test("the affiliate program works from referral link to payout", async ({ browse
   try {
     // An operator with a finished workspace opens the affiliate page.
     const page = await context.newPage();
-    await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
     const ownerEmail = await signUp(page, "/en/signup", "owner", testInfo);
     // Watch after signup: the verification fixture expects one 403 sign-in.
     const errors = watchErrors(page);
@@ -143,7 +143,7 @@ test("the affiliate program works from referral link to payout", async ({ browse
     await page.goto("/affiliate?lng=fr");
     await expectFullyTranslated(page, frAffiliate, frCommon.loading.retry);
     await page.screenshot({ path: testInfo.outputPath("affiliate-fr.png"), fullPage: true });
-    await page.getByRole("link", { name: frAffiliate.terms.link }).evaluate((link) => (link as HTMLAnchorElement).href).then((href) => expect(href).toBe("https://ringdong.example/fr/terms/#affiliate-program"));
+    await page.getByRole("link", { name: frAffiliate.terms.link }).evaluate((link) => (link as HTMLAnchorElement).href).then((href) => expect(href).toBe("https://ringtoz.com/fr/terms/#affiliate-program"));
 
     // Payout settings.
     await page.getByRole("tab", { name: frAffiliate.settings.open }).click();

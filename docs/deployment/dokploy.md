@@ -1,8 +1,8 @@
 # Dokploy
 
-RingDong does not run on LobbyStack's Dokploy host. That host, its project, its application ids and its buckets belong to LobbyStack. Do not point DNS, backups or a release script at `deploy.lobbystack.com`, `app.lobbystack.com` or `staging.lobbystack.com`.
+RINGTOZ does not run on LobbyStack's Dokploy host. That host, its project, its application ids and its buckets belong to LobbyStack. Do not point DNS, backups or a release script at `deploy.lobbystack.com`, `app.lobbystack.com` or `staging.lobbystack.com`.
 
-Publish images from this repository and run them yourself. [Deploy RingDong on Railway](railway.md) is the path the template describes. [Run RingDong in production](../operations/running-ringdong.md) covers monitoring, backups and upstream fixes.
+Publish images from this repository and run them yourself. [Deploy RINGTOZ on Railway](railway.md) is the path the template describes. [Run RINGTOZ in production](../operations/running-ringtoz.md) covers monitoring, backups and upstream fixes.
 
 If you run your own Dokploy, set each application image to the tag CI pushed:
 

@@ -378,7 +378,7 @@ describe("the deployment's Stripe Connect client", () => {
 });
 
 describe("Stripe amounts", () => {
-  it("sends most currencies' amounts as RingDong stores them", () => {
+  it("sends most currencies' amounts as RINGTOZ stores them", () => {
     expect(stripeUnitAmount(4900, "USD")).toBe(4900);
     expect(stripeUnitAmount(9800, "JPY")).toBe(9800);
     expect(stripeUnitAmount(12_500, "KWD")).toBe(12_500);

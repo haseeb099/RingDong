@@ -28,7 +28,7 @@ async function removeFixtures(database: ReturnType<typeof migrator>, email: stri
 
 /** Signs up and creates a workspace through onboarding, then opens it on its dashboard. */
 async function newOwner(page: Page, testInfo: TestInfo, database: ReturnType<typeof migrator>, email: string): Promise<string> {
-  await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto("/en/signup");
   await page.locator('input[type="email"]').fill(email);

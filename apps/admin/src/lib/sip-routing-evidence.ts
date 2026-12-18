@@ -6,7 +6,7 @@
 type SipHeader = { name: string; value: string };
 
 /** The headers whose numbers can pick the business, in the order the webhook tries them. */
-export const DIALLED_HEADERS = ["diversion", "to", "p-called-party-id", "history-info", "x-ringdong-called"] as const;
+export const DIALLED_HEADERS = ["diversion", "to", "p-called-party-id", "history-info", "x-ringtoz-called"] as const;
 
 export type RoutedBy = (typeof DIALLED_HEADERS)[number] | "x-telnyx-connection-id" | "none";
 
@@ -29,7 +29,7 @@ const COUNT_KEYS = {
   to: "toNumbers",
   "p-called-party-id": "pCalledPartyIdNumbers",
   "history-info": "historyInfoNumbers",
-  "x-ringdong-called": "lobbystackCalledNumbers",
+  "x-ringtoz-called": "lobbystackCalledNumbers",
 } as const satisfies Record<(typeof DIALLED_HEADERS)[number], string>;
 
 export type SipRoutingEvidence = {

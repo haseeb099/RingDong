@@ -30,7 +30,7 @@ async function start(response: Response) {
   expect(fetchMock).not.toHaveBeenCalled();
   // Only the chat iframe is deferred: no src until the visitor opens.
   expect(frame.hasAttribute("src")).toBe(false);
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(frame.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
   expect(fetchMock).toHaveBeenCalledTimes(1);
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
@@ -44,16 +44,16 @@ it("does not issue a session request before the visitor opens the chat", () => {
   const frame = mountWidget();
   expect(fetchMock).not.toHaveBeenCalled();
   expect(frame.hasAttribute("src")).toBe(false);
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
 it("issues exactly one session request across successful repeated opens", async () => {
   const { frame, fetchMock } = await start(Response.json({ token: "fixture-session", expiresAt: "2099-01-01T00:00:00Z" }));
-  window.RingDong!.close();
-  window.RingDong!.open();
-  window.RingDong!.close();
-  window.RingDong!.open();
+  window.RINGTOZ!.close();
+  window.RINGTOZ!.open();
+  window.RINGTOZ!.close();
+  window.RINGTOZ!.open();
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(1);
   expect(frame.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
@@ -82,7 +82,7 @@ it("delivers the session to a lazily opened iframe that reports ready before the
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
   expect(fetchMock).not.toHaveBeenCalled();
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(fetchMock).toHaveBeenCalledTimes(1);
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "ready" } }));
@@ -99,12 +99,12 @@ it("retries the session request on a later open after a failure", async () => {
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
   expect(fetchMock).not.toHaveBeenCalled();
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(1);
-  window.RingDong!.close();
-  window.RingDong!.open();
+  window.RINGTOZ!.close();
+  window.RINGTOZ!.open();
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(2);
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "ready" } }));
@@ -150,8 +150,8 @@ it("keeps the sandbox and supports external links without exposing unsupported A
   const { frame } = await start(Response.json({ token: "fixture-session" }));
   expect(frame.getAttribute("sandbox")?.split(" ")).toEqual(expect.arrayContaining(["allow-scripts", "allow-same-origin", "allow-popups", "allow-popups-to-escape-sandbox"]));
   expect(frame.getAttribute("sandbox")).not.toContain("allow-top-navigation");
-  expect(Object.keys(window.RingDong!)).toEqual(["open", "close", "toggle"]);
-  window.RingDong!.close();
+  expect(Object.keys(window.RINGTOZ!)).toEqual(["open", "close", "toggle"]);
+  window.RINGTOZ!.close();
   expect((frame.parentElement as HTMLElement).inert).toBe(true);
 });
 
@@ -159,7 +159,7 @@ it("loads the chat from the loader's own origin when the snippet has no data-bas
   const fetchMock = vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" }));
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget(null);
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(frame.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
   expect(fetchMock).toHaveBeenCalledWith("https://admin.example.test/api/widget/session", expect.anything());
 });
@@ -172,7 +172,7 @@ it("sends a UUID visitor id on http pages without crypto.randomUUID and replaces
   vi.stubGlobal("crypto", { getRandomValues: realCrypto.getRandomValues.bind(realCrypto) });
   window.localStorage.setItem("ringdong.visitorId.fixture-key", "v-1760000000000-abc");
   mountWidget();
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   const { visitorId } = JSON.parse(fetchMock.mock.calls[0]![1].body as string) as { visitorId: string };
   expect(visitorId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
   expect(window.localStorage.getItem("ringdong.visitorId.fixture-key")).toBe(visitorId);
@@ -221,7 +221,7 @@ it("ignores a look saved for another key", () => {
 it("takes the widget key from the loader URL when the tag has no data-widget-key", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
   mountTag({});
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
 });
 
@@ -229,7 +229,7 @@ it("tells the chat page the bubble's color, so it loads in that color", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
   (window as unknown as Record<string, unknown>).__ringDongWidgetAppearance = { "fixture-key": { color: "#ffd100" } };
   mountTag({ "data-widget-key": "fixture-key", "data-color": "#ff0000" });
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%23ffd100");
 });
 
@@ -237,7 +237,7 @@ it("opens the chat in the business's language that the dashboard sent with the l
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
   (window as unknown as Record<string, unknown>).__ringDongWidgetAppearance = { "fixture-key": { color: "#ffd100", locale: "fr" } };
   mountTag({ "data-widget-key": "fixture-key" });
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%23ffd100&locale=fr");
 });
 
@@ -245,7 +245,7 @@ it("leaves out a saved language the chat doesn't offer", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
   (window as unknown as Record<string, unknown>).__ringDongWidgetAppearance = { "fixture-key": { locale: "de" } };
   mountTag({ "data-widget-key": "fixture-key" });
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
 });
 
@@ -257,7 +257,7 @@ describe("the chat's language on a host page", () => {
     document.documentElement.lang = pageLang;
     (window as unknown as Record<string, unknown>).__ringDongWidgetAppearance = { "fixture-key": appearance };
     mountTag({ "data-widget-key": "fixture-key" });
-    window.RingDong!.open();
+    window.RINGTOZ!.open();
     return new URL(document.querySelector("iframe")!.getAttribute("src")!).searchParams.get("locale");
   }
 
@@ -285,7 +285,7 @@ describe("the chat's language on a host page", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
     document.documentElement.lang = "fr";
     mountTag({ "data-widget-key": "fixture-key" }, "https://admin.example.test/embed.js");
-    window.RingDong!.open();
+    window.RINGTOZ!.open();
     expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b&locale=fr");
   });
 
@@ -351,7 +351,7 @@ it("has the chat page solve a bot check when the server asks for one, then asks 
     .mockResolvedValueOnce(Response.json({ token: "checked-session", expiresAt: "2099-01-01T00:00:00Z" }));
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   await flush();
   // The chat page hasn't loaded yet, so it gets the request once it does.
@@ -373,7 +373,7 @@ it("renews a session with the live one, so the visitor solves no second check", 
   const fetchMock = vi.fn().mockImplementation(async () => Response.json({ token: `session-${fetchMock.mock.calls.length}`, expiresAt: new Date(Date.now() + 120_000).toISOString() }));
   vi.stubGlobal("fetch", fetchMock);
   mountWidget();
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   await flush();
   expect(JSON.parse(fetchMock.mock.calls[0]![1].body as string)).not.toHaveProperty("sessionToken");
   await vi.advanceTimersByTimeAsync(60_000);
@@ -386,15 +386,15 @@ it("tells the chat page the session failed when the bot check can't be solved", 
   const fetchMock = vi.fn().mockResolvedValue(Response.json({ code: "widget_challenge_required" }, { status: 403 }));
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
-  window.RingDong!.open();
+  window.RINGTOZ!.open();
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   await flush();
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "ready" } }));
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "challenge-failed" } }));
   expect(post).toHaveBeenCalledWith({ type: "session-error", code: "widget_session_failed" }, "https://admin.example.test");
   // A later open asks again.
-  window.RingDong!.close();
-  window.RingDong!.open();
+  window.RINGTOZ!.close();
+  window.RINGTOZ!.open();
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });

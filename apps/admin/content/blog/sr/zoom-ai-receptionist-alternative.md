@@ -1,10 +1,10 @@
 ---
 title: "Alternativa za Zoom AI recepcionera"
-seoTitle: "Alternativa za Zoom AI recepcionera: RingDong"
-description: "Uporedite Zoom Virtual Agent Receptionist i RingDong po ceni, uklapanju u telefonski sistem, zakazivanju, jezicima, izvornom kodu, cloud usluzi i hostovanju."
+seoTitle: "Alternativa za Zoom AI recepcionera: RINGTOZ"
+description: "Uporedite Zoom Virtual Agent Receptionist i RINGTOZ po ceni, uklapanju u telefonski sistem, zakazivanju, jezicima, izvornom kodu, cloud usluzi i hostovanju."
 pubDate: 2026-07-30T11:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "RingDong tim"
+author: "RINGTOZ tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/zoom-ai-receptionist-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "sr"
 canonicalSlug: "zoom-ai-receptionist-alternative"
 ---
 
-**Alternativa za Zoom AI recepcionera** može da uključi 50% više vremena za razgovor po istoj mesečnoj ceni. Zoom je svoj samostalni Virtual Agent Receptionist predstavio 9. jula 2026. Danas navodi $29.99 mesečno za 100 minuta, ili $25.00 mesečno uz godišnju naplatu. RingDong naplaćuje $30 za 150 minuta, ili $24 mesečno uz godišnju naplatu, i nudi 30 besplatnih minuta pre nego što firma bilo šta plati.
+**Alternativa za Zoom AI recepcionera** može da uključi 50% više vremena za razgovor po istoj mesečnoj ceni. Zoom je svoj samostalni Virtual Agent Receptionist predstavio 9. jula 2026. Danas navodi $29.99 mesečno za 100 minuta, ili $25.00 mesečno uz godišnju naplatu. RINGTOZ naplaćuje $30 za 150 minuta, ili $24 mesečno uz godišnju naplatu, i nudi 30 besplatnih minuta pre nego što firma bilo šta plati.
 
-RingDong uključuje zakazivanje, preusmeravanje poziva, SMS obaveštenja, transkripte, rezimee i istoriju poziva. Tehničkim timovima daje i javni izvorni kod, izbor provajdera i samostalno hostovanje.
+RINGTOZ uključuje zakazivanje, preusmeravanje poziva, SMS obaveštenja, transkripte, rezimee i istoriju poziva. Tehničkim timovima daje i javni izvorni kod, izbor provajdera i samostalno hostovanje.
 
-## Zoom Virtual Agent Receptionist i RingDong
+## Zoom Virtual Agent Receptionist i RINGTOZ
 
-| Oblast | Zoom Virtual Agent Receptionist | RingDong |
+| Oblast | Zoom Virtual Agent Receptionist | RINGTOZ |
 | --- | --- | --- |
 | Besplatna opcija | Ponuđena besplatna proba, trajanje nije navedeno | 30 minuta razgovora mesečno, bez kartice, broj telefona besplatno 14 dana |
 | Mesečna cena | $29.99 za 100 minuta | $30 za 150 minuta |
@@ -34,13 +34,13 @@ RingDong uključuje zakazivanje, preusmeravanje poziva, SMS obaveštenja, transk
 
 Cene i funkcije su proverene 9. oktobra 2026.
 
-## RingDong Vam daje više prostora da proverite tok rada
+## RINGTOZ Vam daje više prostora da proverite tok rada
 
-Samostalni Zoom paket uključuje 100 minuta. RingDong Starter uključuje 150 za jedan cent više. Na paketu Free možete da testirate 30 minuta razgovora mesečno, uz broj telefona besplatno 14 dana. Uz godišnju naplatu, RingDong košta $1 manje mesečno i uključuje 50 minuta više.
+Samostalni Zoom paket uključuje 100 minuta. RINGTOZ Starter uključuje 150 za jedan cent više. Na paketu Free možete da testirate 30 minuta razgovora mesečno, uz broj telefona besplatno 14 dana. Uz godišnju naplatu, RINGTOZ košta $1 manje mesečno i uključuje 50 minuta više.
 
 Taj dodatni kapacitet maloj firmi daje više prostora da testira pravila zakazivanja, preusmeravanja van radnog vremena, pitanja pozivalaca i postupanje u slučaju greške. Tim može da pregleda transkripte i rezimee pre nego što prosledi sav saobraćaj.
 
-Zoom donosi poznat komunikacioni brend, 23 jezika i asistirano preusmeravanje. RingDong donosi više uključenih minuta i vlasništvo nad stekom. Tehnički kupac može da zadrži upravljanu uslugu ili da pređe na infrastrukturu i provajdere koje sam kontroliše.
+Zoom donosi poznat komunikacioni brend, 23 jezika i asistirano preusmeravanje. RINGTOZ donosi više uključenih minuta i vlasništvo nad stekom. Tehnički kupac može da zadrži upravljanu uslugu ili da pređe na infrastrukturu i provajdere koje sam kontroliše.
 
 ## Zoom je smanjio kompromise oko telefonskog sistema
 
@@ -50,13 +50,13 @@ Zvanične stranice reklamiraju javljanje 24/7, znanje sa veb stranica i čestih 
 
 Ta kombinacija maloj firmi daje jeftinu uslugu velikog dobavljača komunikacija. Timovi koji već koriste Zoom administraciju mogu da cene objedinjen identitet, naplatu, podršku i bezbednosnu proveru.
 
-RingDong radi kao proizvod posvećen recepciji. Firme mogu da koriste upravljanu uslugu ili da samostalno hostovanu instalaciju povežu sa svojim provajderima i infrastrukturom.
+RINGTOZ radi kao proizvod posvećen recepciji. Firme mogu da koriste upravljanu uslugu ili da samostalno hostovanu instalaciju povežu sa svojim provajderima i infrastrukturom.
 
 ## Cene na predstavljanju su slične
 
-Zoom navodi $29.99 mesečno za 100 minuta, ili $25.00 mesečno uz godišnju naplatu. RingDong Starter navodi $30 za 150 minuta, ili $24 mesečno uz godišnju naplatu.
+Zoom navodi $29.99 mesečno za 100 minuta, ili $25.00 mesečno uz godišnju naplatu. RINGTOZ Starter navodi $30 za 150 minuta, ili $24 mesečno uz godišnju naplatu.
 
-Po objavljenoj mesečnoj početnoj ceni, RingDong uključuje 50 minuta više. To ne odlučuje o kupovini. Zoom ne objavljuje cenu dodatnih minuta za samostalni paket, a RingDong Starter naplaćuje $0.20 po minutu. Uporedite cene prekoračenja, troškove broja telefona, SMS, ponašanje pri zakazivanju, podršku i eventualni obavezni osnovni komunikacioni paket. Iste provere uradite i za [cenu za RingCentral AI Receptionist](/sr/blog/ringcentral-ai-receptionist-alternative/) ako poredite dobavljače telefonskih sistema.
+Po objavljenoj mesečnoj početnoj ceni, RINGTOZ uključuje 50 minuta više. To ne odlučuje o kupovini. Zoom ne objavljuje cenu dodatnih minuta za samostalni paket, a RINGTOZ Starter naplaćuje $0.20 po minutu. Uporedite cene prekoračenja, troškove broja telefona, SMS, ponašanje pri zakazivanju, podršku i eventualni obavezni osnovni komunikacioni paket. Iste provere uradite i za [cenu za RingCentral AI Receptionist](/sr/blog/ringcentral-ai-receptionist-alternative/) ako poredite dobavljače telefonskih sistema.
 
 Zoom je samostalni proizvod predstavio u julu 2026. Probni period treba da testira tokove poziva koji su Vam važni, čak i ako Vaš tim već veruje Zoomu za sastanke ili telefonsku uslugu. Istorija dobavljača ne garantuje da nov recepcioner ispravno obrađuje Vaš kalendar i preusmeravanja.
 
@@ -64,7 +64,7 @@ Zoom je samostalni proizvod predstavio u julu 2026. Probni period treba da testi
 
 Zoom pruža upravljani proizvod unutar svoje zatvorene platforme. Njegove pregledane stranice ne navode javni pristup izvornom kodu niti samostalno hostovanu primenu.
 
-RingDong objavljuje kod recepcionera pod MIT licencom. Firma može da pregleda logiku poziva, koristi upravljanu cloud verziju ili sama postavi stek. Samostalno hostovanje omogućava operateru da bira naloge kod provajdera, određuje čuvanje podataka, planira nadogradnje i prilagođava integracije.
+RINGTOZ objavljuje kod recepcionera pod MIT licencom. Firma može da pregleda logiku poziva, koristi upravljanu cloud verziju ili sama postavi stek. Samostalno hostovanje omogućava operateru da bira naloge kod provajdera, određuje čuvanje podataka, planira nadogradnje i prilagođava integracije.
 
 Ta sloboda traži nekoga ko će voditi sistem. Zoom upravljana usluga bolje odgovara kada firma želi da jedan dobavljač preuzme rad i podršku.
 
@@ -74,7 +74,7 @@ Računovodstvena firma ima četiri kancelarije i postojećeg telefonskog provajd
 
 Zoom može da odgovara ako se poveže sa postojećim telefonskim sistemom bez promene lokala i ako se Microsoft ili Google kalendar firme uklapa u navedeni tok zakazivanja. IT tim treba da testira preusmeravanje po imenu, radno vreme, dozvole i izveštaje za sve lokacije.
 
-RingDong preusmerava pozive na broj za preusmeravanje firme, ili na zaposlenog koga pozivalac traži po imenu, i ne usmerava pozivaoce između više kancelarija. Može da odgovara ako svaka kancelarija ima svog recepcionera ili ako firmi treba primena unutar infrastrukture koju kontroliše. Tim treba da testira pristup kalendaru, rezervni rad pri otkazu i posao potreban za održavanje steka.
+RINGTOZ preusmerava pozive na broj za preusmeravanje firme, ili na zaposlenog koga pozivalac traži po imenu, i ne usmerava pozivaoce između više kancelarija. Može da odgovara ako svaka kancelarija ima svog recepcionera ili ako firmi treba primena unutar infrastrukture koju kontroliše. Tim treba da testira pristup kalendaru, rezervni rad pri otkazu i posao potreban za održavanje steka.
 
 Oba proizvoda treba da prođu kroz iste pozive pre nego što firma prosledi javni broj.
 
@@ -84,15 +84,15 @@ Proverite da li se cena samostalnog proizvoda odnosi na Vaš region, trajanje ug
 
 Zatim testirajte preusmeravanje između AI recepcionera i postojećeg Zoom reda čekanja. Neka jedan pozivalac traži određenog zaposlenog, a drugi pozove van radnog vremena zbog hitnog problema. Proverite prikaz broja pozivaoca, kontekst i rezervni put kada se niko ne javi.
 
-Pustite iste pozive kroz RingDong sa telefonskim provajderom koji ste izabrali. RingDong preusmerava poziv na Vaš broj za preusmeravanje, ili na zaposlenog koga pozivalac traži po imenu, bez najave osobi koja se javi. Ako preusmeravanje ne uspe, recepcioner nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“. Za firmu čiji telefoni već rade na Zoomu, besprekorna predaja poziva u Zoomu može biti važnija od pristupa izvornom kodu. Tim sa ugovorima sa provajderima ili pravilima za infrastrukturu treba da izračuna koliko posla traži uklapanje Zooma u ta ograničenja.
+Pustite iste pozive kroz RINGTOZ sa telefonskim provajderom koji ste izabrali. RINGTOZ preusmerava poziv na Vaš broj za preusmeravanje, ili na zaposlenog koga pozivalac traži po imenu, bez najave osobi koja se javi. Ako preusmeravanje ne uspe, recepcioner nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“. Za firmu čiji telefoni već rade na Zoomu, besprekorna predaja poziva u Zoomu može biti važnija od pristupa izvornom kodu. Tim sa ugovorima sa provajderima ili pravilima za infrastrukturu treba da izračuna koliko posla traži uklapanje Zooma u ta ograničenja.
 
 ## Izaberite Zoom ako
 
 Izaberite Zoom ako želite upravljanog recepcionera od proverenog dobavljača komunikacija, asistirano preusmeravanje, 23 jezika i integracije sa širom Zoom administracijom. Rad sa bilo kojim telefonskim sistemom uklanja i čestu zamerku oko migracije.
 
-## Izaberite RingDong ako
+## Izaberite RINGTOZ ako
 
-Izaberite RingDong ako želite 30 besplatnih minuta mesečno za test, 50% više uključene potrošnje za oko $30, kompletnu evidenciju poziva, javni kod, samostalno hostovanje ili izbor provajdera. Upravljana cloud verzija ostaje dostupna ako ne želite sami da ga održavate.
+Izaberite RINGTOZ ako želite 30 besplatnih minuta mesečno za test, 50% više uključene potrošnje za oko $30, kompletnu evidenciju poziva, javni kod, samostalno hostovanje ili izbor provajdera. Upravljana cloud verzija ostaje dostupna ako ne želite sami da ga održavate.
 
 ## Izvori
 
@@ -100,11 +100,11 @@ Izaberite RingDong ako želite 30 besplatnih minuta mesečno za test, 50% više 
 - [Zoom Virtual Agent cene](https://zoom.us/pricing/virtual-agent)
 - [Zoom AI recepcioner](https://www.zoom.com/en/products/voip-phone/features/ai-receptionist/)
 - [Zoom česta pitanja o recepcioneru](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0085189)
-- [RingDong cene](/sr/pricing/)
-- [RingDong samostalno hostovanje](https://docs.ringdong.example/self-hosting/overview)
+- [RINGTOZ cene](/sr/pricing/)
+- [RINGTOZ samostalno hostovanje](https://docs.ringtoz.com/self-hosting/overview)
 
 ## Zaključak
 
-Uz RingDong dobijate više minuta nego na samostalnom Zoom paketu, i po mesečnoj i po godišnjoj ceni, i možete 14 dana da ga testirate na besplatnom broju. Izaberite Zoom ako Vaš tim više voli njegovu administraciju komunikacija ili mu treba asistirano preusmeravanje.
+Uz RINGTOZ dobijate više minuta nego na samostalnom Zoom paketu, i po mesečnoj i po godišnjoj ceni, i možete 14 dana da ga testirate na besplatnom broju. Izaberite Zoom ako Vaš tim više voli njegovu administraciju komunikacija ili mu treba asistirano preusmeravanje.
 
-[Počnite besplatno sa RingDong](/sr/pricing/) i testirajte ga 14 dana na besplatnom broju.
+[Počnite besplatno sa RINGTOZ](/sr/pricing/) i testirajte ga 14 dana na besplatnom broju.

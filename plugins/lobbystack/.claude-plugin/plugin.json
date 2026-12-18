@@ -1,12 +1,12 @@
 {
-  "name": "ringdong",
-  "description": "Install, run and troubleshoot a self-hosted RingDong with Docker and an OpenAI API key, then add a phone number",
+  "name": "ringtoz",
+  "description": "Install, run and troubleshoot a self-hosted RINGTOZ with Docker and an OpenAI API key, then add a phone number",
   "author": {
-    "name": "RingDong",
-    "url": "https://ringdong.example"
+    "name": "RINGTOZ",
+    "url": "https://ringtoz.com"
   },
-  "homepage": "https://docs.ringdong.example/self-hosting/quickstart",
+  "homepage": "https://docs.ringtoz.com/self-hosting/quickstart",
   "repository": "https://github.com/haseeb099/RingDong",
   "license": "MIT",
-  "keywords": ["ringdong", "self-hosting", "docker", "ai-receptionist", "voice-agent"]
+  "keywords": ["ringtoz", "self-hosting", "docker", "ai-receptionist", "voice-agent"]
 }

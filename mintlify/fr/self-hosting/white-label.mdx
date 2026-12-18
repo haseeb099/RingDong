@@ -1,6 +1,6 @@
 ---
 title: "Héberger la marque blanche sur vos propres serveurs"
-description: "Activez la marque blanche sur un RingDong auto-hébergé : sous-domaines des partenaires et DNS générique, domaines propres des partenaires avec Caddy, Traefik ou Cloudflare for SaaS, Stripe Connect, paliers Polar, inscription des partenaires et Turnstile."
+description: "Activez la marque blanche sur un RINGTOZ auto-hébergé : sous-domaines des partenaires et DNS générique, domaines propres des partenaires avec Caddy, Traefik ou Cloudflare for SaaS, Stripe Connect, paliers Polar, inscription des partenaires et Turnstile."
 sidebarTitle: "Marque blanche"
 contentType: "How-to"
 ---
@@ -77,7 +77,7 @@ Les partenaires font pointer leur CNAME vers l'origine de repli. Si Cloudflare f
 
 ### Traefik
 
-Traefik n'achemine que les noms d'hôte pour lesquels il a un routeur : les noms d'hôte des partenaires ont donc besoin d'un routeur de plus, qui attrape tous les autres noms d'hôte. Traefik n'émet pas de certificats pour les noms d'hôte qu'il n'a pas vus : associez-le donc à Cloudflare for SaaS, qui sert les certificats des partenaires devant lui. C'est ainsi que la version hébergée de RingDong fonctionne sur Dokploy. Ajoutez un fichier de configuration dynamique, comme `partner-hosts.yml`, dans le dossier que Traefik surveille :
+Traefik n'achemine que les noms d'hôte pour lesquels il a un routeur : les noms d'hôte des partenaires ont donc besoin d'un routeur de plus, qui attrape tous les autres noms d'hôte. Traefik n'émet pas de certificats pour les noms d'hôte qu'il n'a pas vus : associez-le donc à Cloudflare for SaaS, qui sert les certificats des partenaires devant lui. C'est ainsi que la version hébergée de RINGTOZ fonctionne sur Dokploy. Ajoutez un fichier de configuration dynamique, comme `partner-hosts.yml`, dans le dossier que Traefik surveille :
 
 ```yaml partner-hosts.yml
 http:
@@ -148,7 +148,7 @@ La facturation des paliers ne s'active que lorsque les six produits sont défini
 
 ### Exploiter des partenaires sans paliers
 
-Laissez les produits `POLAR_PARTNER_*` vides, et les partenaires ne vous paient rien par RingDong. Leurs consoles n'affichent pas de page **Facturation**, et rien ne limite les minutes, les clavardages ni les numéros de téléphone de leurs entreprises.
+Laissez les produits `POLAR_PARTNER_*` vides, et les partenaires ne vous paient rien par RINGTOZ. Leurs consoles n'affichent pas de page **Facturation**, et rien ne limite les minutes, les clavardages ni les numéros de téléphone de leurs entreprises.
 
 Pour limiter ce que les entreprises d'un partenaire partagent chaque mois, fixez sa réserve depuis une copie du dépôt, avec `DATABASE_URL` qui pointe vers votre base de données :
 

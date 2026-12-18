@@ -7,10 +7,10 @@ canonicalSlug: "website-refresh"
 category: "Product"
 ---
 
-When you import your website, RingDong now reads the pages your sitemap lists. Pricing, plans, products and services come first, then your home, about and contact pages, then help pages. Blog posts come last. On a site without a sitemap, RingDong follows its links as before.
+When you import your website, RINGTOZ now reads the pages your sitemap lists. Pricing, plans, products and services come first, then your home, about and contact pages, then help pages. Blog posts come last. On a site without a sitemap, RINGTOZ follows its links as before.
 
-The import keeps the pages in your business's language. A site with French and Spanish copies no longer adds three versions of each page to your knowledge. Your plan's knowledge storage sets how many pages RingDong reads: 64 on Free, 320 on Starter and 500 on Pro.
+The import keeps the pages in your business's language. A site with French and Spanish copies no longer adds three versions of each page to your knowledge. Your plan's knowledge storage sets how many pages RINGTOZ reads: 64 on Free, 320 on Starter and 500 on Pro.
 
-Once a week, RingDong reads each website again. Pages that left your site leave your knowledge, and pages you turned off stay off. Your files and text entries stay as they are.
+Once a week, RINGTOZ reads each website again. Pages that left your site leave your knowledge, and pages you turned off stay off. Your files and text entries stay as they are.
 
 When a caller asks what something costs, your agent now finds your pricing page before blog posts that mention prices.

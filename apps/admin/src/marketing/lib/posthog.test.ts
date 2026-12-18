@@ -35,7 +35,7 @@ function stubBrowser(storedConsent: string | null) {
     localStorage,
     sessionStorage: localStorage,
     document: { addEventListener: vi.fn(), cookie: "" },
-    location: { hostname: "ringdong.example" },
+    location: { hostname: "ringtoz.com" },
     dispatchEvent: vi.fn(),
     addEventListener: vi.fn(),
   })

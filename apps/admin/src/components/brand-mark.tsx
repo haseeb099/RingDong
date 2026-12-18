@@ -7,7 +7,7 @@ import { brandLogoSrc } from "@/lib/branding-snapshot";
 import { cn } from "@/lib/utils";
 import { versionedAssetUrl } from "@/lib/versioned-assets";
 
-/** A logo beside a name, centered. Without a logo of its own, RingDong shows its mark and any other name, or any partner, stands alone. */
+/** A logo beside a name, centered. Without a logo of its own, RINGTOZ shows its mark and any other name, or any partner, stands alone. */
 export function BrandLockup({ appName, logoUrl, partner = false, className }: { appName: string; logoUrl: string | null; partner?: boolean; className?: string | undefined }) {
   const logo = brandLogoSrc({ appName, logoUrl, partner });
   return (

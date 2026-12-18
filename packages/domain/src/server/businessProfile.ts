@@ -394,7 +394,7 @@ async function keepOperatorSummaryInTransaction(tx: DatabaseTransaction, busines
 export async function resetGeneratedBusinessProfile(context: DomainContext, input: { businessId: string; businessName: string }): Promise<boolean> {
   return await withBusinessTransaction(context.db, { businessId: input.businessId, actorType: "worker" }, async (tx) => {
     const updated = await tx.update(businesses)
-      .set({ summary: `${input.businessName.trim()} uses RingDong to answer calls.`, summarySource: "placeholder", summaryFingerprint: null, summaryGeneratedAt: null, updatedAt: new Date() })
+      .set({ summary: `${input.businessName.trim()} uses RINGTOZ to answer calls.`, summarySource: "placeholder", summaryFingerprint: null, summaryGeneratedAt: null, updatedAt: new Date() })
       .where(and(eq(businesses.id, input.businessId), eq(businesses.summarySource, "generated")))
       .returning({ id: businesses.id });
     if (!updated[0]) return false;

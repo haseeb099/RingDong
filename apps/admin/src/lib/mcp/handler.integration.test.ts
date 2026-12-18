@@ -10,7 +10,7 @@ import { generateApiKey, type DomainContext } from "@lobbystack/domain";
 import type { ApiKeyScope } from "@lobbystack/shared";
 
 import { v1 } from "../public-api/routes";
-import { createRingDongMcpHttpHandler } from "./handler";
+import { createRINGTOZMcpHttpHandler } from "./handler";
 
 vi.mock("../error-reporting", () => ({ reportServerError: vi.fn(async () => undefined) }));
 // The phone number routes' server-only modules, which these tests never reach.
@@ -66,7 +66,7 @@ async function createFixture(label: string): Promise<Fixture> {
   return { businessId, serviceId: service!.id, apiKeyId: key.id, key: key.key };
 }
 
-const handler = testUrl ? createRingDongMcpHttpHandler({ context: () => ({ db: worker!.db }) as DomainContext, rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
+const handler = testUrl ? createRINGTOZMcpHttpHandler({ context: () => ({ db: worker!.db }) as DomainContext, rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
 
 async function connect(key: string): Promise<Client> {
   const transport = new StreamableHTTPClientTransport(new URL("http://localhost/api/mcp"), {

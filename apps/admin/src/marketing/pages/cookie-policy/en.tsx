@@ -6,29 +6,29 @@ const updatedAt = "September 26, 2026"
 const cookieRows = [
   {
     category: "Necessary",
-    source: "RingDong",
+    source: "RINGTOZ",
     name: "ringdong.cookieConsent.v1",
     duration: "Until cleared by the user",
     purpose: "Stores whether you accepted or rejected optional analytics cookies.",
-    storage: "Local storage on ringdong.example",
+    storage: "Local storage on ringtoz.com",
   },
   {
     category: "Necessary",
-    source: "RingDong",
+    source: "RINGTOZ",
     name: "ringdong.webVoiceVisitorId",
     duration: "Until cleared by the user",
     purpose:
       "Helps connect web voice demo sessions when you choose to start a browser-based call.",
-    storage: "Local storage on ringdong.example",
+    storage: "Local storage on ringtoz.com",
   },
   {
     category: "Necessary",
-    source: "RingDong",
-    name: "ringdong.locale",
+    source: "RINGTOZ",
+    name: "ringtoz.locale",
     duration: "1 year",
     purpose:
       "Remembers the language you pick in the footer, so we show you that language on your next visit.",
-    storage: "Cookie on ringdong.example",
+    storage: "Cookie on ringtoz.com",
   },
   {
     category: "Necessary",
@@ -37,7 +37,7 @@ const cookieRows = [
     duration: "Session to 1 year, depending on the cookie",
     purpose:
       "Supports security, bot detection, traffic routing, and abuse prevention.",
-    storage: "Cookie on ringdong.example or Cloudflare-managed domains",
+    storage: "Cookie on ringtoz.com or Cloudflare-managed domains",
   },
   {
     category: "Analytics and performance",
@@ -46,7 +46,7 @@ const cookieRows = [
     duration: "Varies by identifier and browser settings",
     purpose:
       "Measures page views, CTA clicks, feature usage, errors, and site performance after you accept optional cookies.",
-    storage: "Cookie or local storage on ringdong.example",
+    storage: "Cookie or local storage on ringtoz.com",
   },
   {
     category: "Analytics and performance",
@@ -61,9 +61,9 @@ const cookieRows = [
 
 export function cookiePolicySeoEn(): MarketingPageSeo {
   return {
-    title: "Cookie Policy - RingDong",
+    title: "Cookie Policy - RINGTOZ",
     description:
-      "Cookie Policy for RingDong, including necessary cookies, analytics storage, browser controls, and cookie preferences.",
+      "Cookie Policy for RINGTOZ, including necessary cookies, analytics storage, browser controls, and cookie preferences.",
     canonicalPath: "/cookie-policy/",
     locale: "en",
     noindex: true,
@@ -77,10 +77,10 @@ export function cookiePolicySeoEn(): MarketingPageSeo {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": absoluteUrl("/cookie-policy/#webpage"),
-        name: "Cookie Policy - RingDong",
+        name: "Cookie Policy - RINGTOZ",
         url: absoluteUrl("/cookie-policy/"),
         description:
-          "Cookie Policy for RingDong, including necessary cookies, analytics storage, browser controls, and cookie preferences.",
+          "Cookie Policy for RINGTOZ, including necessary cookies, analytics storage, browser controls, and cookie preferences.",
       },
     ],
   }
@@ -101,9 +101,9 @@ export function CookiePolicyMainEn() {
           <p
             className="mt-6 max-w-3xl text-lg leading-[1.6] text-muted-foreground"
           >
-            This Cookie Policy explains how RingDong Inc. ("RingDong," "we,"
+            This Cookie Policy explains how [COMPANY LEGAL NAME] ("RINGTOZ," "we,"
             "our," or "us") uses cookies and similar technologies when you visit
-            our website or interact with RingDong services.
+            our website or interact with RINGTOZ services.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
             This page is provided for transparency and should be read together
@@ -149,7 +149,7 @@ export function CookiePolicyMainEn() {
             <h2>2. Types of cookies and similar technologies</h2>
             <h3>First-party technologies</h3>
             <p>
-              First-party cookies and local storage are set by RingDong on our
+              First-party cookies and local storage are set by RINGTOZ on our
               own domains. They can remember your cookie choice, support basic
               website functionality, and help operate features you choose to use.
             </p>
@@ -205,7 +205,7 @@ export function CookiePolicyMainEn() {
               Necessary cookies and similar storage are required for basic site
               functionality, security, abuse prevention, remembering your privacy
               choice, and operating features you choose to use. They cannot be
-              turned off through RingDong's cookie banner.
+              turned off through RINGTOZ's cookie banner.
             </p>
           </section>
 
@@ -234,14 +234,14 @@ export function CookiePolicyMainEn() {
           <section id="dashboard">
             <h2>6. The dashboard and website widget</h2>
             <p>
-              When you sign in to the RingDong dashboard, we set necessary
+              When you sign in to the RINGTOZ dashboard, we set necessary
               cookies that keep you signed in and protect your account. The
               dashboard uses PostHog product analytics only while product
               analytics is turned on in your settings, and never on pages marked
               sensitive.
             </p>
             <p>
-              When a business places the RingDong chat and call widget on its
+              When a business places the RINGTOZ chat and call widget on its
               website, the widget stores a random visitor identifier in local
               storage (<strong>ringdong.visitorId.*</strong>) so a conversation
               can continue across pages. That business is responsible for any
@@ -279,8 +279,8 @@ export function CookiePolicyMainEn() {
             <h2>9. Contact us</h2>
             <p>
               Send questions about this Cookie Policy or our privacy practices
-              to RingDong Inc. at
-              <a href="mailto:support@ringdong.example">support@ringdong.example</a>.
+              to [COMPANY LEGAL NAME] at
+              <a href="mailto:hello@ringtoz.com">hello@ringtoz.com</a>.
             </p>
           </section>
         </article>

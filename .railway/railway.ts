@@ -3,7 +3,7 @@ import { bucket, database, defineRailway, github, image, preserve, project, serv
 
 export default defineRailway((ctx) => {
   if (ctx.projectId !== "ringdong-does-not-apply-lobby-railway" || !["staging", "production"].includes(ctx.environment)) {
-    throw new Error("RingDong does not apply this file. It used to manage LobbyStack's Railway project af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6. Deploy ghcr.io/haseeb099/ringdong-migrator, ghcr.io/haseeb099/ringdong-admin and ghcr.io/haseeb099/ringdong-worker. See docs/deployment/railway.md.");
+    throw new Error("RINGTOZ does not apply this file. It used to manage LobbyStack's Railway project af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6. Deploy ghcr.io/haseeb099/ringdong-migrator, ghcr.io/haseeb099/ringdong-admin and ghcr.io/haseeb099/ringdong-worker. See docs/deployment/railway.md.");
   }
   const production = ctx.environment === "production";
   // CI moves `production` to each main commit after its checks and migrations

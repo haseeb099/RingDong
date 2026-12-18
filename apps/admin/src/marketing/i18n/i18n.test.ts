@@ -62,8 +62,8 @@ describe("landing i18n route helpers", () => {
       "/fr/pricing/?interval=year#plans"
     )
     expect(localizeHref("fr", "/cookie-policy/")).toBe("/fr/cookie-policy/")
-    expect(localizeHref("fr", "https://docs.ringdong.example/introduction")).toBe(
-      "https://docs.ringdong.example/introduction"
+    expect(localizeHref("fr", "https://docs.ringtoz.com/introduction")).toBe(
+      "https://docs.ringtoz.com/introduction"
     )
     expect(localizeHref("fr", "/openapi.json")).toBe("/openapi.json")
     expect(localizeHref("fr", "/.well-known/api-catalog")).toBe(
@@ -73,11 +73,11 @@ describe("landing i18n route helpers", () => {
 
   it("generates hreflang alternates from the unprefixed canonical path", () => {
     const alternates = (path: string) => [
-      { hrefLang: "en", href: `https://ringdong.example${path}` },
-      { hrefLang: "fr", href: `https://ringdong.example/fr${path}` },
-      { hrefLang: "es", href: `https://ringdong.example/es${path}` },
-      { hrefLang: "sr-Latn", href: `https://ringdong.example/sr${path}` },
-      { hrefLang: "x-default", href: `https://ringdong.example${path}` },
+      { hrefLang: "en", href: `https://ringtoz.com${path}` },
+      { hrefLang: "fr", href: `https://ringtoz.com/fr${path}` },
+      { hrefLang: "es", href: `https://ringtoz.com/es${path}` },
+      { hrefLang: "sr-Latn", href: `https://ringtoz.com/sr${path}` },
+      { hrefLang: "x-default", href: `https://ringtoz.com${path}` },
     ]
 
     expect(alternateLocaleLinks("/fr/pricing/")).toEqual(alternates("/pricing/"))

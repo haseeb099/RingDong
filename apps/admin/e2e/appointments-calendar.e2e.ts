@@ -29,7 +29,7 @@ async function removeFixtures(database: ReturnType<typeof migrator>, email: stri
 }
 
 async function signUp(page: Page, email: string, testInfo: Parameters<typeof isolateAuthRateLimit>[2]) {
-  await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto("/en/signup");
   await page.locator('input[type="email"]').fill(email);

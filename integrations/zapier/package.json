@@ -1,7 +1,7 @@
 {
   "name": "ringdong-zapier",
   "version": "1.0.0",
-  "description": "Zapier integration for RingDong.",
+  "description": "Zapier integration for RINGTOZ.",
   "private": true,
   "main": "index.js",
   "license": "MIT",

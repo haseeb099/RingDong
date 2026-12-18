@@ -7,7 +7,7 @@ import { migrator, removeFixtures, signUp } from "./fixtures/full-stack";
 // in, and offers the dashboard instead of Log in and Try for free when they are.
 
 const app = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
-const site = `http://ringdong.localhost:${new URL(app).port || "13000"}`;
+const site = `http://ringtoz.localhost:${new URL(app).port || "13000"}`;
 
 async function openSite(page: Page, path: string) {
   // Decided already, so the cookie banner stays out of the way.
@@ -118,9 +118,9 @@ test("a signed-in visitor gets one Dashboard link in their language", async ({ p
   const page = await context.newPage();
   try {
     // Production serves the site and the dashboard on sibling hosts of one
-    // site (ringdong.example, app.ringdong.example), so the browser sends the
+    // site (ringtoz.com, app.ringtoz.com), so the browser sends the
     // dashboard's Lax session cookie with the navbar's request. Here they are
-    // localhost and ringdong.localhost, two sites, so the test lets the
+    // localhost and ringtoz.localhost, two sites, so the test lets the
     // cookie cross between them as it would in production.
     const cookies = await context.cookies(app);
     const session = cookies.find((cookie) => cookie.name.endsWith("session_token"));
@@ -140,7 +140,7 @@ test("a signed-in visitor gets one Dashboard link in their language", async ({ p
     await expect(header.getByRole("link", { name: "Essayer gratuitement" })).toHaveCount(0);
     // The GitHub link sits right beside the Dashboard button, with no room
     // left over for the signed-out links.
-    const github = await header.getByRole("link", { name: "RingDong sur GitHub" }).first().boundingBox();
+    const github = await header.getByRole("link", { name: "RINGTOZ sur GitHub" }).first().boundingBox();
     const dashboardBox = await dashboard.boundingBox();
     const gap = dashboardBox!.x - (github!.x + github!.width);
     expect(gap).toBeGreaterThanOrEqual(0);

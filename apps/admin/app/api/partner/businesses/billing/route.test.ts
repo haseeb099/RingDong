@@ -21,7 +21,7 @@ beforeEach(() => {
   fixture.set.mockResolvedValue({ kind: "package", packageId, packageName: "Front desk", status: "awaiting_payment" });
 });
 
-it("sells a business a package, or bills it outside RingDong, through the partner operation", async () => {
+it("sells a business a package, or bills it outside RINGTOZ, through the partner operation", async () => {
   const response = await put({ businessId, packageId });
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ billing: { kind: "package", packageId, packageName: "Front desk", status: "awaiting_payment" } });

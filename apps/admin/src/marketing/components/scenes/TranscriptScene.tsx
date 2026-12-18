@@ -6,7 +6,7 @@ export type TranscriptLine = {
   at: string
   speaker: "caller" | "ringdong"
   text: string
-  /** What RingDong did on this line, shown as a done step. */
+  /** What RINGTOZ did on this line, shown as a done step. */
   note?: string
 }
 
@@ -14,7 +14,7 @@ const lineHeight = 92
 
 /**
  * A call drawn as a chain of tiles stepping down the plane, like GitBook's
- * change-request card: the caller's opening line, then each step RingDong
+ * change-request card: the caller's opening line, then each step RINGTOZ
  * took. Pass three or four lines; long calls belong in TranscriptText.
  */
 export function TranscriptScene({ lines, tilt = "right", width = 560 }: { lines: TranscriptLine[]; tilt?: Tilt; width?: number }) {

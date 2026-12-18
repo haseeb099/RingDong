@@ -58,10 +58,10 @@ function directive(csp: string | undefined, name: string): string[] {
 it("lets the marketing site load the chat widget from the dashboard host, and keeps it off the dashboard's policy", () => {
   const marketing = marketingSecurityHeaders({ ...env, APP_BASE_URL: "https://app.example.test" });
   for (const name of ["script-src", "frame-src", "connect-src"]) {
-    expect(directive(marketing["Content-Security-Policy"], name)).toContain("https://app.ringdong.example");
+    expect(directive(marketing["Content-Security-Policy"], name)).toContain("https://app.ringtoz.com");
   }
-  expect(marketing["Permissions-Policy"]).toContain('microphone=(self "https://app.ringdong.example")');
+  expect(marketing["Permissions-Policy"]).toContain('microphone=(self "https://app.ringtoz.com")');
   const dashboard = securityHeaders(env);
-  expect(directive(dashboard["Content-Security-Policy"], "script-src")).not.toContain("https://app.ringdong.example");
+  expect(directive(dashboard["Content-Security-Policy"], "script-src")).not.toContain("https://app.ringtoz.com");
   expect(dashboard["Permissions-Policy"]).toContain("microphone=(self)");
 });

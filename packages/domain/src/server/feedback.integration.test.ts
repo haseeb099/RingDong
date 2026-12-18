@@ -30,7 +30,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 describe.skipIf(!testUrl)("dashboard feedback email", () => {
-  it("goes to the host's inbox under the host brand, still named RingDong on a renamed deployment", async () => {
+  it("goes to the host's inbox under the host brand, still named RINGTOZ on a renamed deployment", async () => {
     vi.stubEnv("FEEDBACK_TO_EMAIL", "feedback@desk.example.test");
     vi.stubEnv("DEPLOYMENT_MODE", "self_hosted_standard");
     vi.stubEnv("BRAND_APP_NAME", "");
@@ -49,7 +49,7 @@ describe.skipIf(!testUrl)("dashboard feedback email", () => {
         template: "feedback_submission",
         feedbackSubmissionId: submissionId,
         to: "feedback@desk.example.test",
-        subject: "RingDong feedback from Acme Dental",
+        subject: "RINGTOZ feedback from Acme Dental",
         variables: { body: "The calendar page is slow." },
         brand: { kind: "host" },
         replyTo: null,

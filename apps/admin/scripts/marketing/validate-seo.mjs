@@ -11,7 +11,7 @@ import {
 const dist = process.argv[2]
   ? pathToFileURL(`${resolve(process.argv[2])}/`)
   : new URL("../../.marketing-dist/", import.meta.url)
-const siteOrigin = "https://ringdong.example"
+const siteOrigin = "https://ringtoz.com"
 const errors = []
 
 const walk = (dir) =>

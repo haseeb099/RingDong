@@ -1,10 +1,10 @@
 ---
 title: "Alternative à Smith.ai : IA et humains"
-seoTitle: "Alternative à Smith.ai : RingDong ou Smith.ai"
-description: "Comparez RingDong et Smith.ai : appels IA, réseau de relais humain, prix, réservation, personnalisation, code source et déploiement auto-hébergé."
+seoTitle: "Alternative à Smith.ai : RINGTOZ ou Smith.ai"
+description: "Comparez RINGTOZ et Smith.ai : appels IA, réseau de relais humain, prix, réservation, personnalisation, code source et déploiement auto-hébergé."
 pubDate: 2026-07-30T11:30:00-04:00
 updatedDate: 2026-07-30T11:30:00-04:00
-author: "Équipe RingDong"
+author: "Équipe RINGTOZ"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/smith-ai-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "fr"
 canonicalSlug: "smith-ai-alternative"
 ---
 
-Une **alternative à Smith.ai** peut réduire l'entrée payante de 150 $ à 30 $ quand votre équipe reprend les urgences. RingDong inclut 150 minutes sur Starter et 30 minutes gratuites par mois. Smith.ai Pro commence à 150 $ pour 75 appels.
+Une **alternative à Smith.ai** peut réduire l'entrée payante de 150 $ à 30 $ quand votre équipe reprend les urgences. RINGTOZ inclut 150 minutes sur Starter et 30 minutes gratuites par mois. Smith.ai Pro commence à 150 $ pour 75 appels.
 
-Smith.ai associe l'IA à un réseau de réceptionnistes en Amérique du Nord. RingDong fournit rendez-vous, relais, alertes SMS, transcriptions, résumés, code public et auto-hébergement sans vous facturer une équipe externe.
+Smith.ai associe l'IA à un réseau de réceptionnistes en Amérique du Nord. RINGTOZ fournit rendez-vous, relais, alertes SMS, transcriptions, résumés, code public et auto-hébergement sans vous facturer une équipe externe.
 
-## RingDong et Smith.ai en bref
+## RINGTOZ et Smith.ai en bref
 
-| Critère | Smith.ai AI Receptionist | RingDong |
+| Critère | Smith.ai AI Receptionist | RINGTOZ |
 | --- | --- | --- |
 | Quota gratuit | 25 appels, carte requise | 30 minutes vocales par mois, sans carte, numéro de téléphone gratuit pendant 14 jours |
 | Entrée payante | Pro dès 150 $ pour 75 appels | Starter à 30 $ pour 150 minutes |
@@ -30,13 +30,13 @@ Smith.ai associe l'IA à un réseau de réceptionnistes en Amérique du Nord. Ri
 
 Prix et fonctions vérifiés le 30 juillet 2026.
 
-## RingDong évite de payer un réseau dont vous n'avez pas besoin
+## RINGTOZ évite de payer un réseau dont vous n'avez pas besoin
 
 Le réseau Smith.ai apporte une vraie valeur quand personne dans l'entreprise ne peut reprendre un appel difficile. L'acheteur doit confirmer les relais inclus et les tâches humaines de vérification ou réservation facturées par appel.
 
-Beaucoup de petites entreprises ont déjà un propriétaire, un répartiteur ou un employé de garde. RingDong traite les questions et rendez-vous courants, puis transfère les cas sensibles au numéro de cette personne. Gratuit permet de tester 30 minutes de conversation par mois avant tout paiement.
+Beaucoup de petites entreprises ont déjà un propriétaire, un répartiteur ou un employé de garde. RINGTOZ traite les questions et rendez-vous courants, puis transfère les cas sensibles au numéro de cette personne. Gratuit permet de tester 30 minutes de conversation par mois avant tout paiement.
 
-RingDong garde aussi le workflow vérifiable. L'équipe contrôle fournisseurs, conservation, consignes et infrastructure sans attendre un niveau Enterprise.
+RINGTOZ garde aussi le workflow vérifiable. L'équipe contrôle fournisseurs, conservation, consignes et infrastructure sans attendre un niveau Enterprise.
 
 ## Smith.ai vend une couverture gérée
 
@@ -44,13 +44,13 @@ Smith.ai annonce l'admission, la qualification, la réservation, le routage assi
 
 Ce modèle convient à un cabinet juridique ou à une société de conseil qui veut une personne externe pour les appels délicats. Il réduit aussi le travail nécessaire pour organiser une permanence.
 
-RingDong transfère l'appel vers le numéro que vous avez défini, ou vers un employé que l'appelant demande par son nom, sans présenter l'appelant à la personne qui décroche. Votre équipe retrouve la transcription et le résumé dans le tableau de bord. RingDong ne fournit pas d'équipe externe.
+RINGTOZ transfère l'appel vers le numéro que vous avez défini, ou vers un employé que l'appelant demande par son nom, sans présenter l'appelant à la personne qui décroche. Votre équipe retrouve la transcription et le résumé dans le tableau de bord. RINGTOZ ne fournit pas d'équipe externe.
 
 ## Les prix couvrent des services différents
 
 Smith.ai inclut 25 appels sur Gratuit. Pro commence à 150 $ pour 75 appels. Enterprise commence à 500 $ pour 300 appels.
 
-RingDong inclut 30 minutes gratuites par mois, 150 minutes pour 30 $ et 500 minutes pour 100 $. Smith.ai coûte plus cher aux niveaux publiés, mais son service humain représente une partie du prix.
+RINGTOZ inclut 30 minutes gratuites par mois, 150 minutes pour 30 $ et 500 minutes pour 100 $. Smith.ai coûte plus cher aux niveaux publiés, mais son service humain représente une partie du prix.
 
 Calculez trois valeurs : le nombre et la durée des appels, la part qui nécessite une personne, puis le coût interne des transferts. Ces chiffres permettent de comparer un service hybride à une IA reliée à votre personnel. Pour situer la part humaine, voyez [ce que facturent les permanences téléphoniques à l'appel et à la minute](/fr/blog/how-much-does-an-answering-service-cost/).
 
@@ -58,9 +58,9 @@ Calculez trois valeurs : le nombre et la durée des appels, la part qui nécessi
 
 La tarification publique de Smith.ai place les instructions IA personnalisées et les workflows personnalisés illimités dans Enterprise.
 
-RingDong publie son code. Une équipe technique peut inspecter le chemin d'appel, modifier les workflows, utiliser ses comptes fournisseurs et fixer ses règles de conservation. Cette liberté ajoute du travail d'exploitation.
+RINGTOZ publie son code. Une équipe technique peut inspecter le chemin d'appel, modifier les workflows, utiliser ses comptes fournisseurs et fixer ses règles de conservation. Cette liberté ajoute du travail d'exploitation.
 
-Smith.ai prend en charge une plus grande partie du service. RingDong ouvre une plus grande partie de la plateforme.
+Smith.ai prend en charge une plus grande partie du service. RINGTOZ ouvre une plus grande partie de la plateforme.
 
 ## Exemple de cabinet juridique
 
@@ -68,7 +68,7 @@ Un cabinet de droit familial reçoit des demandes de consultation, des questions
 
 Smith.ai peut convenir si le cabinet veut qu'un réceptionniste externe reprenne l'appel après la qualification. Il doit demander comment l'agent reçoit le contexte et comment les minutes humaines sont facturées.
 
-RingDong peut convenir si les employés doivent traiter tous les échanges sensibles et si l'IA ne fait que recueillir les données approuvées, réserver ou transférer. Le cabinet peut aussi choisir l'auto-hébergement pour renforcer ses règles d'accès.
+RINGTOZ peut convenir si les employés doivent traiter tous les échanges sensibles et si l'IA ne fait que recueillir les données approuvées, réserver ou transférer. Le cabinet peut aussi choisir l'auto-hébergement pour renforcer ses règles d'accès.
 
 Les deux services ont besoin de limites claires. Aucun ne doit donner un avis juridique ou promettre un résultat. Pour comparer les services humains et IA adaptés aux cabinets, consultez notre guide de la [permanence téléphonique pour avocats](/fr/blog/law-firm-answering-service/).
 
@@ -76,19 +76,19 @@ Les deux services ont besoin de limites claires. Aucun ne doit donner un avis ju
 
 Choisissez Smith.ai si le réseau de réceptionnistes humains fait partie du besoin et si vous voulez qu'un fournisseur gère une plus grande part de l'accueil.
 
-## Choisissez RingDong si
+## Choisissez RINGTOZ si
 
-Choisissez RingDong si votre équipe reprend les appels et si vous voulez 30 minutes gratuites par mois, une entrée à 30 $, la réservation et le relais, du code public ou l'auto-hébergement.
+Choisissez RINGTOZ si votre équipe reprend les appels et si vous voulez 30 minutes gratuites par mois, une entrée à 30 $, la réservation et le relais, du code public ou l'auto-hébergement.
 
 ## Sources
 
 - [Smith.ai AI Receptionist](https://smith.ai/ai-receptionist)
 - [Tarifs Smith.ai](https://smith.ai/pricing/ai-receptionist)
-- [Tarifs RingDong](/fr/pricing/)
-- [Auto-hébergement RingDong](https://docs.ringdong.example/self-hosting/overview)
+- [Tarifs RINGTOZ](/fr/pricing/)
+- [Auto-hébergement RINGTOZ](https://docs.ringtoz.com/self-hosting/overview)
 
 ## Verdict
 
-RingDong offre la meilleure valeur à une entreprise qui possède déjà son équipe d'urgence. Smith.ai mérite son supplément quand le réseau externe résout un manque de personnel que vous devez acheter.
+RINGTOZ offre la meilleure valeur à une entreprise qui possède déjà son équipe d'urgence. Smith.ai mérite son supplément quand le réseau externe résout un manque de personnel que vous devez acheter.
 
-[Essayez RingDong gratuitement](https://app.ringdong.example/fr/signup) avec vos cinq appels les plus difficiles avant un forfait à 150 $.
+[Essayez RINGTOZ gratuitement](https://app.ringtoz.com/fr/signup) avec vos cinq appels les plus difficiles avant un forfait à 150 $.

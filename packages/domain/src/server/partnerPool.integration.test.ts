@@ -80,7 +80,7 @@ async function refusal(promise: Promise<unknown>): Promise<{ status?: number; co
 type Seeded = { partnerId: string; businessIds: string[]; ownerId: string; adminId: string };
 
 /**
- * A partner on a tier, with its businesses billed outside RingDong and an
+ * A partner on a tier, with its businesses billed outside RINGTOZ and an
  * owner and an admin on its team, made as the migrator. A partner on a paid
  * tier pays through Polar's customer cus_pool.
  */
@@ -149,7 +149,7 @@ describe.skipIf(!client)("a partner's pool", () => {
       // Free's pool: 1,800 seconds and 50 chats a month, with no overage.
       const acme = await seedPartner(tx, { tier: "free", businesses: 2 });
       const [harbor, cedar] = acme.businessIds as [string, string];
-      // Cedar pays for a package of 10 minutes and 3 chats; Harbor is billed outside RingDong.
+      // Cedar pays for a package of 10 minutes and 3 chats; Harbor is billed outside RINGTOZ.
       await tx.insert(partnerStripeAccounts).values({ partnerId: acme.partnerId, stripeAccountId: "acct_pool", currency: "USD", chargesEnabled: true, detailsSubmitted: true });
       const [front] = await tx.insert(partnerPackages).values({ partnerId: acme.partnerId, name: "Front desk", currency: "USD", monthlyPriceMinor: 4_900, voiceMinutes: 10, chats: 3, stripeAccountId: "acct_pool", stripeProductId: "prod_front", stripePriceId: "price_front" }).returning({ id: partnerPackages.id });
       await tx.insert(billingAccounts).values({ businessId: cedar, billingKey: `business:${cedar}`, packageId: front!.id, stripeAccountId: "acct_pool", stripeSubscriptionState: "active" });
@@ -200,7 +200,7 @@ describe.skipIf(!client)("a partner's pool", () => {
       sellTiers();
       const acme = await seedPartner(tx, { tier: "free", businesses: 2 });
       const [harbor, cedar] = acme.businessIds as [string, string];
-      // Cedar used 1,680 of Free's 1,800 seconds. Harbor, billed outside RingDong, has no limit of its own.
+      // Cedar used 1,680 of Free's 1,800 seconds. Harbor, billed outside RINGTOZ, has no limit of its own.
       await finishedCall(tx, cedar, 1_680);
       expect(await asWorkerRole(tx, async (db) => await getWebVoiceBillingAllowance({ db }, { businessId: harbor }))).toMatchObject({ allowed: true, maxDurationMs: 120_000 });
       expect(await asWorker(tx, harbor, async (inner) => await reserveWebVoiceUsageInTransaction(inner, { businessId: harbor, callId: randomUUID() }))).toMatchObject({ allowed: true, maxDurationMs: 120_000 });

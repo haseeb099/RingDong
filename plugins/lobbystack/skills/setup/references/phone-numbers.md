@@ -1,6 +1,6 @@
 # Add a phone number to a quickstart install
 
-A phone call reaches the agent through the carrier, then OpenAI's SIP endpoint, then a webhook to the dashboard. That webhook needs a public HTTPS address, so the quickstart's `http://localhost:3000` isn't enough. Work through the sections in order. Every setting goes in the install's env file (`ringdong/.env`, or `.env.quickstart` in a clone); after editing it, rerun the quickstart script, or run `docker compose up -d` from the install directory, so the containers pick it up.
+A phone call reaches the agent through the carrier, then OpenAI's SIP endpoint, then a webhook to the dashboard. That webhook needs a public HTTPS address, so the quickstart's `http://localhost:3000` isn't enough. Work through the sections in order. Every setting goes in the install's env file (`ringtoz/.env`, or `.env.quickstart` in a clone); after editing it, rerun the quickstart script, or run `docker compose up -d` from the install directory, so the containers pick it up.
 
 Tell the user what each step costs before they start: a domain or tunnel, a carrier account with a paid number, and OpenAI usage per call minute.
 

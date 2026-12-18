@@ -1470,7 +1470,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
         else {
           // A number from a business's own registration goes under it, not the deployment's.
           const registration = await purchaseRegistrationFor(dependencies.domain, { businessId, selection: claim.selection });
-          const result = await inventory.purchasePhoneNumber({ e164: claim.e164, countryCode, kind, label: `RingDong ${businessId}`, ...(claim.providerOrderId ? { pendingOrderId: claim.providerOrderId } : {}), ...(registration ? { registration } : {}) });
+          const result = await inventory.purchasePhoneNumber({ e164: claim.e164, countryCode, kind, label: `RINGTOZ ${businessId}`, ...(claim.providerOrderId ? { pendingOrderId: claim.providerOrderId } : {}), ...(registration ? { registration } : {}) });
           providerPhoneId = result.providerPhoneId; smsUrl = result.smsUrl; boughtConnectionId = result.carrierConnectionId; purchased = true;
         }
         // Calls reach GPT-Live only through the carrier's SIP path, so a number that can't join it is released.
@@ -1640,7 +1640,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
       if (!dependencies.email) return { status: "skipped", entityId: phoneNumberId };
       const content = await loadNumberReleaseEmail(dependencies.domain, { businessId, phoneNumberId });
       if (!content) return { status: "skipped", entityId: phoneNumberId };
-      // The host's own email, with the host's prices, from RingDong. A
+      // The host's own email, with the host's prices, from RINGTOZ. A
       // partner's businesses never get it, so its job carries no brand.
       const brand = await emailBrand(dependencies.domain, HOST_EMAIL_BRAND);
       const date = (value: unknown) => (typeof value === "string" ? new Intl.DateTimeFormat(intlLocale(content.locale), { month: "long", day: "numeric", timeZone: content.timezone }).format(new Date(value)) : "");
@@ -1664,7 +1664,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
       if (!trialId || (kind !== "day10" && kind !== "day13" && kind !== "ended" && kind !== "minutes_out")) throw new Error("Invalid number trial email payload.");
       const content = await loadNumberTrialEmail(dependencies.domain, { businessId, trialId, email: kind });
       if (!content) return { status: "skipped", entityId: trialId };
-      // The host's own email, with the host's prices, from RingDong. A
+      // The host's own email, with the host's prices, from RINGTOZ. A
       // partner's businesses never get it, so its job carries no brand.
       const brand = await emailBrand(dependencies.domain, HOST_EMAIL_BRAND);
       const endDate = content.endsAt

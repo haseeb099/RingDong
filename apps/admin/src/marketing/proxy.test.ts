@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import { marketingProxy } from "./proxy";
 import { resolveMarketingRoute } from "./routing";
 
-const env = { MARKETING_HOSTS: "ringdong.example,www.ringdong.example", NODE_ENV: "production" };
+const env = { MARKETING_HOSTS: "ringtoz.com,www.ringtoz.com", NODE_ENV: "production" };
 
 function visit(url: string, headers: Record<string, string> = {}, method = "GET") {
   return marketingProxy(new NextRequest(url, { headers: { "user-agent": "Mozilla/5.0", ...headers }, method }), env);
@@ -20,21 +20,21 @@ afterEach(() => vi.unstubAllEnvs())
 describe("host routing", () => {
   it("leaves every host to the dashboard proxy when the build left the site out", () => {
     vi.stubEnv("MARKETING_SITE_BUILT", "false")
-    expect(visit("https://ringdong.example/pricing/")).toBeNull()
-    expect(visit("https://www.ringdong.example/")).toBeNull()
+    expect(visit("https://ringtoz.com/pricing/")).toBeNull()
+    expect(visit("https://www.ringtoz.com/")).toBeNull()
   })
 
   it("leaves every other host to the dashboard proxy", () => {
-    expect(visit("https://app.ringdong.example/pricing/")).toBeNull();
-    expect(marketingProxy(new NextRequest("https://ringdong.example/"), {})).toBeNull();
+    expect(visit("https://app.ringtoz.com/pricing/")).toBeNull();
+    expect(marketingProxy(new NextRequest("https://ringtoz.com/"), {})).toBeNull();
   });
 
   it.each([
-    ["https://www.ringdong.example/solutions/self-hosted-ai-receptionist/?utm_source=test", "https://ringdong.example/solutions/self-hosted-ai-receptionist/?utm_source=test"],
-    ["https://www.ringdong.example/pricing", "https://ringdong.example/pricing/"],
-    ["https://www.ringdong.example/llms.txt", "https://ringdong.example/llms.txt"],
-    ["https://www.ringdong.example/feed.xml", "https://ringdong.example/feed.xml"],
-    ["https://www.ringdong.example/index.md", "https://ringdong.example/index.md"],
+    ["https://www.ringtoz.com/solutions/self-hosted-ai-receptionist/?utm_source=test", "https://ringtoz.com/solutions/self-hosted-ai-receptionist/?utm_source=test"],
+    ["https://www.ringtoz.com/pricing", "https://ringtoz.com/pricing/"],
+    ["https://www.ringtoz.com/llms.txt", "https://ringtoz.com/llms.txt"],
+    ["https://www.ringtoz.com/feed.xml", "https://ringtoz.com/feed.xml"],
+    ["https://www.ringtoz.com/index.md", "https://ringtoz.com/index.md"],
   ])("sends %s to the canonical host in one redirect", (from, to) => {
     const response = visit(from);
     expect(response?.status).toBe(301);
@@ -42,21 +42,21 @@ describe("host routing", () => {
   });
 
   it("reads the host from the Host header, since the standalone server puts its own address in request.url", () => {
-    const response = marketingProxy(new NextRequest("http://127.0.0.1:3000/pricing", { headers: { host: "ringdong.example" } }), env);
+    const response = marketingProxy(new NextRequest("http://127.0.0.1:3000/pricing", { headers: { host: "ringtoz.com" } }), env);
     expect(response?.status).toBe(301);
-    expect(response?.headers.get("location")).toBe("https://ringdong.example/pricing/");
+    expect(response?.headers.get("location")).toBe("https://ringtoz.com/pricing/");
   });
 
   it("rewrites within the server's own origin so Next.js doesn't fetch the page over HTTP", () => {
-    const response = marketingProxy(new NextRequest("http://localhost:3000/pricing/", { headers: { host: "ringdong.example", "accept-language": "en" } }), env);
+    const response = marketingProxy(new NextRequest("http://localhost:3000/pricing/", { headers: { host: "ringtoz.com", "accept-language": "en" } }), env);
     expect(response?.headers.get("x-middleware-rewrite")).toBe("http://localhost:3000/site/en/pricing");
   });
 
   it("keeps a local dev host on plain HTTP and its port", () => {
-    const response = marketingProxy(new NextRequest("http://www.ringdong.localhost:13000/pricing"), {
-      MARKETING_HOSTS: "ringdong.localhost,www.ringdong.localhost",
+    const response = marketingProxy(new NextRequest("http://www.ringtoz.localhost:13000/pricing"), {
+      MARKETING_HOSTS: "ringtoz.localhost,www.ringtoz.localhost",
     });
-    expect(response?.headers.get("location")).toBe("http://ringdong.localhost:13000/pricing/");
+    expect(response?.headers.get("location")).toBe("http://ringtoz.localhost:13000/pricing/");
   });
 });
 
@@ -71,18 +71,18 @@ describe("internal routes", () => {
     ["/sitemap-index.xml", "/marketing-sitemaps/sitemap-index.xml"],
     ["/sitemap-blog-0.xml", "/marketing-sitemaps/sitemap-blog-0.xml"],
     ["/og/blog/fr/openai-voices.jpg", "/site/en/og/blog/fr/openai-voices.jpg"],
-    ["/.well-known/agent-skills/ringdong-discovery/SKILL.md", "/site/en/.well-known/agent-skills/ringdong-discovery/SKILL.md"],
+    ["/.well-known/agent-skills/ringtoz-discovery/SKILL.md", "/site/en/.well-known/agent-skills/ringtoz-discovery/SKILL.md"],
     ["/api/status", "/site/en/api/status"],
     ["/pricing.md", "/site/en/md/pricing"],
     ["/fr/index.md", "/site/fr/md/index"],
     ["/blog/openai-voices.md", "/site/en/md/blog/openai-voices"],
   ])("rewrites %s to %s", (pathname, internal) => {
-    expect(rewrittenPath(visit(`https://ringdong.example${pathname}`, { "accept-language": "en" }))).toBe(internal);
+    expect(rewrittenPath(visit(`https://ringtoz.com${pathname}`, { "accept-language": "en" }))).toBe(internal);
   });
 
   it("leaves static files to public/", () => {
     for (const pathname of ["/illustrations/hero.webp", "/favicon.svg", "/webmcp.js", "/pagefind/pagefind.js", "/_next/hmr", "/__nextjs_original-stack-frames"]) {
-      const response = visit(`https://ringdong.example${pathname}`);
+      const response = visit(`https://ringtoz.com${pathname}`);
       expect(rewrittenPath(response)).toBeNull();
       expect(response?.headers.get("x-middleware-next")).toBe("1");
     }
@@ -94,18 +94,18 @@ describe("internal routes", () => {
   });
 
   it("does not expose the internal segment on its public path", () => {
-    expect(rewrittenPath(visit("https://ringdong.example/site/en/"))).toBe("/site/en/site/en");
+    expect(rewrittenPath(visit("https://ringtoz.com/site/en/"))).toBe("/site/en/site/en");
   });
 
   it.each(["/pricing", "/fr", "/fr/pricing", "/blog/openai-voices"])("adds the trailing slash to %s", (pathname) => {
-    const response = visit(`https://ringdong.example${pathname}?ref=x`);
+    const response = visit(`https://ringtoz.com${pathname}?ref=x`);
     expect(response?.status).toBe(301);
-    expect(response?.headers.get("location")).toBe(`https://ringdong.example${pathname}/?ref=x`);
+    expect(response?.headers.get("location")).toBe(`https://ringtoz.com${pathname}/?ref=x`);
   });
 
   it("sends the marketing policy, not the dashboard's", () => {
-    const response = visit("https://ringdong.example/", { "accept-language": "en" });
-    expect(response?.headers.get("content-security-policy")).toContain("connect-src 'self' https://app.ringdong.example");
+    const response = visit("https://ringtoz.com/", { "accept-language": "en" });
+    expect(response?.headers.get("content-security-policy")).toContain("connect-src 'self' https://app.ringtoz.com");
     expect(response?.headers.get("content-security-policy")).toContain("https://static.cloudflareinsights.com");
     expect(response?.headers.get("strict-transport-security")).toBe("max-age=31536000; includeSubDomains; preload");
     expect(response?.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
@@ -119,16 +119,16 @@ describe("language redirects", () => {
     ["sr-Latn-RS,sr;q=0.9,en;q=0.4", "/", "/sr/"],
     ["de-DE,es;q=0.6,en;q=0.5", "/features/", "/es/features/"],
   ])("sends %s visitors from %s to %s", (acceptLanguage, from, to) => {
-    const response = visit(`https://ringdong.example${from}`, { "accept-language": acceptLanguage });
+    const response = visit(`https://ringtoz.com${from}`, { "accept-language": acceptLanguage });
     expect(response?.status).toBe(302);
-    expect(response?.headers.get("location")).toBe(`https://ringdong.example${to}`);
+    expect(response?.headers.get("location")).toBe(`https://ringtoz.com${to}`);
     expect(response?.headers.get("vary")).toBe("Accept-Language, Cookie");
     expect(response?.headers.get("cache-control")).toBe("private, no-store");
   });
 
   it("still negotiates first visits that carry unrelated cookies", () => {
-    const response = visit("https://ringdong.example/pricing/", { "accept-language": "fr-CA,fr;q=0.9", cookie: "ph_session=abc; ringdong.locale=de" });
-    expect(response?.headers.get("location")).toBe("https://ringdong.example/fr/pricing/");
+    const response = visit("https://ringtoz.com/pricing/", { "accept-language": "fr-CA,fr;q=0.9", cookie: "ph_session=abc; ringtoz.locale=de" });
+    expect(response?.headers.get("location")).toBe("https://ringtoz.com/fr/pricing/");
   });
 
   it.each([
@@ -136,7 +136,7 @@ describe("language redirects", () => {
     ["es-MX,es;q=0.9", "/"],
     ["sr-Latn-RS,sr;q=0.9", "/features/"],
   ])("keeps %s visitors who picked English on %s", (acceptLanguage, pathname) => {
-    const response = visit(`https://ringdong.example${pathname}`, { "accept-language": acceptLanguage, cookie: "ph_session=abc; ringdong.locale=en" });
+    const response = visit(`https://ringtoz.com${pathname}`, { "accept-language": acceptLanguage, cookie: "ph_session=abc; ringtoz.locale=en" });
     expect(response?.status).toBe(200);
     expect(rewrittenPath(response)).not.toBeNull();
   });
@@ -146,19 +146,19 @@ describe("language redirects", () => {
     ["fr-CA,fr;q=0.9", "es", "/", "/es/"],
     ["en-US,fr;q=0.8", "sr", "/features/", "/sr/features/"],
   ])("sends %s visitors who picked %s from %s to %s", (acceptLanguage, choice, from, to) => {
-    const response = visit(`https://ringdong.example${from}`, { "accept-language": acceptLanguage, cookie: `ringdong.locale=${choice}` });
+    const response = visit(`https://ringtoz.com${from}`, { "accept-language": acceptLanguage, cookie: `ringtoz.locale=${choice}` });
     expect(response?.status).toBe(302);
-    expect(response?.headers.get("location")).toBe(`https://ringdong.example${to}`);
+    expect(response?.headers.get("location")).toBe(`https://ringtoz.com${to}`);
   });
 
   it("leaves localized, untranslated, crawler, and non-page requests alone", () => {
-    expect(visit("https://ringdong.example/pricing/", { "accept-language": "en-US,es;q=0.5" })?.status).toBe(200);
-    expect(visit("https://ringdong.example/sr/pricing/", { "accept-language": "es-MX,es;q=0.9", cookie: "ringdong.locale=sr" })?.status).toBe(200);
-    expect(visit("https://ringdong.example/es/pricing/", { "accept-language": "sr" })?.status).toBe(200);
-    expect(visit("https://ringdong.example/pricing/", { "accept-language": "es", "user-agent": "Googlebot/2.1" })?.status).toBe(200);
-    expect(visit("https://ringdong.example/feed.xml", { "accept-language": "fr" })?.status).toBe(200);
-    expect(visit("https://ringdong.example/pricing.md", { "accept-language": "fr" })?.status).toBe(200);
-    expect(visit("https://ringdong.example/pricing/", { "accept-language": "fr" }, "POST")?.status).toBe(200);
+    expect(visit("https://ringtoz.com/pricing/", { "accept-language": "en-US,es;q=0.5" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/sr/pricing/", { "accept-language": "es-MX,es;q=0.9", cookie: "ringtoz.locale=sr" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/es/pricing/", { "accept-language": "sr" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/pricing/", { "accept-language": "es", "user-agent": "Googlebot/2.1" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/feed.xml", { "accept-language": "fr" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/pricing.md", { "accept-language": "fr" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/pricing/", { "accept-language": "fr" }, "POST")?.status).toBe(200);
   });
 });
 
@@ -167,7 +167,7 @@ describe("homepage Markdown negotiation", () => {
     ["/", "/site/en/md/index"],
     ["/fr/", "/site/fr/md/index"],
   ])("serves the Markdown twin of %s", (pathname, internal) => {
-    const response = visit(`https://ringdong.example${pathname}`, { accept: "text/markdown", "accept-language": "en" });
+    const response = visit(`https://ringtoz.com${pathname}`, { accept: "text/markdown", "accept-language": "en" });
     expect(rewrittenPath(response)).toBe(internal);
     expect(response?.headers.get("vary")).toBe("Accept");
   });
@@ -175,31 +175,31 @@ describe("homepage Markdown negotiation", () => {
 
 describe("headers and redirects from the Pages site", () => {
   it("links the discovery resources and the page's Markdown twin", () => {
-    const pricing = visit("https://ringdong.example/pricing/", { "accept-language": "en" })
+    const pricing = visit("https://ringtoz.com/pricing/", { "accept-language": "en" })
     expect(pricing?.headers.get("link")).toMatch(/^<\/pricing\.md>; rel="alternate"; type="text\/markdown", <\/\.well-known\/api-catalog>; rel="api-catalog"/)
     expect(pricing?.headers.get("content-signal")).toBe("ai-train=yes, search=yes, ai-input=yes")
     expect(pricing?.headers.get("no-vary-search")).toContain('"utm_source"')
     expect(pricing?.headers.get("x-robots-tag")).toBeNull()
-    expect(visit("https://ringdong.example/fr/pricing/")?.headers.get("link")).toMatch(/^<\/\.well-known\/api-catalog>/)
+    expect(visit("https://ringtoz.com/fr/pricing/")?.headers.get("link")).toMatch(/^<\/\.well-known\/api-catalog>/)
   })
 
   it.each(["/privacy/", "/sr/terms/", "/search/", "/pricing.md", "/schema/page.json", "/schemamap.xml", "/.well-known/api-catalog"])(
     "keeps %s out of search results",
     (pathname) => {
-      expect(visit(`https://ringdong.example${pathname}`, { "accept-language": "en" })?.headers.get("x-robots-tag")).toBe("noindex, follow")
+      expect(visit(`https://ringtoz.com${pathname}`, { "accept-language": "en" })?.headers.get("x-robots-tag")).toBe("noindex, follow")
     }
   )
 
   it("caches social cards and images", () => {
-    expect(visit("https://ringdong.example/og/pricing.jpg")?.headers.get("cache-control")).toBe("public, max-age=31536000, immutable")
-    expect(visit("https://ringdong.example/illustrations/hero.webp")?.headers.get("cache-control")).toBe("public, max-age=604800")
-    expect(visit("https://ringdong.example/webmcp.js")?.headers.get("cache-control")).toBe("public, max-age=3600")
+    expect(visit("https://ringtoz.com/og/pricing.jpg")?.headers.get("cache-control")).toBe("public, max-age=31536000, immutable")
+    expect(visit("https://ringtoz.com/illustrations/hero.webp")?.headers.get("cache-control")).toBe("public, max-age=604800")
+    expect(visit("https://ringtoz.com/webmcp.js")?.headers.get("cache-control")).toBe("public, max-age=3600")
   })
 
   it.each(["/", "/fr/pricing/", "/blog/upfirst-alternative/", "/pricing.md", "/feed.xml", "/sitemap-index.xml", "/robots.txt"])(
     "lets Cloudflare keep %s at its edge for five minutes",
     (pathname) => {
-      const response = visit(`https://ringdong.example${pathname}`, { "accept-language": "en" })
+      const response = visit(`https://ringtoz.com${pathname}`, { "accept-language": "en" })
       expect(response?.headers.get("cloudflare-cdn-cache-control")).toBe("max-age=300, stale-while-revalidate=86400")
       expect(response?.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate")
     }
@@ -207,32 +207,32 @@ describe("headers and redirects from the Pages site", () => {
 
   it("caches the search index for good and its loader like a page", () => {
     for (const pathname of ["/pagefind/fragment/en_11c0ebb.pf_fragment", "/pagefind/index/en_35798bb.pf_index", "/pagefind/pagefind.en_477d279c50.pf_meta"]) {
-      const response = visit(`https://ringdong.example${pathname}`)
+      const response = visit(`https://ringtoz.com${pathname}`)
       expect(response?.headers.get("cache-control")).toBe("public, max-age=31536000, immutable")
       expect(response?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
     }
     for (const pathname of ["/pagefind/pagefind.js", "/pagefind/pagefind-entry.json", "/pagefind/wasm.en.pagefind"]) {
-      expect(visit(`https://ringdong.example${pathname}`)?.headers.get("cloudflare-cdn-cache-control")).toBe("max-age=300, stale-while-revalidate=86400")
+      expect(visit(`https://ringtoz.com${pathname}`)?.headers.get("cloudflare-cdn-cache-control")).toBe("max-age=300, stale-while-revalidate=86400")
     }
   })
 
   it("sends /favicon.ico to the SVG icon", () => {
-    const response = visit("https://ringdong.example/favicon.ico")
+    const response = visit("https://ringtoz.com/favicon.ico")
     expect(response?.status).toBe(301)
-    expect(response?.headers.get("location")).toBe("https://ringdong.example/favicon.svg")
+    expect(response?.headers.get("location")).toBe("https://ringtoz.com/favicon.svg")
   })
 
   it("lets Cloudflare keep the homepage's Markdown twin", () => {
-    const response = visit("https://ringdong.example/", { accept: "text/markdown", "accept-language": "en" })
+    const response = visit("https://ringtoz.com/", { accept: "text/markdown", "accept-language": "en" })
     expect(response?.headers.get("cloudflare-cdn-cache-control")).toBe("max-age=300, stale-while-revalidate=86400")
   })
 
   it("leaves redirects, social cards and static files to their own cache headers", () => {
-    expect(visit("https://ringdong.example/pricing/", { "accept-language": "fr" })?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
-    expect(visit("https://www.ringdong.example/pricing/")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
-    expect(visit("https://ringdong.example/comparison")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
-    expect(visit("https://ringdong.example/og/pricing.jpg")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
-    expect(visit("https://ringdong.example/illustrations/hero.webp")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
+    expect(visit("https://ringtoz.com/pricing/", { "accept-language": "fr" })?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
+    expect(visit("https://www.ringtoz.com/pricing/")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
+    expect(visit("https://ringtoz.com/comparison")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
+    expect(visit("https://ringtoz.com/og/pricing.jpg")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
+    expect(visit("https://ringtoz.com/illustrations/hero.webp")?.headers.get("cloudflare-cdn-cache-control")).toBeNull()
   })
 
   it.each([
@@ -241,8 +241,8 @@ describe("headers and redirects from the Pages site", () => {
     ["/compare/ai-receptionist-vs-voicemail", "/blog/ai-receptionist-vs-voicemail/"],
     ["/blog/fintech-documentation-scales/", "/blog/"],
   ])("sends the retired %s to %s", (from, to) => {
-    const response = visit(`https://ringdong.example${from}`)
+    const response = visit(`https://ringtoz.com${from}`)
     expect(response?.status).toBe(301)
-    expect(response?.headers.get("location")).toBe(`https://ringdong.example${to}`)
+    expect(response?.headers.get("location")).toBe(`https://ringtoz.com${to}`)
   })
 })

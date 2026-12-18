@@ -156,7 +156,7 @@ export class SmtpEmailProvider {
       text: email.text,
       ...(email.html ? { html: email.html } : {}),
       ...(unsubscribe ? { headers: unsubscribeHeaders(unsubscribe) } : {}),
-      ...(input.idempotencyKey ? { messageId: `<${createHash("sha256").update(input.idempotencyKey).digest("hex")}@mail.ringdong.internal>` } : {}),
+      ...(input.idempotencyKey ? { messageId: `<${createHash("sha256").update(input.idempotencyKey).digest("hex")}@mail.ringtoz.internal>` } : {}),
     });
     return { messageId: result.messageId };
   }
@@ -168,7 +168,7 @@ export class SmtpEmailProvider {
 }
 
 /**
- * What an email shows of its brand. The host's emails still say RingDong and
+ * What an email shows of its brand. The host's emails still say RINGTOZ and
  * carry its mark whatever the deployment's branding, as docs/branding.md lists
  * under "Still branded"; a partner's show the partner's name and logo. Links
  * go to the brand's origin either way.
@@ -634,7 +634,7 @@ function renderAccountSetupHtml(variables: Record<string, string>, brand: EmailB
 
 // The account, invitation and alert emails a partner's client may get name the
 // brand. Feedback, the welcome email, the plan reminder, and the trial and
-// release emails with the host's prices are the host's own, and keep RingDong.
+// release emails with the host's prices are the host's own, and keep RINGTOZ.
 function templateBody(template: TemplateName, variables: Record<string, string>, brand: EmailBrand): string {
   const name = brand.name;
   const url = dashboardLink(variables.url, brand) ?? "";

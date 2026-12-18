@@ -52,7 +52,7 @@ import { getAuth } from "../auth";
 import { getDatabase } from "../databases";
 import { decideConsent } from "../oauth-consent";
 import { hashReplacementPassword } from "../password";
-import { createRingDongMcpHttpHandler } from "./handler";
+import { createRINGTOZMcpHttpHandler } from "./handler";
 
 const base = "http://localhost:3000";
 const resource = `${base}/api/mcp`;
@@ -135,7 +135,7 @@ async function agencyGrant(person: Person, partnerId: string, scopes: string[]):
   return String(((await response.json()) as { access_token: string }).access_token);
 }
 
-const mcpHandler = setup.testUrl ? createRingDongMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), partnerLimit: async () => undefined, log: () => undefined }) : undefined;
+const mcpHandler = setup.testUrl ? createRINGTOZMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), partnerLimit: async () => undefined, log: () => undefined }) : undefined;
 
 async function mcp(token: string): Promise<Client> {
   const client = new Client({ name: "agency-integration", version: "1.0.0" });

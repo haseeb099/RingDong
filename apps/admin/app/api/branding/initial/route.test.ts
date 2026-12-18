@@ -58,7 +58,7 @@ describe("initial branding route", () => {
     expect(fixture.save).not.toHaveBeenCalled();
   });
 
-  it("refuses on the cloud, which keeps RingDong's brand", async () => {
+  it("refuses on the cloud, which keeps RINGTOZ's brand", async () => {
     vi.stubEnv("DEPLOYMENT_MODE", "cloud");
     const response = await post(JSON.stringify({ appName: "Acme Desk" }));
     expect(response.status).toBe(403);

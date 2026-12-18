@@ -8,10 +8,10 @@ export const SITE_URL = brandLinks().siteUrl
 export const SITE_NAME = DEFAULT_APP_NAME
 
 export const DEFAULT_TITLE =
-  "AI Receptionist Software for Small Businesses | RingDong"
+  "AI Receptionist Software for Small Businesses | RINGTOZ"
 
 export const DEFAULT_DESCRIPTION =
-  "RingDong answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
+  "RINGTOZ answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
 
 export const DEFAULT_OG_IMAGE = "/og/index.jpg"
 
@@ -26,7 +26,7 @@ export const SEARCH_PATH = "/search/"
 const BRAND_ALIASES = [
   "ringdong",
   "Ring Dong",
-  "RingDong AI receptionist",
+  "RINGTOZ AI receptionist",
 ]
 
 const BRAND_SAME_AS = [SITE_URL]
@@ -136,7 +136,7 @@ export const organizationJsonLd = (): JsonLd => ({
     height: 32,
   },
   description:
-    "RingDong is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
+    "RINGTOZ is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
   sameAs: BRAND_SAME_AS,
   knowsAbout: [
     "AI receptionist software",
@@ -148,8 +148,8 @@ export const organizationJsonLd = (): JsonLd => ({
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    email: "support@ringdong.example",
-    url: "https://docs.ringdong.example",
+    email: "hello@ringtoz.com",
+    url: "https://docs.ringtoz.com",
   },
 })
 
@@ -189,7 +189,7 @@ export const webPageJsonLd = ({
   image?: string | undefined
   type?: "WebPage" | "CollectionPage"
   locale?: Locale | undefined
-  /** The @id of the thing the page is about, when it isn't RingDong itself. */
+  /** The @id of the thing the page is about, when it isn't RINGTOZ itself. */
   about?: string | undefined
 }): JsonLd => {
   const url = absoluteUrl(normalizedPath(path))
@@ -266,7 +266,7 @@ export const softwareApplicationJsonLd = (
   inLanguage: localeLanguage(options.locale),
   isAccessibleForFree: true,
   keywords:
-    "RingDong, ringdong, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
+    "RINGTOZ, ringdong, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
   brand: {
     "@id": absoluteUrl("/#organization"),
   },
@@ -283,7 +283,7 @@ export const softwareApplicationJsonLd = (
   codeRepository: "https://github.com/haseeb099/RingDong",
   softwareHelp: {
     "@type": "CreativeWork",
-    url: "https://docs.ringdong.example",
+    url: "https://docs.ringtoz.com",
   },
   featureList: [
     "AI phone answering",
@@ -400,17 +400,17 @@ const blogCopy: Record<Locale, { name: string; description: string }> = {
       "Product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
   },
   fr: {
-    name: "Blog et mises a jour produit RingDong",
+    name: "Blog et mises a jour produit RINGTOZ",
     description:
       "Mises a jour produit et guides pratiques sur les receptionnistes IA, la reponse telephonique et la reservation.",
   },
   es: {
-    name: "Blog y novedades de producto de RingDong",
+    name: "Blog y novedades de producto de RINGTOZ",
     description:
       "Novedades de producto y guías prácticas sobre recepcionistas con IA, atención telefónica, reserva de citas y automatización de llamadas para pequeños negocios.",
   },
   sr: {
-    name: "RingDong blog i novosti o proizvodu",
+    name: "RINGTOZ blog i novosti o proizvodu",
     description:
       "Novosti o proizvodu i praktični vodiči o AI recepcionerima, odgovaranju na pozive, zakazivanju termina i automatizaciji poziva za male firme.",
   },

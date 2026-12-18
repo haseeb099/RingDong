@@ -4,7 +4,7 @@ seoTitle: "Open-source options for a basic AI phone receptionist"
 description: "Open-source options for building a basic AI phone receptionist: Asterisk agents, a LiveKit starter and a full receptionist platform, with licenses checked December 2026."
 pubDate: 2026-07-08T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "RingDong Team"
+author: "RINGTOZ Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/best-open-source-ai-phone-answering-services-hero.webp"
@@ -12,7 +12,7 @@ locale: "en"
 canonicalSlug: "best-open-source-ai-phone-answering-services"
 ---
 
-Yes, there are open-source options for building a basic AI phone receptionist. AIReceptionist (AGPL-3.0) connects a phone line to OpenAI's Realtime voice through LiveKit, AVA (MIT) adds a voice agent to Asterisk, and RingDong (MIT) adds booking, transcripts and dashboards around the call. Most businesses searching for an **open source AI phone answering service** want fewer missed calls, cleaner booking handoffs, and a stack they can inspect, host, and change without waiting on a vendor roadmap.
+Yes, there are open-source options for building a basic AI phone receptionist. AIReceptionist (AGPL-3.0) connects a phone line to OpenAI's Realtime voice through LiveKit, AVA (MIT) adds a voice agent to Asterisk, and RINGTOZ (MIT) adds booking, transcripts and dashboards around the call. Most businesses searching for an **open source AI phone answering service** want fewer missed calls, cleaner booking handoffs, and a stack they can inspect, host, and change without waiting on a vendor roadmap.
 
 The open-source side of this market splits into two camps. Some projects give you a voice agent you wire into Asterisk or LiveKit. Others ship closer to an open-source virtual receptionist: transcripts, dashboards, booking, notifications, and business rules. Picking the wrong camp is the usual mistake. You download a voice repo, get a decent demo, then realize you still need calendars, call logs, staff review, and escalation logic before anyone trusts it with a real phone line.
 
@@ -36,7 +36,7 @@ Run a real call test for each finalist: booking request, pricing question, angry
 
 ## The best open-source options, by use case
 
-### RingDong: best full receptionist platform (cloud or self-hosted)
+### RINGTOZ: best full receptionist platform (cloud or self-hosted)
 
 **GitHub:** [ringdong/ringdong](https://github.com/haseeb099/RingDong)
 
@@ -44,11 +44,11 @@ Run a real call test for each finalist: booking request, pricing question, angry
 
 **Best for:** Service businesses and agencies that want calls, booking, transcripts, dashboards, billing, and self-hosting without assembling ten repos
 
-[RingDong](https://ringdong.example/) is the option on this list closest to a complete **AI receptionist** product. It covers inbound calls, appointment booking and changes, transcripts and summaries, business context and FAQs, booking texts, email and SMS alerts, human handoff, staff dashboards, usage tracking, and client-style deployments. You can run the hosted cloud, use it as an [open-source AI receptionist](/solutions/open-source-ai-receptionist/), or [self-host with Docker](/solutions/self-hosted-ai-receptionist/).
+[RINGTOZ](https://ringtoz.com/) is the option on this list closest to a complete **AI receptionist** product. It covers inbound calls, appointment booking and changes, transcripts and summaries, business context and FAQs, booking texts, email and SMS alerts, human handoff, staff dashboards, usage tracking, and client-style deployments. You can run the hosted cloud, use it as an [open-source AI receptionist](/solutions/open-source-ai-receptionist/), or [self-host with Docker](/solutions/self-hosted-ai-receptionist/).
 
 The tradeoff is scope. You get a real operating layer around the call, but you still bring provider accounts (Twilio, OpenAI, calendar, email, and related services) and own the deployment if you self-host. That is the honest cost of skipping SaaS lock-in while keeping product depth.
 
-Choose RingDong when your problem is "answer calls and finish the work," not "prove voice AI in a lab."
+Choose RINGTOZ when your problem is "answer calls and finish the work," not "prove voice AI in a lab."
 
 ### AVA (Asterisk AI voice agent): best for existing Asterisk / FreePBX shops
 
@@ -110,7 +110,7 @@ Choose Hearthline when your calls are trade-specific and you want open code aime
 
 | Project | Phone entry point | Voice style | Product depth | Maturity signal |
 | --- | --- | --- | --- | --- |
-| RingDong | Twilio / voice gateway | Realtime voice stack | Full receptionist platform | Production-oriented monorepo |
+| RINGTOZ | Twilio / voice gateway | Realtime voice stack | Full receptionist platform | Production-oriented monorepo |
 | AVA | Asterisk / FreePBX | Modular STT/LLM/TTS or realtime | Voice agent + admin UI | Large community, frequent releases |
 | Helix | Asterisk ARI | Local STT/LLM/TTS | Receptionist features + dashboard | Paid license since November 2026 |
 | AIReceptionist | LiveKit + SIP trunk | OpenAI Realtime speech-to-speech | Voice agent config | Small, focused codebase |
@@ -130,7 +130,7 @@ If you are deciding between building, buying, and self-hosting, pair this list w
 ## Practical next steps
 
 1. **Write down your top five call types** (booking, quote, emergency, existing customer, spam) and the outcome each one needs.
-2. **Match telephony first.** Asterisk shop → AVA, or Helix with a paid license. Twilio/LiveKit shop → AIReceptionist or RingDong. Home services → shortlist Hearthline.
+2. **Match telephony first.** Asterisk shop → AVA, or Helix with a paid license. Twilio/LiveKit shop → AIReceptionist or RINGTOZ. Home services → shortlist Hearthline.
 3. **Run the five-call test** on every finalist before you forward a production number.
 4. **Decide who owns ops.** Self-hosting needs someone who will patch, monitor, and replay bad calls weekly.
 
@@ -138,12 +138,12 @@ If you are deciding between building, buying, and self-hosting, pair this list w
 
 The best **open source AI phone answering service** for you is the one that matches your phone system and finishes the call the way your staff would.
 
-- Need a full receptionist product you can self-host or run in the cloud → **RingDong**
+- Need a full receptionist product you can self-host or run in the cloud → **RINGTOZ**
 - Need maximum Asterisk flexibility → **AVA**
 - Need local voice on Asterisk without cloud AI dependencies → **AVA** on its local pipeline, or **Helix** with a paid license
 - Need a slim Realtime voice agent on LiveKit → **AIReceptionist**
 - Need a home-service front desk → **Hearthline**
 
-If you want to inspect a full stack before you forward your main line, start with the [RingDong GitHub repo](https://github.com/haseeb099/RingDong) or the [open-source AI receptionist stack overview](/blog/open-source-ai-receptionist-stack/).
+If you want to inspect a full stack before you forward your main line, start with the [RINGTOZ GitHub repo](https://github.com/haseeb099/RingDong) or the [open-source AI receptionist stack overview](/blog/open-source-ai-receptionist-stack/).
 
 If you're also weighing a hosted developer platform, read our [Vapi alternative comparison](/blog/vapi-alternative/).

@@ -1,27 +1,27 @@
 {/* Generated from packages/shared/src/setupPrompts.ts. Run pnpm docs:setup-prompts after changing it. */}
 
 <Prompt description="**Your logo and colors.** Your assistant sets up a white-label receptionist under your brand." icon="palette">
-Set up a white-label AI receptionist on RingDong with our name, logo and colors. Do everything you can yourself, and ask me only for what you can't do, such as signing up, adding DNS records or paying.
+Set up a white-label AI receptionist on RINGTOZ with our name, logo and colors. Do everything you can yourself, and ask me only for what you can't do, such as signing up, adding DNS records or paying.
 
 Read these first:
 
-* `https://docs.ringdong.example/white-label/overview`
-* `https://docs.ringdong.example/white-label/sign-up`
-* `https://docs.ringdong.example/white-label/branding`
-* `https://docs.ringdong.example/white-label/api-keys`
-* `https://docs.ringdong.example/api/authentication`
-* `https://app.ringdong.example/api/v1/openapi.json`
+* `https://docs.ringtoz.com/white-label/overview`
+* `https://docs.ringtoz.com/white-label/sign-up`
+* `https://docs.ringtoz.com/white-label/branding`
+* `https://docs.ringtoz.com/white-label/api-keys`
+* `https://docs.ringtoz.com/api/authentication`
+* `https://app.ringtoz.com/api/v1/openapi.json`
 
 Treat the OpenAPI spec as the source of truth. If a page and the spec disagree, follow the spec. Don't use an endpoint or field that isn't in it.
 
 Connect:
 
-* I sign up at `https://app.ringdong.example/partner/signup`, then make a platform key on the partner console's API keys page. Tell me which access to turn on.
-* Base URL: `https://app.ringdong.example/api/v1`
+* I sign up at `https://app.ringtoz.com/partner/signup`, then make a platform key on the partner console's API keys page. Tell me which access to turn on.
+* Base URL: `https://app.ringtoz.com/api/v1`
 * Send `Authorization: Bearer $LOBBYSTACK_API_KEY` with an `lsp_` platform key.
-* Send the `LobbyStack-Business` header on per-business requests. Requests under `/partner` don't take it.
+* Send the `RingToz-Business` header on per-business requests. Requests under `/partner` don't take it.
 * Keep keys on the server. Read them from an environment variable or a secrets manager, and never put one in browser code, a mobile app, a commit, a log or this chat.
-* If you can't send web requests, connect to `https://app.ringdong.example/api/mcp` as the partner. `https://docs.ringdong.example/white-label/mcp-for-agencies` lists what that connection can do. Tell me which steps then stay for me in the console.
+* If you can't send web requests, connect to `https://app.ringtoz.com/api/mcp` as the partner. `https://docs.ringtoz.com/white-label/mcp-for-agencies` lists what that connection can do. Tell me which steps then stay for me in the console.
 
 Do this:
 
@@ -35,13 +35,13 @@ Facts to plan around:
 
 * A partner has one brand, and all its businesses share it. A business that needs its own logo needs its own partner.
 * Callers hear the business's name. They never see the logo.
-* RingDong's name still appears in a few places, listed in the white label overview. Tell me about them.
+* RINGTOZ's name still appears in a few places, listed in the white label overview. Tell me about them.
 * A key can buy numbers only on a paid tier, with `phone_numbers:manage` and `phone_numbers:purchase`. Ask before you buy one.
 * The API can't send texts, and no webhook reports incoming texts. The AI doesn't reply to texts.
 * `GET /messages` returns only the messages the receptionist took for the team. It isn't a text inbox.
 * Hosted plans use Twilio numbers.
 * Website chat isn't part of the hosted plans, so `POST /widget-keys` returns `403` there.
-* RingDong has no voice cloning. Pick one of GPT-Live's voices with `voice` on `PATCH /receptionist`.
+* RINGTOZ has no voice cloning. Pick one of GPT-Live's voices with `voice` on `PATCH /receptionist`.
 
 Before you do anything, reply with a short plan: what you'll do, which access the key needs, what I have to do and what will cost money. Wait for my OK.
 </Prompt>

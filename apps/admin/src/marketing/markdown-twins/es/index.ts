@@ -10,11 +10,11 @@ description: ${meta.description}
 url: ${absoluteUrl("/es/")}
 ---
 
-# RingDong
+# RINGTOZ
 
-RingDong es una recepcionista con IA de código abierto para pequeñas empresas que dependen de las llamadas, las citas y una respuesta rápida.
+RINGTOZ es una recepcionista con IA de código abierto para pequeñas empresas que dependen de las llamadas, las citas y una respuesta rápida.
 
-## Qué hace RingDong
+## Qué hace RINGTOZ
 
 - Contesta las llamadas entrantes las 24 horas.
 - Usa el conocimiento de su negocio para responder preguntas frecuentes.

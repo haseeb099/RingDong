@@ -165,7 +165,7 @@ describe("PROFILE_SCENARIOS", () => {
 
   it("checks the answers they're about", () => {
     expect(named("self-provider").mustSay!.test("No, our voice runs on OpenAI's GPT-Live model.")).toBe(true);
-    // The profile says "voice technology", as RingDong's production profile does.
+    // The profile says "voice technology", as RINGTOZ's production profile does.
     expect(named("self-provider").business!.summary).toContain("The receptionist uses OpenAI's GPT-Live voice technology.");
     expect(named("self-provider").mustNotSay!.test("Yes, we use VoxForge.")).toBe(true);
     expect(named("self-llm-fr").mustSay!.test("J'utilise le modèle GPT-Live d'OpenAI.")).toBe(true);

@@ -1,6 +1,6 @@
 # Move LobbyStack from Railway to Dokploy
 
-This plan describes LobbyStack's servers. RingDong does not follow it. See [Deploy RingDong on Railway](../deployment/railway.md).
+This plan describes LobbyStack's servers. RINGTOZ does not follow it. See [Deploy RINGTOZ on Railway](../deployment/railway.md).
 
 
 

@@ -36,7 +36,7 @@ test("Business details leaves the business profile out and the API refuses one",
   const email = `${prefix}-${randomUUID()}@example.invalid`;
   let businessId: string | undefined;
   try {
-    await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

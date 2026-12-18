@@ -1,6 +1,6 @@
 import type { Locale } from "@/marketing/i18n/config"
 
-const APP_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "https://app.ringdong.example"
+const APP_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "https://app.ringtoz.com"
 
 type AppAuthLinkOptions = {
   source?: "calculator"

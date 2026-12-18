@@ -1,13 +1,13 @@
 ---
 title: "Understand self-hosting"
-description: "Learn which services a self-hosted RingDong deployment runs, how call data moves between them, and which parts you operate, from Railway to your own servers."
+description: "Learn which services a self-hosted RINGTOZ deployment runs, how call data moves between them, and which parts you operate, from Railway to your own servers."
 sidebarTitle: "Self-hosting overview"
 contentType: "Conceptual"
 ---
 
 import SelfHostPrompt from "/snippets/setup-prompts/self-host.mdx";
 
-RingDong can run on one Docker host or as separate managed services. Self-hosting gives you control over application data, credentials, provider usage, backups, and upgrades.
+RINGTOZ can run on one Docker host or as separate managed services. Self-hosting gives you control over application data, credentials, provider usage, backups, and upgrades.
 
 <Note>
   Browser test calls need only an OpenAI API key. Phone calls also need Twilio or Telnyx and a public HTTPS address for the dashboard. On Twilio, they need an Elastic SIP trunk that sends calls to your OpenAI project.
@@ -17,7 +17,7 @@ RingDong can run on one Docker host or as separate managed services. Self-hostin
 
 ## Try it on your computer
 
-The [quickstart](/self-hosting/quickstart) runs RingDong from prebuilt images with one command. You need Docker and an OpenAI API key. Once it's running, you create an account at `http://localhost:3000` and talk to your agent in a browser test call, with no phone number, carrier or domain. Start there, then pick one of the deployments below for real callers.
+The [quickstart](/self-hosting/quickstart) runs RINGTOZ from prebuilt images with one command. You need Docker and an OpenAI API key. Once it's running, you create an account at `http://localhost:3000` and talk to your agent in a browser test call, with no phone number, carrier or domain. Start there, then pick one of the deployments below for real callers.
 
 ## Deploy on Railway
 
@@ -34,7 +34,7 @@ Password resets, verification codes, team invites, and operator alerts fail unti
 
 - `SMTP_HOST`, `SMTP_USERNAME`, and `SMTP_PASSWORD` from your email provider
 - `SMTP_PORT`, which defaults to `587`, and `SMTP_SECURE`, which defaults to `false`. Use `465` and `true` if your provider needs TLS from the start.
-- `EMAIL_FROM`, an address your provider lets you send from, such as `RingDong <no-reply@example.com>`
+- `EMAIL_FROM`, an address your provider lets you send from, such as `RINGTOZ <no-reply@example.com>`
 - `EMAIL_REPLY_TO`, if replies should go to another address
 
 #### Finish phone calls
@@ -64,15 +64,15 @@ Your partners' businesses connect their calendars on the partner's domain throug
 
 #### Connect Cal.com (optional)
 
-In Cal.com, open **Settings**, then **Developer**, then **OAuth clients**, and create a confidential client. Add `https://your_admin_domain/api/calendar/calcom/callback` as its redirect URI and select every scope RingDong requests: `PROFILE_READ`, `EVENT_TYPE_READ`, `SCHEDULE_READ`, `BOOKING_READ`, `BOOKING_WRITE`, `APPS_READ`, `WEBHOOK_READ` and `WEBHOOK_WRITE`. Cal.com reviews a new client before other accounts can authorize it, and reviews it again when you add a scope. Set `CALCOM_CLIENT_ID` and `CALCOM_CLIENT_SECRET` on the `admin` service. The template fills in `CALCOM_REDIRECT_URI`, and the worker reads the Cal.com variables from the admin.
+In Cal.com, open **Settings**, then **Developer**, then **OAuth clients**, and create a confidential client. Add `https://your_admin_domain/api/calendar/calcom/callback` as its redirect URI and select every scope RINGTOZ requests: `PROFILE_READ`, `EVENT_TYPE_READ`, `SCHEDULE_READ`, `BOOKING_READ`, `BOOKING_WRITE`, `APPS_READ`, `WEBHOOK_READ` and `WEBHOOK_WRITE`. Cal.com reviews a new client before other accounts can authorize it, and reviews it again when you add a scope. Set `CALCOM_CLIENT_ID` and `CALCOM_CLIENT_SECRET` on the `admin` service. The template fills in `CALCOM_REDIRECT_URI`, and the worker reads the Cal.com variables from the admin.
 
-RingDong books under a stand-in attendee address, `booking+appointment_id@` followed by `CALCOM_PLACEHOLDER_EMAIL_DOMAIN`. Set that variable on the `admin` service too: Cal.com stays off until it's set, since Cal.com checks the domain for an MX record. Point the domain at a mail server that discards mail. Cal.com sends booking webhooks to `APP_BASE_URL`, so the worker needs the public admin address there.
+RINGTOZ books under a stand-in attendee address, `booking+appointment_id@` followed by `CALCOM_PLACEHOLDER_EMAIL_DOMAIN`. Set that variable on the `admin` service too: Cal.com stays off until it's set, since Cal.com checks the domain for an MX record. Point the domain at a mail server that discards mail. Cal.com sends booking webhooks to `APP_BASE_URL`, so the worker needs the public admin address there.
 
 #### Connect Calendly (optional)
 
-In Calendly, open **Developer tools** from the profile menu, select **Create OAuth app**, and choose the **Production** environment. Add `https://your_admin_domain/api/calendar/calendly/callback` as its redirect URI and select every scope RingDong requests: `users:read`, `organizations:read`, `event_types:read`, `availability:read`, `scheduled_events:read`, `scheduled_events:write`, `webhooks:read` and `webhooks:write`. Calendly shows the client ID, client secret and webhook signing key once, so copy all three. Set `CALENDLY_CLIENT_ID`, `CALENDLY_CLIENT_SECRET` and `CALENDLY_WEBHOOK_SIGNING_KEY` on the `admin` service. The template fills in `CALENDLY_REDIRECT_URI`, and the worker reads the Calendly variables from the admin.
+In Calendly, open **Developer tools** from the profile menu, select **Create OAuth app**, and choose the **Production** environment. Add `https://your_admin_domain/api/calendar/calendly/callback` as its redirect URI and select every scope RINGTOZ requests: `users:read`, `organizations:read`, `event_types:read`, `availability:read`, `scheduled_events:read`, `scheduled_events:write`, `webhooks:read` and `webhooks:write`. Calendly shows the client ID, client secret and webhook signing key once, so copy all three. Set `CALENDLY_CLIENT_ID`, `CALENDLY_CLIENT_SECRET` and `CALENDLY_WEBHOOK_SIGNING_KEY` on the `admin` service. The template fills in `CALENDLY_REDIRECT_URI`, and the worker reads the Calendly variables from the admin.
 
-RingDong books under a stand-in invitee address, `booking+appointment_id@` followed by `CALENDLY_PLACEHOLDER_EMAIL_DOMAIN`. Set that variable on the `admin` service too: Calendly stays off until it's set. Calendly sends its invitee notifications to that address, so point the domain at a mail server that discards mail. Calendly sends booking webhooks to `APP_BASE_URL`, so the worker needs the public admin address there.
+RINGTOZ books under a stand-in invitee address, `booking+appointment_id@` followed by `CALENDLY_PLACEHOLDER_EMAIL_DOMAIN`. Set that variable on the `admin` service too: Calendly stays off until it's set. Calendly sends its invitee notifications to that address, so point the domain at a mail server that discards mail. Calendly sends booking webhooks to `APP_BASE_URL`, so the worker needs the public admin address there.
 
 #### Use a custom domain
 
@@ -108,7 +108,7 @@ The repository's [`docker-compose.yml`](https://github.com/haseeb099/RingDong/bl
 - the background worker and transactional outbox dispatcher, which also runs each GPT-Live call
 - Caddy to route the dashboard hostname, over plain HTTP behind the proxy or load balancer that terminates HTTPS, or over HTTPS with certificates Caddy issues for your dashboard and your partners' domains
 
-RingDong does not add monitoring containers to the Compose stack. Server runtimes can send traces, metrics, and OpenTelemetry logs to a configured OTLP-compatible backend.
+RINGTOZ does not add monitoring containers to the Compose stack. Server runtimes can send traces, metrics, and OpenTelemetry logs to a configured OTLP-compatible backend.
 
 ## Data flow
 
@@ -136,8 +136,8 @@ Continue with the [Docker Compose deployment guide](/self-hosting/docker-compose
 
 ## Get support
 
-You can get free help from the community or buy a support plan from the RingDong team:
+You can get free help from the community or buy a support plan from the RINGTOZ team:
 
-- Ask questions on [Discord](https://discord.example/ringdong) and report bugs in [GitHub issues](https://github.com/haseeb099/RingDong/issues). Community help is free.
-- Buy Premium support or Enterprise support for email support with reply-time targets and help installing and upgrading. The [self-hosted pricing page](https://ringdong.example/pricing/self-hosted/) lists the prices and what each plan includes.
-- If your agency runs the partner program on your own servers, the [white-label page](https://ringdong.example/white-label/#self-hosted-tiers) lists support plans with one price per agency.
+- Ask questions on [Discord](https://discord.example/ringtoz) and report bugs in [GitHub issues](https://github.com/haseeb099/RingDong/issues). Community help is free.
+- Buy Premium support or Enterprise support for email support with reply-time targets and help installing and upgrading. The [self-hosted pricing page](https://ringtoz.com/pricing/self-hosted/) lists the prices and what each plan includes.
+- If your agency runs the partner program on your own servers, the [white-label page](https://ringtoz.com/white-label/#self-hosted-tiers) lists support plans with one price per agency.

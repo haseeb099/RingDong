@@ -18,7 +18,7 @@ import { appSignupUrl } from "@/marketing/lib/app-links"
 import type { Locale } from "@/marketing/i18n"
 import { SUPPORTED_LOCALES } from "@/marketing/i18n/config"
 
-type RingDongAuraVoiceDemoProps = {
+type RingTozAuraVoiceDemoProps = {
   locale?: Locale
   businessSlug: string
   endpoint: string
@@ -39,28 +39,28 @@ const demoCopy = {
     connecting: "Connecting…",
     hangUp: "Hang up",
     prompt: "Want it answering your phone?",
-    cta: "Set up RingDong free",
+    cta: "Set up RINGTOZ free",
   },
   fr: {
     start: "Lancer l’appel",
     connecting: "Connexion…",
     hangUp: "Raccrocher",
     prompt: "Vous voulez qu’il réponde à votre téléphone ?",
-    cta: "Configurer RingDong gratuitement",
+    cta: "Configurer RINGTOZ gratuitement",
   },
   es: {
     start: "Iniciar llamada",
     connecting: "Conectando…",
     hangUp: "Colgar",
     prompt: "¿Quiere que conteste su teléfono?",
-    cta: "Configure RingDong gratis",
+    cta: "Configure RINGTOZ gratis",
   },
   sr: {
     start: "Započni poziv",
     connecting: "Povezivanje…",
     hangUp: "Prekini",
     prompt: "Želite da se javlja na Vaš telefon?",
-    cta: "Podesite RingDong besplatno",
+    cta: "Podesite RINGTOZ besplatno",
   },
 } satisfies Record<Locale, Record<string, string>>
 
@@ -177,7 +177,7 @@ const errorCopy: Record<
     microphoneNotFound: "No microphone was found on this device.",
     microphoneInUse: "The microphone is already in use by another app.",
     gatewayTimeout: "The call took too long to connect.",
-    gatewayUnreachable: "This page can't reach RingDong to start the call.",
+    gatewayUnreachable: "This page can't reach RINGTOZ to start the call.",
     connectionDropped: "The voice connection dropped.",
     browserNoMicrophone: "This browser does not support microphone calls.",
     browserNoWebRtc: "This browser does not support live voice calls.",
@@ -203,7 +203,7 @@ const errorCopy: Record<
     microphoneInUse: "Cierre la otra aplicación que está usando el micrófono.",
     gatewayTimeout: "La llamada tardó demasiado en conectarse.",
     gatewayUnreachable:
-      "Esta página no puede conectar con RingDong para iniciar la llamada.",
+      "Esta página no puede conectar con RINGTOZ para iniciar la llamada.",
     connectionDropped: "Se cortó la conexión de voz.",
     rateLimited: "Alcanzó el límite de la demo. Inténtelo de nuevo en una hora.",
     voiceLimitReached: "La recepcionista con IA no está disponible ahora.",
@@ -216,7 +216,7 @@ const errorCopy: Record<
     microphoneInUse: "Zatvorite drugu aplikaciju koja koristi mikrofon.",
     gatewayTimeout: "Povezivanje poziva je trajalo predugo.",
     gatewayUnreachable:
-      "Stranica ne može da se poveže sa RingDong servisom da bi započela poziv.",
+      "Stranica ne može da se poveže sa RINGTOZ servisom da bi započela poziv.",
     connectionDropped: "Glasovna veza je prekinuta.",
     rateLimited: "Dostigli ste ograničenje demoa. Pokušajte ponovo za sat vremena.",
     voiceLimitReached: "AI recepcioner trenutno nije dostupan.",
@@ -246,14 +246,14 @@ function landingEventName(event: WebVoiceCallEvent) {
     : `landing.web_voice_call_${event}`
 }
 
-export function RingDongAuraVoiceDemo({
+export function RingTozAuraVoiceDemo({
   locale = "en",
   businessSlug,
   endpoint,
   widgetId,
   onEvent,
   callable,
-}: RingDongAuraVoiceDemoProps) {
+}: RingTozAuraVoiceDemoProps) {
   const getStartPayload = useCallback(
     async () => ({ language: callLanguage(locale, navigator.languages) }),
     [locale],

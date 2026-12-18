@@ -33,7 +33,7 @@ beforeEach(() => {
   fixture.guide.mockClear();
   fixture.cookies = {};
   fixture.seen = ["dashboard"];
-  fixture.headers = new Headers({ "x-ringdong-brand": "host", "x-ringdong-pathname": `/partner/${PARTNER}/team` });
+  fixture.headers = new Headers({ "x-ringtoz-brand": "host", "x-ringdong-pathname": `/partner/${PARTNER}/team` });
   fixture.session = { user: { id: "user", email: "owner@example.test" } };
   fixture.businesses = [];
   fixture.partners = [
@@ -83,12 +83,12 @@ it("sends a signed-out visitor to White Label sign-in, then back to the page the
 
 it("sends a signed-out visitor on a partner's host to that partner's sign-in", async () => {
   fixture.session = null;
-  fixture.headers = new Headers({ "x-ringdong-brand": `partner:${PARTNER}`, "x-ringdong-brand-origin": "https://bright.portal.example.test", "x-ringdong-pathname": `/partner/${PARTNER}/team` });
+  fixture.headers = new Headers({ "x-ringtoz-brand": `partner:${PARTNER}`, "x-ringtoz-brand-origin": "https://bright.portal.example.test", "x-ringdong-pathname": `/partner/${PARTNER}/team` });
   await expect(open(PARTNER)).rejects.toMatchObject({ to: `/en/login?returnTo=${encodeURIComponent(`/partner/${PARTNER}/team`)}` });
 });
 
 it("opens only the host's partner on a partner's host, with no other partner in the switcher", async () => {
-  fixture.headers = new Headers({ "x-ringdong-brand": `partner:${PARTNER}`, "x-ringdong-brand-origin": "https://bright.portal.example.test", "x-ringdong-pathname": `/partner/${PARTNER}/team` });
+  fixture.headers = new Headers({ "x-ringtoz-brand": `partner:${PARTNER}`, "x-ringtoz-brand-origin": "https://bright.portal.example.test", "x-ringdong-pathname": `/partner/${PARTNER}/team` });
   const shell = await open(PARTNER) as ReactElement<{ partner: unknown; partners: unknown[] }>;
   expect(shell.props.partner).toEqual({ partnerId: PARTNER, name: "Bright Desk", role: "admin" });
   expect(shell.props.partners).toEqual([{ partnerId: PARTNER, name: "Bright Desk", role: "admin" }]);

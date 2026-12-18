@@ -4,12 +4,12 @@ export const aiPhoneAnsweringFaqs: FaqItem[] = [
   {
     question: "What is an AI phone answering service?",
     answer:
-      "An AI phone answering service picks up your business calls with a voice AI instead of a person. RingDong talks with the caller, answers questions from the details you add, books appointments into Google Calendar, Cal.com or Calendly, takes messages and transfers urgent calls to your team, following the rules you write.",
+      "An AI phone answering service picks up your business calls with a voice AI instead of a person. RINGTOZ talks with the caller, answers questions from the details you add, books appointments into Google Calendar, Cal.com or Calendly, takes messages and transfers urgent calls to your team, following the rules you write.",
   },
   {
     question: "Is it a good AI answering service for a small business?",
     answer:
-      "Yes. RingDong is made for owner-run shops, trades, clinics and salons whose phone rings while everyone is busy. The free plan includes 30 voice minutes a month. Starter costs $30 a month for 150 minutes and Pro costs $100 a month for 500, with no setup fee on any plan.",
+      "Yes. RINGTOZ is made for owner-run shops, trades, clinics and salons whose phone rings while everyone is busy. The free plan includes 30 voice minutes a month. Starter costs $30 a month for 150 minutes and Pro costs $100 a month for 500, with no setup fee on any plan.",
   },
   {
     question: "How long does setup take?",
@@ -19,17 +19,17 @@ export const aiPhoneAnsweringFaqs: FaqItem[] = [
   {
     question: "Can I keep my business phone number?",
     answer:
-      "Yes. Forward your existing number to RingDong through your phone carrier, and callers dial the number they already know. Starter and Pro also include one number of your own in the US, Canada, the UK, Australia or New Zealand.",
+      "Yes. Forward your existing number to RINGTOZ through your phone carrier, and callers dial the number they already know. Starter and Pro also include one number of your own in the US, Canada, the UK, Australia or New Zealand.",
   },
   {
     question: "Can it answer only when we're busy or closed?",
     answer:
-      "Yes. Your carrier's forwarding settings decide which calls reach RingDong: calls when the line is busy, calls nobody answers, calls after you close, or every call. You can change the setting whenever you like, for a holiday or a slow week.",
+      "Yes. Your carrier's forwarding settings decide which calls reach RINGTOZ: calls when the line is busy, calls nobody answers, calls after you close, or every call. You can change the setting whenever you like, for a holiday or a slow week.",
   },
   {
     question: "Can it book appointments during the call?",
     answer:
-      "Yes. Connect Google Calendar, Cal.com or Calendly and add your services. RingDong offers open times within your opening hours, books the one the caller picks and, if the caller agrees, texts a confirmation and a reminder 24 hours before. Texts go to US and Canadian numbers on RingDong Cloud.",
+      "Yes. Connect Google Calendar, Cal.com or Calendly and add your services. RINGTOZ offers open times within your opening hours, books the one the caller picks and, if the caller agrees, texts a confirmation and a reminder 24 hours before. Texts go to US and Canadian numbers on RINGTOZ Cloud.",
   },
   {
     question: "What happens when a caller needs a real person?",

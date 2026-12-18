@@ -271,7 +271,7 @@ export class TwilioProvider {
 
   async listAvailablePhoneNumbers(input: { countryCode: string; kind: "local" | "mobile" | "toll_free"; areaCode?: string; city?: string; regionCode?: string; postalCode?: string; sms?: boolean; limit: number }): Promise<AvailablePhoneNumber[]> {
     const collection = this.client.availablePhoneNumbers(input.countryCode);
-    // Hosted businesses text from RingDong's shared number, so a number only has to take calls;
+    // Hosted businesses text from RINGTOZ's shared number, so a number only has to take calls;
     // `sms` asks for numbers that also text, for a self-hosted business that texts from its own.
     const filters = { voiceEnabled: true, ...(input.sms ? { smsEnabled: true } : {}), limit: Math.max(1, Math.min(20, Math.trunc(input.limit))), ...(input.areaCode && /^\d+$/.test(input.areaCode) ? { areaCode: Number(input.areaCode) } : {}), ...(input.city ? { inLocality: input.city } : {}), ...(input.regionCode ? { inRegion: input.regionCode } : {}), ...(input.postalCode ? { inPostalCode: input.postalCode } : {}) };
     const numbers = input.kind === "toll_free" ? await collection.tollFree.list(filters) : input.kind === "mobile" ? await collection.mobile.list(filters) : await collection.local.list(filters);

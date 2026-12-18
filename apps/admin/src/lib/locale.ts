@@ -24,7 +24,7 @@ export function localeTag(locale: SupportedLocale): string {
 }
 
 export const DEFAULT_LOCALE: SupportedLocale = "en";
-export const LOCALE_STORAGE_KEY = "ringdong.locale";
+export const LOCALE_STORAGE_KEY = "ringtoz.locale";
 export const TIME_FORMAT_STORAGE_KEY = "ringdong.time-format";
 /** Cookie name mirroring {@link LOCALE_STORAGE_KEY} for server-side rendering. */
 export const LOCALE_COOKIE = LOCALE_STORAGE_KEY;

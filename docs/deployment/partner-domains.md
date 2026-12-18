@@ -1,6 +1,6 @@
 # Serve partners' domains
 
-`receptionistportal.com`, the Dokploy server and the Cloudflare zone in this page are LobbyStack's. RingDong does not use them. Point partner domains at your own admin, and follow [Deploy RingDong on Railway](railway.md) for the services.
+`receptionistportal.com`, the Dokploy server and the Cloudflare zone in this page are LobbyStack's. RINGTOZ does not use them. Point partner domains at your own admin, and follow [Deploy RINGTOZ on Railway](railway.md) for the services.
 
 
 

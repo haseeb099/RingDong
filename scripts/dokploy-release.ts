@@ -33,13 +33,13 @@ export const SERVICES = ["migrator", "worker", "admin"] as const;
 export type Service = (typeof SERVICES)[number];
 
 export const HOST = {
-  dokployUrl: "https://deploy.ringdong.example",
+  dokployUrl: "https://deploy.ringtoz.com",
   registry: "ghcr.io/ringdong/ringdong",
   gitRemote: "https://github.com/haseeb099/RingDong.git",
   branch: "main",
 };
 
-/** The ringdong.example zone, whose edge cache holds the marketing pages. */
+/** The ringtoz.com zone, whose edge cache holds the marketing pages. */
 export const CLOUDFLARE_ZONE_ID = "0ca4e71d1814f06e45487e766cba2bca";
 
 export type Target = {
@@ -52,7 +52,7 @@ export type Target = {
 
 export const ENVIRONMENTS: Record<string, Target> = {
   production: {
-    healthUrl: "https://app.ringdong.example/api/health/ready",
+    healthUrl: "https://app.ringtoz.com/api/health/ready",
     migrateScheduleId: "CGDsS2xNHhoslxaO4DbHs",
     applicationIds: {
       migrator: "KNsXmLEpJfdZEI9exooki",
@@ -62,7 +62,7 @@ export const ENVIRONMENTS: Record<string, Target> = {
     requireMain: true,
   },
   staging: {
-    healthUrl: "https://staging.ringdong.example/api/health/ready",
+    healthUrl: "https://staging.ringtoz.com/api/health/ready",
     migrateScheduleId: "-lvCeaCfj1-5BV1_gNHIP",
     applicationIds: {
       migrator: "JjpRnQG_KGgi1SpU0QhIT",
@@ -645,7 +645,7 @@ async function main() {
   }
   if (process.env.ALLOW_LOBBYSTACK_DOKPLOY_RELEASE !== "1") {
     throw new Error(
-      "This command deploys LobbyStack's Dokploy project at deploy.lobbystack.com and pushes ghcr.io/lobbystack/lobbystack. RingDong publishes ghcr.io/haseeb099/ringdong-{admin,worker,migrator} from .github/workflows/public-images.yml. See docs/deployment/railway.md.",
+      "This command deploys LobbyStack's Dokploy project at deploy.lobbystack.com and pushes ghcr.io/lobbystack/lobbystack. RINGTOZ publishes ghcr.io/haseeb099/ringdong-{admin,worker,migrator} from .github/workflows/public-images.yml. See docs/deployment/railway.md.",
     );
   }
   const apiKey = process.env.DOKPLOY_API_KEY;

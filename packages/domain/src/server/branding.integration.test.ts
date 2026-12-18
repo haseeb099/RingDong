@@ -108,7 +108,7 @@ describe.skipIf(!testUrl)("deployment branding", () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { everyBusinessAs: "business_owner" });
       expect(await fixture.canSave()).toBe(true);
-      expect(await fixture.textName()).toBe("RingDong");
+      expect(await fixture.textName()).toBe("RINGTOZ");
       await fixture.save({ appName: "  Acme Desk ", logo: png });
       expect(await fixture.textName()).toBe("Acme Desk");
       expect(await fixture.textName({ BRAND_APP_NAME: "Front Desk" })).toBe("Front Desk");

@@ -4,7 +4,7 @@ seoTitle: "Virtuelna sekretarica u Kvebeku: cene i opcije u 2026"
 description: "Virtuelna sekretarica u Kvebeku: šta radi, cene po satu koje su agencije objavile u novembru 2026. i kada je AI recepcioner dovoljan za Vaše pozive. Sa računicom."
 pubDate: 2026-11-03T09:30:00-05:00
 updatedDate: 2026-11-03T09:30:00-05:00
-author: "RingDong tim"
+author: "RINGTOZ tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/virtual-secretary-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "virtual-secretary-quebec"
 
 **Virtuelna sekretarica** radi za Vašu firmu na daljinu: javlja se na Vaše pozive, vodi Vaš imejl i kalendar i preuzima deo administracije. U Kvebeku su agencije za posredovanje koje objavljuju cene u novembru 2026. tražile od CAD 9.99 do CAD 19.95 po satu, plus naknadu za regrutovanje. Ako Vam treba samo neko ko će se javljati na telefon, AI recepcioner košta manje.
 
-*Cene smo proverili 3. novembra 2026. na sajtu svakog dobavljača, u kanadskim dolarima (CAD), osim gde piše US$. RingDong je napisao ovaj vodič i prodaje AI recepcionera, koga niže predstavljamo kao naš.*
+*Cene smo proverili 3. novembra 2026. na sajtu svakog dobavljača, u kanadskim dolarima (CAD), osim gde piše US$. RINGTOZ je napisao ovaj vodič i prodaje AI recepcionera, koga niže predstavljamo kao naš.*
 
 ## Šta radi virtuelna sekretarica?
 
@@ -66,7 +66,7 @@ Za firmu kojoj uglavnom treba neko da se javi dok je ekipa na gradilištu, to je
 
 AI recepcioner je dovoljan kada većina Vaših poziva ide istim putem: pitanje o radnom vremenu ili cenama, termin za zakazivanje, hitan slučaj koji treba proslediti, poruka koju treba primiti. Ne priprema Vaše fakture i ne sortira Vaš imejl. Za taj posao asistentkinja i dalje pomaže, a može da radi manje sati ako AI prima pozive.
 
-Sa RingDong, na primer:
+Sa RINGTOZ, na primer:
 
 - govori više od 70 jezika, odgovara na francuskom i prelazi na engleski ako ga pozivalac govori;
 - odgovara na osnovu Vašeg sajta, Vaših dokumenata i cena koje mu date;
@@ -95,7 +95,7 @@ Samo ako kupite te sate. Većina radi danju. Za pozive uveče i vikendom dodajte
 
 ### Može li virtuelna sekretarica da zakazuje moje termine?
 
-Da, ako joj date pristup kalendaru. AI recepcioner kao što je RingDong takođe zakazuje tokom poziva, u Google Calendar, Cal.com ili Calendly, i šalje SMS potvrdu klijentima koji pristanu.
+Da, ako joj date pristup kalendaru. AI recepcioner kao što je RINGTOZ takođe zakazuje tokom poziva, u Google Calendar, Cal.com ili Calendly, i šalje SMS potvrdu klijentima koji pristanu.
 
 ### Može li AI recepcioner da zameni virtuelnu sekretaricu?
 
@@ -103,4 +103,4 @@ Za uobičajene pozive, da. Za imejl, fakture i dosijee, ne. Mnoge firme zadrže 
 
 ## Isprobajte AI recepcionera pre nego što nekoga zaposlite
 
-Besplatni paket RingDong uključuje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Dodajte svoje usluge na francuskom, pozovite ga sa svojim pravim pitanjima i pogledajte koji deo poziva rešava sam. [Napravite besplatan nalog](https://app.ringdong.example/sr/signup) ili pročitajte našu stranicu o [AI recepcioneru za firme u Kvebeku](/sr/solutions/ai-receptionist-quebec/).
+Besplatni paket RINGTOZ uključuje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Dodajte svoje usluge na francuskom, pozovite ga sa svojim pravim pitanjima i pogledajte koji deo poziva rešava sam. [Napravite besplatan nalog](https://app.ringtoz.com/sr/signup) ili pročitajte našu stranicu o [AI recepcioneru za firme u Kvebeku](/sr/solutions/ai-receptionist-quebec/).

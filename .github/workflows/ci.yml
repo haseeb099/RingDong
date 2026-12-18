@@ -242,7 +242,7 @@ jobs:
       packages: write
     uses: ./.github/workflows/public-images.yml
 
-  # LobbyStack's Dokploy release. RingDong does not run it: the repository
+  # LobbyStack's Dokploy release. RINGTOZ does not run it: the repository
   # guard stays on lobbystack/lobbystack, and dokploy-release.yml skips every
   # other repository. docs/deployment/dokploy-release.md.
   release-production:

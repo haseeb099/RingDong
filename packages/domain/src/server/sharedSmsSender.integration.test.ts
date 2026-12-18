@@ -39,7 +39,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   }
 }
 
-// The toll-free number RingDong verified for every cloud business.
+// The toll-free number RINGTOZ verified for every cloud business.
 const SHARED = "+18446562290";
 /** A North American number no other fixture uses, so a STOP finds only this test's contacts. */
 const phone = () => `+1647${String(randomInt(0, 10_000_000)).padStart(7, "0")}`;
@@ -364,7 +364,7 @@ describe.skipIf(!client)("STOP and START to the shared sender", () => {
 });
 
 describe.skipIf(!client)("the opt-in confirmation", () => {
-  const confirmation = "RingDong sends appointment texts for Javor. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help.";
+  const confirmation = "RINGTOZ sends appointment texts for Javor. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help.";
 
   it("goes before a customer's first text from each business, once", async () => {
     vi.stubEnv("TWILIO_ALERT_SMS_FROM", SHARED);

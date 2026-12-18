@@ -59,7 +59,7 @@ describe("a page's intro card", () => {
     for (const line of [intros.pages.inbox.what, intros.pages.inbox.does, intros.pages.inbox.how]) expect(within(dialog).getByText(line)).toBeTruthy();
     // Focus lands on Get started, so Enter closes the card.
     await waitFor(() => expect(document.activeElement).toBe(within(dialog).getByRole("button", { name: intros.actions.getStarted })));
-    expect(within(dialog).getByRole("link", { name: intros.actions.readGuide }).getAttribute("href")).toBe("https://docs.ringdong.example/dashboard/inbox");
+    expect(within(dialog).getByRole("link", { name: intros.actions.readGuide }).getAttribute("href")).toBe("https://docs.ringtoz.com/dashboard/inbox");
     // The picture is decoration, out of reach of the keyboard and screen readers.
     const picture = dialog.querySelector(".page-intro-scene")!;
     expect(picture.getAttribute("aria-hidden")).toBe("true");
@@ -146,7 +146,7 @@ describe("a page's intro card", () => {
 
   it("links the guide in the reader's language and leaves it out on a partner's dashboard", async () => {
     const french = await renderPages(["rules"], ["dashboard"], "fr");
-    expect((await screen.findByRole("link", { name: frIntros.actions.readGuide })).getAttribute("href")).toBe("https://docs.ringdong.example/fr/agent/rules");
+    expect((await screen.findByRole("link", { name: frIntros.actions.readGuide })).getAttribute("href")).toBe("https://docs.ringtoz.com/fr/agent/rules");
     french.unmount();
 
     branding.partner = { id: "partner" };
@@ -167,7 +167,7 @@ describe("a page's intro card", () => {
     );
     const view = render(tree("partner_demos"));
     const demos = await screen.findByRole("dialog", { name: intros.pages.partner_demos.title });
-    expect(within(demos).getByRole("link", { name: intros.actions.readGuide }).getAttribute("href")).toBe("https://docs.ringdong.example/white-label/demos");
+    expect(within(demos).getByRole("link", { name: intros.actions.readGuide }).getAttribute("href")).toBe("https://docs.ringtoz.com/white-label/demos");
     telemetryRef.current!.expectEvent("web.page.intro_shown", { partnerId: "partner", pageId: "partner_demos" });
     await userEvent.click(within(demos).getByRole("button", { name: intros.actions.getStarted }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

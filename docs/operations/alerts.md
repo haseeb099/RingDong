@@ -1,6 +1,6 @@
 # Respond to critical alerts
 
-Configure these conditions in your OTLP backend or infrastructure monitoring system. The repository does not include a monitoring service. [Run RingDong in production](running-ringdong.md) covers PostHog, an OTLP collector, and an uptime check on `/api/health/ready`.
+Configure these conditions in your OTLP backend or infrastructure monitoring system. The repository does not include a monitoring service. [Run RINGTOZ in production](running-ringtoz.md) covers PostHog, an OTLP collector, and an uptime check on `/api/health/ready`.
 
 ## ReplacementOutboxDeadLettered
 

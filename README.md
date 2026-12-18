@@ -1,14 +1,14 @@
 <div align="center">
 
-# RingDong
+# RINGTOZ
 
 ### The open-source AI receptionist you can self-host, white-label and resell
 
-RingDong answers phone calls and website chats for businesses, books appointments, takes messages and transfers callers to a person. Fork it to run your own receptionist service, with the partner console, booking, phone numbers and billing already built.
+RINGTOZ answers phone calls and website chats for businesses, books appointments, takes messages and transfers callers to a person. Fork it to run your own receptionist service, with the partner console, booking, phone numbers and billing already built.
 
-[Website](https://ringdong.example) &middot; [Docs](https://docs.ringdong.example) &middot; [Quickstart](https://docs.ringdong.example/self-hosting/quickstart) &middot; [Build on RingDong](https://docs.ringdong.example/build/architecture) &middot; [Discord](https://discord.example/ringdong)
+[Website](https://ringtoz.com) &middot; [Docs](https://docs.ringtoz.com) &middot; [Quickstart](https://docs.ringtoz.com/self-hosting/quickstart) &middot; [Build on RINGTOZ](https://docs.ringtoz.com/build/architecture) &middot; [Discord](https://discord.example/ringtoz)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-111111.svg)](./LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6.svg)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/backend-PostgreSQL-336791.svg)](https://www.postgresql.org/) [![Self-hostable](https://img.shields.io/badge/deploy-self--hostable-7c3aed.svg)](https://docs.ringdong.example/self-hosting/overview)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111111.svg)](./LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6.svg)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/backend-PostgreSQL-336791.svg)](https://www.postgresql.org/) [![Self-hostable](https://img.shields.io/badge/deploy-self--hostable-7c3aed.svg)](https://docs.ringtoz.com/self-hosting/overview)
 
 Deploy from this repository's images: `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator`. The [Railway guide](docs/deployment/railway.md) lists the services. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and updates them every night.
 
@@ -16,7 +16,7 @@ Deploy from this repository's images: `ghcr.io/haseeb099/ringdong-admin`, `ghcr.
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/readme/dashboard-light.png" alt="RingDong dashboard Home for a family clinic, with its phone number, booked value, upcoming appointments and follow-ups"></td>
+    <td width="50%"><img src=".github/readme/dashboard-light.png" alt="RINGTOZ dashboard Home for a family clinic, with its phone number, booked value, upcoming appointments and follow-ups"></td>
     <td width="50%"><img src=".github/readme/white-label-light.png" alt="The partner console under an agency's own brand, listing six client businesses with their owners and usage this month"></td>
   </tr>
   <tr>
@@ -37,12 +37,12 @@ From a clone of this repository, run `./scripts/quickstart.sh`. Open `http://loc
 
 The Claude and Codex plugin source is in `plugins/lobbystack`. It is not published to a marketplace yet.
 
-The [quickstart guide](https://docs.ringdong.example/self-hosting/quickstart) covers phone numbers, Windows and production.
+The [quickstart guide](https://docs.ringtoz.com/self-hosting/quickstart) covers phone numbers, Windows and production.
 
 - **Claude Code**: `/plugin marketplace add haseeb099/RingDong`, then `/plugin install lobbystack@RingDong`
 - **Codex**: `codex plugin marketplace add haseeb099/RingDong`, then `codex plugin add lobbystack@RingDong`
 
-## Why builders use RingDong
+## Why builders use RINGTOZ
 
 - **A finished receptionist.** Calls, booking, messages and transfers work today, so you start from working code.
 - **Resell it under your brand.** Each client gets your logo, domain and emails, and pays you through your own Stripe account.
@@ -81,15 +81,15 @@ A REST API with signed webhooks, the `ringdong` CLI and an MCP server let your p
 
 Operators review calls, messages, contacts, appointments and analytics in English, French, Spanish or Serbian.
 
-RingDong answers inbound calls only, and it doesn't sync with CRMs.
+RINGTOZ answers inbound calls only, and it doesn't sync with CRMs.
 
 ## Models
 
-Voice runs on OpenAI GPT-Live, which hosts the call audio. RingDong doesn't support other voice models yet. The agent behind every tool call and website chat runs on any OpenAI-compatible endpoint, `gpt-6-luna` by default. See [Models the agent runs on](https://docs.ringdong.example/build/architecture#models-the-agent-runs-on).
+Voice runs on OpenAI GPT-Live, which hosts the call audio. RINGTOZ doesn't support other voice models yet. The agent behind every tool call and website chat runs on any OpenAI-compatible endpoint, `gpt-6-luna` by default. See [Models the agent runs on](https://docs.ringtoz.com/build/architecture#models-the-agent-runs-on).
 
-## How RingDong compares
+## How RINGTOZ compares
 
-| | RingDong | Closed AI receptionists | Vapi and Retell | Dograh |
+| | RINGTOZ | Closed AI receptionists | Vapi and Retell | Dograh |
 | --- | --- | --- | --- | --- |
 | Code | MIT, self-hosted or hosted | Hosted, no public code listed | Closed, hosted | BSD 2-Clause, self-hosted or cloud |
 | Price | Free to self-host; hosted from $30 a month | $24.95 to $150 a month to start | Vapi: $0.05 a minute plus providers. Retell: $0.07 to $0.31 a minute | Free to self-host |
@@ -97,21 +97,21 @@ Voice runs on OpenAI GPT-Live, which hosts the call audio. RingDong doesn't supp
 | Booking and numbers | Built in | Built in | Calendar tools and numbers; you build the rest | Your telephony account; you build the rest |
 | Resell under your brand | Partner console | ElevenLabs Reception: no. Frontdesk: from $500 a month | Retell's dashboard can't be rebranded | You build it |
 
-Closed AI receptionists are [ElevenLabs Reception](https://ringdong.example/blog/elevenlabs-reception-alternative/), [Smith.ai](https://ringdong.example/blog/smith-ai-alternative/), [Upfirst](https://ringdong.example/blog/upfirst-alternative/) and [Frontdesk](https://ringdong.example/blog/my-ai-front-desk-alternative/). Prices come from the vendors' pages, with the dates checked in our comparison posts and in the [Vapi](https://ringdong.example/blog/vapi-alternative/) and [white-label platform](https://ringdong.example/blog/white-label-ai-voice-agent-platforms/) posts. We checked [Retell's pricing](https://www.retellai.com/pricing) and [Dograh's README](https://github.com/dograh-hq/dograh) on November 27, 2026.
+Closed AI receptionists are [ElevenLabs Reception](https://ringtoz.com/blog/elevenlabs-reception-alternative/), [Smith.ai](https://ringtoz.com/blog/smith-ai-alternative/), [Upfirst](https://ringtoz.com/blog/upfirst-alternative/) and [Frontdesk](https://ringtoz.com/blog/my-ai-front-desk-alternative/). Prices come from the vendors' pages, with the dates checked in our comparison posts and in the [Vapi](https://ringtoz.com/blog/vapi-alternative/) and [white-label platform](https://ringtoz.com/blog/white-label-ai-voice-agent-platforms/) posts. We checked [Retell's pricing](https://www.retellai.com/pricing) and [Dograh's README](https://github.com/dograh-hq/dograh) on November 27, 2026.
 
 ## MCP server
 
-Connect Claude, ChatGPT, Cursor or any MCP client to a business at `https://app.ringdong.example/api/mcp`, or `/api/mcp` on your own domain.
+Connect Claude, ChatGPT, Cursor or any MCP client to a business at `https://app.ringtoz.com/api/mcp`, or `/api/mcp` on your own domain.
 
 ```bash
-claude mcp add --transport http ringdong https://app.ringdong.example/api/mcp
+claude mcp add --transport http ringdong https://app.ringtoz.com/api/mcp
 ```
 
-The [MCP server guide](https://docs.ringdong.example/ai/mcp) lists the tools, scopes and limits.
+The [MCP server guide](https://docs.ringtoz.com/ai/mcp) lists the tools, scopes and limits.
 
 ## Architecture
 
-RingDong is a TypeScript monorepo on PostgreSQL and Redis:
+RINGTOZ is a TypeScript monorepo on PostgreSQL and Redis:
 
 | Path | What it holds |
 | --- | --- |
@@ -122,16 +122,16 @@ RingDong is a TypeScript monorepo on PostgreSQL and Redis:
 | `packages/db` | Schema, migrations and row-level security |
 | `packages/providers` | Twilio, Telnyx, calendar, email and embedding adapters |
 
-[Build on RingDong](https://docs.ringdong.example/build/architecture) explains how a call runs, and [Add a capability to the agent](https://docs.ringdong.example/build/add-a-capability) walks through a new tool. The [ADRs](docs/adr) record the main decisions.
+[Build on RINGTOZ](https://docs.ringtoz.com/build/architecture) explains how a call runs, and [Add a capability to the agent](https://docs.ringtoz.com/build/add-a-capability) walks through a new tool. The [ADRs](docs/adr) record the main decisions.
 
-## Run it yourself, or let RingDong host it
+## Run it yourself, or let RINGTOZ host it
 
 | | For one business | For your clients, under your brand |
 | --- | --- | --- |
-| **Run it yourself** | Free under MIT. [Support](https://ringdong.example/pricing/self-hosted/): $25 or $100 a month per business | Free under MIT. [Support](https://ringdong.example/white-label/#self-hosted-tiers): $199 or $499 a month |
-| **RingDong hosts it** | [RingDong Cloud](https://ringdong.example/pricing/): free with 30 minutes a month, then $30 or $100 a month | [White Label](https://ringdong.example/white-label/): free, then $49, $199 or $499 a month |
+| **Run it yourself** | Free under MIT. [Support](https://ringtoz.com/pricing/self-hosted/): $25 or $100 a month per business | Free under MIT. [Support](https://ringtoz.com/white-label/#self-hosted-tiers): $199 or $499 a month |
+| **RINGTOZ hosts it** | [RINGTOZ Cloud](https://ringtoz.com/pricing/): free with 30 minutes a month, then $30 or $100 a month | [White Label](https://ringtoz.com/white-label/): free, then $49, $199 or $499 a month |
 
-Annual billing takes 20% off each paid plan. Self-hosters get community help on [Discord](https://discord.example/ringdong) and GitHub, and pay their own OpenAI and carrier bills.
+Annual billing takes 20% off each paid plan. Self-hosters get community help on [Discord](https://discord.example/ringtoz) and GitHub, and pay their own OpenAI and carrier bills.
 
 ## Deploy
 
@@ -143,7 +143,7 @@ GitHub Actions builds three images and pushes them to `ghcr.io/haseeb099` after 
 
 Tags on `main` are `latest`, `main` and `sha-<short sha>`. A published GitHub release also tags that version.
 
-Point Railway or Docker Compose at those images and redeploy when you want a new build. The workflows do not update a running deployment on a schedule, and they do not pull LobbyStack's images. [Deploy RingDong on Railway](docs/deployment/railway.md) is the service list. [Run RingDong in production](docs/operations/running-ringdong.md) covers error monitoring, an uptime check on `/api/health/ready`, backups (including a separate copy of `ENCRYPTION_KEY`) and adding LobbyStack as a second git remote.
+Point Railway or Docker Compose at those images and redeploy when you want a new build. The workflows do not update a running deployment on a schedule, and they do not pull LobbyStack's images. [Deploy RINGTOZ on Railway](docs/deployment/railway.md) is the service list. [Run RINGTOZ in production](docs/operations/running-ringtoz.md) covers error monitoring, an uptime check on `/api/health/ready`, backups (including a separate copy of `ENCRYPTION_KEY`) and adding LobbyStack as a second git remote.
 
 In the repository settings, under **Actions > General > Workflow permissions**, choose **Read and write permissions** so CI can push packages. After the first run, set each package public if Railway or Docker should pull it without a token. A private package needs a `read:packages` credential on the host.
 
@@ -153,4 +153,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md), and use th
 
 ## License
 
-RingDong is licensed under the [MIT License](./LICENSE).
+RINGTOZ is licensed under the [MIT License](./LICENSE).

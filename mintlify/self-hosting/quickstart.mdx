@@ -1,11 +1,11 @@
 ---
-title: "Run RingDong on your computer"
-description: "Start a self-hosted RingDong with one command, using Docker and an OpenAI API key, and hear your agent answer a browser test call. No phone number, carrier or domain needed."
+title: "Run RINGTOZ on your computer"
+description: "Start a self-hosted RINGTOZ with one command, using Docker and an OpenAI API key, and hear your agent answer a browser test call. No phone number, carrier or domain needed."
 sidebarTitle: "Quickstart"
 contentType: "Tutorial"
 ---
 
-The quickstart runs RingDong on your computer from prebuilt images. One command downloads them, generates every password and secret, and starts the dashboard at `http://localhost:3000`. You then create an account and talk to your agent through your browser's microphone. Phone numbers come later, once you give RingDong a public address.
+The quickstart runs RINGTOZ on your computer from prebuilt images. One command downloads them, generates every password and secret, and starts the dashboard at `http://localhost:3000`. You then create an account and talk to your agent through your browser's microphone. Phone numbers come later, once you give RINGTOZ a public address.
 
 ## Prerequisites
 
@@ -17,9 +17,9 @@ You need:
 
 The quickstart runs on macOS, on Linux, and on Windows inside WSL 2 with Docker Desktop's WSL integration turned on. Git Bash and PowerShell aren't supported.
 
-## Start RingDong
+## Start RINGTOZ
 
-Run this in a terminal, from the directory where you want RingDong to live:
+Run this in a terminal, from the directory where you want RINGTOZ to live:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
@@ -48,7 +48,7 @@ The dashboard and Mailpit listen on `127.0.0.1` only, so other machines on your 
 
 ## Create your account
 
-Sign-up asks for a verification code, which RingDong sends by email. The quickstart sends every email to Mailpit, a local inbox, instead of a real mail provider:
+Sign-up asks for a verification code, which RINGTOZ sends by email. The quickstart sends every email to Mailpit, a local inbox, instead of a real mail provider:
 
 1. Open `http://localhost:3000` and select **Create one**.
 2. Enter your email address and a password, then select **Create account**.
@@ -62,10 +62,10 @@ Onboarding asks for a website and a phone number. Skip both: neither is needed f
 
 <Steps>
   <Step title="Name the app and the business">
-    On **Make this app your own**, set an app name and logo, or select **Skip and keep RingDong**. Then enter your business name.
+    On **Make this app your own**, set an app name and logo, or select **Skip and keep RINGTOZ**. Then enter your business name.
   </Step>
   <Step title="Skip the website and the number">
-    Select **I don't have a website**, keep or change the caller language, then select **I'll add a number later**. Answer **How did you hear about RingDong?** to continue.
+    Select **I don't have a website**, keep or change the caller language, then select **I'll add a number later**. Answer **How did you hear about RINGTOZ?** to continue.
   </Step>
   <Step title="Start the test call">
     On **Meet your agent**, select **Start test call** and allow your browser to use the microphone. Your agent greets you with the greeting shown on the page.
@@ -84,7 +84,7 @@ docker compose logs -f admin worker
 docker compose down
 ```
 
-`docker compose down` stops RingDong and keeps your data in Docker volumes. Run the quickstart command again to start it, or to update to the newest images. Each run keeps your secrets, your saved key and your data.
+`docker compose down` stops RINGTOZ and keeps your data in Docker volumes. Run the quickstart command again to start it, or to update to the newest images. Each run keeps your secrets, your saved key and your data.
 
 `ringdong/.env` holds the only copy of your database passwords. Keep it, and keep it private. To delete everything and start over, run `docker compose down -v` and delete `.env`.
 
@@ -103,19 +103,21 @@ Set these before you run the script. It saves them in `.env` for later runs:
 
 ## Set up with Claude Code or Codex
 
-The RingDong plugin teaches your coding agent to install the quickstart, check that it's healthy, troubleshoot it, and add a phone number later. In Claude Code, run:
+The RINGTOZ plugin teaches your coding agent to install the quickstart, check that it's healthy, troubleshoot it, and add a phone number later. In Claude Code, run:
 
 ```text
 /plugin marketplace add haseeb099/RingDong
-/plugin install lobbystack@RingDong```
+/plugin install lobbystack@RingDong
+```
 
 In Codex, run in your terminal:
 
 ```bash
 codex plugin marketplace add haseeb099/RingDong
-codex plugin add lobbystack@RingDong```
+codex plugin add lobbystack@RingDong
+```
 
-Then ask your agent to set up RingDong. In Claude Code, `/ringdong:setup` runs the same skill. Your agent can't type into the script's hidden key prompt, so either export `OPENAI_API_KEY` before you start the agent, or run the quickstart command yourself when the agent asks. Don't paste your key into the chat.
+Then ask your agent to set up RINGTOZ. In Claude Code, `/ringtoz:setup` runs the same skill. Your agent can't type into the script's hidden key prompt, so either export `OPENAI_API_KEY` before you start the agent, or run the quickstart command yourself when the agent asks. Don't paste your key into the chat.
 
 ## What else needs setup
 
@@ -131,7 +133,7 @@ After you edit `.env`, run the quickstart command again, or `docker compose up -
 
 Phone calls reach your agent through a carrier, then OpenAI, then a webhook to your dashboard. That webhook needs a public HTTPS address, so set one up first:
 
-1. Run RingDong on a server with a DNS name and a reverse proxy that ends HTTPS, or point a tunnel such as Cloudflare Tunnel or ngrok at `http://localhost:3000`. The proxy or tunnel must keep the original `Host` header.
+1. Run RINGTOZ on a server with a DNS name and a reverse proxy that ends HTTPS, or point a tunnel such as Cloudflare Tunnel or ngrok at `http://localhost:3000`. The proxy or tunnel must keep the original `Host` header.
 2. In `.env`, set `APP_BASE_URL=https://your_domain_here` and `BETTER_AUTH_USE_SECURE_COOKIES=true`. To keep using `http://localhost:3000` as well, set `AUTH_TRUSTED_ORIGINS=http://localhost:3000`.
 3. Connect OpenAI and Twilio as [After deploying](/self-hosting/overview#finish-phone-calls) describes: an OpenAI webhook, `OPENAI_WEBHOOK_SECRET`, `OPENAI_PROJECT_ID`, your Twilio credentials and an Elastic SIP trunk in `TWILIO_SIP_TRUNK_SID`. To use Telnyx instead, follow the [voice runtime guide](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#use-telnyx).
 4. Run the quickstart command again, then select **Connect a phone number** on the dashboard's home page.
@@ -147,6 +149,6 @@ The script stops with a message that names the problem and the next step. These 
 - **No code in Mailpit**: check the worker's log with `docker compose logs worker`, then select **Send a new code**.
 - **"Something went wrong while starting the call"**: open your browser's developer tools, select **Network**, start the call again, and read the response of the `session` request. It holds OpenAI's error, such as an expired key or a project with no credit.
 
-## Run RingDong in production
+## Run RINGTOZ in production
 
 The quickstart has no HTTPS, sends email nowhere, and keeps everything on one machine. For a server that real callers reach, follow [Deploy with Docker Compose](/self-hosting/docker-compose), and read [Understand self-hosting](/self-hosting/overview) for backups and the parts you operate.

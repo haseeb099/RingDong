@@ -86,7 +86,7 @@ describe("server exception reporting", () => {
   });
   it("sends a Polar webhook report with Polar's ids and the reason, and types out any other field", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture");
-    vi.stubEnv("APP_BASE_URL", "https://staging.ringdong.example");
+    vi.stubEnv("APP_BASE_URL", "https://staging.ringtoz.com");
     vi.spyOn(console, "error").mockImplementation(() => {});
     await reportPolarWebhookError(new Error("fixture"), { operation: "polar_webhook.unresolved", route: "/api/webhooks/polar", method: "POST", provider: "polar", eventType: "subscription.active", reason: "unknown_business", providerEventId: "delivery-1", subscriptionId: "sub-1" });
     const [, , properties] = mocks.capture.mock.calls[0]!;

@@ -26,8 +26,8 @@ const skipLabels: Record<Locale, string> = {
 };
 
 // No metadataBase: every URL the pages give is absolute already, and resolving
-// through it would turn the home page's canonical https://ringdong.example/ into
-// https://ringdong.example.
+// through it would turn the home page's canonical https://ringtoz.com/ into
+// https://ringtoz.com.
 export const metadata: Metadata = {
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
   verification: {
@@ -50,7 +50,7 @@ export default async function MarketingLayout({
     <html lang={meta.tag} dir={meta.dir}>
       <head>
         <link rel="sitemap" href="/sitemap-index.xml" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RingDong RSS feed" />
+        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RINGTOZ RSS feed" />
         <link rel="nlweb" href="/.well-known/api-catalog" />
       </head>
       <body className="antialiased">
@@ -61,7 +61,7 @@ export default async function MarketingLayout({
         {children}
         <CookieConsentBanner locale={locale} />
         <SiteBehaviors />
-        {/* RingDong's own chat, on the production site only. */}
+        {/* RINGTOZ's own chat, on the production site only. */}
         {isIndexableMarketingSite() && MARKETING_CHAT_WIDGET_CONFIGURED ? <ChatWidget /> : null}
         <script src="/webmcp.js" defer />
       </body>

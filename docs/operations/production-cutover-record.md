@@ -1,6 +1,6 @@
 # Production cutover record — 2026-09-16
 
-This record describes LobbyStack's cutover. RingDong does not use those hosts. See [Run RingDong in production](running-ringdong.md).
+This record describes LobbyStack's cutover. RINGTOZ does not use those hosts. See [Run RINGTOZ in production](running-ringtoz.md).
 
 
 

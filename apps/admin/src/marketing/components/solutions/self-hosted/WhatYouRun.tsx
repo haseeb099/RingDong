@@ -35,7 +35,7 @@ const requirements = [
   "A domain with HTTPS for the dashboard",
 ]
 
-const guideUrl = "https://docs.ringdong.example/self-hosting/docker-compose"
+const guideUrl = "https://docs.ringtoz.com/self-hosting/docker-compose"
 
 /** The Docker Compose install, step by step, with commands you can copy. */
 export function WhatYouRun() {

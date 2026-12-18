@@ -291,7 +291,7 @@ export function defaultGreeting(businessName: string, locale: RuntimeLocale = "e
 }
 
 /**
- * Whether RingDong wrote this greeting for the language, so it can follow a
+ * Whether RINGTOZ wrote this greeting for the language, so it can follow a
  * change of caller language. Businesses created before the default asked a
  * question have "Thanks for calling {name}.", and Portuguese ones from before
  * the greeting dropped "Obrigado" have that one.
@@ -327,7 +327,7 @@ export function defaultAgentName(locale: RuntimeLocale = "en"): string {
   return agentNames[locale];
 }
 
-/** Whether RingDong gave an agent this name in some language, so it can follow a change of caller language. */
+/** Whether RINGTOZ gave an agent this name in some language, so it can follow a change of caller language. */
 export function isDefaultAgentName(name: string): boolean {
   return Object.values(agentNames).includes(name);
 }
@@ -737,7 +737,7 @@ export { OPERATOR_SMS_ACCEPTED_DISCLOSURE_VERSIONS, OPERATOR_SMS_DISCLOSURE_TEXT
 export { canTextNumber, permanentSmsErrorCode, smsRecipientRegion, type SmsRecipientRegion } from "./smsReach";
 
 export { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "./testCall";
-export { CALL_DISCLOSURE_MAX_LENGTH, defaultCallDisclosure, LIVE_CALLS_RECORDED, spokenCallOpening, type CallDisclosureSettings } from "./callDisclosure";
+export { CALL_DISCLOSURE_MAX_LENGTH, defaultCallDisclosure, LIVE_CALLS_RECORDED, snapshotWithSpokenOpening, spokenCallOpening, type CallDisclosureSettings } from "./callDisclosure";
 
 export * from "./publicApi";
 export * from "./errorCode";

@@ -33,44 +33,44 @@ export const sr = {
   routes: {
     ...featurePageRoutes("sr"),
     "/": {
-      title: "AI recepcioner za mala preduzeća | RingDong",
+      title: "AI recepcioner za mala preduzeća | RINGTOZ",
       description:
-        "RingDong se javlja na pozive Vaše firme 24/7, zakazuje termine u Vaš kalendar i preusmerava hitne pozive Vašem timu. Otvoren kod, uz besplatan paket.",
+        "RINGTOZ se javlja na pozive Vaše firme 24/7, zakazuje termine u Vaš kalendar i preusmerava hitne pozive Vašem timu. Otvoren kod, uz besplatan paket.",
     },
     "/features/": {
       title: "Funkcije AI recepcionera za pozive, termine i obaveštenja",
       description:
-        "Upoznajte funkcije RingDong-a za javljanje na telefon, zakazivanje termina, preusmeravanje poziva, obaveštenja za vlasnika i rezimee poziva.",
+        "Upoznajte funkcije RINGTOZ-a za javljanje na telefon, zakazivanje termina, preusmeravanje poziva, obaveštenja za vlasnika i rezimee poziva.",
     },
     "/pricing/": {
       title: "Cene AI recepcionera za mala preduzeća",
       description:
-        "Uporedite RingDong pakete Free, Starter, Pro i Enterprise: minuti razgovora, godišnja naplata, SMS obaveštenja i cene dodatne potrošnje.",
+        "Uporedite RINGTOZ pakete Free, Starter, Pro i Enterprise: minuti razgovora, godišnja naplata, SMS obaveštenja i cene dodatne potrošnje.",
     },
     "/pricing/self-hosted/": {
-      title: "Cene AI recepcionera za samostalno hostovanje | RingDong",
+      title: "Cene AI recepcionera za samostalno hostovanje | RINGTOZ",
       description:
-        "Hostujte RingDong AI recepcionera sami i besplatno, sa svim funkcijama, ili dodajte Premium ili Enterprise podršku putem e-pošte ili Slacka.",
+        "Hostujte RINGTOZ AI recepcionera sami i besplatno, sa svim funkcijama, ili dodajte Premium ili Enterprise podršku putem e-pošte ili Slacka.",
     },
     "/solutions/": {
-      title: "Rešenja sa AI recepcionerom | RingDong",
+      title: "Rešenja sa AI recepcionerom | RINGTOZ",
       description:
-        "Pronađite RingDong AI recepcionera za javljanje na pozive, zakazivanje, pozive van radnog vremena, kućne usluge, stomatološke ordinacije, salone ili samostalno hostovanje.",
+        "Pronađite RINGTOZ AI recepcionera za javljanje na pozive, zakazivanje, pozive van radnog vremena, kućne usluge, stomatološke ordinacije, salone ili samostalno hostovanje.",
     },
     "/solutions/ai-phone-answering/": {
-      title: "AI javljanje na telefon za mala preduzeća | RingDong",
+      title: "AI javljanje na telefon za mala preduzeća | RINGTOZ",
       description:
-        "Javljajte se na poslovne pozive 24/7 uz RingDong. Proverite pozivaoce, zabeležite podatke, zakažite termine i preusmerite hitne pozive pravoj osobi.",
+        "Javljajte se na poslovne pozive 24/7 uz RINGTOZ. Proverite pozivaoce, zabeležite podatke, zakažite termine i preusmerite hitne pozive pravoj osobi.",
     },
     "/solutions/ai-appointment-scheduler/": {
-      title: "AI zakazivanje termina i javljanje na pozive | RingDong",
+      title: "AI zakazivanje termina i javljanje na pozive | RINGTOZ",
       description:
-        "RingDong se javlja na telefon i zakazuje termine tokom poziva. Beleži podatke pozivalaca, šalje potvrde i preusmerava hitne zahteve.",
+        "RINGTOZ se javlja na telefon i zakazuje termine tokom poziva. Beleži podatke pozivalaca, šalje potvrde i preusmerava hitne zahteve.",
     },
     "/solutions/ai-receptionist-for-home-services/": {
-      title: "AI javljanje na pozive za kućne usluge | RingDong",
+      title: "AI javljanje na pozive za kućne usluge | RINGTOZ",
       description:
-        "RingDong je AI servis za javljanje na pozive za timove kućnih usluga. Prima pozive za klimatizaciju, vodoinstalacije, struju, krovove i baštu dok su ekipe na terenu.",
+        "RINGTOZ je AI servis za javljanje na pozive za timove kućnih usluga. Prima pozive za klimatizaciju, vodoinstalacije, struju, krovove i baštu dok su ekipe na terenu.",
     },
     "/missed-call-revenue-calculator/": {
       title: "Kalkulator prihoda izgubljenog zbog propuštenih poziva",
@@ -78,59 +78,59 @@ export const sr = {
         "Procenite nedeljni, mesečni i godišnji prihod koji gubite zbog propuštenih poziva i koliko biste mogli da vratite uz recepcionera 24/7.",
     },
     "/blog/": {
-      title: "RingDong blog i novosti o proizvodu",
+      title: "RINGTOZ blog i novosti o proizvodu",
       description:
-        "Novosti o RingDong-u i praktični vodiči o AI recepcionerima, javljanju na telefon, zakazivanju termina i automatizaciji poziva za mala preduzeća.",
+        "Novosti o RINGTOZ-u i praktični vodiči o AI recepcionerima, javljanju na telefon, zakazivanju termina i automatizaciji poziva za mala preduzeća.",
     },
     "/changelog/": {
-      title: "Dnevnik izmena RingDong AI recepcionera",
+      title: "Dnevnik izmena RINGTOZ AI recepcionera",
       description:
-        "Pratite RingDong izdanja: poboljšanja AI recepcionera, izmene kontrolne table, integracije za zakazivanje i telefoniju i nove tokove rada.",
+        "Pratite RINGTOZ izdanja: poboljšanja AI recepcionera, izmene kontrolne table, integracije za zakazivanje i telefoniju i nove tokove rada.",
     },
     "/docs/api/": {
-      title: "Dokumentacija javnog RingDong API-ja",
+      title: "Dokumentacija javnog RINGTOZ API-ja",
       description:
-        "Pregledajte javne RingDong endpointe, OpenAPI metapodatke, status servisa, JSON-LD grafove, RSS, Markdown resurse i dokumentaciju za integracije.",
+        "Pregledajte javne RINGTOZ endpointe, OpenAPI metapodatke, status servisa, JSON-LD grafove, RSS, Markdown resurse i dokumentaciju za integracije.",
     },
     "/privacy/": {
-      title: "Politika privatnosti - RingDong",
+      title: "Politika privatnosti - RINGTOZ",
       description:
-        "Politika privatnosti RingDong-a: podaci o pozivima, SMS porukama, saglasnostima, terminima, nalozima, naplati, analitici i podršci.",
+        "Politika privatnosti RINGTOZ-a: podaci o pozivima, SMS porukama, saglasnostima, terminima, nalozima, naplati, analitici i podršci.",
     },
     "/cookie-policy/": {
-      title: "Politika kolačića - RingDong",
+      title: "Politika kolačića - RINGTOZ",
       description:
-        "Politika kolačića RingDong-a: neophodni kolačići, skladištenje analitike, podešavanja pregledača i podešavanja kolačića.",
+        "Politika kolačića RINGTOZ-a: neophodni kolačići, skladištenje analitike, podešavanja pregledača i podešavanja kolačića.",
     },
     "/terms/": {
-      title: "Uslovi korišćenja - RingDong",
+      title: "Uslovi korišćenja - RINGTOZ",
       description:
-        "Uslovi korišćenja RingDong-a, platforme sa AI recepcionerom za pozive, SMS obaveštenja, zakazivanje termina i preusmeravanje poziva.",
+        "Uslovi korišćenja RINGTOZ-a, platforme sa AI recepcionerom za pozive, SMS obaveštenja, zakazivanje termina i preusmeravanje poziva.",
     },
     "/search/": {
-      title: "Pretraga - RingDong",
+      title: "Pretraga - RINGTOZ",
       description:
-        "Pretražite RingDong stranice, članke sa bloga, resurse o proizvodu, cene i javnu dokumentaciju za AI agente.",
+        "Pretražite RINGTOZ stranice, članke sa bloga, resurse o proizvodu, cene i javnu dokumentaciju za AI agente.",
     },
     "/features/mcp/": {
-      title: "MCP server za AI recepcionera za Claude i ChatGPT | RingDong",
+      title: "MCP server za AI recepcionera za Claude i ChatGPT | RINGTOZ",
       description:
-        "Povežite Claude, ChatGPT, Cursor ili VS Code sa RingDong MCP serverom za AI recepcionera. Pregledajte pozive, zakazujte i menjajte kontakte i radno vreme.",
+        "Povežite Claude, ChatGPT, Cursor ili VS Code sa RINGTOZ MCP serverom za AI recepcionera. Pregledajte pozive, zakazujte i menjajte kontakte i radno vreme.",
     },
     "/white-label/": {
-      title: "White-label AI recepcioner otvorenog koda | RingDong",
+      title: "White-label AI recepcioner otvorenog koda | RINGTOZ",
       description:
         "Prodajte white-label AI recepcionera pod brendom i domenom svoje agencije. Naplaćujte klijentima preko svog Stripe-a i počnite besplatno.",
     },
     "/affiliate-program/": {
-      title: "RingDong program preporuka | 20% provizije",
+      title: "RINGTOZ program preporuka | 20% provizije",
       description:
-        "Preporučite hostovane RingDong pakete i zaradite 20% njihovih uplata tokom 12 meseci. Preporučeni klijenti štede 5% pri registraciji. Mesečne isplate preko PayPal-a.",
+        "Preporučite hostovane RINGTOZ pakete i zaradite 20% njihovih uplata tokom 12 meseci. Preporučeni klijenti štede 5% pri registraciji. Mesečne isplate preko PayPal-a.",
     },
     "/404/": {
-      title: "Stranica nije pronađena - RingDong",
+      title: "Stranica nije pronađena - RINGTOZ",
       description:
-        "Nismo pronašli RingDong stranicu koju ste tražili. Pretražite sajt ili se vratite na početnu stranicu.",
+        "Nismo pronašli RINGTOZ stranicu koju ste tražili. Pretražite sajt ili se vratite na početnu stranicu.",
     },
   },
 } satisfies LandingMessages

@@ -50,7 +50,7 @@ async function openCall(businessId: string, ageMs = 60_000) {
 }
 
 const ring = (businessId: string, from?: string) => startLivePhoneCall(context, { businessId, sessionId: `live_${randomUUID()}`, ...(from ? { from } : {}), to: "+15815550100" });
-const browserCall = (businessId: string, billable = true) => startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "ringdong-dashboard-test-call", billable });
+const browserCall = (businessId: string, billable = true) => startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "ringtoz-dashboard-test-call", billable });
 const callSid = () => `CA${randomUUID().replace(/-/g, "")}`;
 const forward = (businessId: string, providerCallId: string, now?: Date) => admitRefusedCallForward(context, { businessId, providerCallId, ...(now ? { now } : {}) });
 /** Forwards in progress, as earlier admissions left them, each started `ageMs` ago. */
@@ -158,7 +158,7 @@ describe.skipIf(!testUrl)("calls at once against PostgreSQL", () => {
 
   it("leaves the landing site's demo unlimited while it still counts its minutes", async () => {
     const businessId = await business({ plan: "free_cloud", open: 5 });
-    const demo = await startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "ringdong-landing", billable: true, limitCallsAtOnce: false });
+    const demo = await startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "ringtoz-landing", billable: true, limitCallsAtOnce: false });
     const [row] = await admin!.db.select({ billingExcluded: calls.billingExcluded }).from(calls).where(eq(calls.id, demo.callId));
     expect(row).toEqual({ billingExcluded: false });
     // Its call still takes a slot from the business's own callers.
@@ -167,7 +167,7 @@ describe.skipIf(!testUrl)("calls at once against PostgreSQL", () => {
 
   it("records a refused dashboard test call without telling the admins, who already see the error", async () => {
     const businessId = await business({ plan: "free_cloud", open: 5 });
-    await expect(startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "ringdong-dashboard-test-call", billable: true, notifyCallsAtLimit: false })).rejects.toMatchObject({ code: "concurrent_call_limit_reached" });
+    await expect(startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "ringtoz-dashboard-test-call", billable: true, notifyCallsAtLimit: false })).rejects.toMatchObject({ code: "concurrent_call_limit_reached" });
     await expect(checkWebCallRoom(context, { businessId, provider: "openai_live", notify: false })).resolves.toEqual({ limit: 5, plan: "free_cloud" });
     const events = await admin!.db.select({ id: productEvents.id }).from(productEvents).where(and(eq(productEvents.businessId, businessId), eq(productEvents.name, "voice.concurrent_limit_reached")));
     expect(events).toHaveLength(2);

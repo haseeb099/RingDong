@@ -311,7 +311,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         });
       });
 
-      it("holds a partner's business billed outside RingDong too", async () => {
+      it("holds a partner's business billed outside RINGTOZ too", async () => {
         await rollbackTest(async (tx) => {
           const [partner] = await tx.insert(partners).values({ name: "Acme", slug: `acme-${randomUUID().slice(0, 8)}` }).returning({ id: partners.id });
           const businessId = randomUUID();

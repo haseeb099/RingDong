@@ -25,9 +25,9 @@ const groups: Array<{ label: string; rows: Array<{ topic: string; self: string; 
   {
     label: "Running it",
     rows: [
-      { topic: "Who runs the servers", self: "You, with Docker Compose, Railway or your own cloud", cloud: "RingDong" },
-      { topic: "Updates", self: "You pull a release and redeploy when you're ready", cloud: "RingDong rolls them out" },
-      { topic: "Backups and monitoring", self: "Your team sets them up and tests restores", cloud: "RingDong handles them" },
+      { topic: "Who runs the servers", self: "You, with Docker Compose, Railway or your own cloud", cloud: "RINGTOZ" },
+      { topic: "Updates", self: "You pull a release and redeploy when you're ready", cloud: "RINGTOZ rolls them out" },
+      { topic: "Backups and monitoring", self: "Your team sets them up and tests restores", cloud: "RINGTOZ handles them" },
     ],
   },
   {
@@ -40,13 +40,13 @@ const groups: Array<{ label: string; rows: Array<{ topic: string; self: string; 
   {
     label: "Your data and code",
     rows: [
-      { topic: "Where call records live", self: "Your PostgreSQL database and storage", cloud: "RingDong's servers" },
+      { topic: "Where call records live", self: "Your PostgreSQL database and storage", cloud: "RINGTOZ's servers" },
       { topic: "Code", self: "The same open-source code, which you can change", cloud: "The open-source code on GitHub" },
     ],
   },
 ]
 
-/** RingDong Cloud against self-hosting, for the English self-hosted page. */
+/** RINGTOZ Cloud against self-hosting, for the English self-hosted page. */
 export function CloudVsSelfHosted() {
   const signup = appSignupUrl("en")
   return (
@@ -58,17 +58,17 @@ export function CloudVsSelfHosted() {
           intro="Both run the same receptionist. Self-host when you need the data on your own servers and have someone to look after them."
           className="max-w-3xl"
         >
-          RingDong Cloud or self-hosted
+          RINGTOZ Cloud or self-hosted
         </SectionTitle>
 
         <div
           className="relative mt-12 overflow-x-auto rounded-2xl border border-border/60"
           role="region"
-          aria-label="RingDong Cloud compared with self-hosting"
+          aria-label="RINGTOZ Cloud compared with self-hosting"
           tabIndex={0}
         >
           <table className="w-full min-w-[600px] text-sm">
-            <caption className="sr-only">What changes between RingDong Cloud and a self-hosted install</caption>
+            <caption className="sr-only">What changes between RINGTOZ Cloud and a self-hosted install</caption>
             <thead>
               <tr className="bg-beige">
                 <th scope="col" className="w-[26%] py-4 pr-8 pl-6 text-left text-xs font-medium text-muted-foreground">
@@ -78,7 +78,7 @@ export function CloudVsSelfHosted() {
                   Self-hosted
                 </th>
                 <th scope="col" className="px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em]">
-                  RingDong Cloud
+                  RINGTOZ Cloud
                 </th>
               </tr>
             </thead>
@@ -111,7 +111,7 @@ export function CloudVsSelfHosted() {
             {...signupLink(signup, "self_hosted_compare")}
             className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
           >
-            Start on RingDong Cloud for free
+            Start on RINGTOZ Cloud for free
           </a>
           .
         </p>

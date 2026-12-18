@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
-  "name": "RingDong",
-  "description": "Help Center and developer documentation for RingDong.",
+  "name": "RINGTOZ",
+  "description": "Help Center and developer documentation for RINGTOZ.",
   "colors": {
     "primary": "#0B0B0D",
     "light": "#FFFFFF",
@@ -19,8 +19,8 @@
   "navbar": {
     "links": [
       {
-        "label": "RingDong",
-        "href": "https://ringdong.example"
+        "label": "RINGTOZ",
+        "href": "https://ringtoz.com"
       },
       {
         "label": "",
@@ -29,14 +29,14 @@
       },
       {
         "label": "Log in",
-        "href": "https://app.ringdong.example/login"
+        "href": "https://app.ringtoz.com/login"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Try for free",
       "name": "Try for free",
-      "href": "https://app.ringdong.example/signup"
+      "href": "https://app.ringtoz.com/signup"
     }
   },
   "redirects": [
@@ -316,7 +316,7 @@
               "ai/connect-claude",
               "ai/connect-chatgpt",
               "ai/connect-other-clients",
-              "ai/ringdong-skill"
+              "ai/ringtoz-skill"
             ]
           },
           {
@@ -335,7 +335,7 @@
             ]
           },
           {
-            "group": "Build on RingDong",
+            "group": "Build on RINGTOZ",
             "pages": [
               "build/architecture",
               "build/add-a-capability"
@@ -348,8 +348,8 @@
         "navbar": {
           "links": [
             {
-              "label": "RingDong",
-              "href": "https://ringdong.example/fr/"
+              "label": "RINGTOZ",
+              "href": "https://ringtoz.com/fr/"
             },
             {
               "label": "",
@@ -358,14 +358,14 @@
             },
             {
               "label": "Se connecter",
-              "href": "https://app.ringdong.example/fr/login"
+              "href": "https://app.ringtoz.com/fr/login"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Essayer gratuitement",
             "name": "Essayer gratuitement",
-            "href": "https://app.ringdong.example/fr/signup"
+            "href": "https://app.ringtoz.com/fr/signup"
           }
         },
         "groups": [
@@ -494,7 +494,7 @@
               "fr/ai/connect-claude",
               "fr/ai/connect-chatgpt",
               "fr/ai/connect-other-clients",
-              "ai/ringdong-skill"
+              "ai/ringtoz-skill"
             ]
           },
           {
@@ -516,7 +516,7 @@
             ]
           },
           {
-            "group": "Développer avec RingDong",
+            "group": "Développer avec RINGTOZ",
             "pages": [
               "fr/build/architecture",
               "fr/build/add-a-capability"
@@ -529,8 +529,8 @@
         "navbar": {
           "links": [
             {
-              "label": "RingDong",
-              "href": "https://ringdong.example/es/"
+              "label": "RINGTOZ",
+              "href": "https://ringtoz.com/es/"
             },
             {
               "label": "",
@@ -539,14 +539,14 @@
             },
             {
               "label": "Iniciar sesión",
-              "href": "https://app.ringdong.example/es/login"
+              "href": "https://app.ringtoz.com/es/login"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Pruébelo gratis",
             "name": "Pruébelo gratis",
-            "href": "https://app.ringdong.example/es/signup"
+            "href": "https://app.ringtoz.com/es/signup"
           }
         },
         "groups": [
@@ -675,7 +675,7 @@
               "es/ai/connect-claude",
               "es/ai/connect-chatgpt",
               "es/ai/connect-other-clients",
-              "ai/ringdong-skill"
+              "ai/ringtoz-skill"
             ]
           },
           {
@@ -697,7 +697,7 @@
             ]
           },
           {
-            "group": "Desarrollar con RingDong",
+            "group": "Desarrollar con RINGTOZ",
             "pages": [
               "es/build/architecture",
               "es/build/add-a-capability"

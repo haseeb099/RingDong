@@ -1,4 +1,4 @@
-type RingDongApi = {
+type RINGTOZApi = {
   open: () => void;
   close: () => void;
   toggle: () => void;
@@ -349,7 +349,7 @@ export function initWidget(): boolean {
     }
   });
 
-  window.RingDong = {
+  window.RINGTOZ = {
     open: () => setOpen(true),
     close: () => setOpen(false),
     toggle: () => setOpen(!open),
@@ -360,7 +360,7 @@ export function initWidget(): boolean {
 
 declare global {
   interface Window {
-    RingDong?: RingDongApi;
+    RINGTOZ?: RINGTOZApi;
   }
 }
 

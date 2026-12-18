@@ -9,6 +9,6 @@ category: "Proizvod"
 
 Sada možete da povežete Cal.com iz odeljka **Integracije**. Izaberite tip događaja i svaki termin koji vaš AI recepcioner zakaže pojaviće se u Cal.com-u kao rezervacija tog tipa. Vaše ostale Cal.com rezervacije i kalendari koje Cal.com proverava blokiraju ta vremena za pozivaoce.
 
-Izmene koje napravite u Cal.com-u vraćaju se u RingDong. Ako tamo otkažete rezervaciju, RingDong otkazuje termin. Ako je pomerite, RingDong pomera termin i njegov podsetnik. U oba slučaja dobijate upozorenje, a vi pozivaocu javljate novo vreme.
+Izmene koje napravite u Cal.com-u vraćaju se u RINGTOZ. Ako tamo otkažete rezervaciju, RINGTOZ otkazuje termin. Ako je pomerite, RINGTOZ pomera termin i njegov podsetnik. U oba slučaja dobijate upozorenje, a vi pozivaocu javljate novo vreme.
 
-Cal.com dobija ime i broj telefona pozivaoca i zamensku imejl adresu, pa pozivaocima ne šalje imejlove. Njihova prava adresa je u beleškama rezervacije za vaš tim. Da povežete nalog, počnite od [vodiča za integracije](https://docs.ringdong.example/integrations/overview).
+Cal.com dobija ime i broj telefona pozivaoca i zamensku imejl adresu, pa pozivaocima ne šalje imejlove. Njihova prava adresa je u beleškama rezervacije za vaš tim. Da povežete nalog, počnite od [vodiča za integracije](https://docs.ringtoz.com/integrations/overview).

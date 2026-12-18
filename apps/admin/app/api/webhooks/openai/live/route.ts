@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { buildPhoneSessionConfig } from "@lobbystack/agent-core/live/session";
 import { finishLiveCall, getBusinessSnapshotForAgent, getCachedBusinessSnapshot, isConcurrentCallLimitError, isNumberTrialEnded, markNumberTrialMinutesExhausted, recordAcceptedLivePhoneModel, recordProductEventBestEffort, startLivePhoneCall } from "@lobbystack/domain";
+import { snapshotWithSpokenOpening } from "@lobbystack/shared";
 import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
 import { runAfterResponse } from "@/lib/after-response";
 import { getAppDatabase } from "@/lib/api-helpers";
@@ -19,9 +20,9 @@ async function phoneByTelnyxConnection(connection: string): Promise<string | nul
   return (await getAppDatabase().db.execute<{ phone: string | null }>(sql`select app.resolve_phone_by_carrier_connection('telnyx', ${connection}) as phone`)).rows[0]?.phone ?? null;
 }
 
-// OpenAI calls this when Twilio routes a call to our project's SIP endpoint.
-// We pick the business from the dialled number, accept with client delegation,
-// and hand the session to the worker.
+// OpenAI calls this when Twilio or Telnyx routes a call to our project's SIP
+// endpoint. We pick the business from the dialled number, accept with client
+// delegation, and hand the session to the worker. Both carriers use this path.
 export async function POST(request: Request) {
   if (process.env.LIVE_PROTOTYPE_ENABLED !== "true") return new NextResponse(null, { status: 404 });
   const timing = createTiming();
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
   // candidate, in this order. A Telnyx number's translated number puts the
   // project in the Request-URI, and ignore_for_to_header keeps the dialled
   // number in To. History-Info (RFC 7044) records the original Request-URI.
-  // A voice webhook's <Dial><Sip> sends X-RingDong-Called, the only way it
+  // A voice webhook's <Dial><Sip> sends X-RINGTOZ-Called, the only way it
   // can name the dialled number. See docs/voice/runtime.md.
   const dialledHeaders: readonly string[] = DIALLED_HEADERS;
   const candidates = dialledHeaders.flatMap((name) => event.data.sip_headers.filter((item) => item.name.toLowerCase() === name).flatMap((item) => phonesFromSipHeader(item.value).map((phone) => ({ header: item.name, phone }))));
@@ -228,8 +229,10 @@ async function answerCall(client: LiveClient, input: { sessionId: string; busine
   const attach = (resume = false) => attachWorkerToLiveSession({ sessionId: input.sessionId, businessId: input.businessId, callId: call.callId, conversationId: call.conversationId, channel: "voice", ...(call.agentId ? { agentId: call.agentId } : {}), ...(input.from ? { callerPhone: input.from } : {}), ...(call.maxDurationMs !== undefined ? { maxDurationMs: call.maxDurationMs } : {}), ...(resume ? { resume } : {}) });
   // The first delivery may have died before accepting or before the worker
   // attached. Only a successful accept confirms which model started the call.
+  // The prompt quotes this greeting, and the worker repeats it. Both include the disclosure.
+  const opening = snapshotWithSpokenOpening(snapshot);
   if (call.duplicate) {
-    const session = buildPhoneSessionConfig(snapshot);
+    const session = buildPhoneSessionConfig(opening);
     const accepted = await client.live.sessions.accept(input.sessionId, { session }).then(() => true, () => false);
     if (accepted) {
       await recordAcceptedLivePhoneModel(domain, { businessId: input.businessId, callId: call.callId, model: session.model })
@@ -239,7 +242,7 @@ async function answerCall(client: LiveClient, input: { sessionId: string; busine
     return new NextResponse(null, { status: 200 });
   }
   try {
-    await client.live.sessions.accept(input.sessionId, { session: buildPhoneSessionConfig(snapshot) });
+    await client.live.sessions.accept(input.sessionId, { session: buildPhoneSessionConfig(opening) });
     input.timing.mark("accept");
   } catch (error) {
     await finishLiveCall(domain, { businessId: input.businessId, callId: call.callId, seconds: 0, end: "setup_failed" });

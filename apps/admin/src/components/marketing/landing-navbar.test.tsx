@@ -19,8 +19,8 @@ function renderOn(branding: BrandingSnapshot) {
 }
 
 it("links the host's demo page back to the host's site and offers its free trial", () => {
-  renderOn({ appName: "RingDong", logoUrl: null, final: true });
-  expect(screen.getByRole("link", { name: "RingDong" }).getAttribute("href")).toMatch(/^https:\/\/ringdong\.example\/?$/);
+  renderOn({ appName: "RINGTOZ", logoUrl: null, final: true });
+  expect(screen.getByRole("link", { name: "RINGTOZ" }).getAttribute("href")).toMatch(/^https:\/\/ringtoz\.com\/?$/);
   expect(screen.getByRole("link", { name: "Try for free" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe("/en/login");
 });

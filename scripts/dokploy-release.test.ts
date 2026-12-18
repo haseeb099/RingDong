@@ -46,7 +46,7 @@ describe("dokploy release", () => {
   });
 
   it("purges the marketing hosts the admin serves", () => {
-    expect(marketingHosts({ MARKETING_HOSTS: " ringdong.example, WWW.ringdong.example ," })).toEqual(["ringdong.example", "www.ringdong.example"]);
+    expect(marketingHosts({ MARKETING_HOSTS: " ringtoz.com, WWW.ringtoz.com ," })).toEqual(["ringtoz.com", "www.ringtoz.com"]);
     expect(marketingHosts({})).toEqual([]);
   });
 

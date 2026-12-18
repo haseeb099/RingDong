@@ -3,7 +3,7 @@ title: "Voix OpenAI et voix ChatGPT : la liste complète"
 description: "Voix OpenAI et voix ChatGPT en décembre 2026 : 29 voix GPT-Live dont 5 en espagnol, 10 Realtime, 13 de synthèse vocale, et les 9 voix ChatGPT plus 15 pour Live."
 pubDate: 2026-10-16T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "Équipe RingDong"
+author: "Équipe RINGTOZ"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/openai-voices-hero.webp"
@@ -133,7 +133,7 @@ Choisissez à l'écoute, avec votre propre texte. Quelques vérifications utiles
 - **Testez au téléphone.** Le son d'un appel est plus mince que celui d'un haut-parleur d'ordinateur : jugez la voix sur un vrai appel.
 - **Prévoyez une voix par appel.** GPT-Live fixe la voix pour la session ; elle ne change pas en cours d'appel.
 
-RingDong, notre réceptionniste IA, fait tourner chaque appel sur `gpt-live-1.1`. Vous choisissez la voix de votre réceptionniste parmi 22 voix GPT-Live dans la page **Nom, accueil et voix** du tableau de bord, et `marin` est la voix par défaut. Le code est [open source sous licence MIT](/fr/solutions/open-source-ai-receptionist/), et une installation auto-hébergée a le même sélecteur de voix.
+RINGTOZ, notre réceptionniste IA, fait tourner chaque appel sur `gpt-live-1.1`. Vous choisissez la voix de votre réceptionniste parmi 22 voix GPT-Live dans la page **Nom, accueil et voix** du tableau de bord, et `marin` est la voix par défaut. Le code est [open source sous licence MIT](/fr/solutions/open-source-ai-receptionist/), et une installation auto-hébergée a le même sélecteur de voix.
 
 ## Questions sur les voix OpenAI
 
@@ -155,4 +155,4 @@ Les vidéos utilisent l'une des voix de l'application ChatGPT, et l'API ne propo
 
 ## Écoutez une voix GPT-Live au téléphone
 
-Appuyez sur le bouton d'appel de [notre page d'accueil](/fr/) pour parler au réceptionniste de RingDong, sur `gpt-live-1.1` avec `marin`. Pour l'entendre répondre pour votre entreprise, [créez un compte gratuit](https://app.ringdong.example/fr/signup) : le forfait Gratuit vous donne 30 minutes vocales par mois sans carte, et un numéro de téléphone gratuit pendant 14 jours. Consultez les [tarifs](/fr/pricing/) pour les forfaits payants.
+Appuyez sur le bouton d'appel de [notre page d'accueil](/fr/) pour parler au réceptionniste de RINGTOZ, sur `gpt-live-1.1` avec `marin`. Pour l'entendre répondre pour votre entreprise, [créez un compte gratuit](https://app.ringtoz.com/fr/signup) : le forfait Gratuit vous donne 30 minutes vocales par mois sans carte, et un numéro de téléphone gratuit pendant 14 jours. Consultez les [tarifs](/fr/pricing/) pour les forfaits payants.

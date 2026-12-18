@@ -41,7 +41,7 @@ import { apiKeyScopes, apiOperations, CURRENT_MCP_TOOLS_VERSION, MCP_TOOLS_VERSI
 
 import type { RateLimitDecision } from "../public-api/rate-limit";
 import { v1 } from "../public-api/routes";
-import { createRingDongMcpHttpHandler } from "./handler";
+import { createRINGTOZMcpHttpHandler } from "./handler";
 import { partnerMcpOperations, partnerMcpTools, type PartnerMcpOperations } from "./partner-tools";
 import type { McpPartnerPrincipal } from "./server";
 import { handWrittenMcpTools, mcpTools, type McpOperations } from "./tools";
@@ -165,7 +165,7 @@ beforeEach(() => {
   rateLimit = vi.fn(allow);
   logs = [];
   touchedGrants = [];
-  handler = createRingDongMcpHttpHandler({
+  handler = createRINGTOZMcpHttpHandler({
     resolveKey: async (secret) => secrets[secret] ?? null,
     touchKey: async () => undefined,
     resolveGrant: async (token) => grants[token] ?? null,
@@ -234,7 +234,7 @@ describe("MCP authentication", () => {
     vi.stubEnv("PLATFORM_API_KEYS", JSON.stringify([entry]));
     try {
       // The real resolvers: PLATFORM_API_KEYS answers first, so no database lookup happens.
-      const realHandler = createRingDongMcpHttpHandler({ resolveKey: async (value) => await resolveApiKey({ db: {} } as never, value), touchKey: async () => undefined, rateLimit, operations });
+      const realHandler = createRINGTOZMcpHttpHandler({ resolveKey: async (value) => await resolveApiKey({ db: {} } as never, value), touchKey: async () => undefined, rateLimit, operations });
       const response = await realHandler(post({ authorization: `Bearer ${key}` }));
       expect(response.status).toBe(403);
       expect(await response.json()).toMatchObject({ error: { code: "forbidden" } });
@@ -680,7 +680,7 @@ describe("MCP with OAuth access tokens", () => {
 
   it("never sends an lsa_ token to the API key resolver", async () => {
     const resolveKey = vi.fn(async () => null);
-    const oauthOnly = createRingDongMcpHttpHandler({ resolveKey, resolveGrant: async () => null, resolvePartnerGrant: async () => null, rateLimit, operations });
+    const oauthOnly = createRINGTOZMcpHttpHandler({ resolveKey, resolveGrant: async () => null, resolvePartnerGrant: async () => null, rateLimit, operations });
     await oauthOnly(post({ authorization: "Bearer lsa_abc" }));
     expect(resolveKey).not.toHaveBeenCalled();
   });
@@ -775,7 +775,7 @@ describe("MCP for partner connections", () => {
 
   it("creates a business from a template and package, counting against the person's limit", async () => {
     const limit = vi.fn(async () => undefined);
-    handler = createRingDongMcpHttpHandler({ resolveKey: async () => null, resolveGrant: async () => null, resolvePartnerGrant: async (token) => partnerGrants[token] ?? null, touchGrant: async () => undefined, rateLimit, operations, partnerOperations, partnerBusinessCaller, partnerLimit: limit, partnerContext: () => ({ db: {} }) as never, storage: () => ({}) as never, log: () => undefined });
+    handler = createRINGTOZMcpHttpHandler({ resolveKey: async () => null, resolveGrant: async () => null, resolvePartnerGrant: async (token) => partnerGrants[token] ?? null, touchGrant: async () => undefined, rateLimit, operations, partnerOperations, partnerBusinessCaller, partnerLimit: limit, partnerContext: () => ({ db: {} }) as never, storage: () => ({}) as never, log: () => undefined });
     const client = await connect(agencyToken(["businesses:create", "partner:read", "partner.businesses:write"]));
     const templateId = randomUUID();
     const packageId = randomUUID();

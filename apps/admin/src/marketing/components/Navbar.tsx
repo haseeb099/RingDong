@@ -76,7 +76,7 @@ const labels = {
     resources: "Resources",
     pricing: "Pricing",
     login: "Log in",
-    github: "RingDong on GitHub",
+    github: "RINGTOZ on GitHub",
     tryFree: "Try for free",
     dashboard: "Dashboard",
     blog: "Blog",
@@ -95,7 +95,7 @@ const labels = {
     resources: "Ressources",
     pricing: "Tarifs",
     login: "Connexion",
-    github: "RingDong sur GitHub",
+    github: "RINGTOZ sur GitHub",
     tryFree: "Essayer gratuitement",
     dashboard: "Tableau de bord",
     blog: "Blog",
@@ -114,7 +114,7 @@ const labels = {
     resources: "Recursos",
     pricing: "Precios",
     login: "Iniciar sesión",
-    github: "RingDong en GitHub",
+    github: "RINGTOZ en GitHub",
     tryFree: "Pruébelo gratis",
     dashboard: "Panel",
     blog: "Blog",
@@ -133,7 +133,7 @@ const labels = {
     resources: "Resursi",
     pricing: "Cene",
     login: "Prijava",
-    github: "RingDong na GitHub-u",
+    github: "RINGTOZ na GitHub-u",
     tryFree: "Isprobajte besplatno",
     dashboard: "Kontrolna tabla",
     blog: "Blog",
@@ -244,7 +244,7 @@ const resourceLinks = (locale: Locale) =>
     { label: labels[locale].changelog, href: "/changelog/", icon: History },
     {
       label: labels[locale].helpCenter,
-      href: "https://docs.ringdong.example/introduction",
+      href: "https://docs.ringtoz.com/introduction",
       external: true,
       icon: BookOpen,
     },
@@ -435,7 +435,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
         >
           <img
             src="/brand/wordmark.svg"
-            alt="RingDong"
+            alt="RINGTOZ"
             width={168}
             height={32}
             decoding="async"

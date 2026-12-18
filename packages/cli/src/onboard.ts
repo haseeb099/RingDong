@@ -14,7 +14,7 @@ import { completeUpload, uploadKnowledgeFile } from "./upload";
 import { userAgent } from "./version";
 import { checkoutWait, claimWait, sourceWait } from "./waits";
 
-// ringdong onboard acme.yaml: one file describes a business, and each run
+// ringtoz onboard acme.yaml: one file describes a business, and each run
 // makes the business match it. Every step reads first and changes only what
 // differs; the steps a partner's templates share live in packages/shared. What
 // a run makes, and the key of each request whose answer it hasn't saved yet,
@@ -63,7 +63,7 @@ async function readState(path: string, url: string): Promise<{ state: OnboardSta
   } catch {
     throw new CliError(`${path} isn't valid JSON. Fix it, or move it away to start over, which may make a second business.`);
   }
-  if (state?.version !== 1 || typeof state.run_id !== "string") throw new CliError(`${path} isn't a ringdong onboard state file.`);
+  if (state?.version !== 1 || typeof state.run_id !== "string") throw new CliError(`${path} isn't a ringtoz onboard state file.`);
   if (state.url !== url) throw new CliError(`${path} belongs to ${state.url}, and you're connected to ${url}. Pass --state with another file for this dashboard.`);
   return { state: { ...state, uploads: state.uploads ?? {}, pending_uploads: state.pending_uploads ?? {}, replaced: state.replaced ?? [], retried: state.retried ?? {}, keys: state.keys ?? {} }, fresh: false };
 }
@@ -335,7 +335,7 @@ async function retryOnce(run: Run, source: Row, label: string): Promise<Row | un
   const reason = sourceFailureReason(source);
   const attempt = `${run.billing?.plan ?? ""}: ${reason}`;
   if (source.status === "cancelled" || run.state.retried[id] === attempt) {
-    run.notes.push(`${label} couldn't be read: ${reason.replace(/\.$/, "")}. ringdong knowledge retry ${id} reads it again.`);
+    run.notes.push(`${label} couldn't be read: ${reason.replace(/\.$/, "")}. ringtoz knowledge retry ${id} reads it again.`);
     return undefined;
   }
   if (run.plan) return { ...source, status: "would retry" };
@@ -485,7 +485,7 @@ async function syncKnowledge(run: Run): Promise<void> {
       const sample = await waitUntilDone(run.client, sourceWait, website as Row, run.sleep);
       const failure = sourceWait.failed(sample);
       if (failure) {
-        const again = run.state.retried[String(website.id)] ? `ringdong knowledge retry ${String(website.id)} reads it again` : "the next run reads it again";
+        const again = run.state.retried[String(website.id)] ? `ringtoz knowledge retry ${String(website.id)} reads it again` : "the next run reads it again";
         fail(run, `${String(website.url)}: ${failure} Once that's fixed, ${again}.`);
         continue;
       }
@@ -723,9 +723,9 @@ async function completeOnboarding(run: Run): Promise<void> {
 
 export const onboard: Command = {
   summary: "Set up a business from a manifest file, and on reruns change only what differs.",
-  usage: "ringdong onboard <manifest.yaml> [--plan] [--yes] [--state <path>] [--business <id>]",
+  usage: "ringtoz onboard <manifest.yaml> [--plan] [--yes] [--state <path>] [--business <id>]",
   positionals: 1,
-  arguments: [{ name: "manifest.yaml", description: "The business, its knowledge, receptionist, services, plan, number and owner. https://docs.ringdong.example/api/cli lists every field." }],
+  arguments: [{ name: "manifest.yaml", description: "The business, its knowledge, receptionist, services, plan, number and owner. https://docs.ringtoz.com/api/cli lists every field." }],
   options: {
     plan: { type: "boolean", description: "Show what it would change, and change nothing." },
     yes: { type: "boolean", description: "Claim a number and start a checkout without asking first." },

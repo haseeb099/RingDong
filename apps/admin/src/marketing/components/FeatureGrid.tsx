@@ -15,20 +15,20 @@ const featureGridCopy = {
     headingStart: "Answer calls and book appointments",
     headingEmphasis: "while you work",
     intro:
-      "RingDong does the four jobs your front desk does on the phone.",
+      "RINGTOZ does the four jobs your front desk does on the phone.",
     imageAlt:
-      "RingDong AI receptionist capabilities: answers calls, books appointments, qualifies leads, transfers calls, and saves call summaries",
+      "RINGTOZ AI receptionist capabilities: answers calls, books appointments, qualifies leads, transfers calls, and saves call summaries",
     features: [
       {
         title: "Answers your calls",
         description:
-          "Every call, or only the ones you can't take. RingDong speaks 70+ languages and answers from your business information.",
+          "Every call, or only the ones you can't take. RINGTOZ speaks 70+ languages and answers from your business information.",
         icon: Phone,
       },
       {
         title: "Books appointments",
         description:
-          "RingDong checks your calendar, offers open times, books the appointment and texts a confirmation.",
+          "RINGTOZ checks your calendar, offers open times, books the appointment and texts a confirmation.",
         icon: CalendarCheck,
       },
       {
@@ -40,7 +40,7 @@ const featureGridCopy = {
       {
         title: "Transfers when needed",
         description:
-          "When a caller needs a person, RingDong transfers the call or takes a message with the reason.",
+          "When a caller needs a person, RINGTOZ transfers the call or takes a message with the reason.",
         icon: ArrowRightLeft,
       },
     ],
@@ -49,20 +49,20 @@ const featureGridCopy = {
     headingStart: "Répondez aux appels et planifiez les rendez‑vous",
     headingEmphasis: "pendant que vous travaillez",
     intro:
-      "RingDong fait les quatre tâches de votre accueil au téléphone.",
+      "RINGTOZ fait les quatre tâches de votre accueil au téléphone.",
     imageAlt:
-      "Fonctionnalités du réceptionniste IA RingDong : réponse aux appels, rendez‑vous, qualification, transferts et résumés",
+      "Fonctionnalités du réceptionniste IA RINGTOZ : réponse aux appels, rendez‑vous, qualification, transferts et résumés",
     features: [
       {
         title: "Répond à vos appels",
         description:
-          "Tous vos appels, ou seulement ceux que vous ne pouvez pas prendre. RingDong parle plus de 70 langues et répond à partir des informations de votre entreprise.",
+          "Tous vos appels, ou seulement ceux que vous ne pouvez pas prendre. RINGTOZ parle plus de 70 langues et répond à partir des informations de votre entreprise.",
         icon: Phone,
       },
       {
         title: "Planifie les rendez‑vous",
         description:
-          "RingDong consulte votre calendrier, propose des créneaux, planifie le rendez‑vous et envoie la confirmation par SMS.",
+          "RINGTOZ consulte votre calendrier, propose des créneaux, planifie le rendez‑vous et envoie la confirmation par SMS.",
         icon: CalendarCheck,
       },
       {
@@ -74,7 +74,7 @@ const featureGridCopy = {
       {
         title: "Transfère quand il le faut",
         description:
-          "Quand un appelant veut parler à quelqu’un, RingDong transfère l’appel ou prend un message avec le motif.",
+          "Quand un appelant veut parler à quelqu’un, RINGTOZ transfère l’appel ou prend un message avec le motif.",
         icon: ArrowRightLeft,
       },
     ],
@@ -83,20 +83,20 @@ const featureGridCopy = {
     headingStart: "Atienda llamadas y reserve citas",
     headingEmphasis: "mientras trabaja",
     intro:
-      "RingDong hace las cuatro tareas de su recepción por teléfono.",
+      "RINGTOZ hace las cuatro tareas de su recepción por teléfono.",
     imageAlt:
-      "Funciones de la recepcionista con IA de RingDong: atiende llamadas, reserva citas, califica clientes potenciales, transfiere llamadas y guarda resúmenes",
+      "Funciones de la recepcionista con IA de RINGTOZ: atiende llamadas, reserva citas, califica clientes potenciales, transfiere llamadas y guarda resúmenes",
     features: [
       {
         title: "Atiende sus llamadas",
         description:
-          "Todas las llamadas o solo las que usted no puede tomar. RingDong habla más de 70 idiomas y responde con la información de su negocio.",
+          "Todas las llamadas o solo las que usted no puede tomar. RINGTOZ habla más de 70 idiomas y responde con la información de su negocio.",
         icon: Phone,
       },
       {
         title: "Reserva citas",
         description:
-          "RingDong revisa su calendario, ofrece horarios libres, reserva la cita y envía un SMS de confirmación.",
+          "RINGTOZ revisa su calendario, ofrece horarios libres, reserva la cita y envía un SMS de confirmación.",
         icon: CalendarCheck,
       },
       {
@@ -108,7 +108,7 @@ const featureGridCopy = {
       {
         title: "Transfiere cuando hace falta",
         description:
-          "Cuando quien llama necesita a una persona, RingDong transfiere la llamada o toma un mensaje con el motivo.",
+          "Cuando quien llama necesita a una persona, RINGTOZ transfiere la llamada o toma un mensaje con el motivo.",
         icon: ArrowRightLeft,
       },
     ],
@@ -117,20 +117,20 @@ const featureGridCopy = {
     headingStart: "Javljajte se na pozive i zakazujte termine",
     headingEmphasis: "dok radite",
     intro:
-      "RingDong obavlja četiri posla koja Vaša recepcija radi na telefonu.",
+      "RINGTOZ obavlja četiri posla koja Vaša recepcija radi na telefonu.",
     imageAlt:
-      "Funkcije RingDong AI recepcionera: javlja se na pozive, zakazuje termine, proverava potencijalne klijente, preusmerava pozive i čuva rezimee",
+      "Funkcije RINGTOZ AI recepcionera: javlja se na pozive, zakazuje termine, proverava potencijalne klijente, preusmerava pozive i čuva rezimee",
     features: [
       {
         title: "Javlja se na Vaše pozive",
         description:
-          "Svaki poziv ili samo oni na koje Vi ne stižete. RingDong govori više od 70 jezika i odgovara na osnovu podataka o Vašoj firmi.",
+          "Svaki poziv ili samo oni na koje Vi ne stižete. RINGTOZ govori više od 70 jezika i odgovara na osnovu podataka o Vašoj firmi.",
         icon: Phone,
       },
       {
         title: "Zakazuje termine",
         description:
-          "RingDong proverava Vaš kalendar, nudi slobodne termine, zakazuje i šalje potvrdu SMS-om.",
+          "RINGTOZ proverava Vaš kalendar, nudi slobodne termine, zakazuje i šalje potvrdu SMS-om.",
         icon: CalendarCheck,
       },
       {
@@ -142,7 +142,7 @@ const featureGridCopy = {
       {
         title: "Preusmerava kad zatreba",
         description:
-          "Kada pozivaocu treba čovek, RingDong preusmerava poziv ili zapisuje poruku sa razlogom.",
+          "Kada pozivaocu treba čovek, RINGTOZ preusmerava poziv ili zapisuje poruku sa razlogom.",
         icon: ArrowRightLeft,
       },
     ],

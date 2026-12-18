@@ -25,8 +25,8 @@ describe("product updates from the changelog", () => {
       pubDate: "2026-11-11T00:00:00.000Z",
       dashboardHref: null,
       copy: {
-        en: { title: "Run several agents", description: "Each agent gets its own number.", href: "https://ringdong.example/changelog/#agents" },
-        fr: { title: "Plusieurs agents", description: "Chaque agent a son numéro.", href: "https://ringdong.example/fr/changelog/#agents" },
+        en: { title: "Run several agents", description: "Each agent gets its own number.", href: "https://ringtoz.com/changelog/#agents" },
+        fr: { title: "Plusieurs agents", description: "Chaque agent a son numéro.", href: "https://ringtoz.com/fr/changelog/#agents" },
       },
     }])
   })

@@ -4,7 +4,7 @@ import type { Client } from "./client";
 import { listAll } from "./operations";
 
 /**
- * The setup port ringdong onboard applies a manifest through: the v1 API,
+ * The setup port ringtoz onboard applies a manifest through: the v1 API,
  * on the business the client names. The manifest's documents are uploaded by
  * onboard itself, which keeps track of them in its state file, so this port
  * has no uploadFile.

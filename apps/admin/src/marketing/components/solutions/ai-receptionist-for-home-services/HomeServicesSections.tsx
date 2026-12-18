@@ -73,7 +73,7 @@ export function HomeServicesSections() {
       <SolutionHero
         eyebrow="Home services"
         title="An AI receptionist for home services that books jobs while you work"
-        intro="You can't answer from under a sink or on a roof. RingDong picks up, collects the address and the problem, books the visit into Google Calendar, Cal.com or Calendly and transfers the emergencies you define to your on-call phone."
+        intro="You can't answer from under a sink or on a roof. RINGTOZ picks up, collects the address and the problem, books the visit into Google Calendar, Cal.com or Calendly and transfers the emergencies you define to your on-call phone."
         primary={signupLink("Try for free", signup, "home_services_hero")}
         secondary={{ label: "View pricing", href: "/pricing/" }}
         footnote="Free plan with 30 voice minutes a month. Works with your existing business number."
@@ -113,7 +113,7 @@ export function HomeServicesSections() {
         id="quote-call"
         eyebrow="Example call"
         title="A quote request becomes an estimate visit"
-        body="RingDong quotes only the prices you list. When a price depends on the job, it says so and books a visit. The call below went to Harbor Plumbing, a made-up company."
+        body="RINGTOZ quotes only the prices you list. When a price depends on the job, it says so and books a visit. The call below went to Harbor Plumbing, a made-up company."
         media={
           <div className={`absolute inset-0 ${sceneFit("panel")}`}>
             <TranscriptScene lines={sceneLines} tilt="right" width={500} />
@@ -124,7 +124,7 @@ export function HomeServicesSections() {
           className="mt-6"
           summary="Read the call"
           lines={quoteCall}
-          speakerLabels={{ caller: "Caller", ringdong: "RingDong" }}
+          speakerLabels={{ caller: "Caller", ringdong: "RINGTOZ" }}
           outcome="Estimate visit booked for Thursday at 10:00 AM."
         />
       </SplitSection>
@@ -134,7 +134,7 @@ export function HomeServicesSections() {
         reverse
         eyebrow="Your number"
         title="Keep the number on your truck"
-        body="Forward your business line to RingDong through your phone carrier. Pick when it answers: when the line is busy, when nobody picks up, after you close, or on every call. Change it any time, such as for a holiday weekend."
+        body="Forward your business line to RINGTOZ through your phone carrier. Pick when it answers: when the line is busy, when nobody picks up, after you close, or on every call. Change it any time, such as for a holiday weekend."
         points={["Starter and Pro also include a number of your own", "Callers dial the number they already have"]}
         media={<SceneArt scene={{ solution: "forwarding" }} locale={locale} fit="panel" />}
       />
@@ -170,7 +170,7 @@ export function HomeServicesSections() {
       <LinkGrid
         id="trades"
         title="AI receptionists by trade"
-        intro="Each page shows the calls that trade gets and how RingDong handles them."
+        intro="Each page shows the calls that trade gets and how RINGTOZ handles them."
         links={trades}
         locale={locale}
       />

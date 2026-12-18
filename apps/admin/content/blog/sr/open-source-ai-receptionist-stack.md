@@ -1,8 +1,8 @@
 ---
 title: "Open-source sistem za AI recepcionera"
-description: "RingDong je open-source sistem za AI recepcionera: pozivi, zakazivanje, transkripti, kontrolne table, naplata, samostalno hostovanje i postavljanje za klijente."
+description: "RINGTOZ je open-source sistem za AI recepcionera: pozivi, zakazivanje, transkripti, kontrolne table, naplata, samostalno hostovanje i postavljanje za klijente."
 pubDate: 2026-06-18T10:00:00-04:00
-author: "RingDong tim"
+author: "RINGTOZ tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/open-source-ai-receptionist-stack-hero.webp"
@@ -14,7 +14,7 @@ Open-source sistemu za AI recepcionera treba više od glasovnog agenta. Potrebni
 
 To je deo koji mnogi timovi na kraju prave iznova.
 
-[RingDong](https://ringdong.example/) je **open-source sistem za AI recepcionera** za timove koji žele da taj sloj proizvoda već postoji. Koristite hostovanu verziju u oblaku kada želite da ga neko drugi održava ili ga samostalno hostujte uz Docker kada želite infrastrukturu pod svojom kontrolom.
+[RINGTOZ](https://ringtoz.com/) je **open-source sistem za AI recepcionera** za timove koji žele da taj sloj proizvoda već postoji. Koristite hostovanu verziju u oblaku kada želite da ga neko drugi održava ili ga samostalno hostujte uz Docker kada želite infrastrukturu pod svojom kontrolom.
 
 ## Sistem koji ljudi stalno prave iznova
 
@@ -35,9 +35,9 @@ Klinika želi drugačija pravila zakazivanja od estetskog centra. Firmi za kućn
 
 U tom trenutku glasovni agent je samo jedan deo. I dalje Vam treba operativni sistem oko poziva.
 
-## Šta uključuje RingDong platforma
+## Šta uključuje RINGTOZ platforma
 
-[RingDong funkcije](/features/) daju Vam gotov sloj recepcije, umesto da ga sklapate od nule.
+[RINGTOZ funkcije](/features/) daju Vam gotov sloj recepcije, umesto da ga sklapate od nule.
 
 Obuhvata:
 
@@ -50,7 +50,7 @@ Obuhvata:
 - prikupljanje potencijalnih klijenata sa podacima pozivaoca i razlogom poziva
 - kontakte, termine, istoriju poziva, analitiku, potrošnju i naplatu
 
-Poenta nije da zamenite svaki alat koji već koristite. Twilio, kalendari, dobavljači e-pošte, alati za analitiku i dobavljači naplate i dalje su važni. RingDong Vam daje proizvod za recepciju koji stoji iznad njih.
+Poenta nije da zamenite svaki alat koji već koristite. Twilio, kalendari, dobavljači e-pošte, alati za analitiku i dobavljači naplate i dalje su važni. RINGTOZ Vam daje proizvod za recepciju koji stoji iznad njih.
 
 Umesto da pravite krhke lance tokova rada za osnovno ponašanje, na običnom jeziku opišete šta recepcioner treba da radi.
 
@@ -66,21 +66,21 @@ AI može da vodi razgovor, ali i dalje koristi alate za radnje kojima je potrebn
 
 ## Kako funkcioniše putanja poziva uživo
 
-RingDong koristi OpenAI Realtime za glasovni razgovor uživo i Twilio Voice sa Media Streams za telefonsku putanju.
+RINGTOZ koristi OpenAI Realtime za glasovni razgovor uživo i Twilio Voice sa Media Streams za telefonsku putanju.
 
 Glasovni gateway ima uzak zadatak. Obrađuje poziv uživo, strimuje zvuk, upravlja realtime sesijom, izvršava alate tokom poziva, prikuplja transkripte i šalje snimke tamo gde treba.
 
 PostgreSQL je trajni izvor istine. Next.js aplikacija obrađuje saobraćaj operatera i API-ja, a worker obrađuje asinhrone poslove i transakcione outbox događaje.
 
-Ta podela je važna. Telefonski poziv traži malo kašnjenje, ali o poslovnoj radnji konačnu odluku mora da donese pozadinski sistem. RingDong na početku poziva učitava snimak poslovnog konteksta, a zatim poziva alate u pozadinskom sistemu kada AI treba da zakaže, preusmeri, sačuva poruku ili izmeni termin.
+Ta podela je važna. Telefonski poziv traži malo kašnjenje, ali o poslovnoj radnji konačnu odluku mora da donese pozadinski sistem. RINGTOZ na početku poziva učitava snimak poslovnog konteksta, a zatim poziva alate u pozadinskom sistemu kada AI treba da zakaže, preusmeri, sačuva poruku ili izmeni termin.
 
 Recepcioner može da zvuči prirodno u razgovoru, a da pritom ne improvizuje važne delove.
 
 ## Hostovani oblak ili samostalno hostovan Docker
 
-Neki timovi žele upravljani proizvod. Za njih je [RingDong Cloud](/pricing/). Napravite nalog, podesite firmu, povežite delove i počnite da testirate pozive bez održavanja infrastrukture.
+Neki timovi žele upravljani proizvod. Za njih je [RINGTOZ Cloud](/pricing/). Napravite nalog, podesite firmu, povežite delove i počnite da testirate pozive bez održavanja infrastrukture.
 
-Drugi timovi žele sistem na sopstvenoj infrastrukturi. RingDong podržava i to.
+Drugi timovi žele sistem na sopstvenoj infrastrukturi. RINGTOZ podržava i to.
 
 Putanja za [samostalno hostovanog AI recepcionera](/solutions/self-hosted-ai-receptionist/) koristi Docker Compose kao osnovu na jednom serveru. Dokumentovana postavka pokreće PostgreSQL, Redis, Next.js aplikaciju, pozadinski worker, glasovni gateway i Caddy koji usmerava saobraćaj ka njima. Vi postavljate HTTPS ispred Caddyja. Donosite naloge dobavljača koje želite da kontrolišete, uključujući Twilio, AI kompatibilan sa OpenAI-jem, Google Calendar, e-poštu, analitiku i pristupne podatke za naplatu.
 
@@ -101,13 +101,13 @@ Zarada je u razumevanju posla:
 - Koja pravila su važna za tu nišu?
 - Koje naloge kod dobavljača i koju infrastrukturu klijent treba da poseduje?
 
-RingDong Vam daje osnovu koju prilagođavate oko tih pitanja.
+RINGTOZ Vam daje osnovu koju prilagođavate oko tih pitanja.
 
 Možete ga koristiti za sopstvenu firmu, postaviti ga za klijenta ili koristiti hostovanu verziju u oblaku kada kontrola nad infrastrukturom nije glavna briga. Kada hostujete sami, možete koristiti sopstvene ključeve dobavljača i držati sistem unutar okruženja koje firma kontroliše.
 
-## Kada je RingDong dobar izbor
+## Kada je RINGTOZ dobar izbor
 
-RingDong je dobar izbor kada želite AI recepcionera koji radi više od pukog javljanja na poziv.
+RINGTOZ je dobar izbor kada želite AI recepcionera koji radi više od pukog javljanja na poziv.
 
 Posebno je koristan ako Vam trebaju:
 
@@ -124,12 +124,12 @@ To nije način da izbegnete održavanje. Telefonske sisteme i dalje treba testir
 
 To je način da preskočite mesece tehničke infrastrukture proizvoda pre nego što se posvetite poslovnim tokovima.
 
-Ako prvo upoređujete open-source opcije za odgovaranje na pozive, pogledajte vodič za [najbolje open-source AI servise za odgovaranje na pozive](/sr/blog/best-open-source-ai-phone-answering-services/). Agencijama koje postavljaju sistem za klijente može biti zanimljiv i [RingDong program preporuka](/sr/blog/ai-receptionist-affiliate-program/). Za dizajn tokova rada, pogledajte [tokovi rada AI recepcionera bez dijagrama toka](/sr/blog/ai-receptionist-workflows/).
+Ako prvo upoređujete open-source opcije za odgovaranje na pozive, pogledajte vodič za [najbolje open-source AI servise za odgovaranje na pozive](/sr/blog/best-open-source-ai-phone-answering-services/). Agencijama koje postavljaju sistem za klijente može biti zanimljiv i [RINGTOZ program preporuka](/sr/blog/ai-receptionist-affiliate-program/). Za dizajn tokova rada, pogledajte [tokovi rada AI recepcionera bez dijagrama toka](/sr/blog/ai-receptionist-workflows/).
 
 ## Isprobajte ga ili ga hostujte sami
 
-Počnite sa [RingDong Cloud](https://ringdong.example/) ako želite da isprobate proizvod bez upravljanja infrastrukturom.
+Počnite sa [RINGTOZ Cloud](https://ringtoz.com/) ako želite da isprobate proizvod bez upravljanja infrastrukturom.
 
-Koristite [pregled samostalnog hostovanja](https://docs.ringdong.example/self-hosting/overview) i [Docker Compose vodič](https://docs.ringdong.example/self-hosting/docker-compose) ako želite da sistem pokrećete sami.
+Koristite [pregled samostalnog hostovanja](https://docs.ringtoz.com/self-hosting/overview) i [Docker Compose vodič](https://docs.ringtoz.com/self-hosting/docker-compose) ako želite da sistem pokrećete sami.
 
 Kod je javno dostupan na [GitHubu](https://github.com/haseeb099/RingDong). Ako bi open-source sistem za AI recepcionera pomogao Vašoj firmi ili radu sa klijentima, zvezdica pomaže da ga pronađe više ljudi.

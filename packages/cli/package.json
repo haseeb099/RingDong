@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "The lobbystack command: onboard and manage businesses through the LobbyStack API.",
+  "description": "The ringtoz command: onboard and manage businesses through the RINGTOZ API.",
   "bin": {
-    "lobbystack": "./dist/bin.js"
+    "ringtoz": "./dist/bin.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit && tsup --config tsup.config.ts",

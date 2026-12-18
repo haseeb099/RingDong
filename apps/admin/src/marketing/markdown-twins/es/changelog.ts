@@ -10,9 +10,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 export const GET = async () => {
   const entries = await getChangelogEntries("es")
 
-  const markdown = `# ¿Qué hay de nuevo en RingDong?
+  const markdown = `# ¿Qué hay de nuevo en RINGTOZ?
 
-Novedades del producto, integraciones y mejoras del equipo de RingDong.
+Novedades del producto, integraciones y mejoras del equipo de RINGTOZ.
 
 ## Novedades
 

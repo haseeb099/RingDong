@@ -25,21 +25,21 @@ export const publicPages: PublicPage[] = [
     path: "/features/",
     title: "AI Receptionist Features for Calls, Booking, and Alerts",
     description:
-      "Explore RingDong AI receptionist features for phone answering, appointment booking, call transfers, lead qualification, owner alerts, and call summaries.",
+      "Explore RINGTOZ AI receptionist features for phone answering, appointment booking, call transfers, lead qualification, owner alerts, and call summaries.",
     markdown: "/features.md",
   },
   {
     path: "/pricing/",
     title: "AI Receptionist Pricing for Small Businesses",
     description:
-      "Compare RingDong AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
+      "Compare RINGTOZ AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
     markdown: "/pricing.md",
   },
   {
     path: "/pricing/self-hosted/",
     title: "Self-Hosted AI Receptionist Pricing and Support",
     description:
-      "Self-host RingDong's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
+      "Self-host RINGTOZ's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
     markdown: "/pricing/self-hosted.md",
   },
   {
@@ -53,12 +53,12 @@ export const publicPages: PublicPage[] = [
     path: "/features/mcp/",
     title: "AI Receptionist MCP Server for Claude and ChatGPT",
     description:
-      "Connect Claude, ChatGPT or any MCP client to your RingDong AI receptionist. Read calls and messages, book appointments and change your hours from the chat.",
+      "Connect Claude, ChatGPT or any MCP client to your RINGTOZ AI receptionist. Read calls and messages, book appointments and change your hours from the chat.",
     markdown: "/features/mcp.md",
   },
   ...featurePageSlugs.map((slug) => ({
     path: featurePagePath(slug),
-    title: getFeaturePage("en", slug).seo.title.replace(/ \| RingDong$/, ""),
+    title: getFeaturePage("en", slug).seo.title.replace(/ \| RINGTOZ$/, ""),
     description: getFeaturePage("en", slug).seo.description,
     markdown: `/features/${slug}.md`,
   })),
@@ -66,21 +66,21 @@ export const publicPages: PublicPage[] = [
     path: "/blog/",
     title: "AI Receptionist Blog and Product Updates",
     description:
-      "Read RingDong product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
+      "Read RINGTOZ product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
     markdown: "/blog.md",
   },
   {
     path: "/changelog/",
-    title: "RingDong Changelog",
+    title: "RINGTOZ Changelog",
     description:
-      "Follow RingDong product updates, new AI receptionist features, integrations, and improvements for small businesses.",
+      "Follow RINGTOZ product updates, new AI receptionist features, integrations, and improvements for small businesses.",
     markdown: "/changelog.md",
   },
   {
     path: "/docs/api/",
-    title: "RingDong Public API Documentation",
+    title: "RINGTOZ Public API Documentation",
     description:
-      "Machine-readable discovery resources for agents and integrators visiting RingDong.",
+      "Machine-readable discovery resources for agents and integrators visiting RINGTOZ.",
     markdown: "/docs/api.md",
   },
   {

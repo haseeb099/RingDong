@@ -65,13 +65,13 @@ describe("faqsFromMarkdown", () => {
       "## Preguntas frecuentes",
       "### ¿Cuánto puedo ganar?",
       "Depende de sus clientes.",
-      "### ¿RingDong es de código abierto?",
+      "### ¿RINGTOZ es de código abierto?",
       "Sí.",
     ].join("\n")
 
     expect(faqsFromMarkdown(markdown).map((faq) => faq.question)).toEqual([
       "¿Cuánto puedo ganar?",
-      "¿RingDong es de código abierto?",
+      "¿RINGTOZ es de código abierto?",
     ])
   })
 
@@ -83,7 +83,7 @@ describe("faqsFromMarkdown", () => {
       "## Česta pitanja",
       "### Koliko mogu da zaradim?",
       "Zavisi od broja klijenata.",
-      "### Da li je RingDong open source?",
+      "### Da li je RINGTOZ open source?",
       "Da.",
       "#### Napomena",
       "Ovo nije deo odgovora.",
@@ -94,7 +94,7 @@ describe("faqsFromMarkdown", () => {
         question: "Koliko mogu da zaradim?",
         answer: "Zavisi od broja klijenata.",
       },
-      { question: "Da li je RingDong open source?", answer: "Da." },
+      { question: "Da li je RINGTOZ open source?", answer: "Da." },
     ])
   })
 

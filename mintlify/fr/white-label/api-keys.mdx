@@ -7,7 +7,7 @@ contentType: "How-to"
 
 import SaasPrompt from "/snippets/fr/setup-prompts/saas.mdx";
 
-Une clé de plateforme permet à votre propre code de créer des entreprises et de les configurer par l'[API](/fr/api/overview) de RingDong. Elle permet aussi à la commande `ringdong onboard` de créer une entreprise à partir d'un seul fichier. Les propriétaires et les administrateurs créent les clés sur la page **Clés API** de la console. Une clé agit au nom de votre partenaire et n'atteint que vos entreprises.
+Une clé de plateforme permet à votre propre code de créer des entreprises et de les configurer par l'[API](/fr/api/overview) de RINGTOZ. Elle permet aussi à la commande `ringdong onboard` de créer une entreprise à partir d'un seul fichier. Les propriétaires et les administrateurs créent les clés sur la page **Clés API** de la console. Une clé agit au nom de votre partenaire et n'atteint que vos entreprises.
 
 ## Créer une clé de plateforme
 
@@ -31,8 +31,8 @@ La page liste chaque clé par son nom, avec la personne qui l'a créée, sa date
 
 La clé d'un partenaire agit au nom de votre partenaire plutôt qu'au nom d'une personne : elle continue donc de fonctionner quand le collègue qui l'a créée quitte l'équipe. Elle atteint vos entreprises actives, y compris celles créées depuis la console, et aucune autre :
 
-- `POST /businesses` crée une entreprise encore sans propriétaire. Indiquez le propriétaire dans `owner_email`, et RingDong lui envoie votre invitation par courriel. Laissez ce champ de côté pour [gérer l'entreprise depuis votre propre produit](#gérer-des-entreprises-depuis-votre-propre-produit). `access_level` accepte `full`, la valeur par défaut, ou `activity`.
-- Toutes les autres requêtes nomment leur entreprise dans l'en-tête `LobbyStack-Business`.
+- `POST /businesses` crée une entreprise encore sans propriétaire. Indiquez le propriétaire dans `owner_email`, et RINGTOZ lui envoie votre invitation par courriel. Laissez ce champ de côté pour [gérer l'entreprise depuis votre propre produit](#gérer-des-entreprises-depuis-votre-propre-produit). `access_level` accepte `full`, la valeur par défaut, ou `activity`.
+- Toutes les autres requêtes nomment leur entreprise dans l'en-tête `RingToz-Business`.
 - Les liens que l'API renvoie, comme la balise de script d'un widget ou un lien de connexion d'agenda, mènent à votre adresse.
 
 Vos clés peuvent créer 30 entreprises par heure au total. `POST /businesses` accepte `template_id` pour partir d'un de vos modèles, avec la portée `partner:read`, et `package_id` pour vendre une de vos formules, avec la portée `partner.businesses:write`. Une clé ne peut pas modifier les préférences d'alertes : faites-le dans la console.
@@ -41,11 +41,11 @@ Vos clés peuvent créer 30 entreprises par heure au total. `POST /businesses` a
 
 ## Gérer des entreprises depuis votre propre produit
 
-Si vos clients utilisent votre produit sans jamais voir RingDong, laissez `owner_email` hors de `POST /businesses`. Personne ne reçoit d'invitation, et votre clé configure et gère l'entreprise. Une clé ne peut pas inviter de propriétaire : l'entreprise reste donc sans propriétaire.
+Si vos clients utilisent votre produit sans jamais voir RINGTOZ, laissez `owner_email` hors de `POST /businesses`. Personne ne reçoit d'invitation, et votre clé configure et gère l'entreprise. Une clé ne peut pas inviter de propriétaire : l'entreprise reste donc sans propriétaire.
 
 <SaasPrompt />
 
-Sur un palier payant, une clé avec `phone_numbers:manage` et `phone_numbers:purchase` achète le numéro de l'entreprise. Une clé n'a pas `phone_numbers:purchase` par défaut : activez d'abord **Rechercher, acheter et remplacer des numéros de téléphone** sur la clé. Nommez l'entreprise dans l'en-tête `LobbyStack-Business` :
+Sur un palier payant, une clé avec `phone_numbers:manage` et `phone_numbers:purchase` achète le numéro de l'entreprise. Une clé n'a pas `phone_numbers:purchase` par défaut : activez d'abord **Rechercher, acheter et remplacer des numéros de téléphone** sur la clé. Nommez l'entreprise dans l'en-tête `RingToz-Business` :
 
 <Steps>
   <Step title="Rechercher">
@@ -63,8 +63,8 @@ Sur le palier Free, ces requêtes renvoient `409`. Une clé n'obtient jamais vot
 
 Une entreprise sans propriétaire n'a personne dans son équipe, ce qui change quatre choses :
 
-- **Alertes :** les [webhooks](/fr/api/webhooks) couvrent les appels, les messages, les rendez-vous et les contacts. RingDong envoie un courriel à vos propriétaires et administrateurs quand un visiteur du site demande une personne, qu'un transfert ou un texto échoue, qu'un texto d'un client attend une réponse, qu'un agenda cesse de se synchroniser, qu'une réponse de l'IA échoue ou qu'un point de terminaison de webhook se désactive. Vous avez 3 minutes pour répondre à un visiteur depuis la **Boîte de réception** de l'entreprise. Personne ne reçoit d'alerte pour les nouvelles discussions du site ou d'Instagram.
-- **Appels que la réceptionniste ne peut pas prendre :** RingDong les transfère au numéro de transfert de l'entreprise, et les refuse s'il n'y en a pas. Définissez `transfer_number` avec `PATCH /receptionist`.
+- **Alertes :** les [webhooks](/fr/api/webhooks) couvrent les appels, les messages, les rendez-vous et les contacts. RINGTOZ envoie un courriel à vos propriétaires et administrateurs quand un visiteur du site demande une personne, qu'un transfert ou un texto échoue, qu'un texto d'un client attend une réponse, qu'un agenda cesse de se synchroniser, qu'une réponse de l'IA échoue ou qu'un point de terminaison de webhook se désactive. Vous avez 3 minutes pour répondre à un visiteur depuis la **Boîte de réception** de l'entreprise. Personne ne reçoit d'alerte pour les nouvelles discussions du site ou d'Instagram.
+- **Appels que la réceptionniste ne peut pas prendre :** RINGTOZ les transfère au numéro de transfert de l'entreprise, et les refuse s'il n'y en a pas. Définissez `transfer_number` avec `PATCH /receptionist`.
 - **Intégration :** votre clé la termine avec `POST /onboarding/complete`. Envoyez `skip_number: true` si l'entreprise n'a pas de numéro.
 - **Vente et remise :** une formule demande un propriétaire, parce que le paiement s'ouvre depuis son invitation. `package_id` renvoie `400` sans `owner_email`, et définir une formule plus tard renvoie `409`. Vous pouvez supprimer l'entreprise, mais pas la remettre à quelqu'un.
 
@@ -82,10 +82,10 @@ La clé agit comme un administrateur : elle ne peut pas inviter de propriétair
 
 ## Intégrer une entreprise à partir d'un fichier
 
-`ringdong onboard` lit un fichier YAML ou JSON qui décrit une entreprise, crée l'entreprise et la configure. Connectez-vous d'abord avec la clé de votre partenaire. Sur la version hébergée de RingDong, utilisez `https://app.ringdong.example` :
+`ringdong onboard` lit un fichier YAML ou JSON qui décrit une entreprise, crée l'entreprise et la configure. Connectez-vous d'abord avec la clé de votre partenaire. Sur la version hébergée de RINGTOZ, utilisez `https://app.ringtoz.com` :
 
 ```bash
-ringdong login --url https://app.ringdong.example --key-stdin < key.txt
+ringdong login --url https://app.ringtoz.com --key-stdin < key.txt
 ```
 
 La clé a besoin de `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` et `team:manage`, plus `phone_numbers:manage` et `phone_numbers:purchase` pour un numéro. Le manifeste d'une clé de partenaire peut nommer le propriétaire, qui reçoit votre invitation quand la commande crée l'entreprise :
@@ -103,7 +103,7 @@ owner:
   email: owner@harbordental.example
 ```
 
-Laissez `plan` hors du manifeste : vos entreprises n'achètent pas les forfaits de RingDong. Sur un palier payant, ajoutez `phone_number` et la commande réserve le premier numéro que la recherche propose. Laissez `owner` de côté pour une entreprise sans propriétaire, et la commande termine son intégration. Prévisualisez l'exécution avec `--plan`, puis lancez-la :
+Laissez `plan` hors du manifeste : vos entreprises n'achètent pas les forfaits de RINGTOZ. Sur un palier payant, ajoutez `phone_number` et la commande réserve le premier numéro que la recherche propose. Laissez `owner` de côté pour une entreprise sans propriétaire, et la commande termine son intégration. Prévisualisez l'exécution avec `--plan`, puis lancez-la :
 
 ```bash
 ringdong onboard harbor-dental.yaml --plan

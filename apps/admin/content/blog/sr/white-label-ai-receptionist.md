@@ -1,9 +1,9 @@
 ---
 title: "Kako smo napravili white-label AI recepcionera otvorenog koda"
 seoTitle: "Kako smo napravili white-label AI recepcionera"
-description: "White-label AI recepcioner omogućava agenciji da prodaje odgovaranje na pozive pod svojim brendom. Evo odluka iza RingDong verzije i kompromisa koje smo prihvatili."
+description: "White-label AI recepcioner omogućava agenciji da prodaje odgovaranje na pozive pod svojim brendom. Evo odluka iza RINGTOZ verzije i kompromisa koje smo prihvatili."
 pubDate: 2026-10-27T10:00:00-04:00
-author: "RingDong tim"
+author: "RINGTOZ tim"
 category: "Novosti o proizvodu"
 featured: false
 coverImage: "/illustrations/white-label-ai-receptionist-hero.webp"
@@ -12,7 +12,7 @@ locale: "sr"
 canonicalSlug: "white-label-ai-receptionist"
 ---
 
-**White-label AI recepcioner** je AI telefonski recepcioner koji agencija prodaje svojim klijentima pod sopstvenim imenom. Odgovara na pozive klijenta, zakazuje termine i prebacuje hitne pozive. Klijent se prijavljuje na adresi agencije, vidi njen logo i plaća cenu koju agencija odredi. RingDong verzija, [White Label](/sr/white-label/), izašla je 27. oktobra 2026, a njen kod je pod MIT licencom.
+**White-label AI recepcioner** je AI telefonski recepcioner koji agencija prodaje svojim klijentima pod sopstvenim imenom. Odgovara na pozive klijenta, zakazuje termine i prebacuje hitne pozive. Klijent se prijavljuje na adresi agencije, vidi njen logo i plaća cenu koju agencija odredi. RINGTOZ verzija, [White Label](/sr/white-label/), izašla je 27. oktobra 2026, a njen kod je pod MIT licencom.
 
 Pre nego što smo ga napravili, tražili smo white-label AI recepcionera otvorenog koda iz kog bismo učili, i nismo ga našli. Proizvodi koje smo proučili bili su hostovane platforme, a dobavljači glasovne infrastrukture upućivali su agencije na posebne alate za kontrolne table. Zato smo usput zapisivali svoje odluke, u [ADR dokumentima](https://github.com/haseeb099/RingDong/tree/main/docs/adr) i u [dokumentu o arhitekturi partnera](https://github.com/haseeb099/RingDong/blob/main/docs/architecture/partners.md). U nastavku su odluke koje su oblikovale proizvod, zajedno sa mestima gde smo se nečega odrekli.
 
@@ -42,7 +42,7 @@ Prvo smo pokušali da pristup agencije vežemo za obične korisničke naloge, a 
 
 ## Svaki zahtev pripada jednom brendu
 
-Druga odluka bila je brend, i ona je dotakla više koda od bilo čega drugog. Svaki zahtev i svaki imejl sada pripadaju jednom brendu: brendu hosta (RingDong na našem cloudu) ili brendu partnera.
+Druga odluka bila je brend, i ona je dotakla više koda od bilo čega drugog. Svaki zahtev i svaki imejl sada pripadaju jednom brendu: brendu hosta (RINGTOZ na našem cloudu) ili brendu partnera.
 
 Partner podešava ime, logo, favikon, boju brenda i sopstvene linkove za uslove, privatnost i podršku. Oni se pojavljuju na:
 
@@ -51,11 +51,11 @@ Partner podešava ime, logo, favikon, boju brenda i sopstvene linkove za uslove,
 - pozivnicama, upozorenjima i drugim imejlovima, koji stižu pod imenom partnera
 - skripti vidžeta za sajt, koja se učitava sa domena partnera
 
-Svaki partner počinje na poddomenu `receptionistportal.com`, neutralnog domena bez imena RingDong. Na plaćenom nivou partner može da poveže poddomen svog sajta, na primer `app.acmeagency.com`. Na našem cloudu ti domeni idu preko Cloudflare for SaaS: partner dodaje CNAME i TXT zapis, a Cloudflare izdaje sertifikat. Samostalno hostovana instalacija umesto toga koristi Caddy on-demand TLS. Pre izdavanja sertifikata Caddy pita jednu adresu u aplikaciji, koja odobrava samo domen hosta i verifikovane domene partnera.
+Svaki partner počinje na poddomenu `receptionistportal.com`, neutralnog domena bez imena RINGTOZ. Na plaćenom nivou partner može da poveže poddomen svog sajta, na primer `app.acmeagency.com`. Na našem cloudu ti domeni idu preko Cloudflare for SaaS: partner dodaje CNAME i TXT zapis, a Cloudflare izdaje sertifikat. Samostalno hostovana instalacija umesto toga koristi Caddy on-demand TLS. Pre izdavanja sertifikata Caddy pita jednu adresu u aplikaciji, koja odobrava samo domen hosta i verifikovane domene partnera.
 
-Na nekoliko mesta i dalje piše RingDong, i odlučili smo da to kažemo na [White Label stranici](/sr/white-label/) umesto da to krijemo:
+Na nekoliko mesta i dalje piše RINGTOZ, i odlučili smo da to kažemo na [White Label stranici](/sr/white-label/) umesto da to krijemo:
 
-- **SMS poruke.** Svaka firma šalje poruke sa našeg verifikovanog besplatnog broja. Operateri očekuju verifikovani brend tog broja u prvoj poruci i u odgovorima na HELP, pa te poruke navode RingDong pored firme. Sve ostale poruke navode samo firmu.
+- **SMS poruke.** Svaka firma šalje poruke sa našeg verifikovanog besplatnog broja. Operateri očekuju verifikovani brend tog broja u prvoj poruci i u odgovorima na HELP, pa te poruke navode RINGTOZ pored firme. Sve ostale poruke navode samo firmu.
 - **Prijava preko Google naloga.** Prikazala bi ime naše Google aplikacije, pa domeni partnera nude samo prijavu imejlom i lozinkom.
 - **Google Calendar.** Njegov ekran za odobrenje prikazuje ime naše aplikacije. Povratni poziv se vraća na domen partnera.
 
@@ -87,7 +87,7 @@ Naplata ima sopstveni zapis, [ADR 0009](https://github.com/haseeb099/RingDong/bl
 
 Razmatrali smo još dva modela. U prvom proizvod ne šalje račune klijentima, a agencije fakturišu svojim alatima. To je nama jednostavnije, ali bi maloj agenciji trebao softver za naplatu pre nego što bilo šta proda. U drugom mi naplaćujemo klijentima i agencijama isplaćujemo njihov deo. Tada bismo bili odgovorni za porez, povraćaje i neuspela plaćanja svakog klijenta. Polar prodaje kao merchant of record, pa račun iz Polara ionako ne može da nosi ime agencije.
 
-**Ponuda** partnera ima ime, mesečnu cenu, paket minuta i četova i opcionu jednokratnu naknadu za podešavanje. Za svakog klijenta partner može da uključi prekoračenje po sopstvenoj ceni po minutu i po četu, do mesečnog limita. Partner može i da označi firmu kao „naplaćuje se van RingDong-a" i da joj fakturiše kako želi.
+**Ponuda** partnera ima ime, mesečnu cenu, paket minuta i četova i opcionu jednokratnu naknadu za podešavanje. Za svakog klijenta partner može da uključi prekoračenje po sopstvenoj ceni po minutu i po četu, do mesečnog limita. Partner može i da označi firmu kao „naplaćuje se van RINGTOZ-a" i da joj fakturiše kako želi.
 
 Kompromis: pretplata klijenta živi na Stripe nalogu partnera. Ako partner prekine Stripe vezu, ne možemo da premestimo te pretplate, a partner sam podešava naplatu poreza.
 
@@ -105,7 +105,7 @@ Agencije isto podešavanje prodaju mnogo puta, pa smo napravili tri alata za pos
 
 Agencija mora da veruje da joj platforma neće uzeti klijente. Zato firma ostaje kod svog partnera, i samo partner može da je preda.
 
-Kada partner preda firmu, njen vlasnik zadržava podešavanja i počinje da plaća RingDong direktno, na našem paketu Free. Predaja takođe:
+Kada partner preda firmu, njen vlasnik zadržava podešavanja i počinje da plaća RINGTOZ direktno, na našem paketu Free. Predaja takođe:
 
 - završava svako otvaranje koje je osoblje partnera imalo u firmi
 - isključuje webhook-ove koje su podesili ključevi ili ljudi partnera, pa pozivi i kontakti prestaju da stižu agenciji
@@ -121,12 +121,12 @@ Svaka partnerska funkcija nalazi se u [javnom repozitorijumu](https://github.com
 
 | Deo | Šta podešava onaj ko sam hostuje |
 | --- | --- |
-| Naplata klijentima | Stripe Connect ključeve. Bez njih se svaka firma naplaćuje van RingDong-a. |
+| Naplata klijentima | Stripe Connect ključeve. Bez njih se svaka firma naplaćuje van RINGTOZ-a. |
 | Naplata nivoa | Polar proizvode. Bez njih host može da podesi fond svakog partnera komandom `pnpm partner-pool:set` ili da ga ostavi neograničenim. |
 | Poddomeni partnera | Osnovni domen za partnere |
 | Sopstveni domeni | Caddy on-demand TLS ili Cloudflare for SaaS |
 
-To nas je koštalo vremena. Svaka funkcija je morala da ima put za slučaj „ovaj dobavljač nije podešen", i test za taj put. Mislimo da se isplatilo: agencija koja preraste naš cloud, ili kojoj trebaju zapisi poziva klijenata u sopstvenoj bazi, može ceo program da preseli na svoje servere. [Vodič za samostalno hostovanje White Label programa](https://docs.ringdong.example/self-hosting/white-label) opisuje podešavanje, a [tekst o MIT licenci](/sr/blog/ringdong-mit-license-ai-receptionist-resellers/) objašnjava šta licenca dozvoljava da radite sa kodom.
+To nas je koštalo vremena. Svaka funkcija je morala da ima put za slučaj „ovaj dobavljač nije podešen", i test za taj put. Mislimo da se isplatilo: agencija koja preraste naš cloud, ili kojoj trebaju zapisi poziva klijenata u sopstvenoj bazi, može ceo program da preseli na svoje servere. [Vodič za samostalno hostovanje White Label programa](https://docs.ringtoz.com/self-hosting/white-label) opisuje podešavanje, a [tekst o MIT licenci](/sr/blog/ringtoz-mit-license-ai-receptionist-resellers/) objašnjava šta licenca dozvoljava da radite sa kodom.
 
 ## Šta White Label još ne radi
 
@@ -143,18 +143,18 @@ Ovo je na listi posle verzije 1:
 
 To je AI recepcioner koji agencija ili preprodavac prodaje klijentima pod svojim brendom. Klijent se prijavljuje na adresi agencije, vidi njen logo i plaća agenciji, a platforma u pozadini vodi pozive.
 
-### Koliko košta RingDong White Label?
+### Koliko košta RINGTOZ White Label?
 
 Nivo Free košta $0 i uključuje 30 minuta razgovora i 50 četova mesečno, uz jedan probni broj na 14 dana. Plaćeni nivoi koštaju $49, $199 i $499 mesečno, prema cenama iz oktobra 2026, i svaki ima veći zajednički fond i uključene brojeve telefona.
 
-### Mogu li sam da hostujem RingDong White Label?
+### Mogu li sam da hostujem RINGTOZ White Label?
 
-Možete. Kod je pod MIT licencom, a svaka partnerska funkcija radi na vašim serverima kada podesite Stripe Connect, domen za partnere i TLS za sopstvene domene. RingDong ne naplaćuje licencu.
+Možete. Kod je pod MIT licencom, a svaka partnerska funkcija radi na vašim serverima kada podesite Stripe Connect, domen za partnere i TLS za sopstvene domene. RINGTOZ ne naplaćuje licencu.
 
-### Da li moji klijenti ikada vide ime RingDong?
+### Da li moji klijenti ikada vide ime RINGTOZ?
 
-Na prijavi, kontrolnoj tabli, u imejlovima i u vidžetu vide vaš brend. Prva SMS poruka svakom kupcu i odgovori na HELP navode RingDong, kako operateri zahtevaju, a ekran za odobrenje Google Calendar-a prikazuje ime naše aplikacije.
+Na prijavi, kontrolnoj tabli, u imejlovima i u vidžetu vide vaš brend. Prva SMS poruka svakom kupcu i odgovori na HELP navode RINGTOZ, kako operateri zahtevaju, a ekran za odobrenje Google Calendar-a prikazuje ime naše aplikacije.
 
 ## Isprobajte
 
-[Počnite na nivou Free](/sr/white-label/) da podesite svoj brend i pokrenete demo za potencijalnog klijenta, ili pogledajte kod na [GitHub-u](https://github.com/haseeb099/RingDong). Ako upoređujete programe, naše [poređenje platformi za white-label AI glasovne agente](/sr/blog/white-label-ai-voice-agent-platforms/) stavlja RingDong pored pet drugih, a [vodič za pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) pokriva nišu, cene i uvođenje klijenata.
+[Počnite na nivou Free](/sr/white-label/) da podesite svoj brend i pokrenete demo za potencijalnog klijenta, ili pogledajte kod na [GitHub-u](https://github.com/haseeb099/RingDong). Ako upoređujete programe, naše [poređenje platformi za white-label AI glasovne agente](/sr/blog/white-label-ai-voice-agent-platforms/) stavlja RINGTOZ pored pet drugih, a [vodič za pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) pokriva nišu, cene i uvođenje klijenata.

@@ -1,4 +1,4 @@
-# Back up and restore RingDong
+# Back up and restore RINGTOZ
 
 The recovery unit combines a PostgreSQL custom dump with a snapshot of the configured storage provider. The backup script copies the shared `storage_data` volume for local storage and mirrors the MinIO bucket for S3 storage. The script excludes Redis and flushes it after restore because PostgreSQL and file storage hold the durable state.
 
@@ -14,7 +14,7 @@ Run `REPLACEMENT_COMPOSE_PROJECT=lobbystack_restore_drill CONFIRM_REPLACEMENT_RE
 
 The commands above target a Docker Compose stack. On Railway or another host, turn on that host's Postgres backups and a copy of the file bucket. Redis can start empty: PostgreSQL and the bucket hold the durable state.
 
-Keep `ENCRYPTION_KEY` in a second store, separate from the database backup. Losing the key loses the encrypted data. [Run RingDong in production](running-ringdong.md) describes the restore drill.
+Keep `ENCRYPTION_KEY` in a second store, separate from the database backup. Losing the key loses the encrypted data. [Run RINGTOZ in production](running-ringtoz.md) describes the restore drill.
 
 LobbyStack's Dokploy backups, R2 bucket names and server are not this deployment. Do not restore from them.
 

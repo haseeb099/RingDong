@@ -2,16 +2,16 @@ import { markdownResponse } from "@/marketing/lib/markdown-response"
 import { absoluteUrl } from "@/marketing/lib/seo"
 
 const markdown = `---
-title: RingDong | Réceptionniste IA open source
-description: RingDong est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.
+title: RINGTOZ | Réceptionniste IA open source
+description: RINGTOZ est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.
 url: ${absoluteUrl("/fr/")}
 ---
 
-# RingDong
+# RINGTOZ
 
-RingDong est un réceptionniste IA open source pour les petites entreprises qui dépendent des appels, des rendez‑vous et d’une réponse rapide.
+RINGTOZ est un réceptionniste IA open source pour les petites entreprises qui dépendent des appels, des rendez‑vous et d’une réponse rapide.
 
-## Ce que fait RingDong
+## Ce que fait RINGTOZ
 
 - Répond aux appels entrants 24/7.
 - Utilise vos connaissances d’entreprise pour répondre aux questions courantes.
@@ -35,7 +35,7 @@ export const GET = () =>
   markdownResponse({
     markdown,
     canonical: absoluteUrl("/fr/"),
-    title: "RingDong | Réceptionniste IA open source",
+    title: "RINGTOZ | Réceptionniste IA open source",
     description:
-      "RingDong est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.",
+      "RINGTOZ est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.",
   })

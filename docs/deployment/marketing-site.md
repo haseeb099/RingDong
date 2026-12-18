@@ -1,6 +1,6 @@
 # Serve the marketing site from the admin app
 
-The hostnames, Cloudflare zone and cache-purge token below are LobbyStack's. RingDong does not use them. Set `MARKETING_HOSTS` to your own domains, and publish images with [the image workflow](dokploy-release.md). [Run RingDong in production](../operations/running-ringdong.md) covers backups and monitoring.
+The hostnames, Cloudflare zone and cache-purge token below are LobbyStack's. RINGTOZ does not use them. Set `MARKETING_HOSTS` to your own domains, and publish images with [the image workflow](dokploy-release.md). [Run RINGTOZ in production](../operations/running-ringtoz.md) covers backups and monitoring.
 
 
 

@@ -3,7 +3,7 @@ import type { LegalDocument } from "./types"
 export const termsEn: LegalDocument = {
   updated: "Last updated: 16 December 2026",
   h1: "Terms of Service",
-  intro: `These Terms of Service ("Terms") are a draft contract between you and [COMPANY LEGAL NAME] ("RingDong", "we", "us") for the RingDong hosted service. A lawyer must review them before anyone is asked to accept them.`,
+  intro: `These Terms of Service ("Terms") are a draft contract between you and [COMPANY LEGAL NAME] ("RINGTOZ", "we", "us") for the RINGTOZ hosted service. A lawyer must review them before anyone is asked to accept them.`,
   notice: "Draft for review by a solicitor qualified in England and Wales before launch. Square brackets are placeholders. Do not publish this text as a binding contract until that review is done and the placeholders are filled in.",
   sections: [
     {
@@ -21,7 +21,7 @@ export const termsEn: LegalDocument = {
       nav: "Service",
       title: "2. The Service",
       blocks: [
-        `2.1 RingDong is a hosted AI receptionist. It can answer phone calls and browser calls, chat with website visitors, book appointments, take messages, and transfer calls. The dashboard, APIs, and support we provide with it are part of the Service.`,
+        `2.1 RINGTOZ is a hosted AI receptionist. It can answer phone calls and browser calls, chat with website visitors, book appointments, take messages, and transfer calls. The dashboard, APIs, and support we provide with it are part of the Service.`,
         `2.2 We may change the Service, or suspend it for maintenance, security, or a breach of these Terms. We will give you notice of a change that removes a feature you pay for, where that is practical.`,
         `2.3 Phone numbers, call routing, and text messages depend on carriers. AI replies depend on a model provider. Calendars, payments, and email depend on those providers. Those services can fail or change without our control. We are not responsible for a third-party service we do not operate.`,
       ],
@@ -84,7 +84,7 @@ export const termsEn: LegalDocument = {
       blocks: [
         `8.1 These Terms are governed by the law of England and Wales. The courts of England and Wales have exclusive jurisdiction, except that we may also bring a claim in the courts of your country to recover an unpaid fee.`,
         `8.2 The United Nations Convention on Contracts for the International Sale of Goods does not apply.`,
-        `8.3 Questions about these Terms: [COMPANY LEGAL NAME], [REGISTERED ADDRESS], [SUPPORT EMAIL].`,
+        `8.3 Questions about these Terms: [COMPANY LEGAL NAME], [REGISTERED ADDRESS], hello@ringtoz.com.`,
       ],
     },
   ],

@@ -4,9 +4,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 
 const meta = localizedRouteMeta("sr", "/docs/api/")
 
-const markdown = `# Dokumentacija javnog RingDong API-ja
+const markdown = `# Dokumentacija javnog RINGTOZ API-ja
 
-RingDong nudi javne resurse za otkrivanje namenjene agentima i integratorima. Ovi endpointi ne zahtevaju autentifikaciju.
+RINGTOZ nudi javne resurse za otkrivanje namenjene agentima i integratorima. Ovi endpointi ne zahtevaju autentifikaciju.
 
 ## Endpointi za otkrivanje
 

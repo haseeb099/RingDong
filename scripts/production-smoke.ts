@@ -52,7 +52,7 @@ export function signInFailureIsExpected(status: number): boolean {
 }
 
 export function buildConfig(source: NodeJS.ProcessEnv = process.env): SmokeConfig {
-  const adminBaseUrl = trimTrailingSlash(source.ADMIN_BASE_URL ?? "https://app.ringdong.example");
+  const adminBaseUrl = trimTrailingSlash(source.ADMIN_BASE_URL ?? "https://app.ringtoz.com");
   const workerBaseUrl = source.WORKER_BASE_URL ? trimTrailingSlash(source.WORKER_BASE_URL) : undefined;
   return {
     adminBaseUrl,

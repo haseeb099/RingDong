@@ -23,7 +23,7 @@ import { recordProductEventInTransaction } from "./productEvents";
 // (migration 0242). The business submits what the carrier asks for, the admin
 // creates and submits the carrier's registration in the same request, and
 // the worker follows the review and buys the number once the carrier
-// approves. RingDong keeps the carrier's IDs and the outcome, never what was
+// approves. RINGTOZ keeps the carrier's IDs and the outcome, never what was
 // submitted. See docs/specs/international-numbers.md.
 
 export { isNumberRegistrationCountry, NUMBER_REGISTRATION_KINDS, numberRegistrationCountries } from "./numberRegistrationCountries";

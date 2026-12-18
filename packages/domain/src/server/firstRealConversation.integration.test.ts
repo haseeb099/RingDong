@@ -235,7 +235,7 @@ describe.skipIf(!testUrl)("first real conversation against PostgreSQL under prod
     it("ignores the landing page's demo call", async () => {
       await rollbackTest(async (tx) => {
         const { businessId } = await seedBusiness(tx);
-        await webCall(tx, businessId, "ringdong-landing");
+        await webCall(tx, businessId, "ringtoz-landing");
         await expectNothing(tx, businessId);
       });
     });

@@ -34,7 +34,7 @@ it("reads the partner's settings as the signed-in person, with the mode the serv
 });
 
 it("acts only on the host's partner on a partner's host, and answers someone off the team with 404", async () => {
-  const headers = { "x-ringdong-brand": `partner:${otherPartnerId}`, "x-ringdong-brand-origin": "https://other.portal.example.test" };
+  const headers = { "x-ringtoz-brand": `partner:${otherPartnerId}`, "x-ringtoz-brand-origin": "https://other.portal.example.test" };
   expect((await GET(new Request(`http://localhost:3000/api/partner/settings?partnerId=${partnerId}`, { headers }))).status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   fixture.resolve.mockRejectedValueOnce(Object.assign(new Error("Partner not found."), { status: 404, code: "partner_not_found" }));

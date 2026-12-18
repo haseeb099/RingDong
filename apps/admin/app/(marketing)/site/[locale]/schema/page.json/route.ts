@@ -47,7 +47,7 @@ export const GET = createSchemaEndpoint({
           ? []
           : [
               {
-                name: page.title.replace(" - RingDong", ""),
+                name: page.title.replace(" - RINGTOZ", ""),
                 path: page.path,
               },
             ]),

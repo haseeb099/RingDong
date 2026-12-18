@@ -350,7 +350,7 @@ describe.skipIf(!testUrl)("the v1 Partner endpoints with a partner's own keys, a
       expect(await refusal(archivePartnerPackageForApi(bright.context, brightKey, made.id))).toMatchObject({ status: 404 });
       expect(await listPartnerPackagesForApi(bright.context, brightKey)).toEqual([]);
 
-      // Selling it to a business, then billing it outside RingDong again.
+      // Selling it to a business, then billing it outside RINGTOZ again.
       const businessId = await acme.business("Harbor Dental");
       const businessKey = await acme.key(["partner:read", "partner.businesses:write"]);
       expect(await getPartnerBusinessBillingForApi(acme.context, businessKey, businessId)).toMatchObject({ kind: "outside", package_id: null });
@@ -643,7 +643,7 @@ describe.skipIf(!testUrl)("the v1 Partner endpoints with a partner's own keys, a
 
       expect(await refusal(updatePartnerBusinessBillingForApi(acme.context, key, business.id, { package_id: made.id }))).toMatchObject({ status: 409, message: expect.stringContaining("no owner") });
       expect(await getPartnerBusinessBillingForApi(acme.context, key, business.id)).toMatchObject({ kind: "outside" });
-      // Billing it outside RingDong needs nobody to pay.
+      // Billing it outside RINGTOZ needs nobody to pay.
       expect(await updatePartnerBusinessBillingForApi(acme.context, key, business.id, { package_id: null })).toMatchObject({ kind: "outside" });
 
       // Someone an invitation still reaches can pay, until it runs out.

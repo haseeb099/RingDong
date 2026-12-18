@@ -31,8 +31,8 @@ export const BRANDING_API_PATH = "/api/branding";
 
 /**
  * The image the logo and the browser tab show: the deployment's own, the
- * RingDong mark while the name is still RingDong, or none, so a renamed
- * deployment never shows RingDong's mark beside its own name.
+ * RINGTOZ mark while the name is still RINGTOZ, or none, so a renamed
+ * deployment never shows RINGTOZ's mark beside its own name.
  */
 export function brandLogoSrc(branding: { appName: string; logoUrl: string | null; partner?: PartnerBranding | boolean | null | undefined }): string | null {
   if (branding.logoUrl) return branding.logoUrl;

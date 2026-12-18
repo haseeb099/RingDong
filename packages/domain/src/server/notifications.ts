@@ -342,7 +342,7 @@ export function customerEmailAddress(email: string | null, env: Record<string, s
   return standInDomains.some((domain) => address.endsWith(`@${domain}`)) ? null : email!.trim();
 }
 
-/** Tells the team which link to pass on, once per appointment and link, when RingDong can't reach the customer. */
+/** Tells the team which link to pass on, once per appointment and link, when RINGTOZ can't reach the customer. */
 async function queueVideoLinkAlertInTransaction(tx: DatabaseTransaction, input: { businessId: string; appointmentId: string; videoUrl: string; contactName: string | null; contactPhone: string | null; serviceName: string; startsAt: Date; timezone: string }): Promise<void> {
   const when = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: input.timezone }).format(input.startsAt);
   const customer = [input.contactName, input.contactPhone].filter(Boolean).join(", ") || "A customer";

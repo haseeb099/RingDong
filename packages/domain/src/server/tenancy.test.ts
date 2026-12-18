@@ -161,18 +161,18 @@ describe("business slug", () => {
   });
 
   it("follows a rename while the slug is still the one made from the old name", () => {
-    expect(slugAfterRename("old-name", "Old Name", "RingDong")).toBe("ringdong");
-    expect(slugAfterRename("old-name-3fa9c21b04de", "Old Name", "RingDong")).toBe("ringdong");
+    expect(slugAfterRename("old-name", "Old Name", "RINGTOZ")).toBe("ringtoz");
+    expect(slugAfterRename("old-name-3fa9c21b04de", "Old Name", "RINGTOZ")).toBe("ringtoz");
   });
 
   it("keeps a slug someone chose", () => {
-    expect(slugAfterRename("my-shop", "Old Name", "RingDong")).toBeNull();
-    expect(slugAfterRename("old-name-online", "Old Name", "RingDong")).toBeNull();
+    expect(slugAfterRename("my-shop", "Old Name", "RINGTOZ")).toBeNull();
+    expect(slugAfterRename("old-name-online", "Old Name", "RINGTOZ")).toBeNull();
   });
 
   it("leaves a slug that already follows the new name alone", () => {
-    expect(slugAfterRename("ringdong", "RingDong", "RingDong!")).toBeNull();
-    expect(slugAfterRename("ringdong-3fa9c21b04de", "RingDong", "RingDong!")).toBeNull();
+    expect(slugAfterRename("ringtoz", "RINGTOZ", "RINGTOZ!")).toBeNull();
+    expect(slugAfterRename("ringtoz-3fa9c21b04de", "RINGTOZ", "RINGTOZ!")).toBeNull();
   });
 
   /** isTaken says whether another business holds a slug: the update that sets one fails on the unique index, as Postgres does. */
@@ -193,20 +193,20 @@ describe("business slug", () => {
 
   it("changes the slug together with the name", async () => {
     const { tx, updates } = useRename({ name: "Old Name", slug: "old-name" });
-    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "RingDong" });
-    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "RingDong", slug: "ringdong" }) });
+    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "RINGTOZ" });
+    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "RINGTOZ", slug: "ringtoz" }) });
   });
 
   it("keeps the slug when someone chose it", async () => {
     const { tx, updates } = useRename({ name: "Old Name", slug: "my-shop" });
-    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "RingDong" });
-    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "RingDong" }) });
+    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "RINGTOZ" });
+    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "RINGTOZ" }) });
     expect(updates[0]!.values).not.toHaveProperty("slug");
   });
 
   it("keeps the slug when the name is saved unchanged", async () => {
-    const { tx, updates } = useRename({ name: "RingDong", slug: "old-slug" });
-    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "RingDong" });
+    const { tx, updates } = useRename({ name: "RINGTOZ", slug: "old-slug" });
+    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "RINGTOZ" });
     expect(updates[0]!.values).not.toHaveProperty("slug");
   });
 

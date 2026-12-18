@@ -1,4 +1,4 @@
-// RingDong's Railway service graph. Railway's CLI and API can't apply to a template, so create
+// RINGTOZ's Railway service graph. Railway's CLI and API can't apply to a template, so create
 // the services in the dashboard (or publish your own template) and keep this file in step with it.
 // Do not use railway.com/deploy/lobbystack: that template installs LobbyStack's images.
 // In the template, generated secrets use ${{secret(64)}}; preserve() marks them here.
@@ -10,7 +10,7 @@ const TEMPLATE_ID = "c85ce52d-09f7-434e-a3ee-be1da2755622";
 export default defineRailway((ctx) => {
   // A template ID never matches a linked project, so `railway config apply` always stops here.
   if (ctx.projectId !== TEMPLATE_ID) {
-    throw new Error(`This file is RingDong's service graph. It is not LobbyStack template ${TEMPLATE_ID}. Create your own Railway services from ghcr.io/haseeb099/ringdong-migrator, ghcr.io/haseeb099/ringdong-admin and ghcr.io/haseeb099/ringdong-worker. See docs/deployment/railway.md.`);
+    throw new Error(`This file is RINGTOZ's service graph. It is not LobbyStack template ${TEMPLATE_ID}. Create your own Railway services from ghcr.io/haseeb099/ringdong-migrator, ghcr.io/haseeb099/ringdong-admin and ghcr.io/haseeb099/ringdong-worker. See docs/deployment/railway.md.`);
   }
   // Images .github/workflows/public-images.yml pushes after each main commit that passes CI.
   // autoUpdates is null: Railway must not pull a new image on a nightly schedule.

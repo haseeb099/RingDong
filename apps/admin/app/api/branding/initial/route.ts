@@ -42,9 +42,9 @@ async function readBody(request: Request): Promise<unknown> {
 
 /**
  * Saves the name and logo the deployment's first owner chose in onboarding:
- * `{ appName, logo }`, the logo in base64. Leaving both out keeps RingDong
+ * `{ appName, logo }`, the logo in base64. Leaving both out keeps RINGTOZ
  * and ends the choice. A field the environment sets is not theirs to choose,
- * and RingDong's own cloud keeps its brand.
+ * and RINGTOZ's own cloud keeps its brand.
  */
 export async function POST(request: Request) {
   try {

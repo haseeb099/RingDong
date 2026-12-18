@@ -105,3 +105,28 @@ export function spokenCallOpening(input: {
   const line = custom || defaultCallDisclosure(locale, { recording: input.recording });
   return greeting ? `${line} ${greeting}` : line;
 }
+
+type SpokenSnapshot = {
+  greeting: string;
+  defaultLocale?: string | null;
+  callDisclosure?: CallDisclosureSettings | null;
+};
+
+/**
+ * The snapshot a live session is accepted with. The system prompt quotes
+ * `greeting` as the words to say when the call starts, and the worker's
+ * greeting command repeats those same words. Both have to be the disclosure
+ * plus the business greeting, or the model can open with only one of them.
+ */
+export function snapshotWithSpokenOpening<T extends SpokenSnapshot>(snapshot: T, recording = LIVE_CALLS_RECORDED): T {
+  const locale = snapshot.defaultLocale;
+  return {
+    ...snapshot,
+    greeting: spokenCallOpening({
+      greeting: snapshot.greeting,
+      ...(locale !== undefined ? { locale } : {}),
+      ...(snapshot.callDisclosure ? { disclosure: snapshot.callDisclosure } : {}),
+      recording,
+    }),
+  };
+}

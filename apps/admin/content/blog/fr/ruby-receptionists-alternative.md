@@ -4,7 +4,7 @@ seoTitle: "Tarifs Ruby Receptionists 2026 et une alternative IA"
 description: "Les tarifs de Ruby Receptionists vont de 250 $ pour 50 minutes à 1 725 $ pour 500 en octobre 2026. Dépassements, arrondi, contrat et une alternative IA à 30 $."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe RingDong"
+author: "Équipe RINGTOZ"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/ruby-receptionists-alternative-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ruby-receptionists-alternative"
 
 Les **tarifs de Ruby Receptionists** commencent à 250 $ par mois pour 50 minutes, puis 395 $ pour 100, 720 $ pour 200 et 1 725 $ pour 500, au 10 octobre 2026. Le centre d'aide de Ruby facture les minutes supplémentaires de 5,40 $ à 4,00 $ sur ces forfaits. Ruby arrondit chaque appel à la minute supérieure et compte le temps d'attente.
 
-RingDong a écrit cette page, et nous vendons un réceptionniste IA concurrent de Ruby. Les deux répondent à votre téléphone de façon différente : chez Ruby, une réceptionniste virtuelle formée prend l'appel, et chez RingDong, c'est une IA. Notre [forfait Starter](/fr/pricing/) coûte 30 $ par mois pour 150 minutes, avec la réservation et les transferts. Le forfait gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Aucun forfait RingDong n'a de frais de mise en service. Nous avons lu la page de prix, la FAQ, les conditions et le centre d'aide de Ruby le 10 octobre 2026. Les liens figurent dans la section Sources.
+RINGTOZ a écrit cette page, et nous vendons un réceptionniste IA concurrent de Ruby. Les deux répondent à votre téléphone de façon différente : chez Ruby, une réceptionniste virtuelle formée prend l'appel, et chez RINGTOZ, c'est une IA. Notre [forfait Starter](/fr/pricing/) coûte 30 $ par mois pour 150 minutes, avec la réservation et les transferts. Le forfait gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Aucun forfait RINGTOZ n'a de frais de mise en service. Nous avons lu la page de prix, la FAQ, les conditions et le centre d'aide de Ruby le 10 octobre 2026. Les liens figurent dans la section Sources.
 
 ## Qu'est-ce que Ruby, la réceptionniste virtuelle ?
 
@@ -83,9 +83,9 @@ La page de Ruby sur son service de réponse indiquait encore le 10 octobre 2026 
 
 Pour les tarifs d'autres services en direct, voyez [combien coûte un service de réponse téléphonique](/fr/blog/how-much-does-an-answering-service-cost/).
 
-## Ruby Receptionists ou RingDong en bref
+## Ruby Receptionists ou RINGTOZ en bref
 
-| | Ruby | RingDong (nous) |
+| | Ruby | RINGTOZ (nous) |
 | --- | --- | --- |
 | Qui répond | Des réceptionnistes formées, basées aux États-Unis, aidées par des outils d'IA | Un réceptionniste IA sur OpenAI GPT-Live |
 | Premier forfait payant | 250 $ pour 50 minutes | 30 $ pour 150 minutes (Starter) |
@@ -111,11 +111,11 @@ Prix et fonctions vérifiés le 10 octobre 2026. Pour comparer plus largement un
 
 ## Combien vous coûtera Ruby selon votre volume d'appels ?
 
-Pour 120 minutes par mois, soit environ 40 appels de 3 minutes, Ruby coûte 485 $ et RingDong Starter 30 $. RingDong coûte moins cher à chaque volume du tableau ci-dessous, avec un écart de 220 $ à 3 160 $ par mois. Cet écart paie une personne formée sur chaque appel, ce que RingDong ne propose pas.
+Pour 120 minutes par mois, soit environ 40 appels de 3 minutes, Ruby coûte 485 $ et RINGTOZ Starter 30 $. RINGTOZ coûte moins cher à chaque volume du tableau ci-dessous, avec un écart de 220 $ à 3 160 $ par mois. Cet écart paie une personne formée sur chaque appel, ce que RINGTOZ ne propose pas.
 
-Le tableau suppose une facturation mensuelle en dollars américains hors taxes, le même volume chaque mois et les tarifs de dépassement du centre d'aide de Ruby. Le prix de Ruby est son forfait le moins cher pour ce volume, dépassements compris. Celui de RingDong est le moins cher de Starter ou Pro, avec les dépassements à la minute. Il exclut les SMS d'alerte et les tentatives de transfert au-delà de ceux inclus, à 0,02 $ chacun.
+Le tableau suppose une facturation mensuelle en dollars américains hors taxes, le même volume chaque mois et les tarifs de dépassement du centre d'aide de Ruby. Le prix de Ruby est son forfait le moins cher pour ce volume, dépassements compris. Celui de RINGTOZ est le moins cher de Starter ou Pro, avec les dépassements à la minute. Il exclut les SMS d'alerte et les tentatives de transfert au-delà de ceux inclus, à 0,02 $ chacun.
 
-| Minutes par mois | Ruby | RingDong (nous) |
+| Minutes par mois | Ruby | RINGTOZ (nous) |
 | --- | --- | --- |
 | 50 | 250 $ (Call Ruby 50) | 30 $ (Starter) |
 | 100 | 395 $ (Call Ruby 100) | 30 $ (Starter) |
@@ -125,61 +125,61 @@ Le tableau suppose une facturation mensuelle en dollars américains hors taxes, 
 | 500 | 1 725 $ (Call Ruby 500) | 100 $ (Starter + 350 × 0,20 $, ou Pro) |
 | 1 000 | 3 350 $ (Call Ruby 1 000) | 190 $ (Pro + 500 × 0,18 $) |
 
-En facturation annuelle, RingDong Starter coûte 24 $ par mois et Pro 80 $, plus les mêmes dépassements. Les pages de Ruby que nous avons lues n'affichent que des prix mensuels.
+En facturation annuelle, RINGTOZ Starter coûte 24 $ par mois et Pro 80 $, plus les mêmes dépassements. Les pages de Ruby que nous avons lues n'affichent que des prix mensuels.
 
 ### Un plombier qui reçoit 100 appels par mois
 
 Prenons une entreprise de plomberie qui reçoit 100 appels par mois. La moitié sont des questions rapides sur les horaires, la zone desservie ou « pouvez-vous passer aujourd'hui ? », de 1 minute 30 secondes chacune. L'autre moitié sont des réservations et des urgences de 4 minutes 30 secondes.
 
 - **Ruby** arrondit les appels courts à 2 minutes et les longs à 5, soit 350 minutes avant le temps d'attente ou le travail après l'appel. Call Ruby 350, un forfait du centre d'aide, coûte 1 210 $. Call Ruby 200 plus 150 minutes à 4,40 $ coûte 1 380 $.
-- **RingDong** compte 300 minutes (75 + 225). Starter coûte 60 $ : 30 $ plus 150 minutes supplémentaires à 0,20 $.
+- **RINGTOZ** compte 300 minutes (75 + 225). Starter coûte 60 $ : 30 $ plus 150 minutes supplémentaires à 0,20 $.
 
-Les deux produits traitent les urgences de façon différente. Une réceptionniste Ruby parle avec l'appelant, puis transfère l'appel ou prend un message. RingDong suit vos règles écrites et fait un transfert à l'aveugle vers votre numéro d'astreinte. Si le transfert échoue, il prévient l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte « Live call transfer failed ».
+Les deux produits traitent les urgences de façon différente. Une réceptionniste Ruby parle avec l'appelant, puis transfère l'appel ou prend un message. RINGTOZ suit vos règles écrites et fait un transfert à l'aveugle vers votre numéro d'astreinte. Si le transfert échoue, il prévient l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte « Live call transfer failed ».
 
 ## Quand Ruby est le meilleur choix
 
-Ruby place une personne formée sur chaque appel qu'elle prend, et RingDong ne peut pas offrir cela. Une personne sait calmer un appelant contrarié, juger une demande inhabituelle et mener une conversation que vos règles écrites n'avaient pas prévue. L'accueil de nouveaux clients d'un cabinet d'avocats, un litige de facturation ou un appel délicat justifient le prix de Ruby. Ruby propose aussi :
+Ruby place une personne formée sur chaque appel qu'elle prend, et RINGTOZ ne peut pas offrir cela. Une personne sait calmer un appelant contrarié, juger une demande inhabituelle et mener une conversation que vos règles écrites n'avaient pas prévue. L'accueil de nouveaux clients d'un cabinet d'avocats, un litige de facturation ou un appel délicat justifient le prix de Ruby. Ruby propose aussi :
 
 - Des réceptionnistes hispanophones sur chaque forfait, sans supplément. Une réponse de la FAQ parle d'un service 24 h/24, une autre limite le service bilingue du lundi au vendredi, de 8 h à 21 h (heure de l'Est) : demandez lequel s'applique.
 - L'encaissement de paiements, des formulaires d'accueil et des appels sortants.
-- Des transferts vers le numéro de votre choix. RingDong fait un transfert à l'aveugle vers votre numéro, ou vers un employé que l'appelant nomme.
+- Des transferts vers le numéro de votre choix. RINGTOZ fait un transfert à l'aveugle vers votre numéro, ou vers un employé que l'appelant nomme.
 - Le chat sur votre site dans le même compte, et les appels et SMS depuis votre numéro professionnel.
 - L'hébergement de votre numéro, qui peut remplacer votre service téléphonique.
-- Des services conformes à HIPAA, selon sa page de prix. RingDong ne revendique pas la conformité HIPAA.
+- Des services conformes à HIPAA, selon sa page de prix. RINGTOZ ne revendique pas la conformité HIPAA.
 - Plus de 20 ans au service des petites entreprises, selon la page d'accueil de Ruby.
 
-RingDong a des limites qui peuvent l'écarter. Aucune personne ne décroche. Son IA ne répond pas aux SMS : votre équipe y répond à la main depuis le tableau de bord. Il réserve uniquement dans Google Agenda, Cal.com ou Calendly, ne transfère que vers votre numéro ou un employé nommé, ne propose pas de chat sur votre site et se connecte aux CRM et logiciels métier par webhooks et par l'API, sans intégration native.
+RINGTOZ a des limites qui peuvent l'écarter. Aucune personne ne décroche. Son IA ne répond pas aux SMS : votre équipe y répond à la main depuis le tableau de bord. Il réserve uniquement dans Google Agenda, Cal.com ou Calendly, ne transfère que vers votre numéro ou un employé nommé, ne propose pas de chat sur votre site et se connecte aux CRM et logiciels métier par webhooks et par l'API, sans intégration native.
 
-## Quand RingDong est le meilleur choix
+## Quand RINGTOZ est le meilleur choix
 
-RingDong coûte moins cher à chaque volume que nous avons chiffré, et ses minutes supplémentaires coûtent 0,18 $ à 0,20 $, contre 3,30 $ à 5,40 $ chez Ruby. Il répond aux appels courants sur les horaires, les prix, la zone desservie et les rendez-vous, et transfère les urgences à votre équipe. Voyez comment fonctionne la [réponse téléphonique par IA](/fr/solutions/ai-phone-answering/).
+RINGTOZ coûte moins cher à chaque volume que nous avons chiffré, et ses minutes supplémentaires coûtent 0,18 $ à 0,20 $, contre 3,30 $ à 5,40 $ chez Ruby. Il répond aux appels courants sur les horaires, les prix, la zone desservie et les rendez-vous, et transfère les urgences à votre équipe. Voyez comment fonctionne la [réponse téléphonique par IA](/fr/solutions/ai-phone-answering/).
 
-- **Réservation pendant l'appel.** Avec Google Agenda, Cal.com ou Calendly connecté et vos horaires d'ouverture définis, RingDong réserve dans les créneaux libres. Avec l'accord de l'appelant, il envoie par SMS une confirmation et un rappel 24 heures avant le rendez-vous.
+- **Réservation pendant l'appel.** Avec Google Agenda, Cal.com ou Calendly connecté et vos horaires d'ouverture définis, RINGTOZ réserve dans les créneaux libres. Avec l'accord de l'appelant, il envoie par SMS une confirmation et un rappel 24 heures avant le rendez-vous.
 - **Facturation à la seconde.** Les appels de moins de 10 secondes et ceux que le réceptionniste coupe comme indésirables ne comptent pas.
 - **10 appels simultanés sur Starter, sans limite sur Pro.** Si vous fixez un plafond de dépenses de dépassement et qu'il est atteint, les nouveaux appelants entendent la tonalité occupée jusqu'au mois suivant ou jusqu'à ce que vous releviez le plafond.
 - **Une trace de chaque appel.** Le tableau de bord garde l'enregistrement, la transcription et le résumé, et votre équipe reçoit une alerte par e-mail quand le réceptionniste prend un message.
-- **Plus de langues pour vos appelants.** RingDong parle plus de 70 langues.
+- **Plus de langues pour vos appelants.** RINGTOZ parle plus de 70 langues.
 - **La couverture que vous choisissez.** Il peut répondre à tous les appels, ou seulement en cas de débordement ou hors des heures d'ouverture, selon la règle de renvoi de votre opérateur. Notre guide pour [renvoyer les appels de votre entreprise](/fr/blog/how-to-forward-business-calls/) explique la marche à suivre.
-- **Code ouvert.** RingDong est sous licence MIT. Vous pouvez l'héberger vous-même et relier d'autres outils par l'API REST et des webhooks signés.
+- **Code ouvert.** RINGTOZ est sous licence MIT. Vous pouvez l'héberger vous-même et relier d'autres outils par l'API REST et des webhooks signés.
 
-## Comment tester RingDong comme alternative à Ruby Receptionists ?
+## Comment tester RINGTOZ comme alternative à Ruby Receptionists ?
 
-1. Inscrivez-vous sur [app.ringdong.example](https://app.ringdong.example/fr/signup). Le forfait gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte.
+1. Inscrivez-vous sur [app.ringtoz.com](https://app.ringtoz.com/fr/signup). Le forfait gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte.
 2. La configuration vous guide : les informations sur votre entreprise, l'import de votre site, vos connaissances, l'accueil et un forfait.
 3. Écrivez vos règles d'appel en langage courant et choisissez un mode de réservation : réserver le rendez-vous, prendre une demande que votre équipe confirmera, ou prendre un message. Connectez Google Agenda, Cal.com ou Calendly et définissez vos horaires d'ouverture, car la réservation en a besoin.
 4. Depuis votre navigateur, testez les cinq appels que Ruby traite le plus souvent pour vous : une question de prix, une réservation, une demande urgente, un appelant qui veut parler à quelqu'un et un faux numéro. Relisez chaque transcription avec la personne qui gère le suivi.
-5. Sur Starter ou Pro, choisissez un numéro, ou renvoyez votre numéro actuel vers RingDong quand vous êtes occupé, quand vous êtes fermé ou en permanence. Ajoutez un numéro de transfert et choisissez quand les transferts ont lieu.
-6. Gardez Ruby sur votre ligne jusqu'à ce que RingDong réussisse vos appels de test. Une résiliation chez Ruby prend effet à la fin de la période de 30 jours en cours. Si Ruby héberge votre numéro, demandez à Ruby comment le récupérer avant de résilier, et contactez l'équipe RingDong pour le porter.
+5. Sur Starter ou Pro, choisissez un numéro, ou renvoyez votre numéro actuel vers RINGTOZ quand vous êtes occupé, quand vous êtes fermé ou en permanence. Ajoutez un numéro de transfert et choisissez quand les transferts ont lieu.
+6. Gardez Ruby sur votre ligne jusqu'à ce que RINGTOZ réussisse vos appels de test. Une résiliation chez Ruby prend effet à la fin de la période de 30 jours en cours. Si Ruby héberge votre numéro, demandez à Ruby comment le récupérer avant de résilier, et contactez l'équipe RINGTOZ pour le porter.
 
 ## Questions sur les tarifs de Ruby Receptionists
 
 ### Ruby propose-t-il un essai gratuit ?
 
-Les pages de Ruby que nous avons lues ne mentionnent aucun essai gratuit. Les nouveaux utilisateurs ont une garantie satisfait ou remboursé : résiliez dans les 21 jours suivant l'achat, ou avant 500 minutes de réceptionniste, selon ce qui arrive en premier, et Ruby rembourse le service résilié. Le forfait gratuit de RingDong n'expire pas. Il donne 30 minutes vocales par mois sans carte, et un numéro de téléphone gratuit pendant 14 jours.
+Les pages de Ruby que nous avons lues ne mentionnent aucun essai gratuit. Les nouveaux utilisateurs ont une garantie satisfait ou remboursé : résiliez dans les 21 jours suivant l'achat, ou avant 500 minutes de réceptionniste, selon ce qui arrive en premier, et Ruby rembourse le service résilié. Le forfait gratuit de RINGTOZ n'expire pas. Il donne 30 minutes vocales par mois sans carte, et un numéro de téléphone gratuit pendant 14 jours.
 
 ### Ruby facture-t-il les appels indésirables ?
 
-Ruby envoie les appels robotisés que son filtre repère vers votre messagerie Ruby, et dit ne pas les prendre ni les facturer. Ses pages ne disent pas comment il facture un faux numéro ou un appel indésirable qui atteint une réceptionniste, et ses conditions comptent au moins une minute pour tout appel pris. RingDong ne compte ni les appels de moins de 10 secondes ni ceux que son réceptionniste coupe comme indésirables.
+Ruby envoie les appels robotisés que son filtre repère vers votre messagerie Ruby, et dit ne pas les prendre ni les facturer. Ses pages ne disent pas comment il facture un faux numéro ou un appel indésirable qui atteint une réceptionniste, et ses conditions comptent au moins une minute pour tout appel pris. RINGTOZ ne compte ni les appels de moins de 10 secondes ni ceux que son réceptionniste coupe comme indésirables.
 
 ### Ruby coûte-t-il moins cher qu'une réceptionniste salariée ?
 
@@ -187,7 +187,7 @@ Oui, quand vous recevez peu d'appels. Le [Bureau of Labor Statistics](https://ww
 
 ### Quel est le service de réponse par IA le moins cher ?
 
-Le premier forfait payant le moins cher que nous avons trouvé en octobre 2026 est celui d'[AI-Receptionist.com](https://ai-receptionist.com/pricing), à 14 $ par mois pour 75 minutes. Le [réceptionniste IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) a un forfait à 0 $ pour 25 appels par mois, puis 3 $ l'appel. RingDong Starter coûte 30 $ pour 150 minutes, et notre forfait gratuit inclut un numéro de téléphone pendant 14 jours. Notre [guide du réceptionniste IA gratuit](/fr/blog/free-ai-receptionist/) compare les options gratuites.
+Le premier forfait payant le moins cher que nous avons trouvé en octobre 2026 est celui d'[AI-Receptionist.com](https://ai-receptionist.com/pricing), à 14 $ par mois pour 75 minutes. Le [réceptionniste IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) a un forfait à 0 $ pour 25 appels par mois, puis 3 $ l'appel. RINGTOZ Starter coûte 30 $ pour 150 minutes, et notre forfait gratuit inclut un numéro de téléphone pendant 14 jours. Notre [guide du réceptionniste IA gratuit](/fr/blog/free-ai-receptionist/) compare les options gratuites.
 
 ### Ruby utilise-t-il l'IA pour répondre aux appels ?
 
@@ -195,7 +195,7 @@ Non. Les réceptionnistes de Ruby répondent, et l'IA travaille en coulisse. Un 
 
 ### Puis-je garder mon numéro si je quitte Ruby ?
 
-Si votre opérateur détient le numéro et renvoie les appels vers Ruby, modifiez la règle de renvoi pour qu'elle pointe vers RingDong. Si Ruby héberge le numéro, demandez à Ruby comment le transférer avant de résilier, et contactez l'équipe RingDong pour le porter. RingDong propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande.
+Si votre opérateur détient le numéro et renvoie les appels vers Ruby, modifiez la règle de renvoi pour qu'elle pointe vers RINGTOZ. Si Ruby héberge le numéro, demandez à Ruby comment le transférer avant de résilier, et contactez l'équipe RINGTOZ pour le porter. RINGTOZ propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande.
 
 ## Choisissez Ruby si
 
@@ -206,7 +206,7 @@ Si votre opérateur détient le numéro et renvoie les appels vers Ruby, modifie
 - Vous avez besoin d'un fournisseur qui annonce des services conformes à HIPAA.
 - Votre volume d'appels reste assez faible pour que les minutes de Ruby tiennent dans votre budget.
 
-## Choisissez RingDong si
+## Choisissez RINGTOZ si
 
 - La plupart de vos appels sont courants : horaires, prix, zone desservie et rendez-vous.
 - Vous voulez des rendez-vous réservés dans Google Agenda, Cal.com ou Calendly pendant l'appel, avec SMS de confirmation.
@@ -229,10 +229,10 @@ Vérifiées le 10 octobre 2026, sauf mention contraire :
 - [Page d'accueil de Ruby](https://www.ruby.com/)
 - [Bureau of Labor Statistics : Receptionists](https://www.bls.gov/ooh/office-and-administrative-support/receptionists.htm)
 - [Prix d'AI-Receptionist.com](https://ai-receptionist.com/pricing) et [prix du réceptionniste IA de Smith.ai](https://smith.ai/pricing/ai-receptionist), vérifiés le 9 octobre 2026
-- [Prix de RingDong](/fr/pricing/)
+- [Prix de RINGTOZ](/fr/pricing/)
 
 ## Verdict
 
-Ruby est le meilleur choix quand une personne formée doit traiter l'appel : un accueil qui demande du jugement, un paiement, un personnel hispanophone ou un appelant contrarié. Vous payez de 3,15 $ à 5,00 $ par minute incluse pour cette personne, selon la taille du forfait. RingDong est le meilleur choix quand la plupart de vos appels sont des questions courantes et des rendez-vous. Il répond pendant 150 minutes pour 30 $, réserve dans Google Agenda, Cal.com ou Calendly et transfère les urgences à votre équipe.
+Ruby est le meilleur choix quand une personne formée doit traiter l'appel : un accueil qui demande du jugement, un paiement, un personnel hispanophone ou un appelant contrarié. Vous payez de 3,15 $ à 5,00 $ par minute incluse pour cette personne, selon la taille du forfait. RINGTOZ est le meilleur choix quand la plupart de vos appels sont des questions courantes et des rendez-vous. Il répond pendant 150 minutes pour 30 $, réserve dans Google Agenda, Cal.com ou Calendly et transfère les urgences à votre équipe.
 
-Pour entendre comment RingDong répond aux questions de vos appelants, [commencez avec le forfait gratuit](https://app.ringdong.example/fr/signup). Vous obtenez 30 minutes vocales par mois, avec votre propre accueil et vos règles, et vous n'avez pas besoin de carte.
+Pour entendre comment RINGTOZ répond aux questions de vos appelants, [commencez avec le forfait gratuit](https://app.ringtoz.com/fr/signup). Vous obtenez 30 minutes vocales par mois, avec votre propre accueil et vos règles, et vous n'avez pas besoin de carte.

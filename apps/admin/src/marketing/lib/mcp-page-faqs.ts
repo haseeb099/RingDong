@@ -7,8 +7,8 @@ import type { FaqItem } from "@/marketing/lib/seo"
 
 const EN_FAQS: FaqItem[] = [
   {
-    question: "What is the RingDong MCP server?",
-    answer: `It connects Claude, ChatGPT and other AI assistants to your RingDong AI receptionist. The Model Context Protocol server lives at ${MCP_SERVER_URL}. Through it, an assistant reads a business's calls, messages, contacts and appointments, books and changes appointments, updates opening hours and adds FAQs. It speaks Streamable HTTP, and assistants sign in with OAuth or send an API key.`,
+    question: "What is the RINGTOZ MCP server?",
+    answer: `It connects Claude, ChatGPT and other AI assistants to your RINGTOZ AI receptionist. The Model Context Protocol server lives at ${MCP_SERVER_URL}. Through it, an assistant reads a business's calls, messages, contacts and appointments, books and changes appointments, updates opening hours and adds FAQs. It speaks Streamable HTTP, and assistants sign in with OAuth or send an API key.`,
   },
   {
     question: "Which AI assistants work with it?",
@@ -18,12 +18,12 @@ const EN_FAQS: FaqItem[] = [
   {
     question: "Is the MCP server included in my plan?",
     answer:
-      "Yes. Every RingDong plan includes the MCP server, the Free plan too, at no extra cost.",
+      "Yes. Every RINGTOZ plan includes the MCP server, the Free plan too, at no extra cost.",
   },
   {
     question: "Do I need a developer to set it up?",
     answer:
-      "Not for Claude or ChatGPT. You paste the server URL, sign in to RingDong and allow access. ChatGPT supports custom MCP servers on Business, Enterprise and Education plans, and on Pro for read-only tools. Codex and Cursor sign in the same way after one command or config line.",
+      "Not for Claude or ChatGPT. You paste the server URL, sign in to RINGTOZ and allow access. ChatGPT supports custom MCP servers on Business, Enterprise and Education plans, and on Pro for read-only tools. Codex and Cursor sign in the same way after one command or config line.",
   },
   {
     question: "Can the assistant do more than I allowed?",
@@ -38,22 +38,22 @@ const EN_FAQS: FaqItem[] = [
   {
     question: "How do I disconnect an assistant?",
     answer:
-      "Go to Settings > API keys in RingDong and click Disconnect next to it under MCP connections. It loses access right away. For an assistant that uses an API key, revoke the key on the same page.",
+      "Go to Settings > API keys in RINGTOZ and click Disconnect next to it under MCP connections. It loses access right away. For an assistant that uses an API key, revoke the key on the same page.",
   },
   {
     question: "Can an agency connect to all of its clients at once?",
     answer:
-      "Yes. If you resell RingDong under your own brand, sign in and pick your agency on the consent page, or use a platform key from the partner console. The assistant then makes demos, sets up client businesses from your templates and packages, and manages your team, with your role on the team. Each client tool takes the business to work on, and it reaches only your own clients.",
+      "Yes. If you resell RINGTOZ under your own brand, sign in and pick your agency on the consent page, or use a platform key from the partner console. The assistant then makes demos, sets up client businesses from your templates and packages, and manages your team, with your role on the team. Each client tool takes the business to work on, and it reaches only your own clients.",
   },
   {
-    question: "Does it work with a self-hosted RingDong?",
+    question: "Does it work with a self-hosted RINGTOZ?",
     answer:
-      "Yes. A self-hosted install serves the same path on its own domain, such as https://ringdong.example.com/api/mcp. Claude and ChatGPT connect from the internet, so the install needs a public HTTPS address.",
+      "Yes. A self-hosted install serves the same path on its own domain, such as https://ringtoz.com.com/api/mcp. Claude and ChatGPT connect from the internet, so the install needs a public HTTPS address.",
   },
   {
-    question: "Is it the same as the WebMCP tools on ringdong.example?",
+    question: "Is it the same as the WebMCP tools on ringtoz.com?",
     answer:
-      "No. The website registers a few read-only WebMCP tools in the browser that describe RingDong's public pages, features and pricing. They never touch a business. The MCP server works on your own business's data after you sign in.",
+      "No. The website registers a few read-only WebMCP tools in the browser that describe RINGTOZ's public pages, features and pricing. They never touch a business. The MCP server works on your own business's data after you sign in.",
   },
   {
     question: "Is there a rate limit?",
@@ -64,8 +64,8 @@ const EN_FAQS: FaqItem[] = [
 
 const FR_FAQS: FaqItem[] = [
   {
-    question: "Qu'est-ce que le serveur MCP de RingDong?",
-    answer: `Il relie Claude, ChatGPT et d'autres assistants IA à votre réceptionniste IA RingDong. Ce serveur Model Context Protocol se trouve à l'adresse ${MCP_SERVER_URL}. Par lui, un assistant lit les appels, les messages, les contacts et les rendez-vous d'une entreprise, réserve et modifie des rendez-vous, met à jour les heures d'ouverture et ajoute des FAQ. Il utilise Streamable HTTP, et les assistants se connectent avec OAuth ou envoient une clé API.`,
+    question: "Qu'est-ce que le serveur MCP de RINGTOZ?",
+    answer: `Il relie Claude, ChatGPT et d'autres assistants IA à votre réceptionniste IA RINGTOZ. Ce serveur Model Context Protocol se trouve à l'adresse ${MCP_SERVER_URL}. Par lui, un assistant lit les appels, les messages, les contacts et les rendez-vous d'une entreprise, réserve et modifie des rendez-vous, met à jour les heures d'ouverture et ajoute des FAQ. Il utilise Streamable HTTP, et les assistants se connectent avec OAuth ou envoient une clé API.`,
   },
   {
     question: "Quels assistants IA fonctionnent avec lui?",
@@ -75,12 +75,12 @@ const FR_FAQS: FaqItem[] = [
   {
     question: "Le serveur MCP est-il inclus dans mon forfait?",
     answer:
-      "Oui. Chaque forfait RingDong inclut le serveur MCP, le forfait gratuit aussi, sans frais supplémentaires.",
+      "Oui. Chaque forfait RINGTOZ inclut le serveur MCP, le forfait gratuit aussi, sans frais supplémentaires.",
   },
   {
     question: "Faut-il un développeur pour le configurer?",
     answer:
-      "Pas pour Claude ni pour ChatGPT. Vous collez l'URL du serveur, vous vous connectez à RingDong et vous autorisez l'accès. ChatGPT accepte les serveurs MCP personnalisés sur les forfaits Business, Enterprise et Education, et sur Pro pour les outils en lecture seule. Codex et Cursor se connectent de la même façon après une commande ou une ligne de configuration.",
+      "Pas pour Claude ni pour ChatGPT. Vous collez l'URL du serveur, vous vous connectez à RINGTOZ et vous autorisez l'accès. ChatGPT accepte les serveurs MCP personnalisés sur les forfaits Business, Enterprise et Education, et sur Pro pour les outils en lecture seule. Codex et Cursor se connectent de la même façon après une commande ou une ligne de configuration.",
   },
   {
     question: "L'assistant peut-il faire plus que ce que j'ai permis?",
@@ -95,22 +95,22 @@ const FR_FAQS: FaqItem[] = [
   {
     question: "Comment déconnecter un assistant?",
     answer:
-      "Allez dans Réglages > Clés API dans RingDong et cliquez sur Déconnecter à côté de l'assistant, sous Connexions MCP. Il perd l'accès immédiatement. Pour un assistant qui utilise une clé API, révoquez la clé sur la même page.",
+      "Allez dans Réglages > Clés API dans RINGTOZ et cliquez sur Déconnecter à côté de l'assistant, sous Connexions MCP. Il perd l'accès immédiatement. Pour un assistant qui utilise une clé API, révoquez la clé sur la même page.",
   },
   {
     question: "Une agence peut-elle connecter tous ses clients en même temps?",
     answer:
-      "Oui. Si vous revendez RingDong sous votre propre marque, connectez-vous et choisissez votre agence sur la page de consentement, ou utilisez une clé de plateforme de la console partenaire. L'assistant crée alors des démos, configure des entreprises clientes à partir de vos modèles et de vos formules, et gère votre équipe, avec votre rôle dans l'équipe. Chaque outil client prend l'entreprise visée, et il n'atteint que vos propres clients.",
+      "Oui. Si vous revendez RINGTOZ sous votre propre marque, connectez-vous et choisissez votre agence sur la page de consentement, ou utilisez une clé de plateforme de la console partenaire. L'assistant crée alors des démos, configure des entreprises clientes à partir de vos modèles et de vos formules, et gère votre équipe, avec votre rôle dans l'équipe. Chaque outil client prend l'entreprise visée, et il n'atteint que vos propres clients.",
   },
   {
-    question: "Fonctionne-t-il avec un RingDong auto-hébergé?",
+    question: "Fonctionne-t-il avec un RINGTOZ auto-hébergé?",
     answer:
-      "Oui. Une installation auto-hébergée sert le même chemin sur son propre domaine, par exemple https://ringdong.example.com/api/mcp. Claude et ChatGPT s'y connectent depuis Internet : l'installation a donc besoin d'une adresse HTTPS publique.",
+      "Oui. Une installation auto-hébergée sert le même chemin sur son propre domaine, par exemple https://ringtoz.com.com/api/mcp. Claude et ChatGPT s'y connectent depuis Internet : l'installation a donc besoin d'une adresse HTTPS publique.",
   },
   {
-    question: "Est-ce la même chose que les outils WebMCP de ringdong.example?",
+    question: "Est-ce la même chose que les outils WebMCP de ringtoz.com?",
     answer:
-      "Non. Le site enregistre dans le navigateur quelques outils WebMCP en lecture seule qui décrivent les pages publiques, les fonctionnalités et les tarifs de RingDong. Ils ne touchent jamais à une entreprise. Le serveur MCP travaille sur les données de votre propre entreprise, une fois que vous êtes connecté.",
+      "Non. Le site enregistre dans le navigateur quelques outils WebMCP en lecture seule qui décrivent les pages publiques, les fonctionnalités et les tarifs de RINGTOZ. Ils ne touchent jamais à une entreprise. Le serveur MCP travaille sur les données de votre propre entreprise, une fois que vous êtes connecté.",
   },
   {
     question: "Y a-t-il une limite de requêtes?",
@@ -121,8 +121,8 @@ const FR_FAQS: FaqItem[] = [
 
 const ES_FAQS: FaqItem[] = [
   {
-    question: "¿Qué es el servidor MCP de RingDong?",
-    answer: `Conecta Claude, ChatGPT y otros asistentes de IA con su recepcionista con IA de RingDong. Este servidor Model Context Protocol está en ${MCP_SERVER_URL}. A través de él, un asistente lee las llamadas, los mensajes, los contactos y las citas de un negocio, reserva y cambia citas, actualiza el horario de atención y agrega preguntas frecuentes. Usa Streamable HTTP, y los asistentes inician sesión con OAuth o envían una clave de API.`,
+    question: "¿Qué es el servidor MCP de RINGTOZ?",
+    answer: `Conecta Claude, ChatGPT y otros asistentes de IA con su recepcionista con IA de RINGTOZ. Este servidor Model Context Protocol está en ${MCP_SERVER_URL}. A través de él, un asistente lee las llamadas, los mensajes, los contactos y las citas de un negocio, reserva y cambia citas, actualiza el horario de atención y agrega preguntas frecuentes. Usa Streamable HTTP, y los asistentes inician sesión con OAuth o envían una clave de API.`,
   },
   {
     question: "¿Qué asistentes de IA funcionan con él?",
@@ -132,12 +132,12 @@ const ES_FAQS: FaqItem[] = [
   {
     question: "¿El servidor MCP está incluido en mi plan?",
     answer:
-      "Sí. Todos los planes de RingDong incluyen el servidor MCP, también el plan gratuito, sin costo adicional.",
+      "Sí. Todos los planes de RINGTOZ incluyen el servidor MCP, también el plan gratuito, sin costo adicional.",
   },
   {
     question: "¿Necesito un desarrollador para configurarlo?",
     answer:
-      "No para Claude ni ChatGPT. Usted pega la URL del servidor, inicia sesión en RingDong y permite el acceso. ChatGPT admite servidores MCP personalizados en los planes Business, Enterprise y Education, y en Pro para herramientas de solo lectura. Codex y Cursor inician sesión igual después de un comando o una línea de configuración.",
+      "No para Claude ni ChatGPT. Usted pega la URL del servidor, inicia sesión en RINGTOZ y permite el acceso. ChatGPT admite servidores MCP personalizados en los planes Business, Enterprise y Education, y en Pro para herramientas de solo lectura. Codex y Cursor inician sesión igual después de un comando o una línea de configuración.",
   },
   {
     question: "¿Puede el asistente hacer más de lo que permití?",
@@ -152,22 +152,22 @@ const ES_FAQS: FaqItem[] = [
   {
     question: "¿Cómo desconecto un asistente?",
     answer:
-      "Vaya a Configuración > Claves de API en RingDong y haga clic en Desconectar junto al asistente, en Conexiones MCP. Pierde el acceso de inmediato. Si el asistente usa una clave de API, revóquela en la misma página.",
+      "Vaya a Configuración > Claves de API en RINGTOZ y haga clic en Desconectar junto al asistente, en Conexiones MCP. Pierde el acceso de inmediato. Si el asistente usa una clave de API, revóquela en la misma página.",
   },
   {
     question: "¿Puede una agencia conectar a todos sus clientes a la vez?",
     answer:
-      "Sí. Si revende RingDong con su propia marca, inicie sesión y elija su agencia en la página de consentimiento, o use una clave de plataforma de la consola de socios. El asistente crea demos, configura negocios clientes con sus plantillas y paquetes, y gestiona su equipo, con su rol en el equipo. Cada herramienta de cliente recibe el negocio con el que trabajar y solo llega a sus propios clientes.",
+      "Sí. Si revende RINGTOZ con su propia marca, inicie sesión y elija su agencia en la página de consentimiento, o use una clave de plataforma de la consola de socios. El asistente crea demos, configura negocios clientes con sus plantillas y paquetes, y gestiona su equipo, con su rol en el equipo. Cada herramienta de cliente recibe el negocio con el que trabajar y solo llega a sus propios clientes.",
   },
   {
-    question: "¿Funciona con un RingDong autoalojado?",
+    question: "¿Funciona con un RINGTOZ autoalojado?",
     answer:
-      "Sí. Una instalación autoalojada sirve la misma ruta en su propio dominio, por ejemplo https://ringdong.example.com/api/mcp. Claude y ChatGPT se conectan desde internet, así que la instalación necesita una dirección HTTPS pública.",
+      "Sí. Una instalación autoalojada sirve la misma ruta en su propio dominio, por ejemplo https://ringtoz.com.com/api/mcp. Claude y ChatGPT se conectan desde internet, así que la instalación necesita una dirección HTTPS pública.",
   },
   {
-    question: "¿Es lo mismo que las herramientas WebMCP de ringdong.example?",
+    question: "¿Es lo mismo que las herramientas WebMCP de ringtoz.com?",
     answer:
-      "No. El sitio registra en el navegador unas pocas herramientas WebMCP de solo lectura que describen las páginas públicas, las funciones y los precios de RingDong. Nunca tocan un negocio. El servidor MCP trabaja con los datos de su propio negocio después de que usted inicia sesión.",
+      "No. El sitio registra en el navegador unas pocas herramientas WebMCP de solo lectura que describen las páginas públicas, las funciones y los precios de RINGTOZ. Nunca tocan un negocio. El servidor MCP trabaja con los datos de su propio negocio después de que usted inicia sesión.",
   },
   {
     question: "¿Hay un límite de solicitudes?",
@@ -178,8 +178,8 @@ const ES_FAQS: FaqItem[] = [
 
 const SR_FAQS: FaqItem[] = [
   {
-    question: "Šta je RingDong MCP server?",
-    answer: `On povezuje Claude, ChatGPT i druge AI asistente sa Vašim RingDong AI recepcionerom. Ovaj Model Context Protocol server nalazi se na adresi ${MCP_SERVER_URL}. Preko njega asistent čita pozive, poruke, kontakte i termine firme, zakazuje i menja termine, menja radno vreme i dodaje česta pitanja. Koristi Streamable HTTP, a asistenti se prijavljuju preko OAuth-a ili šalju API ključ.`,
+    question: "Šta je RINGTOZ MCP server?",
+    answer: `On povezuje Claude, ChatGPT i druge AI asistente sa Vašim RINGTOZ AI recepcionerom. Ovaj Model Context Protocol server nalazi se na adresi ${MCP_SERVER_URL}. Preko njega asistent čita pozive, poruke, kontakte i termine firme, zakazuje i menja termine, menja radno vreme i dodaje česta pitanja. Koristi Streamable HTTP, a asistenti se prijavljuju preko OAuth-a ili šalju API ključ.`,
   },
   {
     question: "Koji AI asistenti rade sa njim?",
@@ -189,12 +189,12 @@ const SR_FAQS: FaqItem[] = [
   {
     question: "Da li je MCP server uključen u moj paket?",
     answer:
-      "Da. Svaki RingDong paket uključuje MCP server, i besplatni, bez doplate.",
+      "Da. Svaki RINGTOZ paket uključuje MCP server, i besplatni, bez doplate.",
   },
   {
     question: "Da li mi treba programer za podešavanje?",
     answer:
-      "Ne za Claude ni za ChatGPT. Nalepite URL servera, prijavite se na RingDong i dozvolite pristup. ChatGPT podržava prilagođene MCP servere na Business, Enterprise i Education planovima, a na Pro planu samo alate za čitanje. Codex i Cursor se prijavljuju isto, posle jedne komande ili linije u konfiguraciji.",
+      "Ne za Claude ni za ChatGPT. Nalepite URL servera, prijavite se na RINGTOZ i dozvolite pristup. ChatGPT podržava prilagođene MCP servere na Business, Enterprise i Education planovima, a na Pro planu samo alate za čitanje. Codex i Cursor se prijavljuju isto, posle jedne komande ili linije u konfiguraciji.",
   },
   {
     question: "Može li asistent da uradi više nego što sam dozvolio?",
@@ -209,22 +209,22 @@ const SR_FAQS: FaqItem[] = [
   {
     question: "Kako da prekinem vezu sa asistentom?",
     answer:
-      "U RingDong-u otvorite Podešavanja > API ključevi i kliknite na Prekini vezu pored asistenta u odeljku MCP veze. Asistent odmah gubi pristup. Za asistenta koji koristi API ključ, opozovite ključ na istoj stranici.",
+      "U RINGTOZ-u otvorite Podešavanja > API ključevi i kliknite na Prekini vezu pored asistenta u odeljku MCP veze. Asistent odmah gubi pristup. Za asistenta koji koristi API ključ, opozovite ključ na istoj stranici.",
   },
   {
     question: "Može li agencija da poveže sve svoje klijente odjednom?",
     answer:
-      "Da. Ako prodajete RingDong pod svojim brendom, prijavite se i izaberite svoju agenciju na stranici za saglasnost, ili koristite platformski ključ iz partnerske konzole. Asistent onda pravi demo verzije, podešava firme klijenata iz Vaših šablona i paketa i upravlja Vašim timom, sa Vašom ulogom u timu. Svaki alat za klijente prima firmu sa kojom radi i dopire samo do Vaših klijenata.",
+      "Da. Ako prodajete RINGTOZ pod svojim brendom, prijavite se i izaberite svoju agenciju na stranici za saglasnost, ili koristite platformski ključ iz partnerske konzole. Asistent onda pravi demo verzije, podešava firme klijenata iz Vaših šablona i paketa i upravlja Vašim timom, sa Vašom ulogom u timu. Svaki alat za klijente prima firmu sa kojom radi i dopire samo do Vaših klijenata.",
   },
   {
-    question: "Da li radi sa samostalno hostovanim RingDong-om?",
+    question: "Da li radi sa samostalno hostovanim RINGTOZ-om?",
     answer:
-      "Da. Samostalna instalacija služi istu putanju na svom domenu, na primer https://ringdong.example.com/api/mcp. Claude i ChatGPT se povezuju preko interneta, pa instalaciji treba javna HTTPS adresa.",
+      "Da. Samostalna instalacija služi istu putanju na svom domenu, na primer https://ringtoz.com.com/api/mcp. Claude i ChatGPT se povezuju preko interneta, pa instalaciji treba javna HTTPS adresa.",
   },
   {
-    question: "Da li je to isto što i WebMCP alati na ringdong.example?",
+    question: "Da li je to isto što i WebMCP alati na ringtoz.com?",
     answer:
-      "Nije. Sajt u pregledaču registruje nekoliko WebMCP alata koji samo čitaju i opisuju javne stranice, funkcije i cene RingDong-a. Oni nikada ne diraju podatke firme. MCP server radi sa podacima Vaše firme nakon što se prijavite.",
+      "Nije. Sajt u pregledaču registruje nekoliko WebMCP alata koji samo čitaju i opisuju javne stranice, funkcije i cene RINGTOZ-a. Oni nikada ne diraju podatke firme. MCP server radi sa podacima Vaše firme nakon što se prijavite.",
   },
   {
     question: "Postoji li ograničenje broja zahteva?",

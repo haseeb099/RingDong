@@ -36,10 +36,10 @@ describe("self-hosted pricing page", () => {
   it.each(SUPPORTED_LOCALES)("keeps %s paid plans unlinked until checkout URLs are set, and still links the free edition to the docs", (locale) => {
     const links = hrefs(render(locale))
     expect(links.some((href) => href.includes("buy.polar.sh"))).toBe(false)
-    expect(links.some((href) => href.startsWith("https://docs.ringdong.example/") && href.endsWith("self-hosting/overview"))).toBe(true)
+    expect(links.some((href) => href.startsWith("https://docs.ringtoz.com/") && href.endsWith("self-hosting/overview"))).toBe(true)
     expect(links).toContain(`${prefix(locale)}/pricing/`)
     expect(links).toContain(`${prefix(locale)}/white-label/#self-hosted-tiers`)
-    expect(links).toContain("mailto:support@ringdong.example?subject=Self-hosted%20support")
+    expect(links).toContain("mailto:hello@ringtoz.com?subject=Self-hosted%20support")
   })
 
   it("shows each plan's price per business, the free edition and the hidden comparison", () => {
@@ -97,7 +97,7 @@ describe("self-hosted pricing page", () => {
   it.each(SUPPORTED_LOCALES)("publishes %s metadata with its FAQ as structured data", (locale) => {
     const seo = selfHostedPricingPageSeo(locale)
     expect(seo.canonicalPath).toBe(`${prefix(locale)}/pricing/self-hosted/`)
-    expect(seo.title).toContain("RingDong")
+    expect(seo.title).toContain("RINGTOZ")
     expect(seo.description?.length).toBeLessThanOrEqual(160)
     const faqPage = seo.jsonLd?.find((item) => item["@type"] === "FAQPage")
     expect(faqPage?.mainEntity).toHaveLength(getSelfHostedPricingFaqs(locale).length)

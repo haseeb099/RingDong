@@ -26,7 +26,7 @@ export type Migrator = ReturnType<typeof migrator>;
 export async function signUp(page: Page, testInfo: TestInfo, prefix: string, options: { locale?: SignUpLocale } = {}): Promise<{ email: string; userId: string }> {
   const locale = options.locale ?? "en";
   const email = `${prefix}-${randomUUID()}@example.invalid`;
-  await page.addInitScript((value) => localStorage.setItem("ringdong.locale", value), locale);
+  await page.addInitScript((value) => localStorage.setItem("ringtoz.locale", value), locale);
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto(`/${locale}/signup`);
   await page.locator('input[type="email"]').fill(email);

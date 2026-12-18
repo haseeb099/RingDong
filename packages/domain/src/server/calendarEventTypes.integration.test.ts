@@ -86,7 +86,7 @@ describe.skipIf(!client)("calendar event types as services", () => {
       await tx.execute(sql`reset role`);
       expect((await rows())[1]).toMatchObject({ name: "Product demo", active: false, syncSource: "manual", eventTypeId: null, meetingLink: false });
 
-      // Disconnecting the calendar hands the haircut back to RingDong's own availability, still on.
+      // Disconnecting the calendar hands the haircut back to RINGTOZ's own availability, still on.
       await tx.execute(sql`set local role lobbystack_worker`);
       await tx.execute(sql`select set_config('app.business_id', ${businessId}, true), set_config('app.actor_type', 'worker', true)`);
       await disconnectCalendarInTransaction(tx, { businessId, connectionId });

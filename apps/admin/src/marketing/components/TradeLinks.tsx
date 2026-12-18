@@ -207,22 +207,22 @@ const copyByLocale = {
   en: {
     heading: "Answering service by trade",
     intro:
-      "See how RingDong handles emergencies, bookings, and quotes for your kind of business.",
+      "See how RINGTOZ handles emergencies, bookings, and quotes for your kind of business.",
   },
   fr: {
     heading: "Réponse téléphonique par métier",
     intro:
-      "Voyez comment RingDong traite les urgences, les rendez‑vous et les demandes de prix dans votre secteur.",
+      "Voyez comment RINGTOZ traite les urgences, les rendez‑vous et les demandes de prix dans votre secteur.",
   },
   es: {
     heading: "Atención telefónica por sector",
     intro:
-      "Vea cómo RingDong gestiona emergencias, reservas y presupuestos en su tipo de negocio.",
+      "Vea cómo RINGTOZ gestiona emergencias, reservas y presupuestos en su tipo de negocio.",
   },
   sr: {
     heading: "Odgovaranje na pozive po delatnostima",
     intro:
-      "Pogledajte kako RingDong rešava hitne slučajeve, zakazivanja i upite za ponude u Vašoj vrsti posla.",
+      "Pogledajte kako RINGTOZ rešava hitne slučajeve, zakazivanja i upite za ponude u Vašoj vrsti posla.",
   },
 }
 

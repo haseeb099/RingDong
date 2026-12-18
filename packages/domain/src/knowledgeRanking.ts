@@ -429,7 +429,7 @@ export function matchKnowledgeEntries(entries: readonly KnowledgeEntry[], query:
 }
 
 // How near, in cosine distance, an entry's embedding must lie to the question's for search to offer it on meaning alone.
-// On RingDong's benchmark, entries that answered lay within 0.29 to 0.47 and the nearest entry for other questions from 0.48 up, mostly past 0.55.
+// On RINGTOZ's benchmark, entries that answered lay within 0.29 to 0.47 and the nearest entry for other questions from 0.48 up, mostly past 0.55.
 const ENTRY_DISTANCE_MAX = 0.5;
 
 /**

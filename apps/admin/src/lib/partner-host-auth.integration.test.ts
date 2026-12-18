@@ -49,7 +49,7 @@ import { hashReplacementPassword } from "./password";
 const partnerId = randomUUID();
 const acme = "http://acme.partners.localhost:3000";
 // What the proxy hands on for a request to acme's subdomain.
-const acmeHeaders = { host: "acme.partners.localhost:3000", "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": acme };
+const acmeHeaders = { host: "acme.partners.localhost:3000", "x-ringtoz-brand": `partner:${partnerId}`, "x-ringtoz-brand-origin": acme };
 const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const createdEmails: string[] = [];
 let nextIp = 1;

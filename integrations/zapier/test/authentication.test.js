@@ -54,18 +54,18 @@ describe('authentication', () => {
 });
 
 describe('base URL', () => {
-  it('defaults to RingDong Cloud', () => {
-    expect(resolveBaseUrl({})).toBe('https://app.ringdong.example');
-    expect(resolveBaseUrl({ baseUrl: '  ' })).toBe('https://app.ringdong.example');
+  it('defaults to RINGTOZ Cloud', () => {
+    expect(resolveBaseUrl({})).toBe('https://app.ringtoz.com');
+    expect(resolveBaseUrl({ baseUrl: '  ' })).toBe('https://app.ringtoz.com');
   });
 
   it('adds https to a bare host and keeps a path prefix', () => {
-    expect(resolveBaseUrl({ baseUrl: 'ringdong.example.org' })).toBe('https://ringdong.example.org');
+    expect(resolveBaseUrl({ baseUrl: 'ringtoz.com.org' })).toBe('https://ringtoz.com.org');
     expect(resolveBaseUrl({ baseUrl: 'https://example.org/lobby/' })).toBe('https://example.org/lobby');
   });
 
   it('rejects plain HTTP except for a local development server', () => {
-    expect(() => resolveBaseUrl({ baseUrl: 'http://ringdong.example.org' })).toThrow(/https/);
+    expect(() => resolveBaseUrl({ baseUrl: 'http://ringtoz.com.org' })).toThrow(/https/);
     expect(resolveBaseUrl({ baseUrl: 'http://localhost:3000' })).toBe('http://localhost:3000');
     expect(resolveBaseUrl({ baseUrl: 'http://127.0.0.1:3000' })).toBe('http://127.0.0.1:3000');
   });

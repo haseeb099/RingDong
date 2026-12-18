@@ -156,7 +156,7 @@ describe.skipIf(!testUrl)("welcome email against dedicated PostgreSQL roles", ()
     });
   });
 
-  it("queues one welcome in the owner's language, from RingDong, with a button to get a number", async () => {
+  it("queues one welcome in the owner's language, from RINGTOZ, with a button to get a number", async () => {
     await rollbackTest(async tx => {
       const { businessId, email } = await completedWorkspace(tx, { goal: "book_appointments" });
       expect(await queueAsWorker(tx, businessId)).toBe("queued");
@@ -166,7 +166,7 @@ describe.skipIf(!testUrl)("welcome email against dedicated PostgreSQL roles", ()
       expect(emails[0]!.payload).toMatchObject({
         template: "welcome",
         to: email,
-        subject: "Bienvenue chez RingDong, Sam",
+        subject: "Bienvenue chez RINGTOZ, Sam",
         variables: { locale: "fr", firstName: "Sam", goal: "book_appointments", number: "", url: expect.stringMatching(/\/\?setup=phoneNumber$/) },
         brand: { kind: "host" },
         replyTo: null,

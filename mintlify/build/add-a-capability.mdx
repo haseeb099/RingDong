@@ -1,11 +1,11 @@
 ---
 title: "Add a capability to the agent"
-description: "Give the RingDong agent a new tool for calls, website chat, Instagram and texts: write the domain function, register the tool, decide which conversations get it, and test each part."
+description: "Give the RINGTOZ agent a new tool for calls, website chat, Instagram and texts: write the domain function, register the tool, decide which conversations get it, and test each part."
 sidebarTitle: "Add a capability"
 contentType: "How-to"
 ---
 
-This guide adds a tool to the agent in your fork of RingDong. You write the business operation in `packages/domain`, wrap it in a tool in `packages/agent-core`, and decide which conversations get it. Phone calls, browser calls, website chat, Instagram and text replies all run the same agent, so the tool works on each of them once you add it. [Understand how RingDong is built](/build/architecture) explains where the agent runs.
+This guide adds a tool to the agent in your fork of RINGTOZ. You write the business operation in `packages/domain`, wrap it in a tool in `packages/agent-core`, and decide which conversations get it. Phone calls, browser calls, website chat, Instagram and text replies all run the same agent, so the tool works on each of them once you add it. [Understand how RINGTOZ is built](/build/architecture) explains where the agent runs.
 
 The example tool, `checkServiceArea`, tells a caller whether the business serves their postal or ZIP code. Swap in your own operation as you follow the steps.
 

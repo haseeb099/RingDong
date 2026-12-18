@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { smokeTargets } from "./replacement-smoke";
 
 describe("replacement smoke targets", () => {
-  it("checks only core RingDong services", () => {
+  it("checks only core RINGTOZ services", () => {
     expect(smokeTargets({}).map((target) => target.name)).toEqual([
       "admin",
       "admin-ready",

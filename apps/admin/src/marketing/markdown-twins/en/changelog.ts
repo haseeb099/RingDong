@@ -9,9 +9,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 export const GET = async () => {
   const entries = await getChangelogEntries("en")
 
-  const markdown = `# What's new with RingDong?
+  const markdown = `# What's new with RINGTOZ?
 
-Product updates, integrations, and improvements from the RingDong team.
+Product updates, integrations, and improvements from the RINGTOZ team.
 
 ## Updates
 
@@ -26,8 +26,8 @@ ${entries
   return markdownResponse({
     markdown,
     canonical: absoluteUrl("/changelog/"),
-    title: "RingDong Changelog",
+    title: "RINGTOZ Changelog",
     description:
-      "Follow RingDong product updates, improvements, integrations, and shipped changes for the open-source AI receptionist platform.",
+      "Follow RINGTOZ product updates, improvements, integrations, and shipped changes for the open-source AI receptionist platform.",
   })
 }

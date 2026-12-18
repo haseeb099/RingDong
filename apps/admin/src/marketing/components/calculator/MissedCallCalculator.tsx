@@ -44,7 +44,7 @@ const copy = {
         <strong>{jobs} lost jobs</strong> every month.
       </>
     ),
-    tryFree: "Try RingDong free",
+    tryFree: "Try RINGTOZ free",
     estimateNote: "These are estimates. Actual results may vary.",
     tradeLabels: {
       Custom: "Other trade",
@@ -71,7 +71,7 @@ const copy = {
         <strong>{jobs} travaux perdus</strong> chaque mois.
       </>
     ),
-    tryFree: "Essayer RingDong gratuitement",
+    tryFree: "Essayer RINGTOZ gratuitement",
     estimateNote:
       "Ce sont des estimations. Les résultats réels peuvent varier.",
     tradeLabels: {
@@ -99,7 +99,7 @@ const copy = {
         <strong>{jobs} trabajos perdidos</strong> cada mes.
       </>
     ),
-    tryFree: "Pruebe RingDong gratis",
+    tryFree: "Pruebe RINGTOZ gratis",
     estimateNote: "Son estimaciones. Los resultados reales pueden variar.",
     tradeLabels: {
       Custom: "Otro oficio",
@@ -126,7 +126,7 @@ const copy = {
         <strong>{jobs} izgubljenih poslova</strong> svakog meseca.
       </>
     ),
-    tryFree: "Isprobajte RingDong besplatno",
+    tryFree: "Isprobajte RINGTOZ besplatno",
     estimateNote: "Ovo su procene. Stvarni rezultati mogu da se razlikuju.",
     tradeLabels: {
       Custom: "Druga delatnost",

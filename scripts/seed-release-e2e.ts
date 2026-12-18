@@ -57,7 +57,7 @@ async function main(): Promise<void> {
           await tx.insert(businessMemberships).values({ businessId, userId, role: "business_owner", status: "active" });
         });
         await auth.db.update(users).set({ activeBusinessId: businessId }).where(eq(users.id, userId));
-        await context.addCookies([{ name: "ringdong.locale", value: locale, url: base.origin }]);
+        await context.addCookies([{ name: "ringtoz.locale", value: locale, url: base.origin }]);
         const storageState = `${root}/operator-${locale}.json`;
         await writePrivateJson(storageState, await context.storageState());
         fixtures[locale] = { userId, businessId, email, storageState };

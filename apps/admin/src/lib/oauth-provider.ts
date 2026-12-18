@@ -59,7 +59,7 @@ export const oauthProviderSchema = {
 };
 
 /**
- * Plugin endpoints RingDong serves. Everything else the plugin adds under
+ * Plugin endpoints RINGTOZ serves. Everything else the plugin adds under
  * /oauth2 and /admin/oauth2 (client and consent management, introspection,
  * userinfo, logout) is turned off: grants are managed in the dashboard.
  */

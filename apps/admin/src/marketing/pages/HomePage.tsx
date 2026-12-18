@@ -15,7 +15,7 @@ import {
 } from "@/marketing/components/home/HomeSections"
 import { Navbar } from "@/marketing/components/Navbar"
 import { TradeLinks } from "@/marketing/components/TradeLinks"
-import { RingDongHeroVoiceDemo } from "@/marketing/components/web-voice/RingDongWebVoiceWidget"
+import { RINGTOZHeroVoiceDemo } from "@/marketing/components/web-voice/RingTozWebVoiceWidget"
 import { getCopy, getRouteSeo, localizePath, type Locale } from "@/marketing/i18n"
 import { getHomeFaqs } from "@/marketing/lib/home-faqs"
 import {
@@ -28,10 +28,10 @@ import {
 import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
 const ogImageAlt: Record<Locale, string> = {
-  en: "RingDong open-source AI receptionist dashboard and product logo",
-  fr: "Tableau de bord de réceptionniste IA open source RingDong et logo produit",
-  es: "Panel de la recepcionista con IA de código abierto RingDong y logotipo del producto",
-  sr: "Kontrolna tabla RingDong AI recepcionera otvorenog koda i logo proizvoda",
+  en: "RINGTOZ open-source AI receptionist dashboard and product logo",
+  fr: "Tableau de bord de réceptionniste IA open source RINGTOZ et logo produit",
+  es: "Panel de la recepcionista con IA de código abierto RINGTOZ y logotipo del producto",
+  sr: "Kontrolna tabla RINGTOZ AI recepcionera otvorenog koda i logo proizvoda",
 }
 
 export function homePageSeo(locale: Locale): MarketingPageSeo {
@@ -62,7 +62,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Navbar locale={locale} />
       <main id="main-content">
         <HeroSection locale={locale}>
-          <RingDongHeroVoiceDemo locale={locale} />
+          <RINGTOZHeroVoiceDemo locale={locale} />
         </HeroSection>
         <DashboardPreview locale={locale} />
         <MissedCallsSection locale={locale} />

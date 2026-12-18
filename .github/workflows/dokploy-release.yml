@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   release:
-    # LobbyStack's Dokploy at deploy.lobbystack.com. RingDong publishes images
+    # LobbyStack's Dokploy at deploy.lobbystack.com. RINGTOZ publishes images
     # with public-images.yml and does not call this job.
     if: github.repository == 'lobbystack/lobbystack'
     runs-on: ubuntu-latest

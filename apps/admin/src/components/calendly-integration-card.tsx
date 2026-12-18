@@ -90,7 +90,7 @@ export function CalendlyIntegrationCard({ businessId, canManage, data }: { busin
     if (warning.code === "no_details_question") return t("integrations.calendly.warnings.noDetailsQuestion");
     return t("integrations.calendly.warnings.videoLocation");
   };
-  // An event type with a question RingDong can't answer stays visible, so the operator sees why it can't be picked.
+  // An event type with a question RINGTOZ can't answer stays visible, so the operator sees why it can't be picked.
   const optionLabel = (option: { summary: string; accessRole?: string }) => option.accessRole === "reader" ? t("integrations.calendly.blockedOption", { name: option.summary }) : option.summary;
 
   return <>

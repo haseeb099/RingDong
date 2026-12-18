@@ -16,10 +16,10 @@ const copyByLocale = {
   en: {
     breadcrumb: "Solutions",
     imageAlt:
-      "RingDong AI receptionist solutions for phone answering and appointment booking",
+      "RINGTOZ AI receptionist solutions for phone answering and appointment booking",
     h1: "AI receptionist solutions",
     intro:
-      "Choose the RingDong call workflow that matches how your business answers phones, books appointments, routes calls, and takes messages.",
+      "Choose the RINGTOZ call workflow that matches how your business answers phones, books appointments, routes calls, and takes messages.",
     capabilityPrefix:
       "These pages use the same product capabilities listed on the",
     featuresPage: "features page",
@@ -27,13 +27,13 @@ const copyByLocale = {
       ": call answering, appointment booking, transfers, notifications, summaries, transcripts, and call history.",
     tradeHeading: "AI receptionist for your trade",
     tradeIntro:
-      "RingDong handles the call patterns that matter most in each trade: emergency screening, intake questions, booking, and after-hours routing.",
+      "RINGTOZ handles the call patterns that matter most in each trade: emergency screening, intake questions, booking, and after-hours routing.",
     comparisonsHeading: "Comparisons",
     comparisonsIntro:
       "Not sure whether an AI receptionist is right for your situation? These comparisons break down the tradeoffs honestly.",
     workflowHeading: "One phone layer for multiple business workflows",
     workflowBody:
-      "RingDong can answer calls, step in when your team is unavailable, book appointments, collect caller details, and route requests based on the rules you set. It saves a summary of each call.",
+      "RINGTOZ can answer calls, step in when your team is unavailable, book appointments, collect caller details, and route requests based on the rules you set. It saves a summary of each call.",
     serviceTeams: "For service teams",
     serviceTeamsBody:
       "Capture job details, service area, urgency, and scheduling needs, then save them with a clear summary for your team.",
@@ -42,7 +42,7 @@ const copyByLocale = {
       "Let callers book, receive confirmation texts, reschedule when your rules allow it, or leave a message for your team.",
     ctaHeading: "Start with your busiest call path",
     ctaBody:
-      "Try RingDong on the calls your team misses most often, then expand to after-hours coverage, scheduling, and transfers as your workflow matures.",
+      "Try RINGTOZ on the calls your team misses most often, then expand to after-hours coverage, scheduling, and transfers as your workflow matures.",
     viewFeatures: "View features",
     contractorAfterHours: "Contractor after-hours",
     solutions: [
@@ -86,7 +86,7 @@ const copyByLocale = {
         title: "Self-hosted AI receptionist",
         href: "/solutions/self-hosted-ai-receptionist/",
         description:
-          "Run RingDong on infrastructure you control when your team needs deployment and data-control flexibility.",
+          "Run RINGTOZ on infrastructure you control when your team needs deployment and data-control flexibility.",
       },
       {
         title: "Open-source AI receptionist",
@@ -104,7 +104,7 @@ const copyByLocale = {
         title: "White-label AI receptionist",
         href: "/white-label/",
         description:
-          "Resell RingDong to your clients under your own brand and domain, and bill them on your own Stripe account.",
+          "Resell RINGTOZ to your clients under your own brand and domain, and bill them on your own Stripe account.",
       },
     ],
     trades: [
@@ -158,24 +158,24 @@ const copyByLocale = {
   fr: {
     breadcrumb: "Solutions",
     imageAlt:
-      "Solutions de réceptionniste IA RingDong pour réponse téléphonique et rendez‑vous",
+      "Solutions de réceptionniste IA RINGTOZ pour réponse téléphonique et rendez‑vous",
     h1: "Solutions de réceptionniste IA",
     intro:
-      "Choisissez le parcours d’appel RingDong qui correspond à votre façon de répondre, réserver, transférer et prendre des messages.",
+      "Choisissez le parcours d’appel RINGTOZ qui correspond à votre façon de répondre, réserver, transférer et prendre des messages.",
     capabilityPrefix: "Ces pages utilisent les mêmes capacités produit que la",
     featuresPage: "page fonctionnalités",
     capabilitySuffix:
       " : réponse aux appels, rendez‑vous, transferts, notifications, résumés, transcriptions et historique.",
     tradeHeading: "Réceptionniste IA pour votre métier",
     tradeIntro:
-      "RingDong gère les appels importants pour chaque métier : urgence, prise d’information, réservation et transferts hors horaires.",
+      "RINGTOZ gère les appels importants pour chaque métier : urgence, prise d’information, réservation et transferts hors horaires.",
     comparisonsHeading: "Comparaisons",
     comparisonsIntro:
       "Vous ne savez pas si un réceptionniste IA convient à votre situation ? Ces comparaisons expliquent les compromis clairement.",
     workflowHeading:
       "Une seule couche téléphonique pour plusieurs parcours métier",
     workflowBody:
-      "RingDong peut répondre, intervenir quand votre équipe est indisponible, réserver, collecter les détails et transférer les demandes selon vos règles. Il enregistre un résumé de chaque appel.",
+      "RINGTOZ peut répondre, intervenir quand votre équipe est indisponible, réserver, collecter les détails et transférer les demandes selon vos règles. Il enregistre un résumé de chaque appel.",
     serviceTeams: "Pour équipes de service",
     serviceTeamsBody:
       "Recueillez les détails du chantier, la zone, l’urgence et les besoins de planification, puis enregistrez-les avec un résumé clair pour votre équipe.",
@@ -184,7 +184,7 @@ const copyByLocale = {
       "Laissez les appelants réserver, recevoir une confirmation, déplacer un rendez‑vous selon vos règles ou laisser un message à votre équipe.",
     ctaHeading: "Commencez par votre parcours d’appels le plus chargé",
     ctaBody:
-      "Essayez RingDong sur les appels que votre équipe manque le plus souvent, puis étendez-le aux appels hors horaires, à la planification et aux transferts.",
+      "Essayez RINGTOZ sur les appels que votre équipe manque le plus souvent, puis étendez-le aux appels hors horaires, à la planification et aux transferts.",
     viewFeatures: "Voir les fonctionnalités",
     contractorAfterHours: "Hors horaires pour entrepreneurs",
     solutions: [
@@ -228,7 +228,7 @@ const copyByLocale = {
         title: "Réceptionniste IA auto-hébergé",
         href: "/solutions/self-hosted-ai-receptionist/",
         description:
-          "Exécutez RingDong sur votre propre infrastructure lorsque vous avez besoin de contrôle sur le déploiement et les données.",
+          "Exécutez RINGTOZ sur votre propre infrastructure lorsque vous avez besoin de contrôle sur le déploiement et les données.",
       },
       {
         title: "Réceptionniste IA open source",
@@ -246,7 +246,7 @@ const copyByLocale = {
         title: "Réceptionniste IA en marque blanche",
         href: "/white-label/",
         description:
-          "Revendez RingDong à vos clients sous votre marque et votre domaine, et facturez-les sur votre propre compte Stripe.",
+          "Revendez RINGTOZ à vos clients sous votre marque et votre domaine, et facturez-les sur votre propre compte Stripe.",
       },
     ],
     trades: [
@@ -300,10 +300,10 @@ const copyByLocale = {
   es: {
     breadcrumb: "Soluciones",
     imageAlt:
-      "Soluciones de recepcionista con IA de RingDong para atención telefónica y reserva de citas",
+      "Soluciones de recepcionista con IA de RINGTOZ para atención telefónica y reserva de citas",
     h1: "Soluciones de recepcionista con IA",
     intro:
-      "Elija el flujo de llamadas de RingDong que se ajuste a la forma en que su negocio contesta el teléfono, reserva citas, transfiere llamadas y toma mensajes.",
+      "Elija el flujo de llamadas de RINGTOZ que se ajuste a la forma en que su negocio contesta el teléfono, reserva citas, transfiere llamadas y toma mensajes.",
     capabilityPrefix:
       "Estas páginas usan las mismas funciones del producto que se describen en la",
     featuresPage: "página de funciones",
@@ -311,13 +311,13 @@ const copyByLocale = {
       ": atención de llamadas, reserva de citas, transferencias, notificaciones, resúmenes, transcripciones e historial de llamadas.",
     tradeHeading: "Recepcionista con IA para su oficio",
     tradeIntro:
-      "RingDong gestiona las llamadas que más importan en cada oficio: filtrado de emergencias, preguntas iniciales, reservas y transferencias fuera de horario.",
+      "RINGTOZ gestiona las llamadas que más importan en cada oficio: filtrado de emergencias, preguntas iniciales, reservas y transferencias fuera de horario.",
     comparisonsHeading: "Comparativas",
     comparisonsIntro:
       "¿No sabe si una recepcionista con IA es adecuada para su caso? Estas comparativas explican las ventajas y desventajas con honestidad.",
     workflowHeading: "Una sola capa telefónica para varios flujos de trabajo",
     workflowBody:
-      "RingDong puede contestar llamadas, intervenir cuando su equipo no está disponible, reservar citas, recopilar datos de quien llama y transferir solicitudes según las reglas que usted defina. Guarda un resumen de cada llamada.",
+      "RINGTOZ puede contestar llamadas, intervenir cuando su equipo no está disponible, reservar citas, recopilar datos de quien llama y transferir solicitudes según las reglas que usted defina. Guarda un resumen de cada llamada.",
     serviceTeams: "Para equipos de servicio",
     serviceTeamsBody:
       "Recopile los detalles del trabajo, la zona de servicio, la urgencia y las necesidades de agenda, y guárdelos con un resumen claro para su equipo.",
@@ -326,7 +326,7 @@ const copyByLocale = {
       "Permita que sus clientes reserven, reciban un SMS de confirmación, cambien la cita cuando sus reglas lo permitan o dejen un mensaje a su equipo.",
     ctaHeading: "Empiece por las llamadas que más recibe",
     ctaBody:
-      "Pruebe RingDong con las llamadas que su equipo pierde con más frecuencia y luego amplíelo a la atención fuera de horario, la programación de citas y las transferencias a medida que evolucione su flujo de trabajo.",
+      "Pruebe RINGTOZ con las llamadas que su equipo pierde con más frecuencia y luego amplíelo a la atención fuera de horario, la programación de citas y las transferencias a medida que evolucione su flujo de trabajo.",
     viewFeatures: "Ver funciones",
     contractorAfterHours: "Fuera de horario para contratistas",
     solutions: [
@@ -370,7 +370,7 @@ const copyByLocale = {
         title: "Recepcionista con IA autoalojada",
         href: "/solutions/self-hosted-ai-receptionist/",
         description:
-          "Ejecute RingDong en una infraestructura que usted controla cuando su equipo necesita flexibilidad en la implementación y el control de los datos.",
+          "Ejecute RINGTOZ en una infraestructura que usted controla cuando su equipo necesita flexibilidad en la implementación y el control de los datos.",
       },
       {
         title: "Recepcionista con IA de código abierto",
@@ -388,7 +388,7 @@ const copyByLocale = {
         title: "Recepcionista con IA de marca blanca",
         href: "/white-label/",
         description:
-          "Revenda RingDong a sus clientes con su propia marca y dominio, y cóbreles en su propia cuenta de Stripe.",
+          "Revenda RINGTOZ a sus clientes con su propia marca y dominio, y cóbreles en su propia cuenta de Stripe.",
       },
     ],
     trades: [
@@ -442,10 +442,10 @@ const copyByLocale = {
   sr: {
     breadcrumb: "Rešenja",
     imageAlt:
-      "RingDong AI recepcioner za odgovaranje na pozive i zakazivanje termina",
+      "RINGTOZ AI recepcioner za odgovaranje na pozive i zakazivanje termina",
     h1: "Rešenja sa AI recepcionerom",
     intro:
-      "Izaberite RingDong tok poziva koji odgovara načinu na koji Vaša firma odgovara na pozive, zakazuje termine, preusmerava pozive i prima poruke.",
+      "Izaberite RINGTOZ tok poziva koji odgovara načinu na koji Vaša firma odgovara na pozive, zakazuje termine, preusmerava pozive i prima poruke.",
     capabilityPrefix:
       "Ove stranice koriste iste funkcije proizvoda navedene na",
     featuresPage: "stranici sa funkcijama",
@@ -453,13 +453,13 @@ const copyByLocale = {
       ": odgovaranje na pozive, zakazivanje termina, preusmeravanje, obaveštenja, rezimei, transkripti i istorija poziva.",
     tradeHeading: "AI recepcioner za Vašu delatnost",
     tradeIntro:
-      "RingDong obrađuje pozive koji su najvažniji u svakoj delatnosti: procenu hitnosti, početna pitanja, zakazivanje i preusmeravanje van radnog vremena.",
+      "RINGTOZ obrađuje pozive koji su najvažniji u svakoj delatnosti: procenu hitnosti, početna pitanja, zakazivanje i preusmeravanje van radnog vremena.",
     comparisonsHeading: "Poređenja",
     comparisonsIntro:
       "Niste sigurni da li Vam AI recepcioner odgovara? Ova poređenja iskreno objašnjavaju prednosti i mane.",
     workflowHeading: "Jedan telefonski sloj za više poslovnih tokova",
     workflowBody:
-      "RingDong može da odgovara na pozive, uskoči kada Vaš tim nije dostupan, zakazuje termine, prikuplja podatke o pozivaocu i preusmerava zahteve prema pravilima koja postavite. Čuva rezime svakog poziva.",
+      "RINGTOZ može da odgovara na pozive, uskoči kada Vaš tim nije dostupan, zakazuje termine, prikuplja podatke o pozivaocu i preusmerava zahteve prema pravilima koja postavite. Čuva rezime svakog poziva.",
     serviceTeams: "Za servisne timove",
     serviceTeamsBody:
       "Prikupite detalje posla, područje usluge, hitnost i potrebe za zakazivanjem, pa ih sačuvajte uz jasan rezime za Vaš tim.",
@@ -468,7 +468,7 @@ const copyByLocale = {
       "Omogućite pozivaocima da zakažu termin, dobiju SMS potvrdu, promene termin kada to Vaša pravila dozvoljavaju ili ostave poruku Vašem timu.",
     ctaHeading: "Počnite od poziva kojih ima najviše",
     ctaBody:
-      "Isprobajte RingDong na pozivima koje Vaš tim najčešće propušta, a zatim ga proširite na pozive van radnog vremena, zakazivanje i preusmeravanje kako se Vaš način rada razvija.",
+      "Isprobajte RINGTOZ na pozivima koje Vaš tim najčešće propušta, a zatim ga proširite na pozive van radnog vremena, zakazivanje i preusmeravanje kako se Vaš način rada razvija.",
     viewFeatures: "Pogledajte funkcije",
     contractorAfterHours: "Van radnog vremena za izvođače",
     solutions: [
@@ -512,7 +512,7 @@ const copyByLocale = {
         title: "Samostalno hostovan AI recepcioner",
         href: "/solutions/self-hosted-ai-receptionist/",
         description:
-          "Pokrenite RingDong na infrastrukturi koju kontrolišete kada Vašem timu treba fleksibilnost u primeni i kontroli podataka.",
+          "Pokrenite RINGTOZ na infrastrukturi koju kontrolišete kada Vašem timu treba fleksibilnost u primeni i kontroli podataka.",
       },
       {
         title: "AI recepcioner otvorenog koda",
@@ -530,7 +530,7 @@ const copyByLocale = {
         title: "White-label AI recepcioner",
         href: "/white-label/",
         description:
-          "Prodajte RingDong klijentima pod svojim brendom i domenom i naplaćujte im preko svog Stripe naloga.",
+          "Prodajte RINGTOZ klijentima pod svojim brendom i domenom i naplaćujte im preko svog Stripe naloga.",
       },
     ],
     trades: [

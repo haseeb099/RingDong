@@ -1,12 +1,12 @@
 "use client"
 
-import { RingDongAuraVoiceDemo } from "@/marketing/components/web-voice/RingDongAuraVoiceDemo"
+import { RingTozAuraVoiceDemo } from "@/marketing/components/web-voice/RingTozAuraVoiceDemo"
 import { availabilityEndpoint, useCallAvailability } from "@/marketing/components/web-voice/call-availability"
 import { hasAnalyticsConsent } from "@/marketing/lib/cookie-consent"
 import type { Locale } from "@/marketing/i18n"
 
 // The app starts browser calls on GPT-Live; `pnpm dev` runs it on port 3000.
-const DEFAULT_WEB_CALL_ENDPOINT = "https://app.ringdong.example/api/voice/live/session"
+const DEFAULT_WEB_CALL_ENDPOINT = "https://app.ringtoz.com/api/voice/live/session"
 const DEV_WEB_CALL_ENDPOINT = "http://localhost:3000/api/voice/live/session"
 const DEFAULT_BUSINESS_SLUG = "ringdong-mp35s9y1"
 const DEV_BUSINESS_SLUG = "ringdong-qa-motd3txq"
@@ -49,7 +49,7 @@ function getBusinessSlug() {
   return DEFAULT_BUSINESS_SLUG
 }
 
-export function RingDongHeroVoiceDemo({
+export function RINGTOZHeroVoiceDemo({
   locale = "en",
 }: {
   locale?: Locale
@@ -58,11 +58,11 @@ export function RingDongHeroVoiceDemo({
   // The page is the same for every visitor, so the browser asks whether this one can call.
   const callable = useCallAvailability(availabilityEndpoint(endpoint))
   return (
-    <RingDongAuraVoiceDemo
+    <RingTozAuraVoiceDemo
       businessSlug={getBusinessSlug()}
       endpoint={endpoint}
       callable={callable}
-      widgetId="ringdong-landing"
+      widgetId="ringtoz-landing"
       onEvent={capturePosthog}
       locale={locale}
     />

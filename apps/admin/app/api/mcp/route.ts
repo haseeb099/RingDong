@@ -1,10 +1,10 @@
-import { createRingDongMcpHttpHandler } from "@/lib/mcp/handler";
+import { createRINGTOZMcpHttpHandler } from "@/lib/mcp/handler";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// The RingDong MCP server (Streamable HTTP, stateless). See mintlify/ai/mcp.mdx.
-const handler = createRingDongMcpHttpHandler();
+// The RINGTOZ MCP server (Streamable HTTP, stateless). See mintlify/ai/mcp.mdx.
+const handler = createRINGTOZMcpHttpHandler();
 
 export const GET = handler;
 export const POST = handler;
