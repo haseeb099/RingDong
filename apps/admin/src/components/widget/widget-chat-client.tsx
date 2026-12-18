@@ -83,7 +83,7 @@ const DEFAULT_COLOR = "#18181b";
 const LOADING_COLOR = "#d4d4d8";
 
 function storageVisitorKey(widgetKey: string): string {
-  return `lobbystack.widget.visitorId.${widgetKey}`;
+  return `ringdong.widget.visitorId.${widgetKey}`;
 }
 
 function localVisitorId(widgetKey: string): string {
@@ -693,7 +693,7 @@ function VoiceButton({ businessSlug, visitorId, sessionToken, parentOrigin, onSt
   // widget session token and the embedding page's origin as proof of access.
   const { status, errorKey, remoteAudioRef, transcript, startCall, endCall } = useWebVoiceCall({
     businessSlug,
-    widgetId: "lobbystack-widget",
+    widgetId: "ringtoz-widget",
     getStartPayload: async () => ({ visitorId }),
     getHeaders: () => ({ ...(sessionToken ? { authorization: `Bearer ${sessionToken}` } : {}), ...(parentOrigin ? { "x-widget-parent-origin": parentOrigin } : {}) }),
   });

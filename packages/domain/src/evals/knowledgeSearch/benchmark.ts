@@ -118,7 +118,7 @@ export function summarize(cases: BenchmarkCaseResult[], knowledgeCases: Knowledg
 export async function indexBenchmarkCorpus(context: DomainContext, input: { owner: Database; pages: BenchmarkPage[]; entries: BenchmarkEntry[]; embedder?: CorpusEmbedder; cleanPages?: boolean }): Promise<{ businessId: string; entries: BenchmarkEntry[] }> {
   const businessId = randomUUID();
   // A self-hosted business has no knowledge storage limit, so the whole corpus fits.
-  await input.owner.insert(businesses).values({ id: businessId, slug: `knowledge-benchmark-${businessId}`, name: "LobbyStack", timezone: "America/Toronto", businessType: "other", telemetryEnabled: false, deploymentMode: "self_host" });
+  await input.owner.insert(businesses).values({ id: businessId, slug: `knowledge-benchmark-${businessId}`, name: "RINGTOZ", timezone: "America/Toronto", businessType: "other", telemetryEnabled: false, deploymentMode: "self_host" });
   const pages = input.pages.map((page) => ({ ...page, text: input.cleanPages === false ? page.markdown.trim() : cleanPageMarkdown(page.markdown) })).filter((page) => page.text);
   const documents = await input.owner.insert(knowledgeDocuments).values(pages.map((page) => ({ businessId, sourceType: "website", title: page.title, sourceUrl: page.url, status: "processing" }))).returning({ id: knowledgeDocuments.id, sourceUrl: knowledgeDocuments.sourceUrl });
   const chunks = pages.map((page) => chunkText(page.text));

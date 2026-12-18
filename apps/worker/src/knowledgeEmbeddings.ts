@@ -7,7 +7,7 @@ import { enqueueJob } from "@lobbystack/jobs";
 import { EMBEDDING_DIMENSIONS, type OpenAiCompatibleEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
 import { getMeter } from "@lobbystack/telemetry/node";
 
-const embeddingDuration = getMeter("lobbystack-rag").createHistogram("rag.embedding.duration_ms", { unit: "ms" });
+const embeddingDuration = getMeter("ringdong-rag").createHistogram("rag.embedding.duration_ms", { unit: "ms" });
 const LOOKUP_BATCH_SIZE = 1_000;
 
 export type KnowledgeEmbeddingProvider = Pick<OpenAiCompatibleEmbeddingProvider, "embed"> & {

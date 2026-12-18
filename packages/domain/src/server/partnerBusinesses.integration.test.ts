@@ -325,7 +325,7 @@ describe.skipIf(!client)("access levels", () => {
       const checkout = (businessId: string) => withBusinessTransaction(context.db, { userId: owner!.userId, businessId, actorType: "operator" }, async (inner) => await createBillingCheckoutRequestInTransaction(inner, { userId: owner!.userId, businessId, target: "starter", billingInterval: "monthly" }));
       await expect(checkout(full)).rejects.toMatchObject(outside);
       await expect(checkout(direct)).resolves.toEqual(expect.any(String));
-      await expect(createWebhookEndpoint(context, { businessId: full, manager: { kind: "operator", userId: owner!.userId }, url: "https://hooks.example.com/lobbystack", events: ["call.completed"] })).rejects.toMatchObject(outside);
+      await expect(createWebhookEndpoint(context, { businessId: full, manager: { kind: "operator", userId: owner!.userId }, url: "https://hooks.example.com/ringdong", events: ["call.completed"] })).rejects.toMatchObject(outside);
       await expect(setOverageSpendingCap(context, { userId: owner!.userId, businessId: full, capCents: 5_000 })).rejects.toMatchObject(outside);
       // MCP's consent screen offers only direct businesses.
       expect((await listGrantableBusinesses(context.db, owner!.userId)).map((business) => business.businessId)).toEqual([direct]);
@@ -368,7 +368,7 @@ describe.skipIf(!client)("claim links", () => {
       const acme = await partner(tx, "Acme Reception");
       const [owner, claimant] = await people(tx, 2);
       const businessId = await ownedPartnerBusiness(tx, { actor: acme.ownerActor, owner: owner!, name: "Harbor Dental" });
-      const caller: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: owner!.userId, actor: "platform_key" };
+      const caller: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "ringdong", actingUserId: owner!.userId, actor: "platform_key" };
       await expect(asWorker(tx, () => createClaimLinkForApi(acme.context, caller, { email: claimant!.email }, { userId: owner!.userId }))).rejects.toMatchObject({ status: 409, code: "conflict", message: "You can't claim a partner's business. Its partner can release it to its owner." });
 
       // A claim link made some other way still hands nothing over.
@@ -382,7 +382,7 @@ describe.skipIf(!client)("claim links", () => {
 });
 
 describe.skipIf(!client)("billing a partner's business", () => {
-  it("bills it outside LobbyStack with no usage limit, and gives it a live entitlement in SQL too", async () => {
+  it("bills it outside RINGTOZ with no usage limit, and gives it a live entitlement in SQL too", async () => {
     await rollbackTest(async (tx) => {
       const acme = await partner(tx, "Acme Reception");
       const [owner] = await people(tx, 1);

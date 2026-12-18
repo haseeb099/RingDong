@@ -8,7 +8,7 @@ import { trustedClientCountry } from "./trusted-client-ip";
 const HOST_SITE_WIDGET_KEY_HASH = hashWidgetKey(MARKETING_CHAT_WIDGET_KEY);
 
 /**
- * Whether a widget key is LobbyStack's own chat on lobbystack.com, the one
+ * Whether a widget key is RINGTOZ's own chat on ringtoz.com, the one
  * widget whose calls the country rule covers.
  */
 export function isHostSiteWidgetKeyHash(keyHash: string | null | undefined): boolean {

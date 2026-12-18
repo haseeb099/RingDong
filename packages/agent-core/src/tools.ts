@@ -359,7 +359,7 @@ export function createAgentTools(context: AgentToolContext, options: { savesInAn
     }),
 
     // Search nearly always finds passages, so it can't tell when none of them
-    // answers. The agent can: on LobbyStack's own calls it told callers it
+    // answers. The agent can: on RINGTOZ's own calls it told callers it
     // didn't have the detail, and nothing reached the list. Once it has saved,
     // the agent writes its reply, with the part of the answer it has.
     saveUnansweredQuestion: tool({

@@ -83,7 +83,7 @@ type Seeded = {
   owner: PartnerMemberActor;
   admin: PartnerMemberActor;
   member: PartnerMemberActor;
-  /** Billed outside LobbyStack. */
+  /** Billed outside RINGTOZ. */
   harbor: string;
   /** On the Front desk package, whose subscription pays. */
   cedar: string;
@@ -93,7 +93,7 @@ type Seeded = {
 /**
  * A partner with an owner, an admin and a member, made as the migrator. Its
  * connected Stripe account is Canadian, and its Front desk package sells 10
- * minutes and 3 chats a month in CAD. Harbor is billed outside LobbyStack,
+ * minutes and 3 chats a month in CAD. Harbor is billed outside RINGTOZ,
  * and Cedar pays for Front desk. With a tier, the partner pays for it through
  * Polar, with pool overage on and no cap unless it says otherwise.
  */
@@ -396,7 +396,7 @@ describe.skipIf(!client)("a business's overage on its package", () => {
       expect(await refusal(setOverage(tx, acme.member, input))).toMatchObject({ status: 403 });
       // A key the partner never made answers as an invalid one. partnerKeyApi.integration.test.ts covers real keys.
       expect(await refusal(setOverage(tx, { kind: "key", partnerId: acme.partnerId, platformKeyId: randomUUID() }, input))).toMatchObject({ status: 401 });
-      // Another partner's admin can't reach the business, and a business billed outside LobbyStack has nothing to bill overage on.
+      // Another partner's admin can't reach the business, and a business billed outside RINGTOZ has nothing to bill overage on.
       expect(await refusal(setOverage(tx, other.admin, input))).toMatchObject({ status: 404, code: "business_not_found" });
       expect(await refusal(setOverage(tx, acme.admin, { ...input, businessId: acme.harbor }))).toMatchObject({ status: 409, code: "billed_outside" });
       expect(await refusal(setOverage(tx, acme.admin, input, {}))).toMatchObject({ status: 409, code: "stripe_not_configured" });

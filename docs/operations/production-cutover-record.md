@@ -1,5 +1,9 @@
 # Production cutover record — 2026-09-16
 
+This record describes LobbyStack's cutover. RINGTOZ does not use those hosts. See [Run RINGTOZ in production](running-ringtoz.md).
+
+
+
 Legacy Convex production was migrated to the Railway replacement (Next.js admin, worker, voice gateway, PostgreSQL, Redis, bucket). This record describes what was executed and the rollback posture. It contains no secrets, customer data, or private paths.
 
 ## Source

@@ -7,6 +7,7 @@ import { SiteBehaviors } from "@/marketing/components/SiteBehaviors";
 import { SUPPORTED_LOCALES, isLocale, localeMeta, type Locale } from "@/marketing/i18n";
 import "@/marketing/styles/site.css";
 import { marketingStaticParams } from "@/marketing/build";
+import { MARKETING_CHAT_WIDGET_CONFIGURED } from "@/marketing/lib/chat-widget";
 import { isIndexableMarketingSite } from "@/marketing/site-url";
 
 // Every marketing page is built ahead of time; scripts/verify-admin-prerender.ts
@@ -25,8 +26,8 @@ const skipLabels: Record<Locale, string> = {
 };
 
 // No metadataBase: every URL the pages give is absolute already, and resolving
-// through it would turn the home page's canonical https://lobbystack.com/ into
-// https://lobbystack.com.
+// through it would turn the home page's canonical https://ringtoz.com/ into
+// https://ringtoz.com.
 export const metadata: Metadata = {
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
   verification: {
@@ -49,7 +50,7 @@ export default async function MarketingLayout({
     <html lang={meta.tag} dir={meta.dir}>
       <head>
         <link rel="sitemap" href="/sitemap-index.xml" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="LobbyStack RSS feed" />
+        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="RINGTOZ RSS feed" />
         <link rel="nlweb" href="/.well-known/api-catalog" />
       </head>
       <body className="antialiased">
@@ -60,8 +61,8 @@ export default async function MarketingLayout({
         {children}
         <CookieConsentBanner locale={locale} />
         <SiteBehaviors />
-        {/* LobbyStack's own chat, on the production site only. */}
-        {isIndexableMarketingSite() ? <ChatWidget /> : null}
+        {/* RINGTOZ's own chat, on the production site only. */}
+        {isIndexableMarketingSite() && MARKETING_CHAT_WIDGET_CONFIGURED ? <ChatWidget /> : null}
         <script src="/webmcp.js" defer />
       </body>
     </html>

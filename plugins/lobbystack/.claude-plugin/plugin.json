@@ -1,12 +1,12 @@
 {
-  "name": "lobbystack",
-  "description": "Install, run and troubleshoot a self-hosted LobbyStack with Docker and an OpenAI API key, then add a phone number",
+  "name": "ringtoz",
+  "description": "Install, run and troubleshoot a self-hosted RINGTOZ with Docker and an OpenAI API key, then add a phone number",
   "author": {
-    "name": "LobbyStack",
-    "url": "https://lobbystack.com"
+    "name": "RINGTOZ",
+    "url": "https://ringtoz.com"
   },
-  "homepage": "https://docs.lobbystack.com/self-hosting/quickstart",
-  "repository": "https://github.com/lobbystack/lobbystack",
+  "homepage": "https://docs.ringtoz.com/self-hosting/quickstart",
+  "repository": "https://github.com/haseeb099/RingDong",
   "license": "MIT",
-  "keywords": ["lobbystack", "self-hosting", "docker", "ai-receptionist", "voice-agent"]
+  "keywords": ["ringtoz", "self-hosting", "docker", "ai-receptionist", "voice-agent"]
 }

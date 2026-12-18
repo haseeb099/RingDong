@@ -1,11 +1,11 @@
 ---
 title: "Add a capability to the agent"
-description: "Give the LobbyStack agent a new tool for calls, website chat, Instagram and texts: write the domain function, register the tool, decide which conversations get it, and test each part."
+description: "Give the RINGTOZ agent a new tool for calls, website chat, Instagram and texts: write the domain function, register the tool, decide which conversations get it, and test each part."
 sidebarTitle: "Add a capability"
 contentType: "How-to"
 ---
 
-This guide adds a tool to the agent in your fork of LobbyStack. You write the business operation in `packages/domain`, wrap it in a tool in `packages/agent-core`, and decide which conversations get it. Phone calls, browser calls, website chat, Instagram and text replies all run the same agent, so the tool works on each of them once you add it. [Understand how LobbyStack is built](/build/architecture) explains where the agent runs.
+This guide adds a tool to the agent in your fork of RINGTOZ. You write the business operation in `packages/domain`, wrap it in a tool in `packages/agent-core`, and decide which conversations get it. Phone calls, browser calls, website chat, Instagram and text replies all run the same agent, so the tool works on each of them once you add it. [Understand how RINGTOZ is built](/build/architecture) explains where the agent runs.
 
 The example tool, `checkServiceArea`, tells a caller whether the business serves their postal or ZIP code. Swap in your own operation as you follow the steps.
 
@@ -13,8 +13,8 @@ The example tool, `checkServiceArea`, tells a caller whether the business serves
 
 You need:
 
-- a clone of your fork, with `pnpm install` run and the stack running locally, as the [repository README](https://github.com/lobbystack/lobbystack#contributing) describes
-- the data the tool reads. This guide assumes a `serviceAreas` table with `businessId` and `postalPrefix` columns. A new table needs a hand-written migration that turns on row-level security; the database section of [`AGENTS.md`](https://github.com/lobbystack/lobbystack/blob/main/AGENTS.md#database) lists each step.
+- a clone of your fork, with `pnpm install` run and the stack running locally, as the [repository README](https://github.com/haseeb099/RingDong#contributing) describes
+- the data the tool reads. This guide assumes a `serviceAreas` table with `businessId` and `postalPrefix` columns. A new table needs a hand-written migration that turns on row-level security; the database section of [`AGENTS.md`](https://github.com/haseeb099/RingDong/blob/main/AGENTS.md#database) lists each step.
 
 If the snapshot already holds the fact you need, such as the opening hours or the employees, read it from `snapshot` in `createAgentTools` and skip the domain function. Calls read the snapshot once, so a tool that uses it answers faster.
 
@@ -135,7 +135,7 @@ Changing the `live` list changes GPT-Live's instructions, so run the voice evalu
 OPENAI_API_KEY=your_openai_api_key pnpm voice:eval
 ```
 
-The evaluation checks how calls flow and end, and its tools can't reach a database. To hear your tool's answer, start a browser test call from the dashboard and ask "Do you serve H2X 1Y4?". The worker logs each answer as `live.delegation`, with the tools it called in `tools`. The [voice testing notes](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/testing.md) cover each scenario and `pnpm voice:call`, which places real phone calls.
+The evaluation checks how calls flow and end, and its tools can't reach a database. To hear your tool's answer, start a browser test call from the dashboard and ask "Do you serve H2X 1Y4?". The worker logs each answer as `live.delegation`, with the tools it called in `tools`. The [voice testing notes](https://github.com/haseeb099/RingDong/blob/main/docs/voice/testing.md) cover each scenario and `pnpm voice:call`, which places real phone calls.
 
 On a call, the agent takes a second model step to put a tool's result into words. For a result GPT-Live can say as it is, add a formatter to `FORMATTERS` in `packages/agent-core/src/live/directAnswer.ts`, and the agent skips that step.
 

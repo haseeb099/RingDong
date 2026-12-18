@@ -39,7 +39,7 @@ async function cleanupFixtures(): Promise<void> {
       "--username",
       "postgres",
       "--dbname",
-      "lobbystack",
+      "ringdong",
       "--set",
       "ON_ERROR_STOP=1",
       "--command",
@@ -208,11 +208,11 @@ test("operator authentication, workspace access, isolation, and revocation", asy
 
 test("French signup retains the chosen locale through onboarding and reload", async ({ page }, testInfo) => {
   test.setTimeout(180_000);
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "fr"));
+  await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "fr"));
   // A localized URL keeps its language over a stored one, so the French signup starts on /fr.
   await signUp(page, "french-owner", testInfo, "fr");
   expect(await page.evaluate(async () => (await (await fetch("/api/preferences/locale")).json()).locale)).toBe("fr");
   await page.reload();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("fr");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ringtoz.locale"))).toBe("fr");
   await expect(page.locator('button[type="submit"]')).toHaveText("Continuer");
 });

@@ -23,7 +23,7 @@ import {
   type ResolvedApiKey,
   type ResolvedPlatformKey,
 } from "@lobbystack/domain";
-import { BUSINESS_HEADER, apiOperations, isUuid, keyHasScope, parseApiInput, type ApiErrorCode, type ApiKeyScope, type ApiOperation, type ApiOperationId } from "@lobbystack/shared";
+import { BUSINESS_HEADER, LEGACY_BUSINESS_HEADER, apiOperations, businessIdFromHeaders, isUuid, keyHasScope, parseApiInput, type ApiErrorCode, type ApiKeyScope, type ApiOperation, type ApiOperationId } from "@lobbystack/shared";
 
 import { runAfterResponse } from "../after-response";
 import { createWorkerDomainContext } from "../domain-context";
@@ -33,7 +33,7 @@ import { enforceApiRateLimit, type RateLimitDecision } from "./rate-limit";
 // Request pipeline for /api/v1: bearer key -> scope -> business -> rate limit
 // -> idempotency -> handler -> `{ data }` or `{ error: { code, message } }`.
 // A per-business key (lsk_) acts on its own business. A platform key (lsp_)
-// acts on the business in the LobbyStack-Business header, and alone may call
+// acts on the business in the RingToz-Business header, and alone may call
 // the few operations that act on no one business, such as POST /businesses.
 // A host's platform key, from PLATFORM_API_KEYS, acts as its owner. A key a
 // partner made in its console acts as the partner, on the partner's
@@ -195,8 +195,11 @@ export async function handleApiRequest<Id extends ApiOperationId>(request: Reque
     if (businessless && credential.kind !== "platform_key") return (status = 403, apiError(403, "forbidden", "Only platform keys can call this endpoint."));
 
     // An operation that acts on no one business ignores the header.
-    const header = businessless ? undefined : request.headers.get(BUSINESS_HEADER)?.trim() || undefined;
-    if (header !== undefined && !isUuid(header)) return (status = 400, apiError(400, "invalid_request", `${BUSINESS_HEADER} must be a business id.`, { details: [{ path: BUSINESS_HEADER, message: "Must be a UUID." }] }));
+    const named = businessIdFromHeaders(request.headers);
+    if (!businessless && named.conflict) return (status = 400, apiError(400, "invalid_request", `${BUSINESS_HEADER} and ${LEGACY_BUSINESS_HEADER} name different businesses.`, { details: [{ path: BUSINESS_HEADER, message: "Send one business id." }] }));
+    const header = businessless ? undefined : named.id;
+    const headerName = named.header;
+    if (header !== undefined && !isUuid(header)) return (status = 400, apiError(400, "invalid_request", `${headerName} must be a business id.`, { details: [{ path: headerName, message: "Must be a UUID." }] }));
     const requestedBusinessId = header?.toLowerCase();
     if (credential.kind === "api_key" && requestedBusinessId !== undefined && requestedBusinessId !== credential.businessId.toLowerCase()) {
       return (status = 403, apiError(403, "forbidden", `This API key belongs to another business. Leave out the ${BUSINESS_HEADER} header, or send this key's own business id.`));
@@ -220,7 +223,7 @@ export async function handleApiRequest<Id extends ApiOperationId>(request: Reque
       let identity: { actingUserId: string } | { partnerId: string };
       if (platformKey.partnerId === undefined) {
         const ownerId = await (dependencies.resolvePlatformOwner ?? ((email) => resolvePlatformKeyOwner(context, email)))(platformKey.ownerEmail);
-        if (!ownerId) return (status = 403, apiError(403, "key_owner_inactive", "This platform key's owner_email has no verified LobbyStack account. Sign up with that email and verify it, or change owner_email in PLATFORM_API_KEYS."));
+        if (!ownerId) return (status = 403, apiError(403, "key_owner_inactive", "This platform key's owner_email has no verified RINGTOZ account. Sign up with that email and verify it, or change owner_email in PLATFORM_API_KEYS."));
         identity = { actingUserId: ownerId };
       } else {
         identity = { partnerId: platformKey.partnerId };

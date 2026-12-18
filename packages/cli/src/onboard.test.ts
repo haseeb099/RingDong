@@ -137,7 +137,7 @@ function fakeWorld(mode: Mode = { key: "platform", access: "all" }) {
 
   function handle(method: string, path: string, url: URL, headers: Headers, body: Row | undefined): { status: number; body: unknown } {
     const route = `${method} ${path}`;
-    const header = headers.get("lobbystack-business");
+    const header = headers.get("ringtoz-business");
     const reachable = world.businesses.includes(BUSINESS) && (mode.key !== "platform" || mode.access === "all" || world.groupLinked);
     if (mode.key === "business") {
       if (route === "POST /businesses" || route === "GET /businesses" || route === "POST /billing/managed-plan") return error(403, "forbidden", "Only platform keys can call this endpoint.");
@@ -372,7 +372,7 @@ describe("the manifest", () => {
   });
 });
 
-describe("lobbystack onboard", () => {
+describe("ringtoz onboard", () => {
   it("sets up the whole business with an operator's key, then changes nothing on a rerun", async () => {
     const { world, fetch } = fakeWorld();
     const first = await onboard(["--yes"], fetch);
@@ -822,7 +822,7 @@ describe("lobbystack onboard", () => {
     const reported = await onboard([], fetch);
     expect(reported.code).toBe(exitCodes.ok);
     expect(world.writes).toEqual([]);
-    expect(reported.out).toContain(`The business matches the manifest, except:\n- https://acmeplumbing.ca couldn't be read: The site refused the crawler. lobbystack knowledge retry ${String(site!.id)} reads it again.`);
+    expect(reported.out).toContain(`The business matches the manifest, except:\n- https://acmeplumbing.ca couldn't be read: The site refused the crawler. ringtoz knowledge retry ${String(site!.id)} reads it again.`);
   });
 
   it("reads a website whose first read failed once it's fixed", async () => {

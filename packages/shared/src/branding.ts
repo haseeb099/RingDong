@@ -1,11 +1,11 @@
-// The name and logo a deployment shows in place of LobbyStack.
+// The name and logo a deployment shows in place of RINGTOZ.
 //
 // A deployment sets them with BRAND_APP_NAME and BRAND_LOGO_URL, or its first
 // owner picks them in onboarding and the database keeps them. For each field
-// the environment variable wins over the saved value, and LobbyStack fills in
+// the environment variable wins over the saved value, and RINGTOZ fills in
 // whatever neither sets.
 
-export const DEFAULT_APP_NAME = "LobbyStack";
+export const DEFAULT_APP_NAME = "RINGTOZ";
 
 /** The environment variables that set a deployment's branding. */
 export const BRANDING_ENVIRONMENT = {
@@ -31,7 +31,7 @@ export const BRAND_LOGO_PATH = "/api/branding/logo";
 
 export type Branding = {
   appName: string;
-  /** The logo's URL, or null for the built-in LobbyStack mark. */
+  /** The logo's URL, or null for the built-in RINGTOZ mark. */
   logoUrl: string | null;
   sources: Record<BrandingField, BrandingSource>;
 };
@@ -98,7 +98,7 @@ export function savedBrandLogoUrl(logoVersion: string): string {
   return `${BRAND_LOGO_PATH}?v=${encodeURIComponent(logoVersion)}`;
 }
 
-/** Each field from the environment, else the saved choice, else LobbyStack. */
+/** Each field from the environment, else the saved choice, else RINGTOZ. */
 export function resolveBranding(input: { environment: Pick<BrandingEnvironment, "appName" | "logoUrl">; saved: SavedBranding | null }): Branding {
   const savedName = normalizeAppName(input.saved?.appName);
   const savedLogo = input.saved?.logoVersion ? savedBrandLogoUrl(input.saved.logoVersion) : null;

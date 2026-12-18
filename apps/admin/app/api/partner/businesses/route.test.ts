@@ -100,7 +100,7 @@ it("caps how many businesses one account creates, since each sends an invitation
 });
 
 it("acts only on the partner whose host the request came in on", async () => {
-  const response = await call(POST, "POST", valid, { "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  const response = await call(POST, "POST", valid, { "x-ringtoz-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-ringtoz-brand-origin": "https://bright.portal.example.test" });
   expect(response.status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   expect(fixture.create).not.toHaveBeenCalled();

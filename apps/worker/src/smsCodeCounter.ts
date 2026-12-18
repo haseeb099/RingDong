@@ -9,7 +9,7 @@ let store: ReturnType<typeof createRedisConnection> | undefined;
 /** The domain's verification-code counters over the worker's Redis. A slow or failing Redis throws, and the domain refuses the send. */
 export const workerSmsCodeCounter: SmsCodeCounter = async (limits) => {
   if (!store) {
-    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "ringdong" });
     store.on("error", () => undefined);
   }
   let timer: ReturnType<typeof setTimeout> | undefined;

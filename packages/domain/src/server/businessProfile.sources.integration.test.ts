@@ -36,20 +36,20 @@ describe.skipIf(!client)("loadBusinessProfileInput", () => {
   it("reads a software company's pricing, top pages and one page of each section before its docs, with no page crowding out the rest", async () => {
     await rollbackTest(async (tx) => {
       const businessId = randomUUID();
-      await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "LobbyStack", timezone: "UTC", businessType: "test", telemetryEnabled: false });
+      await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "RINGTOZ", timezone: "UTC", businessType: "test", telemetryEnabled: false });
       // In the order an import of the site and its docs could index them: the long docs first.
       const pages: Array<{ url: string; title: string; parts: string[] }> = [
-        { url: "https://docs.lobbystack.test/self-hosting/install", title: "Install", parts: Array.from({ length: 20 }, () => GUIDE_PART) },
-        { url: "https://docs.lobbystack.test/", title: "Introduction", parts: ["LobbyStack answers calls and chats for small businesses."] },
-        ...Array.from({ length: 12 }, (_, index) => ({ url: `https://docs.lobbystack.test/api-reference/calls/operation-${index}`, title: `Operation ${index}`, parts: ['{"method":"GET","path":"/v1/calls"}'] })),
-        { url: "https://lobbystack.test/pricing/self-hosted", title: "Self-hosted pricing", parts: Array.from({ length: 12 }, () => GUIDE_PART) },
-        { url: "https://lobbystack.test/pricing", title: "Pricing", parts: ["Starter costs $49 a month, or $470 a year billed annually.", "Pro costs $149 a month, or $1,430 a year billed annually."] },
-        { url: "https://lobbystack.test/", title: "AI receptionist for small businesses", parts: ["LobbyStack answers your phone and website chat, books appointments and takes messages."] },
-        { url: "https://lobbystack.test/features/calendars", title: "Calendars", parts: ["Books into Google Calendar, Outlook, Cal.com and Calendly."] },
-        { url: "https://lobbystack.test/features/voices-and-languages", title: "Voices and languages", parts: ["Answers in 15 languages, including French, Spanish and Serbian."] },
-        { url: "https://lobbystack.test/features/phone-numbers", title: "Phone numbers", parts: ["Local and toll-free numbers in the United States and Canada."] },
-        { url: "https://lobbystack.test/white-label", title: "White label", parts: ["Agencies resell LobbyStack under their own brand and domain."] },
-        { url: "https://lobbystack.test/about", title: "About", parts: ["A small team in Montreal."] },
+        { url: "https://docs.ringtoz.test/self-hosting/install", title: "Install", parts: Array.from({ length: 20 }, () => GUIDE_PART) },
+        { url: "https://docs.ringtoz.test/", title: "Introduction", parts: ["RINGTOZ answers calls and chats for small businesses."] },
+        ...Array.from({ length: 12 }, (_, index) => ({ url: `https://docs.ringtoz.test/api-reference/calls/operation-${index}`, title: `Operation ${index}`, parts: ['{"method":"GET","path":"/v1/calls"}'] })),
+        { url: "https://ringtoz.test/pricing/self-hosted", title: "Self-hosted pricing", parts: Array.from({ length: 12 }, () => GUIDE_PART) },
+        { url: "https://ringtoz.test/pricing", title: "Pricing", parts: ["Starter costs $49 a month, or $470 a year billed annually.", "Pro costs $149 a month, or $1,430 a year billed annually."] },
+        { url: "https://ringtoz.test/", title: "AI receptionist for small businesses", parts: ["RINGTOZ answers your phone and website chat, books appointments and takes messages."] },
+        { url: "https://ringtoz.test/features/calendars", title: "Calendars", parts: ["Books into Google Calendar, Outlook, Cal.com and Calendly."] },
+        { url: "https://ringtoz.test/features/voices-and-languages", title: "Voices and languages", parts: ["Answers in 15 languages, including French, Spanish and Serbian."] },
+        { url: "https://ringtoz.test/features/phone-numbers", title: "Phone numbers", parts: ["Local and toll-free numbers in the United States and Canada."] },
+        { url: "https://ringtoz.test/white-label", title: "White label", parts: ["Agencies resell RINGTOZ under their own brand and domain."] },
+        { url: "https://ringtoz.test/about", title: "About", parts: ["A small team in Montreal."] },
       ];
       const ids = await tx.insert(knowledgeDocuments).values(pages.map((page, index) => ({ businessId, sourceType: "website", title: page.title, sourceUrl: page.url, status: "indexed", createdAt: new Date(Date.UTC(2026, 0, 1, 0, index)) }))).returning({ id: knowledgeDocuments.id });
       await tx.insert(knowledgeChunks).values(pages.flatMap((page, index) => page.parts.map((content, sequence) => ({ businessId, documentId: ids[index]!.id, sequence, content, contentHash: `${index}:${sequence}` }))));

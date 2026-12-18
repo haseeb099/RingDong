@@ -1,7 +1,10 @@
 import { Readable } from "node:stream";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import { spokenCallOpening } from "@lobbystack/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+const opened = (greeting: string) => spokenCallOpening({ greeting, locale: "en", recording: true });
 
 const mocks = vi.hoisted(() => ({
   controllers: 0,
@@ -189,7 +192,7 @@ describe("createLiveCallHandler", () => {
     (controller.options.onTimeout as (reason: string) => void)("silence_timeout");
     expect(controller.wrapUp).toHaveBeenCalledWith("silence_timeout");
     expect(controller.endSession).not.toHaveBeenCalled();
-    await expect((controller.options.setup as Promise<{ language: string }>)).resolves.toMatchObject({ greeting: "Hi" });
+    await expect((controller.options.setup as Promise<{ language: string }>)).resolves.toMatchObject({ greeting: opened("Hi") });
   });
 
   it("greets in the language the caller picked before the call", async () => {
@@ -200,7 +203,7 @@ describe("createLiveCallHandler", () => {
     const handler = createLiveCallHandler({ domain: { db: {} as never } });
     await handler.handle(attachRequest({ sessionId: "live_lang", businessId: "biz_1", callId: "call_1", channel: "web_voice", language: "fr" }), response());
     const controller = mocks.controllers_.at(-1)!;
-    await expect(controller.options.setup as Promise<unknown>).resolves.toMatchObject({ greeting: "fr: Hi" });
+    await expect(controller.options.setup as Promise<unknown>).resolves.toMatchObject({ greeting: opened("fr: Hi") });
   });
 
   it("blocks an abusive caller before the call ends, but not a spammer", async () => {
@@ -477,7 +480,7 @@ describe("which agent a call runs as", () => {
   it("loads the attach's agent, and finishes as it even if it was archived since the call started", async () => {
     await start({ sessionId: "live_agent", agentId: "agent_b" });
     expect(mocks.snapshot).toHaveBeenCalledWith(expect.anything(), { businessId: "biz_1", agentId: "agent_b", underWay: true });
-    expect(await (mocks.controllers_.at(-1)!.options.setup as Promise<{ greeting?: string }>)).toMatchObject({ greeting: "Hi from agent_b" });
+    expect(await (mocks.controllers_.at(-1)!.options.setup as Promise<{ greeting?: string }>)).toMatchObject({ greeting: opened("Hi from agent_b") });
     expect(mocks.createConversationAgent).toHaveBeenLastCalledWith(expect.objectContaining({ context: expect.objectContaining({ snapshot: expect.objectContaining({ greeting: "Hi from agent_b" }) }) }));
   });
 
@@ -515,14 +518,14 @@ describe("re-attaching after a retried webhook delivery", () => {
     mocks.lastLiveCallSequence.mockResolvedValueOnce(0);
     const { setup, sequence } = await attach({ sessionId: "live_resume_new", resume: true });
     expect(sequence).toBe(1);
-    expect(setup).toMatchObject({ greeting: "Hi" });
+    expect(setup).toMatchObject({ greeting: opened("Hi") });
   });
 
   it("makes no extra read on a first attach", async () => {
     const { setup, sequence } = await attach({ sessionId: "live_first" });
     expect(mocks.lastLiveCallSequence).not.toHaveBeenCalled();
     expect(sequence).toBe(1);
-    expect(setup).toMatchObject({ greeting: "Hi" });
+    expect(setup).toMatchObject({ greeting: opened("Hi") });
   });
 });
 

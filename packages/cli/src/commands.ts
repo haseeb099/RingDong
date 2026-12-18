@@ -33,11 +33,11 @@ const columns = (...keys: string[]): Column[] => keys.map((key) => ({ key, label
 
 const businessUse = (path: string): Command => ({
   summary: "Make a business the one this profile's commands act on.",
-  usage: `lobbystack ${path} <business_id> [--profile <name>]`,
+  usage: `ringtoz ${path} <business_id> [--profile <name>]`,
   operations: ["getBusiness"],
   async run({ io, output, values, positionals, configPath }) {
     const [id, ...extra] = positionals;
-    if (!id || extra.length) throw new CliError(`Usage: lobbystack ${path} <business_id> [--profile <name>]`);
+    if (!id || extra.length) throw new CliError(`Usage: ringtoz ${path} <business_id> [--profile <name>]`);
     if (!isUuid(id)) throw new CliError("<business_id> must be a business id, a UUID such as 5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f.");
     const connection = resolveConnection(await readConfig(configPath), io.env, { profile: stringValue(values, "profile"), business: id });
     const profile = connection.profile;
@@ -62,7 +62,7 @@ function hoursTable(hours: readonly ApiHoursWindow[]): string {
 
 const hoursGet = (path: string): Command => ({
   summary: "Show the opening hours, day by day.",
-  usage: `lobbystack ${path}`,
+  usage: `ringtoz ${path}`,
   operations: ["getBusiness"],
   async run({ output, connect }) {
     const { client } = await connect();
@@ -72,7 +72,7 @@ const hoursGet = (path: string): Command => ({
 });
 
 const hoursSet = (path: string): Command => {
-  const usage = `lobbystack ${path} [--monday 09:00-17:00] [--saturday 10:00-14:00] [--sunday closed] ...`;
+  const usage = `ringtoz ${path} [--monday 09:00-17:00] [--saturday 10:00-14:00] [--sunday closed] ...`;
   return {
     summary: "Change the opening hours of the days named. The other days keep theirs.",
     usage,
@@ -102,7 +102,7 @@ const hoursSet = (path: string): Command => {
 };
 
 const knowledgeUpload = (path: string): Command => {
-  const usage = `lobbystack ${path} <file> [--title <title>] [--tags <tag,tag>] [--wait]`;
+  const usage = `ringtoz ${path} <file> [--title <title>] [--tags <tag,tag>] [--wait]`;
   return {
     summary: "Upload a document the receptionist can answer from: PDF, Word, text, Markdown or an image, up to 10 MB.",
     usage,
@@ -131,12 +131,12 @@ const knowledgeUpload = (path: string): Command => {
 
 function generatedPinsText(path: string, given: readonly Row[], remaining: number): string {
   const pins = given.length ? `${formatTable(given, columns("id", "name", "phone", "new_passcode"))}\n\nThese PINs aren't shown again, so give each customer theirs.` : "No contact got a new PIN.";
-  const rest = remaining === 0 ? "Every contact with a phone number has a PIN." : `${remaining === 1 ? "1 contact with a phone number still has" : `${remaining} contacts with a phone number still have`} no PIN. To give them one, run lobbystack ${path} --all.`;
+  const rest = remaining === 0 ? "Every contact with a phone number has a PIN." : `${remaining === 1 ? "1 contact with a phone number still has" : `${remaining} contacts with a phone number still have`} no PIN. To give them one, run ringtoz ${path} --all.`;
   return `${pins}\n\n${rest}`;
 }
 
 const contactsGeneratePins = (path: string): Command => {
-  const usage = `lobbystack ${path} [<contact_id>...] [--length <digits>] [--all]`;
+  const usage = `ringtoz ${path} [<contact_id>...] [--length <digits>] [--all]`;
   return {
     summary: "Give contacts a random keypad PIN, and show each PIN this once.",
     usage,
@@ -145,7 +145,7 @@ const contactsGeneratePins = (path: string): Command => {
       length: { type: "string", placeholder: "<digits>", description: `Digits in each PIN, ${CONTACT_PASSCODE_MIN_LENGTH} to ${CONTACT_PASSCODE_MAX_LENGTH}. Defaults to ${CONTACT_PASSCODE_DEFAULT_LENGTH}.` },
       all: { type: "boolean", description: "Keep going until every contact with a phone number has a PIN." },
     },
-    notes: "LobbyStack keeps only a hash of each PIN, so this is the only time the PINs are shown. Keep the output safe until every customer has theirs.",
+    notes: "RINGTOZ keeps only a hash of each PIN, so this is the only time the PINs are shown. Keep the output safe until every customer has theirs.",
     operations: ["generateContactPasscodes"],
     async run({ output, values, positionals, connect }) {
       const digits = stringValue(values, "length");
@@ -184,7 +184,7 @@ function teamTables(data: Row): string {
 function onboardingTable(data: Row): string {
   const checklist = data.checklist as Row[];
   const missing = data.missing as string[];
-  return `${formatTable(checklist.map((item) => ({ ...item, required: item.required ? "yes" : "" })), columns("id", "status", "required"))}\n\nStage: ${String(data.stage)}. ${data.complete ? "Onboarding is complete." : missing.length ? `Still needed to finish: ${missing.join(", ")}.` : "Ready to finish with lobbystack onboarding complete."}`;
+  return `${formatTable(checklist.map((item) => ({ ...item, required: item.required ? "yes" : "" })), columns("id", "status", "required"))}\n\nStage: ${String(data.stage)}. ${data.complete ? "Onboarding is complete." : missing.length ? `Still needed to finish: ${missing.join(", ")}.` : "Ready to finish with ringtoz onboarding complete."}`;
 }
 
 export const groups: Record<string, Group> = Object.fromEntries([
@@ -195,7 +195,7 @@ export const groups: Record<string, Group> = Object.fromEntries([
     update: { operation: "updateBusiness" },
     use: businessUse,
   }),
-  group("users", "Invite owners who have no LobbyStack account yet to sign up, with a platform key.", {
+  group("users", "Invite owners who have no RINGTOZ account yet to sign up, with a platform key.", {
     create: { operation: "createUser", args: ["email"] },
   }),
   group("hours", "See and change the opening hours.", { get: hoursGet, set: hoursSet }),
@@ -245,9 +245,9 @@ export const groups: Record<string, Group> = Object.fromEntries([
   group("billing", "The plan, its checkout and the spending cap.", {
     status: { operation: "getBilling" },
     cap: { operation: "updateBilling", args: ["spending_cap_cents"] },
-    checkout: { operation: "createCheckout", wait: checkoutWait, show: (data) => data.checkout_url ? `Send this page to whoever pays: ${String(data.checkout_url)}` : `${showRecord(data)}\n\nThe page isn't ready yet. Wait for it with --wait, or check with lobbystack billing checkout-status ${String(data.id)}.` },
+    checkout: { operation: "createCheckout", wait: checkoutWait, show: (data) => data.checkout_url ? `Send this page to whoever pays: ${String(data.checkout_url)}` : `${showRecord(data)}\n\nThe page isn't ready yet. Wait for it with --wait, or check with ringtoz billing checkout-status ${String(data.id)}.` },
     "checkout-status": { operation: "getCheckout" },
-    "extra-numbers": { operation: "createExtraNumbersCheckout", wait: extraNumbersCheckoutWait, show: (data) => data.add_on_active === true ? "The extra phone numbers add-on is already active." : data.checkout_url ? `Send this page to whoever pays for the extra phone numbers add-on: ${String(data.checkout_url)}` : `${showRecord(data)}\n\nThe page isn't ready yet. Wait for it with --wait, or check with lobbystack billing extra-numbers-status ${String(data.id)}.` },
+    "extra-numbers": { operation: "createExtraNumbersCheckout", wait: extraNumbersCheckoutWait, show: (data) => data.add_on_active === true ? "The extra phone numbers add-on is already active." : data.checkout_url ? `Send this page to whoever pays for the extra phone numbers add-on: ${String(data.checkout_url)}` : `${showRecord(data)}\n\nThe page isn't ready yet. Wait for it with --wait, or check with ringtoz billing extra-numbers-status ${String(data.id)}.` },
     "extra-numbers-status": { operation: "getExtraNumbersCheckout" },
     "managed-plan": { operation: "setManagedPlan", fixed: { plan: "enterprise" } },
     "end-managed-plan": { operation: "endManagedPlan" },
@@ -337,7 +337,7 @@ export const groups: Record<string, Group> = Object.fromEntries([
   group("demos", "Prospect demos under the partner's brand.", {
     list: { operation: "listPartnerDemos", columns: columns("id", "business_name", "status", "expires_at", "website_url") },
     get: { operation: "getPartnerDemo" },
-    create: { operation: "createPartnerDemo", args: ["name", "website_url"], show: (data) => `${showRecord(data)}\n\nThe token and link aren't shown again. Publish the demo with lobbystack demos publish ${String(data.id)} --token <token> once lobbystack demos get ${String(data.id)} says it's ready.` },
+    create: { operation: "createPartnerDemo", args: ["name", "website_url"], show: (data) => `${showRecord(data)}\n\nThe token and link aren't shown again. Publish the demo with ringtoz demos publish ${String(data.id)} --token <token> once ringtoz demos get ${String(data.id)} says it's ready.` },
     publish: { operation: "publishPartnerDemo" },
     rotate: { operation: "rotatePartnerDemoLink" },
     revoke: { operation: "revokePartnerDemo" },
@@ -375,7 +375,7 @@ export const groups: Record<string, Group> = Object.fromEntries([
     "stripe-onboarding": { operation: "createPartnerStripeOnboardingLink", show: (data) => `Send whoever completes Stripe's onboarding to this page. It works once:\n${String(data.url)}` },
     billing: { operation: "getPartnerBilling" },
     overage: { operation: "updatePartnerPoolOverage", args: ["enabled"] },
-    checkout: { operation: "createPartnerTierCheckout", args: ["tier", "interval"], show: (data) => data.checkout_url ? `Open this page to pay: ${String(data.checkout_url)}` : `${showRecord(data)}\n\nThe page isn't ready yet. Check with lobbystack payments checkout-status ${String(data.id)}.` },
+    checkout: { operation: "createPartnerTierCheckout", args: ["tier", "interval"], show: (data) => data.checkout_url ? `Open this page to pay: ${String(data.checkout_url)}` : `${showRecord(data)}\n\nThe page isn't ready yet. Check with ringtoz payments checkout-status ${String(data.id)}.` },
     "checkout-status": { operation: "getPartnerTierCheckout" },
   }),
 ]);

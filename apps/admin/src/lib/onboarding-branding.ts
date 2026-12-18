@@ -11,7 +11,7 @@ export type InitialBrandingFields = { appName: boolean; logo: boolean };
 /**
  * What the brand step asks this person for: the fields the environment leaves
  * open, while nobody has chosen and they own every business on the deployment.
- * Null when the step doesn't apply, which includes LobbyStack's own cloud and
+ * Null when the step doesn't apply, which includes RINGTOZ's own cloud and
  * a partner's host: the step names the host's deployment, so only the host's
  * own domain shows it.
  */

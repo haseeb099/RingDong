@@ -1,6 +1,6 @@
 ---
 title: "Implemente con Docker Compose"
-description: "Ejecute LobbyStack en un solo servidor con Docker Compose. Configurará PostgreSQL, Redis, el almacenamiento de archivos y HTTPS, y luego verificará la implementación antes de ponerla en producción."
+description: "Ejecute RINGTOZ en un solo servidor con Docker Compose. Configurará PostgreSQL, Redis, el almacenamiento de archivos y HTTPS, y luego verificará la implementación antes de ponerla en producción."
 sidebarTitle: "Docker Compose"
 contentType: "Tutorial"
 ---
@@ -16,8 +16,8 @@ contentType: "Tutorial"
 ## Configure el entorno
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/haseeb099/RingDong.git
+cd RINGTOZ
 node scripts/generate-env.mjs
 ```
 
@@ -31,7 +31,7 @@ Compose configura `STORAGE_PROVIDER=local` por defecto. El servicio de administr
   No exponga una pila que todavía use las contraseñas de ejemplo o los secretos `change-me`.
 </Warning>
 
-## Inicie LobbyStack
+## Inicie RINGTOZ
 
 ```bash
 docker compose --env-file .env up -d --build
@@ -42,7 +42,7 @@ El migrador aplica las migraciones de PostgreSQL antes de que se inicien los ser
 
 La respuesta de disponibilidad del servicio de administración incluye comprobaciones de PostgreSQL, Redis y el almacenamiento. La respuesta de disponibilidad del worker incluye el estado de PostgreSQL, Redis y el almacenamiento.
 
-LobbyStack no ejecuta contenedores de monitoreo. Los registros de la aplicación siguen disponibles mediante `docker compose logs`, y los endpoints de estado siguen funcionando.
+RINGTOZ no ejecuta contenedores de monitoreo. Los registros de la aplicación siguen disponibles mediante `docker compose logs`, y los endpoints de estado siguen funcionando.
 
 ## Sirva HTTPS desde Caddy
 
@@ -124,7 +124,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=https://us.i.posthog.com/i
 OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer your_posthog_project_token_here
 ```
 
-Use el host regional de PostHog y el token de su proyecto. LobbyStack agrega `/v1/traces`, `/v1/metrics` y `/v1/logs` a la URL base. Puede usar las mismas variables con otro backend compatible con OTLP.
+Use el host regional de PostHog y el token de su proyecto. RINGTOZ agrega `/v1/traces`, `/v1/metrics` y `/v1/logs` a la URL base. Puede usar las mismas variables con otro backend compatible con OTLP.
 
 Reinicie los contenedores de la aplicación después de cambiar los valores:
 

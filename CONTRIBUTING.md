@@ -1,6 +1,6 @@
-# Contribute to LobbyStack
+# Contribute to RINGTOZ
 
-LobbyStack accepts focused fixes and features that preserve tenant isolation, provider boundaries, and the live call path. This guide explains the repository expectations and required checks.
+RINGTOZ accepts focused fixes and features that preserve tenant isolation, provider boundaries, and the live call path. This guide explains the repository expectations and required checks.
 
 ## Follow the architecture boundaries
 
@@ -30,7 +30,7 @@ pnpm dev
 
 Mock providers support routine development without live Twilio, AI, calendar, or email credentials.
 
-Local development keeps recordings and uploads under `.lobbystack/storage`. Set `STORAGE_PROVIDER=s3` to test an S3-compatible service.
+Local development keeps recordings and uploads under `.ringdong/storage`. Set `STORAGE_PROVIDER=s3` to test an S3-compatible service.
 
 ## Verify your change
 
@@ -47,7 +47,7 @@ Run `pnpm db:check` and `pnpm db:verify-rls` after changing migrations, roles, o
 
 CI runs the replacement validation (`replacement-pr / replacement-validate`, about 30 minutes) on a pull request that changes the shared packages, scripts, worker source, `apps/admin/src/lib`, database init scripts, dependencies, or the CI workflows. The `replacement-changes` job in `.github/workflows/ci.yml` lists the paths. Every push to `main` runs it too, before a release.
 
-After you edit a workflow in `.github/workflows`, run `node scripts/ci-push-path-check.mjs` to confirm that pushes to `main` still release. It checks `ci.yml` and each reusable workflow that a push to `main` calls from it, directly or through another workflow.
+After you edit a workflow in `.github/workflows`, run `node scripts/ci-push-path-check.mjs`. It compares the working tree with `origin/main` for a push to `main` on `haseeb099/RingDong`, and it follows `ci.yml` into each reusable workflow that push calls. Exit 0 means that push still publishes `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator`. The five differences in `PUBLISH_CUTOVER_DIFFERENCES` in `scripts/ci-push-path-check.mjs` are that cutover against the older LobbyStack `main`, and they also exit 0. Any other difference exits 1.
 
 ## Follow the code style
 

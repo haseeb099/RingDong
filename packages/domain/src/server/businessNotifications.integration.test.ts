@@ -163,7 +163,7 @@ describe.skipIf(!testUrl)("bell notifications against PostgreSQL roles", () => {
       const businessId = await business(tx, [{ userId: sam, role: "business_owner" }, { userId: viewer, role: "viewer" }]);
       await post(tx, { businessId, kind: "payment_failed", key: "payment_failed" });
       await post(tx, { businessId, kind: "invite_accepted", key: "invite_accepted:x", recipientUserId: sam, params: { email: "alex@example.com" } });
-      await post(tx, { businessId, kind: "product_update", key: "product_update:agents", params: { copy: { en: { title: "T", description: "D", href: "https://lobbystack.com/changelog/" } } } });
+      await post(tx, { businessId, kind: "product_update", key: "product_update:agents", params: { copy: { en: { title: "T", description: "D", href: "https://ringtoz.com/changelog/" } } } });
       expect((await list(tx, sam, businessId)).map((item) => item.kind).sort()).toEqual(["invite_accepted", "payment_failed", "product_update"]);
       expect((await list(tx, viewer, businessId, reader("viewer"))).map((item) => item.kind)).toEqual(["product_update"]);
       // A partner's business gives no billing, so its owner never sees the host's billing items.
@@ -214,7 +214,7 @@ describe.skipIf(!testUrl)("bell notifications against PostgreSQL roles", () => {
       const sam = await user(tx);
       const businessId = await business(tx, [{ userId: sam, role: "business_owner" }], { createdAt: at("2026-11-01T15:00:00Z") });
       const selfHosted = await business(tx, [{ userId: sam, role: "business_owner" }], { createdAt: at("2026-11-01T15:00:00Z"), deploymentMode: "self_hosted_standard" });
-      const entry = (slug: string, pubDate: string): ProductUpdateEntry => ({ slug, pubDate, dashboardHref: "/agents", copy: { en: { title: slug, description: "Line", href: `https://lobbystack.com/changelog/#${slug}` } } });
+      const entry = (slug: string, pubDate: string): ProductUpdateEntry => ({ slug, pubDate, dashboardHref: "/agents", copy: { en: { title: slug, description: "Line", href: `https://ringtoz.com/changelog/#${slug}` } } });
       const entries = [entry("before-signup", "2026-10-20T00:00:00.000Z"), entry("same-day", "2026-11-01T00:00:00.000Z"), entry("released", "2026-11-05T00:00:00.000Z"), entry("tomorrow", "2026-11-11T00:00:00.000Z")];
       const run = (id: string, now: string) => as(tx, "lobbystack_worker", (db) => postProductUpdates({ db }, { businessId: id, entries, now: at(now) }));
       expect(await run(businessId, "2026-11-10T12:00:00Z")).toEqual(["same-day", "released"]);

@@ -9,7 +9,7 @@ import { getMeter } from "@lobbystack/telemetry/node";
 import type { DomainContext } from "./context";
 import { recordUnitEconomicsEvent } from "./unitEconomics";
 
-const validationFailures = getMeter("lobbystack-domain").createCounter("telemetry.validation_failed", { unit: "{failure}" });
+const validationFailures = getMeter("ringdong-domain").createCounter("telemetry.validation_failed", { unit: "{failure}" });
 
 type ProductEventInput = { name: TelemetryEventName; distinctId: string; businessId?: string; actorType?: "system" | "worker"; deploymentMode?: DeploymentMode; properties: TelemetryProperties };
 

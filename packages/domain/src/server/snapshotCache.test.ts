@@ -21,7 +21,7 @@ const agentRowMock = vi.mocked(loadSnapshotAgent);
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("REDIS_PREFIX", "lobbystack");
+  vi.stubEnv("REDIS_PREFIX", "ringdong");
   loadMock.mockResolvedValue({ ...demoSnapshot, displayName: "Loaded" });
   refreshMock.mockResolvedValue("version");
 });
@@ -139,7 +139,7 @@ function makeContext(snapshotCache: DomainContext["snapshotCache"] | null): Doma
 
 describe("snapshot cache contract", () => {
   it("keys by business under a stable shared prefix", () => {
-    expect(snapshotCacheKey(businessId)).toBe(`lobbystack:widget:snapshot:${businessId}`);
+    expect(snapshotCacheKey(businessId)).toBe(`ringdong:widget:snapshot:${businessId}`);
   });
 
   it("deserializes a snapshot through zod", () => {

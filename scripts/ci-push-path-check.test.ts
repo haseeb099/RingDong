@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { LINEAR_TIME_TEST_TIMEOUT_MS, expectLinearTime } from "../packages/shared/src/linearTime.testing";
-import { checkPushPath, ExpressionError, gitWorkflows, reduceExpression, runCli } from "./ci-push-path-check.mjs";
+import { checkPushPath, ExpressionError, gitWorkflows, isAcceptedPushPath, PUBLISH_CUTOVER_DIFFERENCES, reduceExpression, runCli } from "./ci-push-path-check.mjs";
 
 type Workflow = Record<string, any>;
 type Tree = Record<string, Workflow>;
@@ -293,7 +293,7 @@ describe("checkPushPath", () => {
         job(head, "release.yml", "production").steps[1].run = "echo changed";
       },
       (tree) => {
-        job(tree, "ci.yml", "images").uses = "lobbystack/shared/.github/workflows/scan.yml@v1";
+        job(tree, "ci.yml", "images").uses = "ringdong/shared/.github/workflows/scan.yml@v1";
         job(tree, "release.yml", "production").steps.push(
           { uses: "./.github/actions/deploy" },
           { if: "github.event_name == 'pull_request'", uses: "./.github/actions/preview" },
@@ -304,7 +304,7 @@ describe("checkPushPath", () => {
 
     expect(result.differences).toEqual(["ci.yml → release → release.yml → production"]);
     expect(result.notFollowed).toEqual([
-      "ci.yml → images: lobbystack/shared/.github/workflows/scan.yml@v1 (reusable workflow in another repository)",
+      "ci.yml → images: ringdong/shared/.github/workflows/scan.yml@v1 (reusable workflow in another repository)",
       "ci.yml → release → release.yml → production, step 3: ./.github/actions/deploy (local action)",
     ]);
     expect(result.followed).not.toContain("ci.yml → images → images.yml");
@@ -333,6 +333,13 @@ describe("checkPushPath", () => {
 
     expect(result.differences).toEqual([]);
     expect(result.followed.length).toBeGreaterThan(0);
+  });
+
+  it("accepts only the recorded RINGTOZ publish cutover", () => {
+    expect(isAcceptedPushPath([])).toBe(true);
+    expect(isAcceptedPushPath([...PUBLISH_CUTOVER_DIFFERENCES])).toBe(true);
+    expect(isAcceptedPushPath(PUBLISH_CUTOVER_DIFFERENCES.slice(0, 4))).toBe(false);
+    expect(isAcceptedPushPath([...PUBLISH_CUTOVER_DIFFERENCES, "ci.yml → extra"])).toBe(false);
   });
 });
 

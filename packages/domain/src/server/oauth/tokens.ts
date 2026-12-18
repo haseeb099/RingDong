@@ -16,7 +16,7 @@ import { derivePepper } from "../publicApi/apiKeys";
 export const OAUTH_ACCESS_TOKEN_PREFIX = "lsa_";
 export const OAUTH_REFRESH_TOKEN_PREFIX = "lsr_";
 
-const PEPPER_LABEL = "lobbystack:oauth-token-hash:v1";
+const PEPPER_LABEL = "ringdong:oauth-token-hash:v1";
 
 export const oauthTokenPepper = (environment: Readonly<Record<string, string | undefined>> = process.env): Buffer => derivePepper(PEPPER_LABEL, "development-only-oauth-token-pepper", environment);
 

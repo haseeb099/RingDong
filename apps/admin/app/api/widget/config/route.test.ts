@@ -81,7 +81,7 @@ describe("GET /api/widget/config", () => {
     afterEach(() => vi.unstubAllEnvs());
     const configFrom = async (country: string) => await (await GET(new Request("http://localhost/api/widget/config", { headers: { authorization: "Bearer token", "cf-ipcountry": country } }))).json() as { voiceEnabled: boolean };
 
-    it("hides the call in LobbyStack's own chat, and keeps the chat", async () => {
+    it("hides the call in RINGTOZ's own chat, and keeps the chat", async () => {
       mocks.session = { hostSiteWidget: true };
       const refused = await configFrom("BD");
       expect(refused).toMatchObject({ voiceEnabled: false, config: { title: "Acme Dental" } });

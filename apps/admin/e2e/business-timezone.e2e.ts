@@ -39,7 +39,7 @@ test("the owner's browser zone becomes the business timezone, and Business detai
       staff: (await database.db.select({ timezone: staff.timezone }).from(staff).where(eq(staff.businessId, businessId))).map((row) => row.timezone),
     });
 
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

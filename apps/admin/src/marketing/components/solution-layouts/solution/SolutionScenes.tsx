@@ -77,7 +77,7 @@ function Row({ icon, title, detail, end }: { icon: ReactNode; title: string; det
   )
 }
 
-/** Your business number fanning out to the three forwarding rules, then to LobbyStack. */
+/** Your business number fanning out to the three forwarding rules, then to RINGTOZ. */
 function ForwardingScene({ locale }: SceneProps) {
   const t = getSolutionScenesCopy(locale)
   return (
@@ -113,13 +113,13 @@ function ForwardingScene({ locale }: SceneProps) {
   )
 }
 
-/** A day split into the hours your team answers and the hours LobbyStack does. */
+/** A day split into the hours your team answers and the hours RINGTOZ does. */
 function CoverageScene({ locale }: SceneProps) {
   const t = getSolutionScenesCopy(locale)
   const rows = [
     { icon: Sun, label: t.open, hours: `${time(locale, 8)} – ${time(locale, 18)}`, who: t.yourTeam },
-    { icon: Moon, label: t.closed, hours: `${time(locale, 18)} – ${time(locale, 8)}`, who: t.lobbystack, accent: true },
-    { icon: CalendarClock, label: t.weekends, hours: t.allDay, who: t.lobbystack, accent: true },
+    { icon: Moon, label: t.closed, hours: `${time(locale, 18)} – ${time(locale, 8)}`, who: t.ringdong, accent: true },
+    { icon: CalendarClock, label: t.weekends, hours: t.allDay, who: t.ringdong, accent: true },
   ]
   return (
     <Scene width={432} height={290} tilt="flat">
@@ -162,7 +162,7 @@ function CoverageScene({ locale }: SceneProps) {
   )
 }
 
-/** The calls that came in overnight, each with what LobbyStack did. */
+/** The calls that came in overnight, each with what RINGTOZ did. */
 function OvernightScene({ locale }: SceneProps) {
   const t = getSolutionScenesCopy(locale)
   const times = [time(locale, 18, 12), time(locale, 22, 40), time(locale, 1, 18), time(locale, 4, 5)]

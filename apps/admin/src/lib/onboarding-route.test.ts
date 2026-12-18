@@ -8,7 +8,7 @@ const fixture = vi.hoisted(() => ({
   state: { businessId: null as string | null, stage: "create_business", steps: [] as string[] },
   canSave: vi.fn(),
   // The brand the proxy resolved the request to.
-  headers: new Headers({ "x-lobbystack-brand": "host" }),
+  headers: new Headers({ "x-ringtoz-brand": "host" }),
 }));
 
 vi.mock("next/headers", () => ({ headers: async () => fixture.headers }));
@@ -31,7 +31,7 @@ import { requireBrandStep, requireOnboardingStage } from "./onboarding-route";
 
 beforeEach(() => {
   fixture.state = { businessId: null, stage: "create_business", steps: DIRECT };
-  fixture.headers = new Headers({ "x-lobbystack-brand": "host" });
+  fixture.headers = new Headers({ "x-ringtoz-brand": "host" });
   fixture.canSave.mockResolvedValue(true);
   vi.stubEnv("DEPLOYMENT_MODE", "self_hosted_standard");
   vi.stubEnv("BRAND_APP_NAME", "");
@@ -59,7 +59,7 @@ describe("brand step", () => {
   });
 
   it("never shows on a partner's host, since it names the host's deployment", async () => {
-    fixture.headers = new Headers({ "x-lobbystack-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-lobbystack-brand-origin": "https://acme.portal.test" });
+    fixture.headers = new Headers({ "x-ringtoz-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-ringtoz-brand-origin": "https://acme.portal.test" });
     await expect(requireBrandStep()).rejects.toThrow("redirect:/no-businesses");
     fixture.state = { businessId: "business-1", stage: "website", steps: PARTNER };
     await expect(requireBrandStep()).rejects.toThrow("redirect:/onboarding/website");
@@ -135,7 +135,7 @@ describe("creating another workspace", () => {
 
 describe("on a partner's host", () => {
   beforeEach(() => {
-    fixture.headers = new Headers({ "x-lobbystack-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-lobbystack-brand-origin": "https://acme.portal.test" });
+    fixture.headers = new Headers({ "x-ringtoz-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-ringtoz-brand-origin": "https://acme.portal.test" });
   });
 
   it("shows someone with no business there the no-businesses page instead of the host's onboarding", async () => {

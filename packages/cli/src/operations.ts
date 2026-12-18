@@ -171,7 +171,7 @@ export function operationCommand(path: string, spec: OperationSpec): Command {
   if (spec.wait) options.wait = { type: "boolean", description: "Wait until the work finishes, checking every few seconds. A failure exits with 1." };
 
   const positional = [...names.map((name) => `<${name}>`), ...args.map((arg) => (arg.rest ? `<${arg.name}...>` : `<${arg.name}>`))].join(" ");
-  const usage = `lobbystack ${path}${positional ? ` ${positional}` : ""}${Object.keys(options).length ? " [options]" : ""}`;
+  const usage = `ringtoz ${path}${positional ? ` ${positional}` : ""}${Object.keys(options).length ? " [options]" : ""}`;
   const argumentHelp = [
     ...names.map((name) => ({ name, description: (operation.params ?? []).find((param) => param.name === name)?.description ?? "" })),
     ...args.map((arg) => ({ name: arg.rest ? `${arg.name}...` : arg.name, description: `${describeFlag(byName.get(arg.name)!)}`.replace(/^Required\. /, "") })),

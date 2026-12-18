@@ -60,7 +60,7 @@ export function readNumberOffer(token: string, secret: string): NumberOffer {
   const [encoded, signature, extra] = token.split("."); if (!encoded || !signature || extra) throw invalid();
   const expected = Buffer.from(sign(encoded, secret)); const actual = Buffer.from(signature); if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) throw invalid();
   const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as Offer;
-  // Hosted businesses text from LobbyStack's shared number, so a number only has to take calls.
+  // Hosted businesses text from RINGTOZ's shared number, so a number only has to take calls.
   if (payload.v !== 1 || !["onboarding", "replacement", "extra"].includes(payload.purpose) || !/^\+[1-9]\d{7,14}$/.test(payload.e164) || !payload.capabilities.voice) throw invalid();
   if (payload.exp < Date.now()) throw numberClaimError(409, "number_offer_expired", "This number offer expired. Search again and pick a number.");
   return payload;
@@ -360,7 +360,7 @@ export async function offerBusinessNumbers(input: { userId: string; businessId: 
   const { market, trial, smsRequired, countryLocked } = input.eligibility;
   const countryCode = market.countryCode;
   if (!isNumberCountry(countryCode)) throw numberClaimError(400, "unsupported_country", "Phone numbers aren't available in this country yet.");
-  // LobbyStack's UK and Australian registrations cover mobile numbers; local
+  // RINGTOZ's UK and Australian registrations cover mobile numbers; local
   // numbers there need a local address we don't have.
   const kind: NumberSelection["kind"] = soldNumberKind(countryCode, input.selection?.kind);
   const selection: NumberSelection = { countryCode, kind, ...(input.selection?.areaCode ? { areaCode: input.selection.areaCode.replace(/\D/g, "") } : {}), ...(input.selection?.city ? { city: input.selection.city.trim() } : {}), ...(input.selection?.regionCode ? { regionCode: input.selection.regionCode.trim() } : {}), ...(input.selection?.postalCode ? { postalCode: input.selection.postalCode.trim() } : {}) };

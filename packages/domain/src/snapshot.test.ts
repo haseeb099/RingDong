@@ -53,6 +53,13 @@ describe("buildBusinessContextSnapshot", () => {
     expect(snapshot.contactChannels.phoneNumber).toBe("+14165550000");
   });
 
+  it("carries the call disclosure when the business has one, including when it is off", () => {
+    const base = { businessId: "biz-1", version: "v1", generatedAt: "2026-03-08T12:00:00.000Z", displayName: "Nguyen Dental", timezone: "UTC", defaultLocale: "en" as const, businessType: "clinic" as const, greeting: "Hello", tone: "warm", bookingPolicy: "Book", summary: "", hours: [], closures: [], services: [], snippets: [], transferPolicy: { mode: "never" as const } };
+    expect(buildBusinessContextSnapshot(base)).not.toHaveProperty("callDisclosure");
+    expect(buildBusinessContextSnapshot({ ...base, callDisclosure: { enabled: false } }).callDisclosure).toEqual({ enabled: false });
+    expect(buildBusinessContextSnapshot({ ...base, callDisclosure: { enabled: true, text: "We record calls." } }).callDisclosure).toEqual({ enabled: true, text: "We record calls." });
+  });
+
   it("carries the business's pronunciations only when it has some", () => {
     const base = { businessId: "biz-1", version: "v1", generatedAt: "2026-03-08T12:00:00.000Z", displayName: "Nguyen Dental", timezone: "UTC", defaultLocale: "en" as const, businessType: "clinic" as const, greeting: "Hello", tone: "warm", bookingPolicy: "Book", summary: "", hours: [], closures: [], services: [], snippets: [], transferPolicy: { mode: "never" as const } };
     expect(buildBusinessContextSnapshot(base)).not.toHaveProperty("pronunciations");

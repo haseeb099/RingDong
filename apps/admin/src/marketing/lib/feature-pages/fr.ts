@@ -3,15 +3,15 @@ import type { FeaturePagesCopy } from "./types"
 export const featurePagesFr: FeaturePagesCopy = {
   "call-transfers": {
     seo: {
-      title: "Réceptionniste IA : transferts vers votre équipe | LobbyStack",
+      title: "Réceptionniste IA : transferts vers votre équipe | RINGTOZ",
       description:
-        "LobbyStack répond à chaque appel, règle les demandes courantes et transfère les urgences sur votre téléphone. Écrivez vos règles et cessez de filtrer vos appels.",
+        "RINGTOZ répond à chaque appel, règle les demandes courantes et transfère les urgences sur votre téléphone. Écrivez vos règles et cessez de filtrer vos appels.",
     },
     name: "Transferts d’appels",
     hero: {
-      title: "Les appels importants arrivent jusqu’à vous. LobbyStack gère le reste.",
+      title: "Les appels importants arrivent jusqu’à vous. RINGTOZ gère le reste.",
       intro:
-        "LobbyStack répond en premier, traite les appels courants et transfère les urgences sur votre téléphone.",
+        "RINGTOZ répond en premier, traite les appels courants et transfère les urgences sur votre téléphone.",
     },
     facts: [
       "Règles de transfert en langage courant",
@@ -24,7 +24,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       items: [
         {
           title: "Les urgences sonnent sur votre téléphone",
-          body: "Écrivez la règle une fois : un tuyau éclaté, une panne de chauffage, un appelant qui demande le propriétaire. LobbyStack transfère ces appels au numéro que vous avez choisi.",
+          body: "Écrivez la règle une fois : un tuyau éclaté, une panne de chauffage, un appelant qui demande le propriétaire. RINGTOZ transfère ces appels au numéro que vous avez choisi.",
         },
         {
           title: "Chaque appelant joint la bonne personne",
@@ -38,7 +38,7 @@ export const featurePagesFr: FeaturePagesCopy = {
     },
     example: {
       eyebrow: "Votre équipe répond en premier",
-      title: "Décrochez quand vous pouvez. LobbyStack rattrape le reste.",
+      title: "Décrochez quand vous pouvez. RINGTOZ rattrape le reste.",
       body: "Votre téléphone sonne pendant la durée que vous choisissez, et vous appuyez sur 1 pour prendre l’appel. Si personne ne le fait, votre réceptionniste répond, et aucun appelant ne tombe sur la messagerie vocale.",
       mock: {
         kind: "rows",
@@ -62,7 +62,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       },
       {
         title: "Vos appelants vous joignent même sans minutes",
-        body: "Si les minutes de votre forfait sont épuisées, LobbyStack renvoie les appels vers votre numéro de transfert. Personne ne tombe sur une ligne morte.",
+        body: "Si les minutes de votre forfait sont épuisées, RINGTOZ renvoie les appels vers votre numéro de transfert. Personne ne tombe sur une ligne morte.",
         points: [
           "Appels renvoyés à votre équipe",
           "Aucune minute pour un appel renvoyé",
@@ -83,7 +83,7 @@ export const featurePagesFr: FeaturePagesCopy = {
         },
         {
           title: "Prenez les appels qui en valent la peine",
-          body: "LobbyStack répond aux appels courants et prend les rendez‑vous sans vous.",
+          body: "RINGTOZ répond aux appels courants et prend les rendez‑vous sans vous.",
         },
       ],
     },
@@ -121,20 +121,20 @@ export const featurePagesFr: FeaturePagesCopy = {
     ],
     closing: {
       titleLines: ["Prenez les appels qui rapportent.", "Déléguez le reste."],
-      body: "Choisissez votre numéro de transfert et laissez LobbyStack filtrer chaque appel.",
+      body: "Choisissez votre numéro de transfert et laissez RINGTOZ filtrer chaque appel.",
     },
   },
   knowledge: {
     seo: {
-      title: "Base de connaissances IA tirée de votre site web | LobbyStack",
+      title: "Base de connaissances IA tirée de votre site web | RINGTOZ",
       description:
-        "Collez votre site et téléversez vos fichiers. LobbyStack répond avec vos horaires, vos prix et vos politiques, et liste chaque question restée sans réponse.",
+        "Collez votre site et téléversez vos fichiers. RINGTOZ répond avec vos horaires, vos prix et vos politiques, et liste chaque question restée sans réponse.",
     },
     name: "Base de connaissances",
     hero: {
       title: "Collez votre site web. Votre réceptionniste connaît votre entreprise.",
       intro:
-        "LobbyStack lit votre site, vos documents et vos notes, puis répond aux appelants avec vos horaires, vos prix et vos politiques.",
+        "RINGTOZ lit votre site, vos documents et vos notes, puis répond aux appelants avec vos horaires, vos prix et vos politiques.",
     },
     facts: [
       "Importe votre site web",
@@ -147,7 +147,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       items: [
         {
           title: "Apprend de votre site web",
-          body: "Collez une URL et LobbyStack lit vos pages publiques : services, horaires, prix et FAQ. Il les relit chaque semaine.",
+          body: "Collez une URL et RINGTOZ lit vos pages publiques : services, horaires, prix et FAQ. Il les relit chaque semaine.",
         },
         {
           title: "Lit vos documents",
@@ -197,7 +197,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       items: [
         {
           title: "Importez votre site web",
-          body: "Collez votre page d’accueil et LobbyStack lit les pages utiles aux appelants.",
+          body: "Collez votre page d’accueil et RINGTOZ lit les pages utiles aux appelants.",
         },
         {
           title: "Ajoutez ce qui manque",
@@ -247,15 +247,15 @@ export const featurePagesFr: FeaturePagesCopy = {
   },
   rules: {
     seo: {
-      title: "Réceptionniste IA : règles et prix en mots simples | LobbyStack",
+      title: "Réceptionniste IA : règles et prix en mots simples | RINGTOZ",
       description:
-        "Formez votre réceptionniste IA avec vos mots. Dites à LobbyStack quoi demander, quels prix donner et quand transférer. Il suit vos règles à chaque appel.",
+        "Formez votre réceptionniste IA avec vos mots. Dites à RINGTOZ quoi demander, quels prix donner et quand transférer. Il suit vos règles à chaque appel.",
     },
     name: "Règles et prix",
     hero: {
       title: "Formez votre réceptionniste avec vos mots",
       intro:
-        "Dites à LobbyStack quoi demander, quels prix donner et quand passer la main, comme vous le diriez à une nouvelle recrue. Il suit vos règles à chaque appel.",
+        "Dites à RINGTOZ quoi demander, quels prix donner et quand passer la main, comme vous le diriez à une nouvelle recrue. Il suit vos règles à chaque appel.",
     },
     facts: [
       "Des règles écrites avec vos mots",
@@ -327,7 +327,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "Dois-je construire un scénario d’appel ?",
         answer:
-          "Non. Vous écrivez vos consignes en langage courant et votre réceptionniste les suit. LobbyStack n’a aucun éditeur d’organigrammes.",
+          "Non. Vous écrivez vos consignes en langage courant et votre réceptionniste les suit. RINGTOZ n’a aucun éditeur d’organigrammes.",
       },
       {
         question: "Et si un appelant pose une question que mes règles ne prévoient pas ?",
@@ -362,7 +362,7 @@ export const featurePagesFr: FeaturePagesCopy = {
   },
   "voices-and-languages": {
     seo: {
-      title: "Voix de réceptionniste IA en plus de 70 langues | LobbyStack",
+      title: "Voix de réceptionniste IA en plus de 70 langues | RINGTOZ",
       description:
         "Choisissez parmi 22 voix naturelles, écrivez votre message d’accueil et laissez votre réceptionniste IA répondre en plus de 70 langues, dans celle de l’appelant.",
     },
@@ -407,7 +407,7 @@ export const featurePagesFr: FeaturePagesCopy = {
     sections: [
       {
         title: "Un seul numéro pour toutes les langues de vos clients",
-        body: "LobbyStack parle plus de 70 langues, dont l’espagnol et le français. Vos règles et vos prix restent les mêmes dans chacune.",
+        body: "RINGTOZ parle plus de 70 langues, dont l’espagnol et le français. Vos règles et vos prix restent les mêmes dans chacune.",
         points: [
           "Suit la langue de l’appelant",
           "Mêmes règles dans chaque langue",
@@ -454,7 +454,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       },
       {
         question: "Les autres langues coûtent-elles plus cher ?",
-        answer: "Non. Les tarifs de LobbyStack ne comportent aucun supplément pour les langues.",
+        answer: "Non. Les tarifs de RINGTOZ ne comportent aucun supplément pour les langues.",
       },
       {
         question: "Aura-t-il une voix robotique ?",
@@ -478,7 +478,7 @@ export const featurePagesFr: FeaturePagesCopy = {
   },
   inbox: {
     seo: {
-      title: "Transcriptions et enregistrements d’appels par IA | LobbyStack",
+      title: "Transcriptions et enregistrements d’appels par IA | RINGTOZ",
       description:
         "Chaque appel arrive dans votre Boîte de réception avec son résultat, sa transcription et l’enregistrement. Voyez en quelques secondes qui a appelé et la suite.",
     },
@@ -533,7 +533,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       },
       {
         title: "Chaque appelant a son historique",
-        body: "LobbyStack crée un contact pour chaque appelant, avec ses appels, ses SMS et ses rendez‑vous dans l’ordre.",
+        body: "RINGTOZ crée un contact pour chaque appelant, avec ses appels, ses SMS et ses rendez‑vous dans l’ordre.",
         points: [
           "Chronologie d’activité",
           "Rendez‑vous et statut",
@@ -545,7 +545,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       title: "De la sonnerie au suivi",
       items: [
         {
-          title: "LobbyStack prend l’appel",
+          title: "RINGTOZ prend l’appel",
           body: "Il répond, prend un rendez‑vous ou un message, selon vos règles.",
         },
         {
@@ -561,9 +561,9 @@ export const featurePagesFr: FeaturePagesCopy = {
     faqTitle: "Questions sur la Boîte de réception",
     faqs: [
       {
-        question: "LobbyStack enregistre-t-il les appels ?",
+        question: "RINGTOZ enregistre-t-il les appels ?",
         answer:
-          "LobbyStack conserve une transcription de chaque appel et peut en stocker l’enregistrement. Écoutez-le dans l’onglet Enregistrement de l’appel.",
+          "RINGTOZ conserve une transcription de chaque appel et peut en stocker l’enregistrement. Écoutez-le dans l’onglet Enregistrement de l’appel.",
       },
       {
         question: "Puis-je chercher dans les anciens appels ?",
@@ -573,7 +573,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "Dois-je ouvrir la Boîte de réception pour savoir que quelqu’un a appelé ?",
         answer:
-          "Non. LobbyStack vous envoie un courriel pour chaque appel traité, avec l’appelant, l’heure, la durée et le résumé. Les forfaits payants ajoutent les notifications SMS.",
+          "Non. RINGTOZ vous envoie un courriel pour chaque appel traité, avec l’appelant, l’heure, la durée et le résumé. Les forfaits payants ajoutent les notifications SMS.",
       },
       {
         question: "L’IA répond-elle aux SMS ?",
@@ -598,15 +598,15 @@ export const featurePagesFr: FeaturePagesCopy = {
   },
   notifications: {
     seo: {
-      title: "Résumés d’appels par courriel et notifications SMS | LobbyStack",
+      title: "Résumés d’appels par courriel et notifications SMS | RINGTOZ",
       description:
-        "Après chaque appel, LobbyStack vous envoie un résumé par courriel, prévient votre équipe par SMS s’il faut rappeler et envoie à vos clients confirmation et rappel.",
+        "Après chaque appel, RINGTOZ vous envoie un résumé par courriel, prévient votre équipe par SMS s’il faut rappeler et envoie à vos clients confirmation et rappel.",
     },
     name: "Notifications",
     hero: {
       title: "Chaque appel, résumé par courriel",
       intro:
-        "LobbyStack vous envoie un courriel après chaque appel et un SMS quand il faut rappeler quelqu’un. Vos clients reçoivent leur confirmation et un rappel par SMS.",
+        "RINGTOZ vous envoie un courriel après chaque appel et un SMS quand il faut rappeler quelqu’un. Vos clients reçoivent leur confirmation et un rappel par SMS.",
     },
     facts: [
       "Résumé de chaque appel par courriel",
@@ -651,7 +651,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       },
       {
         title: "Conforme dès le premier SMS",
-        body: "LobbyStack demande le consentement de chaque client pendant l’appel, respecte STOP et HELP, et envoie depuis un numéro sans frais vérifié.",
+        body: "RINGTOZ demande le consentement de chaque client pendant l’appel, respecte STOP et HELP, et envoie depuis un numéro sans frais vérifié.",
         points: [
           "Consentement enregistré par numéro",
           "STOP et HELP pris en charge",
@@ -663,7 +663,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       title: "Comment l’information vous parvient",
       items: [
         {
-          title: "LobbyStack prend l’appel",
+          title: "RINGTOZ prend l’appel",
           body: "Il répond, prend un rendez‑vous ou un message, selon vos règles.",
         },
         {
@@ -691,11 +691,11 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "Dois-je enregistrer un numéro pour envoyer des SMS ?",
         answer:
-          "Non. Sur LobbyStack cloud, les SMS partent d’un numéro sans frais que LobbyStack possède et a fait vérifier. Un déploiement auto-hébergé envoie depuis son propre numéro Twilio.",
+          "Non. Sur RINGTOZ cloud, les SMS partent d’un numéro sans frais que RINGTOZ possède et a fait vérifier. Un déploiement auto-hébergé envoie depuis son propre numéro Twilio.",
       },
       {
-        question: "Dans quels pays LobbyStack peut-il envoyer des SMS ?",
-        answer: "Aux États-Unis, au Canada et à Porto Rico, sur LobbyStack cloud.",
+        question: "Dans quels pays RINGTOZ peut-il envoyer des SMS ?",
+        answer: "Aux États-Unis, au Canada et à Porto Rico, sur RINGTOZ cloud.",
       },
       {
         question: "Les clients doivent-ils accepter les SMS pour réserver ?",
@@ -704,7 +704,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "L’IA répond-elle aux SMS ?",
         answer:
-          "Non. LobbyStack envoie des confirmations, des rappels et des alertes. Les SMS de vos clients attendent votre équipe dans la Boîte de réception.",
+          "Non. RINGTOZ envoie des confirmations, des rappels et des alertes. Les SMS de vos clients attendent votre équipe dans la Boîte de réception.",
       },
     ],
     closing: {
@@ -714,7 +714,7 @@ export const featurePagesFr: FeaturePagesCopy = {
   },
   analytics: {
     seo: {
-      title: "Réceptionniste IA : valeur réservée et temps gagné | LobbyStack",
+      title: "Réceptionniste IA : valeur réservée et temps gagné | RINGTOZ",
       description:
         "Voyez ce que votre réceptionniste IA vous a rapporté : la valeur des travaux réservés, les heures gagnées, l’issue de chaque appel et l’évolution sur la semaine.",
     },
@@ -722,7 +722,7 @@ export const featurePagesFr: FeaturePagesCopy = {
     hero: {
       title: "Voyez ce que votre réceptionniste vous a rapporté",
       intro:
-        "LobbyStack affiche la valeur des travaux qu’il a réservés, les heures qu’il vous a fait gagner et le nombre d’appels traités sans votre équipe.",
+        "RINGTOZ affiche la valeur des travaux qu’il a réservés, les heures qu’il vous a fait gagner et le nombre d’appels traités sans votre équipe.",
     },
     facts: [
       "Valeur réservée, 30 derniers jours",
@@ -735,7 +735,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       items: [
         {
           title: "La valeur réservée en dollars",
-          body: "LobbyStack additionne le prix de chaque rendez‑vous qu’il a pris. Vous voyez ce que le téléphone a rapporté.",
+          body: "RINGTOZ additionne le prix de chaque rendez‑vous qu’il a pris. Vous voyez ce que le téléphone a rapporté.",
         },
         {
           title: "Des heures rendues à votre semaine",
@@ -784,7 +784,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       title: "Où regarder",
       items: [
         {
-          title: "LobbyStack prend vos appels",
+          title: "RINGTOZ prend vos appels",
           body: "Chaque appel et chaque rendez‑vous est compté au moment où il se produit.",
         },
         {
@@ -830,13 +830,13 @@ export const featurePagesFr: FeaturePagesCopy = {
   },
   integrations: {
     seo: {
-      title: "Intégrations : agendas, Zapier et webhooks | LobbyStack",
+      title: "Intégrations : agendas, Zapier et webhooks | RINGTOZ",
       description:
-        "Connectez LobbyStack à Google Calendar, Cal.com ou Calendly, et envoyez chaque appel, rendez‑vous et message à votre CRM par Zapier, webhooks ou l’API REST.",
+        "Connectez RINGTOZ à Google Calendar, Cal.com ou Calendly, et envoyez chaque appel, rendez‑vous et message à votre CRM par Zapier, webhooks ou l’API REST.",
     },
     name: "Intégrations",
     hero: {
-      title: "Branchez LobbyStack sur les outils que vous utilisez déjà",
+      title: "Branchez RINGTOZ sur les outils que vous utilisez déjà",
       intro:
         "Connectez Google Calendar, Cal.com ou Calendly, et votre réceptionniste réserve de vrais créneaux libres. Zapier et les webhooks envoient chaque appel, rendez‑vous et message dans votre CRM.",
     },
@@ -851,7 +851,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       items: [
         {
           title: "Réservé dans votre vrai agenda",
-          body: "LobbyStack lit vos plages occupées et ne propose que vos créneaux libres. Le rendez‑vous s’inscrit dans l’agenda que vous avez choisi.",
+          body: "RINGTOZ lit vos plages occupées et ne propose que vos créneaux libres. Le rendez‑vous s’inscrit dans l’agenda que vous avez choisi.",
         },
         {
           title: "Zapier, sans code",
@@ -866,7 +866,7 @@ export const featurePagesFr: FeaturePagesCopy = {
     example: {
       eyebrow: "Événements",
       title: "Chaque appel et chaque rendez‑vous, envoyés là où il vous les faut",
-      body: "Abonnez-vous aux événements qui vous intéressent, et LobbyStack envoie chacun au moment où il se produit.",
+      body: "Abonnez-vous aux événements qui vous intéressent, et RINGTOZ envoie chacun au moment où il se produit.",
       mock: {
         kind: "rows",
         rows: [
@@ -915,14 +915,14 @@ export const featurePagesFr: FeaturePagesCopy = {
     faqTitle: "Questions sur les intégrations",
     faqs: [
       {
-        question: "Dans quels agendas LobbyStack réserve-t-il ?",
+        question: "Dans quels agendas RINGTOZ réserve-t-il ?",
         answer:
           "Google Calendar, Cal.com et Calendly. Calendly exige son forfait Standard ou supérieur, car Calendly bloque les réservations venant d’autres applications sur son forfait Free.",
       },
       {
         question: "Est-ce compatible avec mon CRM ?",
         answer:
-          "Oui, par Zapier ou par webhooks. LobbyStack envoie chaque appel, rendez‑vous, message et nouveau contact, et votre CRM prend le relais.",
+          "Oui, par Zapier ou par webhooks. RINGTOZ envoie chaque appel, rendez‑vous, message et nouveau contact, et votre CRM prend le relais.",
       },
       {
         question: "Y a-t-il une API ?",
@@ -932,7 +932,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "Que se passe-t-il si mon point de terminaison est hors service ?",
         answer:
-          "LobbyStack réessaie pendant environ 23 heures, puis désactive le point de terminaison et alerte votre équipe. Renvoyez les événements manqués depuis le journal de livraison.",
+          "RINGTOZ réessaie pendant environ 23 heures, puis désactive le point de terminaison et alerte votre équipe. Renvoyez les événements manqués depuis le journal de livraison.",
       },
       {
         question: "Les intégrations sont-elles incluses dans tous les forfaits ?",
@@ -941,7 +941,7 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "Peut-il déplacer ou annuler un événement dans mon agenda ?",
         answer:
-          "Oui. Quand vous autorisez les modifications de rendez‑vous, LobbyStack met à jour l’événement dans votre agenda.",
+          "Oui. Quand vous autorisez les modifications de rendez‑vous, RINGTOZ met à jour l’événement dans votre agenda.",
       },
     ],
     closing: {

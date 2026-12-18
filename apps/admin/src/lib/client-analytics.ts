@@ -1,11 +1,10 @@
 import posthog from "posthog-js";
 
-import { DEFAULT_POSTHOG_HOST } from "../../csp";
 import { sanitizeAnalyticsProperties } from "./analytics-sanitize";
 import { sendBrowserErrorsTo } from "./browser-error-reporting";
 
-const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
-const apiHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || DEFAULT_POSTHOG_HOST;
+const projectToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim();
+const apiHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim();
 
 /**
  * Starts PostHog in the browser, once. `ProductAnalytics` calls this on the
@@ -19,7 +18,7 @@ const apiHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || DEFAULT_POSTHOG_
  * `ProductAnalytics`.
  */
 export function initializeClientAnalytics(): void {
-  if (typeof window === "undefined" || !projectToken) return;
+  if (typeof window === "undefined" || !projectToken || !apiHost) return;
   if (!posthog.__loaded) {
     posthog.init(projectToken, {
       api_host: apiHost,
@@ -40,7 +39,7 @@ export function initializeClientAnalytics(): void {
       capture_pageview: "history_change",
       capture_pageleave: "if_capture_pageview",
       capture_performance: { web_vitals: true, network_timing: false, web_vitals_attribution: false },
-      // Read and write the cookie lobbystack.com sets once a visitor consents, so
+      // Read and write the cookie ringtoz.com sets once a visitor consents, so
       // the anonymous id from the landing site reaches identify() and is merged
       // into the operator. Cookies are named per project token, so both sites
       // must use the same one.

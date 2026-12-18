@@ -65,7 +65,7 @@ test("the agent's Channels open the website widget page, where an owner creates,
   let provider: Awaited<ReturnType<typeof startWidgetProvider>> | undefined;
   let snippetSite: Server | undefined;
   try {
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

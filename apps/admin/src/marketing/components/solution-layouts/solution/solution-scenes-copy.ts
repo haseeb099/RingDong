@@ -13,7 +13,7 @@ export type SolutionScenesCopy = {
   weekends: string
   allDay: string
   yourTeam: string
-  lobbystack: string
+  ringdong: string
   sameNumber: string
   overnightCalls: string
   overnight: { reason: string; outcome: string }[]
@@ -48,14 +48,14 @@ export type SolutionScenesCopy = {
 const en: SolutionScenesCopy = {
   yourNumber: "Your number",
   forwardRules: ["Line busy", "No answer", "After close"],
-  lobbystackAnswers: "LobbyStack answers",
+  lobbystackAnswers: "RINGTOZ answers",
   whoAnswers: "Who answers",
   open: "Open",
   closed: "Closed",
   weekends: "Weekends",
   allDay: "All day",
   yourTeam: "Your team",
-  lobbystack: "LobbyStack",
+  ringdong: "RINGTOZ",
   sameNumber: "Same business number",
   overnightCalls: "Overnight calls",
   overnight: [
@@ -99,14 +99,14 @@ const en: SolutionScenesCopy = {
 const fr: SolutionScenesCopy = {
   yourNumber: "Votre numéro",
   forwardRules: ["Ligne occupée", "Sans réponse", "Après la fermeture"],
-  lobbystackAnswers: "LobbyStack répond",
+  lobbystackAnswers: "RINGTOZ répond",
   whoAnswers: "Qui répond",
   open: "Ouvert",
   closed: "Fermé",
   weekends: "Fins de semaine",
   allDay: "Toute la journée",
   yourTeam: "Votre équipe",
-  lobbystack: "LobbyStack",
+  ringdong: "RINGTOZ",
   sameNumber: "Le même numéro d'entreprise",
   overnightCalls: "Appels de la nuit",
   overnight: [
@@ -150,14 +150,14 @@ const fr: SolutionScenesCopy = {
 const es: SolutionScenesCopy = {
   yourNumber: "Su número",
   forwardRules: ["Línea ocupada", "Sin respuesta", "Después del cierre"],
-  lobbystackAnswers: "LobbyStack contesta",
+  lobbystackAnswers: "RINGTOZ contesta",
   whoAnswers: "Quién contesta",
   open: "Abierto",
   closed: "Cerrado",
   weekends: "Fines de semana",
   allDay: "Todo el día",
   yourTeam: "Su equipo",
-  lobbystack: "LobbyStack",
+  ringdong: "RINGTOZ",
   sameNumber: "El mismo número del negocio",
   overnightCalls: "Llamadas de la noche",
   overnight: [
@@ -201,14 +201,14 @@ const es: SolutionScenesCopy = {
 const sr: SolutionScenesCopy = {
   yourNumber: "Vaš broj",
   forwardRules: ["Linija zauzeta", "Bez odgovora", "Posle radnog vremena"],
-  lobbystackAnswers: "LobbyStack odgovara",
+  lobbystackAnswers: "RINGTOZ odgovara",
   whoAnswers: "Ko odgovara",
   open: "Otvoreno",
   closed: "Zatvoreno",
   weekends: "Vikendom",
   allDay: "Ceo dan",
   yourTeam: "Vaš tim",
-  lobbystack: "LobbyStack",
+  ringdong: "RINGTOZ",
   sameNumber: "Isti poslovni broj",
   overnightCalls: "Noćni pozivi",
   overnight: [

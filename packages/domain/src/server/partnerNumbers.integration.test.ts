@@ -1012,7 +1012,7 @@ describe.skipIf(!client)("a managed plan", () => {
     await rollbackTest(async (tx) => {
       const acme = await partner(tx, "Acme Reception");
       const harbor = await business(tx, acme, "Harbor Dental");
-      const caller: PlatformKeyCaller = { businessId: harbor.businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: harbor.owner.userId, actor: "platform_key" };
+      const caller: PlatformKeyCaller = { businessId: harbor.businessId, platformKeyId: randomUUID(), groupId: "ringdong", actingUserId: harbor.owner.userId, actor: "platform_key" };
       expect(await refusal(asWorker(tx, () => setManagedPlanForApi(acme.context, caller)))).toMatchObject({ status: 409, code: "conflict", message: "Its partner bills this business, so it can't have a managed plan." });
       expect(await asMigrator(tx, async () => await tx.select({ id: billingAccounts.id }).from(billingAccounts).where(and(eq(billingAccounts.businessId, harbor.businessId), eq(billingAccounts.source, "managed"))))).toEqual([]);
     });

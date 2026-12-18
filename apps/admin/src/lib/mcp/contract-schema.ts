@@ -13,7 +13,7 @@ export function contractSchema<T = Record<string, unknown>>(schema: ContractSche
   return {
     "~standard": {
       version: 1,
-      vendor: "lobbystack",
+      vendor: "ringdong",
       validate(value: unknown) {
         const result = schema.safeParse(value);
         if (result.success) return { value: result.data as T };

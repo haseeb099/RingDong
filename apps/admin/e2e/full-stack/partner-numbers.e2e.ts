@@ -17,7 +17,7 @@ import { startThirdParties, type ThirdParties } from "../fixtures/third-parties"
 // stored Polar event for the worker to reconcile.
 
 const prefix = "partner-numbers";
-const BUSINESS_HEADER = "LobbyStack-Business";
+const BUSINESS_HEADER = "RingToz-Business";
 let thirdParties: ThirdParties;
 let database: Migrator;
 

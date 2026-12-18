@@ -243,6 +243,9 @@ export const businesses = pgTable(
     partnerAccessLevel: varchar("partner_access_level", { length: 16 }).$type<"full" | "activity">().default("full").notNull(),
     // How every agent says the business's words on calls (migration 0249). Read it through storedPronunciations.
     pronunciations: jsonb("pronunciations").$type<Array<{ word: string; sayAs: string }>>().default([]).notNull(),
+    // Spoken before the greeting. On unless the business turns it off. Null text uses the standard wording (migration 0261).
+    callDisclosureEnabled: boolean("call_disclosure_enabled").default(true).notNull(),
+    callDisclosureText: text("call_disclosure_text"),
     ...legacyId,
     ...timestamps,
   },

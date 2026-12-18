@@ -67,7 +67,7 @@ Run `REPLACEMENT_COMPOSE_PROJECT=lobbystack_restore_drill CONFIRM_REPLACEMENT_RE
 
 ## Deploy the cloud services
 
-Production and staging run on Dokploy, on one server behind Cloudflare, with separate `admin`, `worker`, `migrator`, Postgres and Redis services in each environment and files in Cloudflare R2. Set `WORKER_INTERNAL_URL` on admin to the worker's Dokploy app name so it can hand calls to the worker. [The voice runtime](voice/runtime.md) lists the GPT-Live variables and the SIP trunk setup. Keep `INTERNAL_SERVICE_SECRET`, database URLs, Better Auth secrets, provider credentials, and S3 credentials in Dokploy's environment settings, never in the repository. [Deploy LobbyStack on Dokploy](deployment/dokploy.md) covers the services, their settings and backups.
+Run admin, worker and migrator from `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator`. Set `WORKER_INTERNAL_URL` on admin to the worker's private address so it can hand calls to the worker. [The voice runtime](voice/runtime.md) lists the GPT-Live variables and the SIP trunk setup. Keep `INTERNAL_SERVICE_SECRET`, database URLs, Better Auth secrets, provider credentials, and S3 credentials in the host's environment settings, never in the repository. [Deploy RINGTOZ on Railway](deployment/railway.md) covers the services. [Run RINGTOZ in production](operations/running-ringtoz.md) covers backups and monitoring.
 
 Build runtime images with `SERVICE_VERSION` set to the deployed Git SHA. Configure telemetry retention and sampling in the OTLP backend.
 
@@ -75,4 +75,4 @@ The replacement stack implements non-AI usage metering for voice seconds, alert/
 
 The worker reports usage to Polar as events and puts the amount in `metadata.quantity`. In Polar, create one meter per event name that sums `quantity`: `billing.voice_minutes`, `billing.alert_sms_segments`, and `billing.outbound_call_attempts`. LobbyStack reads no meter ID variables.
 
-Use `docs/deployment/dokploy.md` for the Dokploy services, `docs/deployment/railway.md` for the Railway self-hosting setup, `docs/operations/backup-restore.md` for recovery, `docs/operations/alerts.md` for critical alert response, `docs/validation/certification-runbook.md` for the staging exit gate, `docs/validation/readiness-implementation-2026-09-12.md` for current implementation scope, and `docs/validation/production-readiness.md` for the blocked production plan.
+Use `docs/deployment/railway.md` for the Railway setup, `docs/operations/running-ringtoz.md` for monitoring, backups and upstream fixes, `docs/operations/backup-restore.md` for recovery, `docs/operations/alerts.md` for critical alert response, `docs/validation/certification-runbook.md` for the staging exit gate, `docs/validation/readiness-implementation-2026-09-12.md` for current implementation scope, and `docs/validation/production-readiness.md` for the blocked production plan.

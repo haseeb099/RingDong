@@ -9,7 +9,7 @@ import { desc, eq, inArray } from "drizzle-orm";
 //
 // Run it with the same ENCRYPTION_KEY as the admin app, which peppers the key hash.
 //
-//   DATABASE_URL=postgres://postgres:...@127.0.0.1:5432/lobbystack pnpm zapier:seed-local
+//   DATABASE_URL=postgres://postgres:...@127.0.0.1:5432/ringdong pnpm zapier:seed-local
 //   DATABASE_URL=... pnpm zapier:seed-local signed-delivery <webhook endpoint id>
 
 export const ZAPIER_LOCAL_API_KEY = "lsk_2a91e0c7_zapierLocalDevOnlyKeyNotForProd1";

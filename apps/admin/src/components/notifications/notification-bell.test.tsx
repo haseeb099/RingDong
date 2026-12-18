@@ -28,7 +28,7 @@ const productUpdate: BusinessNotificationItem = {
   id: "33333333-3333-4333-8333-333333333333",
   kind: "product_update",
   category: "update",
-  params: { slug: "multiple-agents", copy: { en: { title: "Run several agents", description: "Each with its own number.", href: "https://lobbystack.com/changelog/#multiple-agents" }, fr: { title: "Plusieurs agents", description: "Chacun son numéro.", href: "https://lobbystack.com/fr/changelog/#multiple-agents" } } },
+  params: { slug: "multiple-agents", copy: { en: { title: "Run several agents", description: "Each with its own number.", href: "https://ringtoz.com/changelog/#multiple-agents" }, fr: { title: "Plusieurs agents", description: "Chacun son numéro.", href: "https://ringtoz.com/fr/changelog/#multiple-agents" } } },
   href: "/agents",
   occurredAt: minutesAgo(30),
   read: false,
@@ -161,7 +161,7 @@ describe("the notification bell", () => {
     await waitFor(() => expect(bell().getAttribute("aria-label")).toContain("1 unread"));
     await userEvent.click(bell());
     await userEvent.click(await screen.findByText("Run several agents"));
-    expect(open).toHaveBeenCalledWith("https://lobbystack.com/changelog/#multiple-agents", "_blank", "noopener,noreferrer");
+    expect(open).toHaveBeenCalledWith("https://ringtoz.com/changelog/#multiple-agents", "_blank", "noopener,noreferrer");
     expect(router.push).not.toHaveBeenCalled();
   });
 });
@@ -188,7 +188,7 @@ describe("notification copy", () => {
     invite_accepted: { email: "sam@example.com" },
     forwarding_detected: { from: "+15145550199", number: "+15145550100" },
     calls_at_limit: { limit: 5 },
-    product_update: { copy: { en: { title: "T", description: "D", href: "https://lobbystack.com/changelog/" } } },
+    product_update: { copy: { en: { title: "T", description: "D", href: "https://ringtoz.com/changelog/" } } },
   };
 
   it("writes every kind's title and line in each interface language", async () => {

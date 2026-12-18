@@ -55,7 +55,7 @@ async function seed(tx: DatabaseTransaction) {
   const [business] = await tx.insert(staff).values({ businessId, name: "Front desk", timezone }).returning();
   const [ana] = await tx.insert(staff).values({ businessId, name: "Ana", timezone, isEmployee: true }).returning();
   const [service] = await tx.insert(services).values({ businessId, name: "Consultation", slug: "consultation", durationMinutes: 30 }).returning();
-  await tx.insert(webhookEndpoints).values({ businessId, url: "https://hooks.example.invalid/lobbystack", events: ["appointment.booked"], encryptedSecret: "test-secret" });
+  await tx.insert(webhookEndpoints).values({ businessId, url: "https://hooks.example.invalid/ringdong", events: ["appointment.booked"], encryptedSecret: "test-secret" });
   const as = async (role: "lobbystack_app" | "lobbystack_worker" | "lobbystack_migrator") => { await tx.execute(sql.raw(role === "lobbystack_migrator" ? "reset role" : `set local role ${role}`)); };
   return { businessId, userIds, ids: { milan: milan!.id, service: service!.id, frontDesk: business!.id, ana: ana!.id }, as, context: { db: tx as unknown as Database } };
 }

@@ -96,7 +96,7 @@ let deleted: { table: string; where: { sql: string; params: unknown[] } }[] = []
 beforeEach(() => {
   vi.clearAllMocks();
   deleted = [];
-  vi.stubEnv("REDIS_PREFIX", "lobbystack");
+  vi.stubEnv("REDIS_PREFIX", "ringdong");
   mocks.withBusinessTransaction.mockImplementation(async (_db, _ctx, callback) => await callback(makeTx({ businesses: [businessRow], agents: [profileRow] })));
   mocks.enqueueOutbox.mockResolvedValue(undefined);
   mocks.resolveSmsSender.mockResolvedValue(null);

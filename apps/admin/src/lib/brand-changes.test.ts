@@ -60,7 +60,7 @@ describe("brand changes over Redis", () => {
     // Subscribing waits for Redis rather than failing while it's down.
     expect(subscriber!.options).toMatchObject({ lazyConnect: true, maxRetriesPerRequest: null });
     expect(listenForBrandChanges).toHaveBeenCalledOnce();
-    await vi.waitFor(() => expect(subscriber!.subscribe).toHaveBeenCalledWith("lobbystack:brand-changes"));
+    await vi.waitFor(() => expect(subscriber!.subscribe).toHaveBeenCalledWith("ringdong:brand-changes"));
     expect(subscriber!.emitter.listenerCount("message")).toBe(1);
   });
 

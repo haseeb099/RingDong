@@ -2,14 +2,14 @@
 import { bucket, database, defineRailway, github, image, preserve, project, service, volume } from "railway/iac";
 
 export default defineRailway((ctx) => {
-  if (ctx.projectId !== "af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6" || !["staging", "production"].includes(ctx.environment)) {
-    throw new Error("This infrastructure definition manages only the lobbystack staging or production environment.");
+  if (ctx.projectId !== "ringdong-does-not-apply-lobby-railway" || !["staging", "production"].includes(ctx.environment)) {
+    throw new Error("RINGTOZ does not apply this file. It used to manage LobbyStack's Railway project af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6. Deploy ghcr.io/haseeb099/ringdong-migrator, ghcr.io/haseeb099/ringdong-admin and ghcr.io/haseeb099/ringdong-worker. See docs/deployment/railway.md.");
   }
   const production = ctx.environment === "production";
   // CI moves `production` to each main commit after its checks and migrations
   // pass. Waiting on GitHub checks here also waited on Dependabot's jobs, and a
   // failed one made Railway skip the release.
-  const productionSource = production ? github("lobbystack/lobbystack", { branch: "production", checkSuites: false }) : undefined;
+  const productionSource = production ? github("haseeb099/RingDong", { branch: "main", checkSuites: false }) : undefined;
   const stagingAdminUrl = "https://admin-staging-7e92.up.railway.app";
   // Watch paths (gitignore-style, anchored at the repo root) so a service only
   // redeploys when its app, shared workspace packages, or build inputs change.

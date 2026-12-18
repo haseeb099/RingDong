@@ -10,9 +10,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 export const GET = async () => {
   const entries = await getChangelogEntries("sr")
 
-  const markdown = `# LobbyStack: šta je novo?
+  const markdown = `# RINGTOZ: šta je novo?
 
-Novosti o proizvodu, integracije i poboljšanja od LobbyStack tima.
+Novosti o proizvodu, integracije i poboljšanja od RINGTOZ tima.
 
 ## Izmene
 

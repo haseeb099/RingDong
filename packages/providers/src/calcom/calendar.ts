@@ -238,7 +238,7 @@ export class CalcomCalendarProvider implements CalendarProvider {
     const key = input.appointmentId ?? input.clientEventId;
     if (!key) throw new Error("Cal.com bookings need an appointment id.");
     // The caller's own address makes Cal.com send them its confirmation and the meeting link. Without
-    // one, a stand-in address unique to the appointment books it, and LobbyStack confirms by text.
+    // one, a stand-in address unique to the appointment books it, and RINGTOZ confirms by text.
     const realEmail = input.attendee?.email?.trim() || null;
     const email = realEmail ?? calcomPlaceholderEmail(key, this.config.placeholderEmailDomain);
     const lengthInMinutes = Math.round((Date.parse(input.endsAt) - Date.parse(input.startsAt)) / 60_000);
@@ -248,7 +248,7 @@ export class CalcomCalendarProvider implements CalendarProvider {
     const pickable = lengths.length > 1 && lengths.includes(lengthInMinutes);
     const length = pickable ? { lengthInMinutes } : {};
     // The stored uid can point at a booking that's gone: canceled in Cal.com, or replaced by a reschedule whose
-    // new uid LobbyStack never saved. A booking of another event type belongs to a calendar the connection left.
+    // new uid RINGTOZ never saved. A booking of another event type belongs to a calendar the connection left.
     const stored = input.eventId ? await this.getBooking(input.accessToken, input.eventId) : null;
     const usable = (item: Booking | null): item is Booking => Boolean(item && BUSY_STATUSES.has(item.status) && (item.eventTypeId === undefined || item.eventTypeId === eventTypeId));
     // Cal.com has no idempotency key. The stand-in address is unique to the appointment, so a booking a failed attempt
@@ -258,12 +258,12 @@ export class CalcomCalendarProvider implements CalendarProvider {
       // Without a length to send, a reschedule keeps the booking's length, so only the start can be brought in line.
       if (sameInstant(existing.start, input.startsAt) && (!pickable || sameInstant(existing.end, input.endsAt))) return { externalEventId: existing.uid, videoUrl: existing.videoUrl ?? null };
       // A reschedule cancels the old booking and returns a new one under a new uid.
-      const moved = await this.request<{ uid?: string } & BookingLocation>(input.accessToken, `/v2/bookings/${encodeURIComponent(existing.uid)}/reschedule`, { method: "POST", version: API_VERSIONS.bookings, what: "booking reschedule", body: { start: toUtc(input.startsAt), ...length, reschedulingReason: "Rescheduled in LobbyStack" } });
+      const moved = await this.request<{ uid?: string } & BookingLocation>(input.accessToken, `/v2/bookings/${encodeURIComponent(existing.uid)}/reschedule`, { method: "POST", version: API_VERSIONS.bookings, what: "booking reschedule", body: { start: toUtc(input.startsAt), ...length, reschedulingReason: "Rescheduled in RINGTOZ" } });
       if (!moved.uid) throw new Error("Cal.com booking reschedule did not return a booking.");
       return { externalEventId: moved.uid, videoUrl: bookingVideoUrl(moved) };
     }
     const attendee = input.attendee ?? {};
-    const name = attendee.name?.trim() || "LobbyStack caller";
+    const name = attendee.name?.trim() || "RINGTOZ caller";
     const contact = [name, attendee.phone, attendee.email].filter((value): value is string => Boolean(value?.trim()));
     const created = await this.request<{ uid?: string } & BookingLocation>(input.accessToken, "/v2/bookings", {
       method: "POST", version: API_VERSIONS.bookings, what: "booking write",
@@ -274,7 +274,7 @@ export class CalcomCalendarProvider implements CalendarProvider {
         attendee: { name, email, timeZone: input.timezone || "UTC", ...(attendee.phone ? { phoneNumber: attendee.phone } : {}) },
         // Cal.com refuses a location the event type doesn't list, so it's sent only when listed. The dashboard warns otherwise.
         ...(attendee.phone && attendeePhone ? { location: { type: "attendeePhone", phone: attendee.phone } } : {}),
-        bookingFieldsResponses: { notes: truncate(`Booked by LobbyStack. ${contact.join(", ")}${input.description ? `. ${input.description}` : ""}`, 500) },
+        bookingFieldsResponses: { notes: truncate(`Booked by RINGTOZ. ${contact.join(", ")}${input.description ? `. ${input.description}` : ""}`, 500) },
         metadata: {
           lobbystackAppointmentId: truncate(key, 500),
           ...(attendee.name ? { callerName: truncate(attendee.name, 500) } : {}),
@@ -289,7 +289,7 @@ export class CalcomCalendarProvider implements CalendarProvider {
 
   async deleteEvent(input: { accessToken: string; calendarId: string; eventId: string; appointmentId?: string }): Promise<void> {
     assertCertificationCalendar(input.calendarId);
-    // The event id is LobbyStack's own placeholder when no booking was stored, so fall back to the stand-in address.
+    // The event id is RINGTOZ's own placeholder when no booking was stored, so fall back to the stand-in address.
     // A stored uid that's gone, or was rescheduled in Cal.com, leaves the live booking to find by address,
     // among bookings of this connection's event type, the calendar being released.
     const stored = await this.getBooking(input.accessToken, input.eventId);
@@ -297,7 +297,7 @@ export class CalcomCalendarProvider implements CalendarProvider {
       : input.appointmentId ? await this.findBookingByAttendee(input.accessToken, calcomPlaceholderEmail(input.appointmentId, this.config.placeholderEmailDomain), Number(input.calendarId)) : null;
     if (!booking) return;
     try {
-      await this.request(input.accessToken, `/v2/bookings/${encodeURIComponent(booking.uid)}/cancel`, { method: "POST", version: API_VERSIONS.bookings, what: "booking cancellation", body: { cancellationReason: "Canceled in LobbyStack" } });
+      await this.request(input.accessToken, `/v2/bookings/${encodeURIComponent(booking.uid)}/cancel`, { method: "POST", version: API_VERSIONS.bookings, what: "booking cancellation", body: { cancellationReason: "Canceled in RINGTOZ" } });
     } catch (error) {
       if (error instanceof CalcomApiError && (error.responseStatus === 404 || error.responseStatus === 410)) return;
       throw error;
@@ -351,7 +351,7 @@ export class CalcomCalendarProvider implements CalendarProvider {
       const data = await this.request<BookingPayload | BookingPayload[]>(accessToken, `/v2/bookings/${encodeURIComponent(uid)}`, { version: API_VERSIONS.bookings, what: "booking lookup" });
       return Array.isArray(data) ? null : booking(data);
     } catch (error) {
-      // Cal.com documents only the 200 answer here. A uid it can't read, such as LobbyStack's own placeholder,
+      // Cal.com documents only the 200 answer here. A uid it can't read, such as RINGTOZ's own placeholder,
       // may come back as a 400 rather than a 404; either way the booking isn't there, and the lookup by address runs.
       if (error instanceof CalcomApiError && (error.responseStatus === 400 || error.responseStatus === 404 || error.responseStatus === 410)) return null;
       throw error;

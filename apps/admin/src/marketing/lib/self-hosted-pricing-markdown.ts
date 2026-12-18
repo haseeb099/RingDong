@@ -21,9 +21,10 @@ export function supportPlansTable(locale: Locale, audience: SelfHostedSupportAud
     const price = (interval: "monthly" | "annual") =>
       card.slug === "complete" ? card.price[interval].note : `${card.price[interval].amount}${card.period}`
     const includes = card.lines.filter((line) => line.included).map((line) => line.label).join("; ")
-    const link = card.href.monthly === card.href.annual
-      ? card.href.monthly
-      : `[${labels.monthly}](${card.href.monthly}), [${labels.annual}](${card.href.annual})`
+    const parts = (["monthly", "annual"] as const).flatMap((interval) =>
+      card.href[interval] ? [`[${labels[interval]}](${card.href[interval]})`] : [],
+    )
+    const link = card.href.monthly && card.href.monthly === card.href.annual ? card.href.monthly : parts.join(", ")
     return `| ${card.name} | ${price("monthly")} | ${price("annual")} | ${includes} | ${link} |`
   })
   return `| ${tableHeadings[locale].join(" | ")} |\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}`
@@ -52,7 +53,7 @@ ${supportPlansTable(locale, "business")}
 
 - [${t.cloudLink}](${absoluteUrl(localizePath(locale, "/pricing/"))})
 - [${t.clientsLink}](${absoluteUrl(localizePath(locale, "/white-label/"))}#self-hosted-tiers)
-- [${t.questionsLink}](mailto:support@lobbystack.com)
+- [${t.questionsLink}](mailto:hello@ringtoz.com)
 
 ## ${t.faqHeading}
 

@@ -52,7 +52,7 @@ const adminEnv = {
   // The trial journey sends Cloudflare's country next to its test header.
   TRUSTED_CLIENT_COUNTRY_HEADER: "cf-ipcountry",
   // The setup prompts journey opens the marketing site, which this hostname serves.
-  MARKETING_HOSTS: "lobbystack.localhost",
+  MARKETING_HOSTS: "ringtoz.localhost",
   // The first-visit intro cards open only for a browser with the opt-in
   // cookie (e2e/fixtures/page-intros.ts), so other specs never wait behind one.
   PAGE_INTROS_E2E_OPT_IN: "true",
@@ -69,6 +69,11 @@ const adminEnv = {
   } : {}),
   ...fullStackEnv,
   NODE_ENV: "production",
+  // The test server runs with NODE_ENV=production. cloud is the paid default.
+  // Specs sign up at .test addresses, which a production cloud build refuses
+  // unless this is set. Specs that need a self-hosted business set it on the row.
+  DEPLOYMENT_MODE: "cloud",
+  E2E_ALLOW_RESERVED_EMAIL: "true",
 };
 
 export default defineConfig({

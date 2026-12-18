@@ -37,6 +37,9 @@ permissions:
 
 jobs:
   release:
+    # LobbyStack's Dokploy at deploy.lobbystack.com. RINGTOZ publishes images
+    # with public-images.yml and does not call this job.
+    if: github.repository == 'lobbystack/lobbystack'
     runs-on: ubuntu-latest
     # Longer than the script's own waits added up, so a stuck release still
     # reports what Dokploy points at before GitHub stops it.

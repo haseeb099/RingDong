@@ -45,7 +45,7 @@ export async function assertStaffFirstChange(tx: DatabaseTransaction, input: { b
     await assertTransferNumberAllowed(tx, { businessId: input.businessId, phone });
     // Ringing the number the call came in on would loop.
     const own = await tx.select({ id: phoneNumbers.id }).from(phoneNumbers).where(and(eq(phoneNumbers.businessId, input.businessId), eq(phoneNumbers.e164, phone), inArray(phoneNumbers.status, ["active", "provisioning"]))).limit(1);
-    if (own.length) throw Object.assign(new Error("The staff phone can't be your LobbyStack number."), { status: 400, code: "staff_first_number_own_line" });
+    if (own.length) throw Object.assign(new Error("The staff phone can't be your RINGTOZ number."), { status: 400, code: "staff_first_number_own_line" });
   }
   if (input.mode === undefined || input.mode === "never") return;
   const block = await staffFirstBlockInTransaction(tx, input.businessId, input.agentId);

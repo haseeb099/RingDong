@@ -312,7 +312,12 @@
       "label": "Greeting",
       "placeholder": "Hello, thank you for calling…",
       "hint": "The first thing your agent says.",
-      "notice": "Calls are recorded and answered by AI. Under applicable law, telling callers is your responsibility."
+      "notice": "Spoken after the call disclosure."
+    },
+    "disclosure": {
+      "label": "Call disclosure",
+      "hint": "Spoken before the greeting. Leave blank for the standard wording.",
+      "enabled": "Tell callers"
     },
     "defaultLocale": {
       "label": "Caller language",

@@ -182,10 +182,10 @@ describe.skipIf(!client)("usage in the console and in the business", () => {
       const asWorkerRole = await refusal(asWorker(tx, harbor, async (inner) => await inner.execute(sql`select * from app.list_partner_business_usage(${acme.partnerId}::uuid, ${periodKey})`)));
       expect(asWorkerRole).toMatchObject({ code: "42501" });
 
-      // The business's dashboard shows its usage against loadEntitlement's allowance: none while it's billed outside LobbyStack.
+      // The business's dashboard shows its usage against loadEntitlement's allowance: none while it's billed outside RINGTOZ.
       const dashboard = (userId: string, businessId: string) => asOperator(tx, { userId, businessId }, async (inner) => await readAllowanceUsageInTransaction(inner, { businessId, now }));
       const resetsAt = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
-      // Billed outside LobbyStack, Harbor has no package, so no overage either.
+      // Billed outside RINGTOZ, Harbor has no package, so no overage either.
       expect(await dashboard(harborOwner!.userId, harbor)).toEqual({ periodKey, resetsAt, voiceSeconds: { used: 750, included: null, blocked: false }, chats: { used: 2, included: null, blocked: false }, overage: null });
       // Row-level security shows the partner's member none of it before an open, and all of it after.
       expect((await dashboard(acme.member.userId, harbor)).voiceSeconds.used).toBe(0);

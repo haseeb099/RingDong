@@ -17,8 +17,10 @@
 // runs on a push to main. Every other job must be identical in both versions
 // once its conditions are reduced, and none may need, directly or not, a job
 // that never runs on a push (a skipped job skips every job after it in the
-// chain). Exits 1 on any difference and lists each one as
-// caller → callee → job. Exits 2 on an expression it can't evaluate, such as
+// chain). Exits 0 when there is no difference, and also when the differences
+// are exactly PUBLISH_CUTOVER_DIFFERENCES (the move from LobbyStack's images
+// to ghcr.io/haseeb099/ringdong-*). Exits 1 on any other difference and lists
+// each one as caller → callee → job. Exits 2 on an expression it can't evaluate, such as
 // one that uses `<`, `>` or `[...]`, and names the workflow file, version and
 // job it is in. Exits 2 as well on any other error that stops the check, such
 // as a workflow it can't read, and prints the error as one line.
@@ -45,8 +47,27 @@ const MAX_DEPTH = 10;
 const PUSH = {
   "github.event_name": "push",
   "github.ref": "refs/heads/main",
-  "github.repository": "lobbystack/lobbystack",
+  "github.repository": "haseeb099/RingDong",
 };
+
+// Against the LobbyStack main this repository was copied from, a push to main
+// on haseeb099/RingDong differs in these five places and no others. That
+// cutover is the publish path. Any further difference still fails the check.
+export const PUBLISH_CUTOVER_DIFFERENCES = [
+  "ci.yml → public-images",
+  "ci.yml → public-images → public-images.yml → (workflow call)",
+  "ci.yml → public-images → public-images.yml → (workflow on.workflow_call, permissions, env, defaults, concurrency)",
+  "ci.yml → public-images → public-images.yml → build",
+  "ci.yml → public-images → public-images.yml → publish",
+];
+
+export function isAcceptedPushPath(differences) {
+  if (differences.length === 0) return true;
+  if (differences.length !== PUBLISH_CUTOVER_DIFFERENCES.length) return false;
+  const actual = [...differences].sort();
+  const expected = [...PUBLISH_CUTOVER_DIFFERENCES].sort();
+  return actual.every((line, index) => line === expected[index]);
+}
 
 // ---- expression partial evaluation -------------------------------------------
 
@@ -537,8 +558,9 @@ export function gitWorkflows(baseRef, headRef) {
  *
  * @param {(side: "base" | "head", path: string) => object | null} load
  * @param {{ title?: string, log?: (line: string) => void, error?: (line: string) => void }} [options]
- * @returns {number} 0 when the push path is unchanged, 1 on a difference, and
- *   2 when the check can't finish.
+ * @returns {number} 0 when the push path is unchanged or matches the recorded
+ *   RINGTOZ publish cutover, 1 on any other difference, and 2 when the check
+ *   can't finish.
  */
 export function runCli(load, { title, log = console.log, error = console.error } = {}) {
   let result;
@@ -556,11 +578,15 @@ export function runCli(load, { title, log = console.log, error = console.error }
   }
   if (failures === 0) {
     log("\nPush path unchanged.");
-  } else {
-    log(`\n${failures} difference(s) on the push path:`);
-    for (const difference of differences) log(`  ${difference}`);
+    return 0;
   }
-  return failures === 0 ? 0 : 1;
+  log(`\n${failures} difference(s) on the push path:`);
+  for (const difference of differences) log(`  ${difference}`);
+  if (isAcceptedPushPath(differences)) {
+    log("\nPush path matches the recorded RINGTOZ publish cutover.");
+    return 0;
+  }
+  return 1;
 }
 
 function main() {

@@ -7,19 +7,19 @@ afterEach(() => {
 });
 
 it("points legal links at the translated marketing pages", () => {
-  expect(localizeMarketingHref("en", "/terms")).toBe("https://lobbystack.com/terms/");
-  expect(localizeMarketingHref("fr", "/terms")).toBe("https://lobbystack.com/fr/terms/");
-  expect(localizeMarketingHref("en", "/privacy")).toBe("https://lobbystack.com/privacy/");
-  expect(localizeMarketingHref("fr", "/privacy")).toBe("https://lobbystack.com/fr/privacy/");
-  expect(termsHref("fr")).toBe("https://lobbystack.com/fr/terms/");
-  expect(privacyHref("en")).toBe("https://lobbystack.com/privacy/");
-  expect(affiliateTermsHref("fr")).toBe("https://lobbystack.com/fr/terms/#affiliate-program");
+  expect(localizeMarketingHref("en", "/terms")).toBe("https://ringtoz.com/terms/");
+  expect(localizeMarketingHref("fr", "/terms")).toBe("https://ringtoz.com/fr/terms/");
+  expect(localizeMarketingHref("en", "/privacy")).toBe("https://ringtoz.com/privacy/");
+  expect(localizeMarketingHref("fr", "/privacy")).toBe("https://ringtoz.com/fr/privacy/");
+  expect(termsHref("fr")).toBe("https://ringtoz.com/fr/terms/");
+  expect(privacyHref("en")).toBe("https://ringtoz.com/privacy/");
+  expect(affiliateTermsHref("fr")).toBe("https://ringtoz.com/fr/terms/#affiliate-program");
 });
 
 it("leaves external and untranslated targets alone when the locale is English", () => {
-  expect(localizeMarketingHref("en", "mailto:support@lobbystack.com")).toBe("mailto:support@lobbystack.com");
+  expect(localizeMarketingHref("en", "mailto:hello@ringtoz.com")).toBe("mailto:hello@ringtoz.com");
   expect(localizeMarketingHref("en", "#pricing")).toBe("#pricing");
-  expect(localizeMarketingHref("en", "/status")).toBe("https://lobbystack.com/status/");
+  expect(localizeMarketingHref("en", "/status")).toBe("https://ringtoz.com/status/");
 });
 
 describe("a deployment's own site", () => {
@@ -49,10 +49,10 @@ describe("a deployment's own site", () => {
     }
   });
 
-  it("links to LobbyStack's site when the variable is empty or unusable", () => {
+  it("links to RINGTOZ's site when the variable is empty or unusable", () => {
     vi.stubEnv("NEXT_PUBLIC_LANDING_SITE_URL", "");
-    expect(termsHref("en")).toBe("https://lobbystack.com/terms/");
+    expect(termsHref("en")).toBe("https://ringtoz.com/terms/");
     vi.stubEnv("NEXT_PUBLIC_LANDING_SITE_URL", "acme.example");
-    expect(termsHref("fr")).toBe("https://lobbystack.com/fr/terms/");
+    expect(termsHref("fr")).toBe("https://ringtoz.com/fr/terms/");
   });
 });

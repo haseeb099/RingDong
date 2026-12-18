@@ -1,5 +1,9 @@
 # Serve partners' domains
 
+`receptionistportal.com`, the Dokploy server and the Cloudflare zone in this page are LobbyStack's. RINGTOZ does not use them. Point partner domains at your own admin, and follow [Deploy RINGTOZ on Railway](railway.md) for the services.
+
+
+
 Partners reach their dashboards on a subdomain of the partner base domain, such as `acme.receptionistportal.com`. They can also connect a subdomain of their own website, such as `app.acmeagency.com`: on a paid tier while the deployment sells tiers, and on any tier otherwise. This page covers what you set up once per deployment: Cloudflare for SaaS and Traefik on the cloud's Dokploy server, and Caddy on a self-hosted Compose server. After that, the admin and the worker add, check and remove each partner's domain on their own, as [A partner's own domain](../branding.md#a-partners-own-domain) describes.
 
 ## On the cloud
@@ -11,7 +15,7 @@ Cloudflare carries every partner hostname to the Dokploy server in [Deploy Lobby
 The `receptionistportal.com` zone carries the partner subdomains:
 
 1. Add `receptionistportal.com` to Cloudflare as its own zone.
-2. Add a proxied `A` record for `*`, pointing at the server's address from [Hostnames](dokploy.md#hostnames).
+2. Add a proxied `A` record for `*`, pointing at your server's address.
 3. Set the zone's SSL/TLS encryption mode to **Full**. Cloudflare connects to the server with each partner's own hostname, which no origin certificate covers, so **Full (strict)** would refuse those connections.
 4. Create a Cloudflare Origin CA certificate for `receptionistportal.com` and `*.receptionistportal.com`, and add it in Dokploy under **Certificates**. Traefik serves it for partner subdomains, and its default certificate for partners' own domains. **Full** accepts both.
 5. Set `PARTNER_BASE_DOMAIN=receptionistportal.com` on the production `admin` and `worker`.
@@ -28,7 +32,7 @@ Partners' own domains reach the server as custom hostnames of the same zone:
 
 Partners' CNAME records name `host.receptionistportal.com`, so keep that record. To move to another server, change the record's address.
 
-The worker registers each partner's domain as a custom hostname with a certificate that Cloudflare validates over HTTP. The domain goes live once Cloudflare reports the hostname and its certificate active. Cloudflare's traffic for these hostnames comes from its published ranges, so the [firewall](dokploy.md#firewall) and `TRUSTED_CLIENT_IP_HEADER=cf-connecting-ip` already cover it.
+The worker registers each partner's domain as a custom hostname with a certificate that Cloudflare validates over HTTP. The domain goes live once Cloudflare reports the hostname and its certificate active. Cloudflare's traffic for these hostnames comes from its published ranges, so admit only those ranges at the firewall and set `TRUSTED_CLIENT_IP_HEADER=cf-connecting-ip`.
 
 ### Route every partner hostname to the admin
 
@@ -61,7 +65,7 @@ http:
           - url: http://lobbystack-admin-8oaiya:3000
 ```
 
-The URL names the production admin's app name from [Services](dokploy.md#services). Traefik watches the directory and loads the file without a restart. Priority 1 ranks this route below every route Dokploy writes, so `app.lobbystack.com`, `staging.lobbystack.com` and the Dokploy panel keep theirs. With **Full**, Cloudflare sends a visitor's plain HTTP request to port 80, where the second router moves it to HTTPS.
+The URL is the admin container's address on your server. Traefik watches the directory and loads the file without a restart. Priority 1 ranks this route below every route Dokploy writes, so `app.lobbystack.com`, `staging.lobbystack.com` and the Dokploy panel keep theirs. With **Full**, Cloudflare sends a visitor's plain HTTP request to port 80, where the second router moves it to HTTPS.
 
 ### Let people at partners' businesses sign up
 

@@ -1,4 +1,4 @@
-import { selfHostedSupportCatalog, type SelfHostedSupportAudience } from "@lobbystack/shared"
+import { selfHostedSupportCatalog, selfHostedSupportCheckoutUrls, type SelfHostedSupportAudience } from "@lobbystack/shared"
 
 import type { BillingInterval } from "@/marketing/components/BillingIntervalSwitch"
 import type { Locale } from "@/marketing/i18n"
@@ -22,9 +22,9 @@ const docsLocales = new Set<Locale>(["fr", "es"])
 
 /** The self-hosting guide in the reader's language, where the docs have one. */
 export const selfHostingGuideUrl = (locale: Locale) =>
-  `https://docs.lobbystack.com/${docsLocales.has(locale) ? `${locale}/` : ""}self-hosting/overview`
+  `https://docs.ringtoz.com/${docsLocales.has(locale) ? `${locale}/` : ""}self-hosting/overview`
 
-export const selfHostedSupportEmail = "mailto:support@lobbystack.com?subject=Self-hosted%20support"
+export const selfHostedSupportEmail = "mailto:hello@ringtoz.com?subject=Self-hosted%20support"
 
 const audienceCopy = (locale: Locale, audience: SelfHostedSupportAudience): SupportAudienceCopy => {
   const copy = getSelfHostedSupportCopy(locale)
@@ -46,7 +46,7 @@ export function supportPlanCards(locale: Locale, audience: SelfHostedSupportAudi
     const support = selfHostedSupportCatalog[audience][slug]
     return {
       ...plan,
-      href: support.checkoutUrls,
+      href: selfHostedSupportCheckoutUrls(audience, slug),
       period: support.perBusiness ? labels.perBusiness : labels.perMonth,
       price: {
         monthly: { amount: wholeUsd(locale, support.monthlyChargeCents), note: labels.billedMonthly },

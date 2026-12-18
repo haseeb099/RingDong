@@ -17,7 +17,6 @@ vi.mock("@lobbystack/db", async importOriginal => ({
   enqueueOutbox: mocks.enqueue,
 }));
 
-import { selfHostedSupportCatalog } from "@lobbystack/shared";
 import { POST } from "./route";
 const businessId = "ed4f1b6f-a237-4c09-8e26-68c3b976b110";
 const secret = Buffer.from("polar-route-test-secret").toString("base64");
@@ -32,12 +31,23 @@ function request(reference = businessId, options: { id?: string; timestamp?: num
   return new Request("https://app.example.test/api/webhooks/polar", { method: "POST", body, headers: { "webhook-id": id, "webhook-timestamp": timestamp, "webhook-signature": signature } });
 }
 
+const supportProducts = {
+  businessPremiumMonthly: "11111111-1111-4111-8111-111111111111",
+  businessEnterpriseAnnual: "22222222-2222-4222-8222-222222222222",
+  whiteLabelPremiumMonthly: "33333333-3333-4333-8333-333333333333",
+  whiteLabelEnterpriseAnnual: "44444444-4444-4444-8444-444444444444",
+};
+
 beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv("POLAR_WEBHOOK_SECRET", secret);
   vi.stubEnv("POLAR_ACCEPT_LEGACY_BUSINESS_IDS", "");
   vi.stubEnv("APP_BASE_URL", "https://app.example.test");
   vi.stubEnv("RAILWAY_ENVIRONMENT_NAME", "");
+  vi.stubEnv("SELF_HOSTED_SUPPORT_BUSINESS_PREMIUM_MONTHLY_PRODUCT_ID", supportProducts.businessPremiumMonthly);
+  vi.stubEnv("SELF_HOSTED_SUPPORT_BUSINESS_ENTERPRISE_ANNUAL_PRODUCT_ID", supportProducts.businessEnterpriseAnnual);
+  vi.stubEnv("SELF_HOSTED_SUPPORT_WHITE_LABEL_PREMIUM_MONTHLY_PRODUCT_ID", supportProducts.whiteLabelPremiumMonthly);
+  vi.stubEnv("SELF_HOSTED_SUPPORT_WHITE_LABEL_ENTERPRISE_ANNUAL_PRODUCT_ID", supportProducts.whiteLabelEnterpriseAnnual);
   mocks.lookup.mockResolvedValue([{ id: businessId }]);
   logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
 });
@@ -63,7 +73,7 @@ it("resolves legacy references by default, and not once the setting is false", a
 });
 
 it("leaves legacy references alone on staging unless the setting is true", async () => {
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.ringtoz.com");
   expect(await (await POST(request("legacy-business"))).json()).toEqual({ accepted: true, ignored: true });
   expect(mocks.lookup).not.toHaveBeenCalled();
   vi.stubEnv("POLAR_ACCEPT_LEGACY_BUSINESS_IDS", "true");
@@ -109,7 +119,7 @@ it("reports a 500 with the error, the event type and Polar's delivery id", async
 it("keeps only the log line for an unresolved delivery in staging", async () => {
   // Staging's own endpoint gets every production subscription event from the
   // shared Polar organization and can resolve none of them.
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.ringtoz.com");
   mocks.lookup.mockResolvedValue([]);
   expect(await (await POST(request())).json()).toEqual({ accepted: true, ignored: true });
   expect(await (await POST(request("legacy-business", { id: "delivery-2" }))).json()).toEqual({ accepted: true, ignored: true });
@@ -119,7 +129,7 @@ it("keeps only the log line for an unresolved delivery in staging", async () => 
 });
 
 it("reports a 500 in staging too", async () => {
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.ringtoz.com");
   const failure = new Error("connection refused");
   mocks.lookup.mockRejectedValueOnce(failure);
   expect((await POST(request())).status).toBe(500);
@@ -139,12 +149,12 @@ it("reports nothing for a delivery it applies", async () => {
   expect(mocks.report).not.toHaveBeenCalled();
 });
 
-const premiumMonthly = selfHostedSupportCatalog.business.premium.productIds.monthly;
+const premiumMonthly = supportProducts.businessPremiumMonthly;
 
 it.each([
   ["subscription.created", { id: "sub-9", status: "incomplete", product_id: premiumMonthly, customer: { id: "cust-9" } }],
-  ["order.paid", { id: "order-9", subscription_id: "sub-9", product_id: selfHostedSupportCatalog.white_label.enterprise.productIds.annual, customer: { id: "cust-9" } }],
-  ["checkout.updated", { id: "checkout-9", product: { id: selfHostedSupportCatalog.business.enterprise.productIds.annual } }],
+  ["order.paid", { id: "order-9", subscription_id: "sub-9", product_id: supportProducts.whiteLabelEnterpriseAnnual, customer: { id: "cust-9" } }],
+  ["checkout.updated", { id: "checkout-9", product: { id: supportProducts.businessEnterpriseAnnual } }],
 ])("accepts a self-hosted support %s that names no account without logging it as unresolved", async (type, data) => {
   const body = JSON.stringify({ type, data });
   expect(await (await POST(request(businessId, { body }))).json()).toEqual({ accepted: true, ignored: true });
@@ -176,7 +186,7 @@ it("routes a support subscription to the business its customer names, so reconci
 
 it("routes a support subscription to the partner its customer names, and drops an unknown one quietly", async () => {
   const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
-  const body = JSON.stringify({ type: "subscription.updated", data: { id: "sub-1", status: "active", product_id: selfHostedSupportCatalog.white_label.premium.productIds.monthly, customer: { id: "cust-1", external_id: `partner:${partnerId}` } } });
+  const body = JSON.stringify({ type: "subscription.updated", data: { id: "sub-1", status: "active", product_id: supportProducts.whiteLabelPremiumMonthly, customer: { id: "cust-1", external_id: `partner:${partnerId}` } } });
   mocks.recordPartner.mockResolvedValueOnce("stored").mockResolvedValueOnce("unknown_partner");
   expect(await (await POST(request(businessId, { body }))).json()).toEqual({ accepted: true, duplicate: false, eventId: "delivery-1" });
   expect(mocks.recordPartner).toHaveBeenCalledWith({ db: "app" }, expect.objectContaining({ partnerId, payload: expect.objectContaining({ selfHostedSupport: true }) }));

@@ -8,7 +8,7 @@ import { configPath, keyPrefix, normalizeBaseUrl, readConfig, resolveConnection,
 import { CliError, exitCodes } from "./errors";
 
 let dir: string;
-beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "lobbystack-cli-")); });
+beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "ringtoz-cli-")); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
 const business = "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f";
@@ -37,22 +37,22 @@ describe("the dashboard address", () => {
 
 describe("profiles", () => {
   it("lives under XDG_CONFIG_HOME when it's set", () => {
-    expect(configPath({ XDG_CONFIG_HOME: dir })).toBe(join(dir, "lobbystack", "config.json"));
+    expect(configPath({ XDG_CONFIG_HOME: dir })).toBe(join(dir, "ringtoz", "config.json"));
   });
 
   it("round-trips, and only this user can read the file, also after a rewrite", async () => {
-    const path = join(dir, "lobbystack", "config.json");
+    const path = join(dir, "ringtoz", "config.json");
     expect(await readConfig(path)).toEqual({ profiles: {} });
     await writeConfig(path, config);
     expect(await readConfig(path)).toEqual(config);
     if (posix) expect((await stat(path)).mode & 0o777).toBe(0o600);
     await chmod(path, 0o644);
-    await chmod(join(dir, "lobbystack"), 0o755);
+    await chmod(join(dir, "ringtoz"), 0o755);
     await writeConfig(path, { profiles: {} });
     expect(await readConfig(path)).toEqual({ profiles: {} });
     if (posix) {
       expect((await stat(path)).mode & 0o777).toBe(0o600);
-      expect((await stat(join(dir, "lobbystack"))).mode & 0o777).toBe(0o700);
+      expect((await stat(join(dir, "ringtoz"))).mode & 0o777).toBe(0o700);
     }
   });
 
@@ -66,8 +66,8 @@ describe("profiles", () => {
   });
 
   it("never writes through a file left at the temporary path", async () => {
-    const path = join(dir, "lobbystack", "config.json");
-    await mkdir(join(dir, "lobbystack"));
+    const path = join(dir, "ringtoz", "config.json");
+    await mkdir(join(dir, "ringtoz"));
     await writeFile(`${path}.${process.pid}.tmp`, "someone else's");
     await expect(writeConfig(path, config)).rejects.toThrow();
     await expect(readFile(`${path}.${process.pid}.tmp`, "utf8")).rejects.toThrow();

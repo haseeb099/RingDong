@@ -39,32 +39,32 @@ const dateLocales = {
 
 const pageCopy = {
   en: {
-    titleSuffix: "LobbyStack",
+    titleSuffix: "RINGTOZ",
     updated: "Updated",
     by: "By",
     related: "Related reading",
-    product: "Continue with LobbyStack",
+    product: "Continue with RINGTOZ",
   },
   fr: {
-    titleSuffix: "LobbyStack",
+    titleSuffix: "RINGTOZ",
     updated: "Mis à jour",
     by: "Par",
     related: "À lire aussi",
-    product: "Continuer avec LobbyStack",
+    product: "Continuer avec RINGTOZ",
   },
   es: {
-    titleSuffix: "LobbyStack",
+    titleSuffix: "RINGTOZ",
     updated: "Actualizado",
     by: "Por",
     related: "Lecturas relacionadas",
-    product: "Continúe con LobbyStack",
+    product: "Continúe con RINGTOZ",
   },
   sr: {
-    titleSuffix: "LobbyStack",
+    titleSuffix: "RINGTOZ",
     updated: "Ažurirano",
     by: "Autor:",
     related: "Pročitajte i ovo",
-    product: "Nastavite uz LobbyStack",
+    product: "Nastavite uz RINGTOZ",
   },
 } satisfies Record<
   Locale,

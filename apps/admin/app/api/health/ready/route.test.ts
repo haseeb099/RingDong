@@ -58,7 +58,7 @@ describe("admin readiness", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({
       ok: false,
-      service: "lobbystack-admin",
+      service: "ringdong-admin",
       checks: { database: "ok", schema: "behind", storage: "ok", redis: "ok" },
       missingMigrations: 2,
     });

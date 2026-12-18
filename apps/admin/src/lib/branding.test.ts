@@ -29,8 +29,8 @@ const { brandingSnapshot, buildTimeBrandingSnapshot, forgetCachedBranding, loadP
 
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
 const partner: FakeBrandPartner = { partnerId, name: "Bright Desk", subdomain: "bright.portal.example.test", supportEmail: "help@bright.example.test" };
-const hostHeaders = { "x-lobbystack-brand": "host" };
-const partnerHeaders = { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" };
+const hostHeaders = { "x-ringtoz-brand": "host" };
+const partnerHeaders = { "x-ringtoz-brand": `partner:${partnerId}`, "x-ringtoz-brand-origin": "https://bright.portal.example.test" };
 /** A request as the proxy passes it on, with the brand it resolved the Host header to. */
 const at = (brand: Record<string, string> = hostHeaders, path = "/") => new Request(`http://0.0.0.0:3000${path}`, { headers: { host: "anything.example", ...brand } });
 
@@ -44,7 +44,7 @@ afterEach(() => {
 
 describe("branding on the cloud", () => {
   it("lets prerendered pages show the logo at once on the cloud only", () => {
-    expect(buildTimeBrandingSnapshot({ DEPLOYMENT_MODE: "cloud" })).toMatchObject({ appName: "LobbyStack", final: true });
+    expect(buildTimeBrandingSnapshot({ DEPLOYMENT_MODE: "cloud" })).toMatchObject({ appName: "RINGTOZ", final: true });
     expect(buildTimeBrandingSnapshot({ DEPLOYMENT_MODE: "self_hosted_standard" }).final).toBe(false);
     expect(buildTimeBrandingSnapshot({}).final).toBe(false);
     expect(buildTimeBrandingSnapshot({ BRAND_APP_NAME: "Acme Desk", BRAND_LOGO_URL: "/brand/acme.svg" })).toEqual({ appName: "Acme Desk", logoUrl: "/brand/acme.svg", final: true });
@@ -52,7 +52,7 @@ describe("branding on the cloud", () => {
 
   it("ignores a saved choice on the cloud and reads it elsewhere", async () => {
     vi.stubEnv("DEPLOYMENT_MODE", "cloud");
-    expect((await loadRequestBrand(at(hostHeaders, "/api/branding")))?.name).toBe("LobbyStack");
+    expect((await loadRequestBrand(at(hostHeaders, "/api/branding")))?.name).toBe("RINGTOZ");
     expect(fixture.saved).not.toHaveBeenCalled();
 
     forgetCachedBranding();
@@ -79,7 +79,7 @@ describe("the request's brand", () => {
   });
 
   it("gives a request the proxy resolved no brand for none, never the host's", async () => {
-    for (const headers of [{}, { host: "desk.example.test" }, { "x-lobbystack-brand": "partner:not-a-uuid", "x-lobbystack-brand-origin": "https://x.example" }, { "x-lobbystack-brand": `partner:${partnerId}` }, { "x-lobbystack-brand": "anything" }]) {
+    for (const headers of [{}, { host: "desk.example.test" }, { "x-ringtoz-brand": "partner:not-a-uuid", "x-ringtoz-brand-origin": "https://x.example" }, { "x-ringtoz-brand": `partner:${partnerId}` }, { "x-ringtoz-brand": "anything" }]) {
       expect(await loadRequestBrand(new Request("http://0.0.0.0:3000/", { headers })), JSON.stringify(headers)).toBeNull();
     }
     fixture.requestHeaders = new Headers({ host: "desk.example.test" });

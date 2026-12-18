@@ -24,8 +24,8 @@ export function localeTag(locale: SupportedLocale): string {
 }
 
 export const DEFAULT_LOCALE: SupportedLocale = "en";
-export const LOCALE_STORAGE_KEY = "lobbystack.locale";
-export const TIME_FORMAT_STORAGE_KEY = "lobbystack.time-format";
+export const LOCALE_STORAGE_KEY = "ringtoz.locale";
+export const TIME_FORMAT_STORAGE_KEY = "ringdong.time-format";
 /** Cookie name mirroring {@link LOCALE_STORAGE_KEY} for server-side rendering. */
 export const LOCALE_COOKIE = LOCALE_STORAGE_KEY;
 export const LOCALE_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;

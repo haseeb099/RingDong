@@ -2,6 +2,8 @@ import http from "node:http";
 import https from "node:https";
 import { gunzipSync } from "node:zlib";
 
+import { DEFAULT_APP_NAME } from "@lobbystack/shared";
+
 import { assertPublicHttpUrl, createGuardedLookup } from "./urlSafety";
 
 /** A text resource read from a customer's site, with the validators a later conditional read sends back. */
@@ -39,7 +41,7 @@ export function createPublicTextFetcher(options: { maxBytes?: number; timeoutMs?
       if (error) reject(error);
       else resolve(value!);
     };
-    const headers: Record<string, string> = { "user-agent": "LobbyStack-Crawler/1.0", accept: "application/xml,text/xml,text/html,text/plain,*/*" };
+    const headers: Record<string, string> = { "user-agent": `${DEFAULT_APP_NAME}-Crawler/1.0`, accept: "application/xml,text/xml,text/html,text/plain,*/*" };
     // Header values come from a site's own earlier answer; one that could split the request is dropped.
     if (conditional?.ifNoneMatch && !/[\r\n]/u.test(conditional.ifNoneMatch)) headers["if-none-match"] = conditional.ifNoneMatch;
     if (conditional?.ifModifiedSince && !/[\r\n]/u.test(conditional.ifModifiedSince)) headers["if-modified-since"] = conditional.ifModifiedSince;

@@ -1,5 +1,6 @@
 // Public REST API and outbound webhook contract, version 1.
 // Changing a value here changes a published contract: add, never rename or remove.
+// BUSINESS_HEADER is the name new clients send. LEGACY_BUSINESS_HEADER is still read.
 
 export const PUBLIC_API_VERSION = "v1" as const;
 export type PublicApiVersion = typeof PUBLIC_API_VERSION;
@@ -11,7 +12,26 @@ export const API_KEY_PREFIX = "lsk_";
 export const PLATFORM_API_KEY_PREFIX = "lsp_";
 
 /** The request header a platform key uses to name the business it acts on. Per-business keys may omit it. */
-export const BUSINESS_HEADER = "LobbyStack-Business";
+export const BUSINESS_HEADER = "RingToz-Business";
+
+/**
+ * The header name this API used before the RINGTOZ rebrand. A request may
+ * send it instead of {@link BUSINESS_HEADER}. When both are present they must
+ * name the same business.
+ */
+export const LEGACY_BUSINESS_HEADER = "LobbyStack-Business";
+
+export type BusinessIdHeader = { id?: string; header: string; conflict: boolean };
+
+/** The business id a platform key named, preferring RingToz-Business. */
+export function businessIdFromHeaders(headers: { get(name: string): string | null }): BusinessIdHeader {
+  const current = headers.get(BUSINESS_HEADER)?.trim() || undefined;
+  const legacy = headers.get(LEGACY_BUSINESS_HEADER)?.trim() || undefined;
+  if (current && legacy && current.toLowerCase() !== legacy.toLowerCase()) return { header: BUSINESS_HEADER, conflict: true };
+  if (current) return { id: current, header: BUSINESS_HEADER, conflict: false };
+  if (legacy) return { id: legacy, header: LEGACY_BUSINESS_HEADER, conflict: false };
+  return { header: BUSINESS_HEADER, conflict: false };
+}
 
 export const apiKeyScopes = [
   "business:read",

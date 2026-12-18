@@ -47,7 +47,7 @@ test("an owner adds, edits and deletes how agents say a word", async ({ page }, 
   try {
     const stored = async () => (await database.db.select({ pronunciations: businesses.pronunciations }).from(businesses).where(eq(businesses.id, businessId!)))[0]?.pronunciations;
 
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("ringtoz.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

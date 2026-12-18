@@ -7,7 +7,7 @@ import { COOKIE_CONSENT_STORAGE_KEY, COOKIE_CONSENT_VERSION } from "../src/marke
 // when that policy blocks WebAssembly.
 
 const app = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
-const site = `http://lobbystack.localhost:${new URL(app).port || "13000"}`;
+const site = `http://ringtoz.localhost:${new URL(app).port || "13000"}`;
 
 async function openSearch(page: Page, path: string) {
   // Decided already, so the cookie banner stays out of the way.
@@ -21,10 +21,13 @@ async function openSearch(page: Page, path: string) {
     if (message.type() === "error") problems.push(message.text());
   });
   page.on("pageerror", (error) => problems.push(error.message));
-  await page.exposeFunction("reportViolation", (text: string) => problems.push(text));
+  // exposeBinding, not exposeFunction: the latter runs eval, which this policy blocks.
+  await page.exposeBinding("reportViolation", (_, text: string) => {
+    problems.push(text);
+  });
   await page.addInitScript(() => {
     document.addEventListener("securitypolicyviolation", (event) => {
-      (window as unknown as { reportViolation: (text: string) => void }).reportViolation(
+      void (window as unknown as { reportViolation: (text: string) => void }).reportViolation(
         `CSP ${event.violatedDirective} blocked ${event.blockedURI}`,
       );
     });

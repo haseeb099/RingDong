@@ -1,3 +1,5 @@
+This report describes a LobbyStack staging project. RINGTOZ does not use it. See [Deploy RINGTOZ on Railway](railway.md).
+
 ---
 meta:
   title: Review staging environment repairs

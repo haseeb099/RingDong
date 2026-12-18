@@ -4,10 +4,10 @@ import { forwardingHelpUrl } from "./forwarding-help";
 
 afterEach(() => { vi.unstubAllEnvs(); });
 
-it("opens LobbyStack's forwarding guide in the reader's language when it has one", () => {
-  expect(forwardingHelpUrl("fr")).toBe("https://docs.lobbystack.com/fr/getting-started/forward-calls");
-  expect(forwardingHelpUrl("es")).toBe("https://docs.lobbystack.com/es/getting-started/forward-calls");
-  expect(forwardingHelpUrl("sr")).toBe("https://docs.lobbystack.com/getting-started/forward-calls");
+it("opens RINGTOZ's forwarding guide in the reader's language when it has one", () => {
+  expect(forwardingHelpUrl("fr")).toBe("https://docs.ringtoz.com/fr/getting-started/forward-calls");
+  expect(forwardingHelpUrl("es")).toBe("https://docs.ringtoz.com/es/getting-started/forward-calls");
+  expect(forwardingHelpUrl("sr")).toBe("https://docs.ringtoz.com/getting-started/forward-calls");
 });
 
 it("opens the guide on the deployment's own docs, at the same path in every language", () => {

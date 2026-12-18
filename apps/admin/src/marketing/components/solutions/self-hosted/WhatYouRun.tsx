@@ -9,7 +9,7 @@ const steps: Array<{ title: string; body: string; code: string }> = [
     title: "Clone the repository",
     body: "Get the code from GitHub and open its folder.",
     // Joined at render time, so link checkers don't read the newline as part of the URL.
-    code: ["git clone https://github.com/lobbystack/lobbystack.git", "cd lobbystack"].join("\n"),
+    code: ["git clone https://github.com/haseeb099/RingDong.git", "cd ringdong"].join("\n"),
   },
   {
     title: "Generate the secrets",
@@ -35,7 +35,7 @@ const requirements = [
   "A domain with HTTPS for the dashboard",
 ]
 
-const guideUrl = "https://docs.lobbystack.com/self-hosting/docker-compose"
+const guideUrl = "https://docs.ringtoz.com/self-hosting/docker-compose"
 
 /** The Docker Compose install, step by step, with commands you can copy. */
 export function WhatYouRun() {

@@ -10,7 +10,7 @@ import { and, eq, isNotNull, sql } from "drizzle-orm";
 
 import { assertDatabaseRole, enqueueOutbox, withBusinessTransaction } from "@lobbystack/db";
 import { accounts, passkeys, sessions, users, verifications } from "@lobbystack/db";
-import { partnerFeatures, refusesReservedEmail } from "@lobbystack/shared";
+import { DEFAULT_APP_NAME, partnerFeatures, refusesReservedEmail, requireEmailVerification as emailVerificationRequired } from "@lobbystack/shared";
 
 import { configuredAppOrigins } from "./app-origins";
 import { isPasskeyPath, isPasskeyRegistrationPath, passkeyAllowed, passkeyRpId } from "./passkey";
@@ -186,7 +186,7 @@ export function authTrustedOrigins(request?: Request, env: Readonly<Record<strin
  */
 function resolvedOriginsOnly(): BetterAuthPlugin {
   return {
-    id: "lobbystack-resolved-origins",
+    id: "ringdong-resolved-origins",
     onRequest: async (request, ctx) => {
       ctx.trustedOrigins = authTrustedOrigins(request);
     },
@@ -214,7 +214,7 @@ function getAuthSecondaryStorage() {
   if (!process.env.REDIS_URL) {
     return undefined;
   }
-  const prefix = `${process.env.REDIS_PREFIX ?? "lobbystack"}:better-auth:`;
+  const prefix = `${process.env.REDIS_PREFIX ?? "ringdong"}:better-auth:`;
   const redis = async () => (await readyRedis())!;
   return {
     get: async (key: string) => await (await redis()).get(`${prefix}${key}`),
@@ -396,7 +396,7 @@ function createAuth(adapterDatabase?: Parameters<typeof drizzleAdapter>[0]) {
     },
     plugins: [resolvedOriginsOnly(), ...mcpOAuthPlugins(), passkey({
       rpID: passkeyRpId(),
-      rpName: "LobbyStack",
+      rpName: DEFAULT_APP_NAME,
       // Runs before the passkey is saved, so a passkey the owner wasn't told about can't exist.
       registration: { afterVerification: async ({ ctx, user }) => { await enqueuePasskeyAddedEmail(user.id, ctx.request); } },
     }), emailOTP({
@@ -421,7 +421,7 @@ function createAuth(adapterDatabase?: Parameters<typeof drizzleAdapter>[0]) {
       // the Calendar scopes the shared client may already hold to the sign-in token.
       includeGrantedScopes: false,
       disableIdTokenSignIn: true,
-      requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === "true",
+      requireEmailVerification: emailVerificationRequired(process.env),
       // The sign-in page sends its language as additionalData; that is client input, so clamp it.
       mapProfileToUser: async () => {
         const locale = (await getOAuthState())?.preferredLocale;
@@ -434,7 +434,7 @@ function createAuth(adapterDatabase?: Parameters<typeof drizzleAdapter>[0]) {
     emailAndPassword: {
       enabled: true,
       autoSignIn: false,
-      requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === "true",
+      requireEmailVerification: emailVerificationRequired(process.env),
       onExistingUserSignUp: async ({ user }, request) => {
         const { assertEmailVerificationSendAllowed, EmailVerificationRateLimitError } = await import("./email-verification-policy");
         try {

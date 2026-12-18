@@ -8,14 +8,15 @@ vi.mock("@lobbystack/db", async () => ({ ...(await import("../../packages/db/src
 vi.mock("@lobbystack/providers", async () => await import("../../packages/providers/src/polar/polarBilling"));
 vi.mock("@lobbystack/shared", async () => await import("../../packages/shared/src/index"));
 
-import { buildReconcileReport, mismatchReasons, readAllSubscriptions, selfHostedSupportCatalog, type AppBillingAccount, type AppBusiness, type MismatchReason, type PolarSubscriptionSnapshot, type ReconcileReport } from "@lobbystack/shared";
+import { buildReconcileReport, mismatchReasons, readAllSubscriptions, type AppBillingAccount, type AppBusiness, type MismatchReason, type PolarSubscriptionSnapshot, type ReconcileReport } from "@lobbystack/shared";
 
 import { formatReportTable, readAppBusinesses } from "./billing-reconcile-report";
 
 // Made-up ids throughout.
 const businessA = "11111111-1111-4111-8111-111111111111";
 const businessB = "22222222-2222-4222-8222-222222222222";
-const env = { POLAR_PRO_MONTHLY_PRODUCT_ID: "prod-pro", POLAR_STARTER_MONTHLY_PRODUCT_ID: "prod-starter", POLAR_EXTRA_NUMBERS_PRODUCT_ID: "prod-numbers", POLAR_PARTNER_SCALE_MONTHLY_PRODUCT_ID: "prod-scale" };
+const supportProductId = "11111111-1111-4111-8111-111111111111";
+const env = { POLAR_PRO_MONTHLY_PRODUCT_ID: "prod-pro", POLAR_STARTER_MONTHLY_PRODUCT_ID: "prod-starter", POLAR_EXTRA_NUMBERS_PRODUCT_ID: "prod-numbers", POLAR_PARTNER_SCALE_MONTHLY_PRODUCT_ID: "prod-scale", SELF_HOSTED_SUPPORT_BUSINESS_PREMIUM_MONTHLY_PRODUCT_ID: supportProductId };
 
 function subscription(overrides: Partial<PolarSubscriptionSnapshot> = {}): PolarSubscriptionSnapshot {
   return { id: "sub-1", status: "active", productId: "prod-pro", customerId: "cust-1", customerExternalId: `business:${businessA}`, customerMetadata: {}, currentPeriodEnd: "2026-12-12T00:00:00.000Z", startedAt: "2026-01-12T00:00:00.000Z", endedAt: null, endsAt: null, modifiedAt: "2026-11-12T00:00:00.000Z", cancelAtPeriodEnd: false, ...overrides };
@@ -122,7 +123,7 @@ describe("buildReconcileReport", () => {
   });
 
   it("skips support plans, the extra numbers add-on and partner tiers", () => {
-    const support = subscription({ id: "sub-support", productId: selfHostedSupportCatalog.business.premium.productIds.monthly, customerExternalId: null, customerId: null });
+    const support = subscription({ id: "sub-support", productId: supportProductId, customerExternalId: null, customerId: null });
     const numbers = subscription({ id: "sub-numbers", productId: "prod-numbers" });
     const tier = subscription({ id: "sub-tier", productId: "prod-scale", customerExternalId: `partner:${businessB}` });
     const partnerCustomer = subscription({ id: "sub-partner", productId: "prod-unknown", customerExternalId: `partner:${businessB}` });

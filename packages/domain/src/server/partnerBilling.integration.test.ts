@@ -21,7 +21,6 @@ import {
   setPartnerHostPool,
   setPartnerPoolOverage,
 } from "./partnerBilling";
-import { selfHostedSupportCatalog } from "@lobbystack/shared";
 
 import { recordPartnerTierBilling } from "./partnerNumbers";
 import { acceptPartnerInvitation, hashPartnerToken, invitePartnerMember, signUpPartner, type PartnerMemberActor } from "./partners";
@@ -391,7 +390,7 @@ describe.skipIf(!client)("a partner's tier", () => {
         ...subscriptionEvent(acme.partnerId, { status, modifiedAt }),
         id: subscriptionId,
         subscriptionId,
-        product_id: selfHostedSupportCatalog.white_label.premium.productIds.monthly,
+        product_id: "33333333-3333-4333-8333-333333333333",
         selfHostedSupport: true,
       });
       await deliver(tx, acme.partnerId, "subscription.active", support("sub_support", "active", "2026-10-02T00:00:00.000Z"), false);

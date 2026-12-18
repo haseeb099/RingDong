@@ -128,16 +128,16 @@ describe.skipIf(!testUrl)("calendar backfill against dedicated PostgreSQL roles"
     });
   });
 
-  it("does not let LobbyStack's own event on a shared calendar block other staff or its reschedule", async () => {
+  it("does not let RINGTOZ's own event on a shared calendar block other staff or its reschedule", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, userId, serviceId, secondStaffId, book } = await workspace(tx);
       await tx.insert(businessHours).values(Array.from({ length: 7 }, (_, dayOfWeek) => ({ businessId, dayOfWeek, openMinutes: 0, closeMinutes: 1440 })));
       // Inside the freshness horizon of a calendar synced now.
       const startsAt = new Date(Math.ceil(Date.now() / 86_400_000) * 86_400_000 + 12 * 3_600_000);
       const endsAt = new Date(startsAt.getTime() + 30 * 60_000);
-      const booked = await book({ startsAt, endsAt, calendarSyncState: "synced", calendarExternalId: "lobbystack-event" });
+      const booked = await book({ startsAt, endsAt, calendarSyncState: "synced", calendarExternalId: "ringdong-event" });
       const [connection] = await tx.insert(calendarConnections).values({ businessId, ownerUserId: userId, provider: "google", externalAccountId: "owner@example.invalid", selectedCalendarId: "shared@group.calendar.google.com", status: "connected", lastSyncedAt: new Date() }).returning();
-      await tx.insert(calendarBusyBlocks).values({ businessId, connectionId: connection!.id, startsAt, endsAt, externalEventId: "lobbystack-event" });
+      await tx.insert(calendarBusyBlocks).values({ businessId, connectionId: connection!.id, startsAt, endsAt, externalEventId: "ringdong-event" });
 
       await asWorker(tx, async (db) => {
         const { slots } = await checkAvailability({ db }, { businessId, serviceId, startsAt: startsAt.toISOString() });
@@ -148,23 +148,23 @@ describe.skipIf(!testUrl)("calendar backfill against dedicated PostgreSQL roles"
     });
   });
 
-  it("keeps blocking a LobbyStack event someone moved in the calendar", async () => {
+  it("keeps blocking a RINGTOZ event someone moved in the calendar", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, userId, serviceId, book } = await workspace(tx);
       await tx.insert(businessHours).values(Array.from({ length: 7 }, (_, dayOfWeek) => ({ businessId, dayOfWeek, openMinutes: 0, closeMinutes: 1440 })));
       const startsAt = new Date(Math.ceil(Date.now() / 86_400_000) * 86_400_000 + 12 * 3_600_000);
-      await book({ startsAt, endsAt: new Date(startsAt.getTime() + 30 * 60_000), calendarSyncState: "synced", calendarExternalId: "lobbystack-event" });
+      await book({ startsAt, endsAt: new Date(startsAt.getTime() + 30 * 60_000), calendarSyncState: "synced", calendarExternalId: "ringdong-event" });
       const [connection] = await tx.insert(calendarConnections).values({ businessId, ownerUserId: userId, provider: "google", externalAccountId: "owner@example.invalid", selectedCalendarId: "shared@group.calendar.google.com", status: "connected", lastSyncedAt: new Date() }).returning();
       // The owner dragged the event to 4 PM in Google; the appointment row still says noon.
       const movedTo = new Date(startsAt.getTime() + 4 * 3_600_000);
-      await tx.insert(calendarBusyBlocks).values({ businessId, connectionId: connection!.id, startsAt: movedTo, endsAt: new Date(movedTo.getTime() + 30 * 60_000), externalEventId: "lobbystack-event" });
+      await tx.insert(calendarBusyBlocks).values({ businessId, connectionId: connection!.id, startsAt: movedTo, endsAt: new Date(movedTo.getTime() + 30 * 60_000), externalEventId: "ringdong-event" });
 
       const { slots } = await asWorker(tx, (db) => checkAvailability({ db }, { businessId, serviceId, startsAt: movedTo.toISOString() }));
       expect(slots).toEqual([]);
     });
   });
 
-  it("recognizes LobbyStack's own Cal.com booking by its uid and keeps the time it holds past the appointment busy", async () => {
+  it("recognizes RINGTOZ's own Cal.com booking by its uid and keeps the time it holds past the appointment busy", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, userId, serviceId, firstStaffId, secondStaffId, book } = await workspace(tx);
       await tx.insert(businessHours).values(Array.from({ length: 7 }, (_, dayOfWeek) => ({ businessId, dayOfWeek, openMinutes: 0, closeMinutes: 1440 })));

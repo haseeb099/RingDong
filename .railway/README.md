@@ -1,6 +1,6 @@
 # Railway infrastructure
 
-LobbyStack's own production and staging moved to Dokploy on 2026-10-21 ([Deploy LobbyStack on Dokploy](../docs/deployment/dokploy.md)). `railway.ts` now describes the frozen Railway project that stays as a rollback until 2026-11-04: production's admin runs in maintenance mode, and its worker and every staging service are stopped. Don't run `railway config apply` against it. A plan would redeploy the stopped services and undo the freeze. The self-hosting template below is unaffected.
+`railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. Do not run `railway config apply` against that project. [Deploy RINGTOZ on Railway](../docs/deployment/railway.md) is the deployment this repository publishes.
 
 `railway.ts` owns the resources for the LobbyStack project (`lobbystack`, id `af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6`) in the `staging` and `production` environments. It rejects any other project or environment. It uses the pinned `railway/iac` software development kit (SDK), not legacy per-service Config as Code.
 
@@ -26,7 +26,7 @@ Change these values only when you mean to. The setting applies on the next deplo
 
 ## Production application releases
 
-Production no longer releases through Railway. The `migrate-production` CI job and the `production` branch fed the Railway services, and nothing there reaches users now. See [Deploy LobbyStack on Dokploy](../docs/deployment/dokploy.md) for how releases work.
+CI publishes `ghcr.io/haseeb099/ringdong-migrator`, `ghcr.io/haseeb099/ringdong-admin` and `ghcr.io/haseeb099/ringdong-worker` after `main` passes its checks. Redeploy those images yourself. Nothing in this repository releases to LobbyStack's hosts.
 
 ## Definition notes
 
@@ -36,17 +36,15 @@ See the [Railway Infrastructure as Code documentation](https://docs.railway.com/
 
 After you apply the production source rollout, the parser should report no production changes. The Redis database product owns its `/data` mount. Adding a service volume attachment caused perpetual drift in Railway CLI version 5.49.2. The live read-back confirmed the mount and password variable. Don’t convert Redis to a plain service: that plans a destructive resource replacement.
 
-## Self-hosted template
+## Services
 
-`template.ts` declares the published LobbyStack template at [railway.com/deploy/lobbystack](https://railway.com/deploy/lobbystack) (template id `c85ce52d-09f7-434e-a3ee-be1da2755622`). Railway’s CLI and API can’t apply changes to a template, so make each change in the dashboard under **Templates > LobbyStack**, then update `template.ts` to match. The editor stages each change until you select **Apply**.
+`template.ts` is the service graph for a RINGTOZ Railway project. Railway's CLI and API can't apply a template, so create the services in your own Railway account and keep this file in step with them. Do not deploy [railway.com/deploy/lobbystack](https://railway.com/deploy/lobbystack). That template id (`c85ce52d-09f7-434e-a3ee-be1da2755622`) is LobbyStack's, and it installs their images.
 
-The template's `migrate`, `admin` and `worker` services run `ghcr.io/lobbystack/lobbystack-migrator:latest`, `ghcr.io/lobbystack/lobbystack-admin:latest` and `ghcr.io/lobbystack/lobbystack-worker:latest`. CI's `public-images.yml` workflow pushes those images to GitHub Container Registry (GHCR) after each commit to `main` that passes its checks. A new deploy gets the image from the latest merge, with no publishing step.
+`migrate`, `admin` and `worker` run `ghcr.io/haseeb099/ringdong-migrator:latest`, `ghcr.io/haseeb099/ringdong-admin:latest` and `ghcr.io/haseeb099/ringdong-worker:latest`. `public-images.yml` pushes those images after each commit to `main` that passes its checks. `autoUpdates` is null, so Railway does not redeploy on a nightly schedule. Redeploy when you want a new build.
 
-An existing deployment updates when its owner redeploys. The template also turns on Railway's image auto-updates for those three services (**Settings > Source > Configure Auto Updates**). Each service then redeploys between 02:00 and 06:00 UTC once Railway sees `latest` move. Railway caches its registry checks for up to a few hours, so an update can wait until the next night.
+Railway updates the three services in no fixed order when you redeploy them. A new `admin` or `worker` reports not ready until `migrate` has applied its image's migrations, so Railway keeps the previous deployment serving until then. A deployment still waiting after 300 seconds (`healthcheckTimeout`) fails, the previous one keeps serving, and you redeploy again after `migrate` finishes. [Deploy RINGTOZ on Railway](../docs/deployment/railway.md#images) explains the timeout.
 
-Railway updates the three services in no fixed order. A new `admin` or `worker` reports not ready until `migrate` has applied its image's migrations, so Railway keeps the previous deployment serving until then. A deployment still waiting after 300 seconds (`healthcheckTimeout`) fails, the previous one keeps serving, and the next image retries. [Deploy LobbyStack on Railway](../docs/deployment/railway.md#self-hosting-template-images) explains why the template doesn't raise it.
-
-Deployments made before 2026-12-01 run `morencyr/lobbystack-*` images from Docker Hub, which no longer get updates. To switch one, open `migrate`, `admin` and `worker` in turn, go to **Settings > Source**, and change the source image to the matching `ghcr.io/lobbystack/lobbystack-*:latest` image. Turn on auto-updates in the same section, then deploy the staged changes.
+If a service still runs `ghcr.io/lobbystack/lobbystack-*:latest` or `morencyr/lobbystack-*` from Docker Hub, open **Settings > Source** and set the matching `ghcr.io/haseeb099/ringdong-*:latest` image. Leave auto-updates off, then deploy.
 
 Update the template when you add or remove a service or a variable in `railway.ts`. Mark a user-supplied value as optional unless every deployment needs it. Generate secrets in the template with `${{secret(64)}}`.
 

@@ -8,7 +8,7 @@ import { partnerRequestOrigin } from "./request-brand";
 // and Packages pages and the Connect webhook. It exists only when
 // STRIPE_CONNECT_SECRET_KEY and STRIPE_CONNECT_WEBHOOK_SECRET are both set,
 // as partnerFeatures reports; without it every partner business is billed
-// outside LobbyStack.
+// outside RINGTOZ.
 
 let provider: { value: StripeConnectProvider | null } | undefined;
 

@@ -118,7 +118,7 @@ export function ProductAnalytics({ children }: { children?: ReactNode }) {
     if (!allowed) {
       // Drop an operator identity carried in from the previous page before
       // opting out, so a sensitive route cannot be attributed to the operator.
-      // An anonymous id, such as one carried over from lobbystack.com, stays
+      // An anonymous id, such as one carried over from ringtoz.com, stays
       // through signup so identify() can merge the landing visit.
       if (sensitive && posthog.get_property("$user_state") === "identified") telemetry.reset();
       if (deadClicksOnRef.current) {

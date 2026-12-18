@@ -8,7 +8,7 @@ import { enforceWidgetLoaderRateLimits } from "@/lib/widget-policy";
 
 export const runtime = "nodejs";
 
-const STUB = "/* LobbyStack widget loader is unavailable. Run `pnpm --filter @lobbystack/embed build`. */";
+const STUB = "/* RINGTOZ widget loader is unavailable. Run `pnpm --filter @lobbystack/embed build`. */";
 const EMBED_FILE = path.join(process.cwd(), "public", "embed", "embed.js");
 // Every widget key is "wk_live_" and 24 random bytes in base64url (insertWidgetKeyInTransaction in packages/domain). Anything else is not a key.
 const WIDGET_KEY_PATTERN = /^wk_live_[A-Za-z0-9_-]{32}$/;

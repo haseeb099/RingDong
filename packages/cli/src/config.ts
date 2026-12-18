@@ -12,11 +12,11 @@ export type Connection = { profile: string | null; url: string; key: string; bus
 
 export const DEFAULT_PROFILE = "default";
 const PROFILE_NAME = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/;
-const LOGIN_HINT = "lobbystack login --url <dashboard URL> --key <API key>";
+const LOGIN_HINT = "ringtoz login --url <dashboard URL> --key <API key>";
 
-/** ~/.config/lobbystack/config.json, or under XDG_CONFIG_HOME when that is set. */
+/** ~/.config/ringtoz/config.json, or under XDG_CONFIG_HOME when that is set. */
 export function configPath(env: NodeJS.ProcessEnv): string {
-  return join(env.XDG_CONFIG_HOME?.trim() || join(homedir(), ".config"), "lobbystack", "config.json");
+  return join(env.XDG_CONFIG_HOME?.trim() || join(homedir(), ".config"), "ringtoz", "config.json");
 }
 
 export function assertProfileName(name: string): string {

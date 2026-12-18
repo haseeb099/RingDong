@@ -41,7 +41,7 @@ describe.skipIf(!client)("the business summary while the previous release drains
 
   beforeEach(async () => {
     businessId = randomUUID();
-    await client!.db.insert(businesses).values({ id: businessId, slug: `summary-${businessId}`, name: "Harbor Dental", timezone: "UTC", businessType: "test", summary: "Harbor Dental uses LobbyStack to answer calls." });
+    await client!.db.insert(businesses).values({ id: businessId, slug: `summary-${businessId}`, name: "Harbor Dental", timezone: "UTC", businessType: "test", summary: "Harbor Dental uses RINGTOZ to answer calls." });
     const settings = { businessId, greeting: "Hi", tone: "warm", bookingPolicy: "Book", transferMode: "never" };
     const [first] = await client!.db.insert(agents).values({ ...settings, isDefault: true, name: "Front desk" }).returning({ id: agents.id });
     const [second] = await client!.db.insert(agents).values({ ...settings, name: "Evening" }).returning({ id: agents.id });
@@ -54,7 +54,7 @@ describe.skipIf(!client)("the business summary while the previous release drains
   });
 
   it("gives a default agent new code inserts the business's summary", async () => {
-    expect(await agentSummary(defaultAgentId)).toEqual({ summary: "Harbor Dental uses LobbyStack to answer calls.", summary_source: "placeholder", summary_regenerate_status: null });
+    expect(await agentSummary(defaultAgentId)).toEqual({ summary: "Harbor Dental uses RINGTOZ to answer calls.", summary_source: "placeholder", summary_regenerate_status: null });
     expect((await agentSummary(otherAgentId))?.summary).toBe("");
   });
 
@@ -71,7 +71,7 @@ describe.skipIf(!client)("the business summary while the previous release drains
 
   it("leaves the business alone when another agent's summary changes", async () => {
     await client!.db.execute(sql`update public.agents set summary = 'Stale copy', summary_source = 'operator' where id = ${otherAgentId}::uuid`);
-    expect((await businessSummary(businessId))?.summary).toBe("Harbor Dental uses LobbyStack to answer calls.");
+    expect((await businessSummary(businessId))?.summary).toBe("Harbor Dental uses RINGTOZ to answer calls.");
   });
 
   it("gives an agent that becomes the default the business's summary", async () => {
@@ -141,8 +141,8 @@ describe.skipIf(!client)("the business summary while the previous release drains
     const otherBusinessId = randomUUID();
     await client!.db.insert(businesses).values({ id: otherBusinessId, slug: `summary-${otherBusinessId}`, name: "Maple", timezone: "UTC", businessType: "test" });
     try {
-      await client!.db.execute(sql`insert into public.agents (business_id, is_default, greeting, tone, summary, booking_policy, transfer_mode) values (${otherBusinessId}::uuid, true, 'Hi', 'warm', 'Maple uses LobbyStack to answer calls.', 'Book', 'never')`);
-      expect(await businessSummary(otherBusinessId)).toMatchObject({ summary: "Maple uses LobbyStack to answer calls.", summary_source: "placeholder" });
+      await client!.db.execute(sql`insert into public.agents (business_id, is_default, greeting, tone, summary, booking_policy, transfer_mode) values (${otherBusinessId}::uuid, true, 'Hi', 'warm', 'Maple uses RINGTOZ to answer calls.', 'Book', 'never')`);
+      expect(await businessSummary(otherBusinessId)).toMatchObject({ summary: "Maple uses RINGTOZ to answer calls.", summary_source: "placeholder" });
     } finally {
       await client!.db.delete(businesses).where(eq(businesses.id, otherBusinessId));
     }

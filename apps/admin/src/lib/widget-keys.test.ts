@@ -47,13 +47,13 @@ describe("widget key hashing and origin policy", () => {
 
   it("mirrors the static web voice allowlist and trusts the admin origin for the iframe", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.com");
+    vi.stubEnv("APP_BASE_URL", "https://app.ringtoz.com");
     const allowed = ["https://example.com", "https://www.example.com"];
     expect(isAllowedWidgetOrigin("https://example.com", allowed)).toBe(true);
     expect(isAllowedWidgetOrigin("https://example.com/", allowed)).toBe(true);
     expect(isAllowedWidgetOrigin("https://evil.com", allowed)).toBe(false);
     expect(isAllowedWidgetOrigin("http://localhost:3000", allowed)).toBe(true);
-    expect(isAllowedWidgetOrigin("https://app.lobbystack.com", allowed)).toBe(true);
+    expect(isAllowedWidgetOrigin("https://app.ringtoz.com", allowed)).toBe(true);
   });
 
   it("serializes config with defaults and strict schema output", () => {

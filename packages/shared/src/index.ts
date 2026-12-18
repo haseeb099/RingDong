@@ -1,3 +1,4 @@
+import "./zodJitless";
 import { z } from "zod";
 
 export { isMaintenanceMode } from "./maintenance";
@@ -52,6 +53,25 @@ export const deploymentModes = [
 export function parseDeploymentMode(value: string | undefined): DeploymentMode | undefined {
   const trimmed = value?.trim();
   return deploymentModes.find((mode) => mode === trimmed);
+}
+
+const PRODUCTION_DEPLOYMENT_MODE_ERROR = "DEPLOYMENT_MODE must be cloud or self_hosted_standard in production. A paid multi-tenant deployment sets cloud. self_hosted_standard gives every business unlimited use and lets the first account rebrand the site. development is for local work.";
+
+/** Stops a production process whose mode is missing or is not a production mode. */
+export function assertProductionDeploymentMode(source: Record<string, unknown>): void {
+  if (source.NODE_ENV !== "production") return;
+  const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
+  const mode = parseDeploymentMode(raw);
+  if (mode === "cloud" || mode === "self_hosted_standard") return;
+  throw new Error(PRODUCTION_DEPLOYMENT_MODE_ERROR);
+}
+
+/** Logged when a production process opts into unlimited self-hosted use. */
+export function deploymentModeWarning(source: Record<string, unknown>): string | null {
+  if (source.NODE_ENV !== "production") return null;
+  const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
+  if (parseDeploymentMode(raw) !== "self_hosted_standard") return null;
+  return "DEPLOYMENT_MODE=self_hosted_standard gives every business unlimited use and lets the first account rebrand the site. A paid multi-tenant deployment sets cloud.";
 }
 
 export const DEFAULT_WEB_CALL_MAX_DURATION_MS = 10 * 60 * 1000;
@@ -271,7 +291,7 @@ export function defaultGreeting(businessName: string, locale: RuntimeLocale = "e
 }
 
 /**
- * Whether LobbyStack wrote this greeting for the language, so it can follow a
+ * Whether RINGTOZ wrote this greeting for the language, so it can follow a
  * change of caller language. Businesses created before the default asked a
  * question have "Thanks for calling {name}.", and Portuguese ones from before
  * the greeting dropped "Obrigado" have that one.
@@ -307,7 +327,7 @@ export function defaultAgentName(locale: RuntimeLocale = "en"): string {
   return agentNames[locale];
 }
 
-/** Whether LobbyStack gave an agent this name in some language, so it can follow a change of caller language. */
+/** Whether RINGTOZ gave an agent this name in some language, so it can follow a change of caller language. */
 export function isDefaultAgentName(name: string): boolean {
   return Object.values(agentNames).includes(name);
 }
@@ -458,6 +478,11 @@ export type BusinessContextSnapshot = {
     smsNumber?: string;
     email?: string;
   };
+  /**
+   * Spoken before the greeting. Absent on snapshots built before the setting
+   * existed: those calls still disclose. `enabled: false` is the only way off.
+   */
+  callDisclosure?: { enabled: boolean; text?: string };
 };
 
 export type AvailabilitySlot = {
@@ -565,7 +590,7 @@ export { normalizeWidgetOrigin, WIDGET_COLOR_PATTERN, widgetEmbedSnippet, widget
 export type WidgetAppearance = { color?: string; position?: WidgetPosition; locale?: InterfaceLocale; defaultLocale?: InterfaceLocale };
 
 /** The global the keyed loader fills before its own code runs, one entry per widget key. */
-export const WIDGET_APPEARANCE_GLOBAL = "__lobbyStackWidgetAppearance";
+export const WIDGET_APPEARANCE_GLOBAL = "__ringDongWidgetAppearance";
 
 export type WidgetLeadFormConfig = {
   enabled: boolean;
@@ -703,6 +728,7 @@ export * from "./planCards";
 export * from "./planComparison";
 export { isReservedEmailDomain, normalizeAuthEmail, refusesReservedEmail } from "./auth";
 export { assertProductionSecrets } from "./productionSecrets";
+export { requireEmailVerification } from "./emailVerification";
 
 export { isBusinessOpen, isTransferPermitted, normalizeStaffFirstMode, normalizeTransferMode, shouldRingStaffFirst } from "./transferPolicy";
 export { isTransferCountry, isTransferPhone, isUsCanadaOrPuertoRicoPhone, TRANSFER_COUNTRY_CALLING_CODES, type TransferCountry } from "./transferCountries";
@@ -711,6 +737,7 @@ export { OPERATOR_SMS_ACCEPTED_DISCLOSURE_VERSIONS, OPERATOR_SMS_DISCLOSURE_TEXT
 export { canTextNumber, permanentSmsErrorCode, smsRecipientRegion, type SmsRecipientRegion } from "./smsReach";
 
 export { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "./testCall";
+export { CALL_DISCLOSURE_MAX_LENGTH, defaultCallDisclosure, LIVE_CALLS_RECORDED, snapshotWithSpokenOpening, spokenCallOpening, type CallDisclosureSettings } from "./callDisclosure";
 
 export * from "./publicApi";
 export * from "./errorCode";

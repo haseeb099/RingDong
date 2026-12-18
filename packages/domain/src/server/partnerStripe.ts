@@ -18,7 +18,7 @@ import type { PartnerActor } from "./partners";
 // and the host never holds their money. Only owners connect Stripe; owners
 // and admins manage packages; members see neither. Stripe itself comes in
 // as context.stripeConnect, which a deployment without Stripe Connect leaves
-// out: its partners' businesses are all billed outside LobbyStack.
+// out: its partners' businesses are all billed outside RINGTOZ.
 
 /** A partner's Stripe connection as the console's Stripe page shows it. */
 export type PartnerStripeConnection = {

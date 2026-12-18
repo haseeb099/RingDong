@@ -1,6 +1,6 @@
 import { isFreshPendingRecord } from "./pending-analytics";
 
-const storageKey = "lobbystack.pending-onboarding-business";
+const storageKey = "ringdong.pending-onboarding-business";
 
 /** Defer first-workspace analytics until that workspace's telemetry consent is known. */
 export function recordPendingOnboardingBusiness(businessId: string): void {

@@ -19,7 +19,7 @@ function menuOutline() {
 async function setup(upgrade = false, partner?: PartnerBranding, feedback = true) {
   const onUpgrade = vi.fn(); const onSignOut = vi.fn(); const onFeedback = vi.fn();
   // react-i18next is mocked above, so the provider gets an instance with no interpolation to set.
-  render(<BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: partner ? "Bright Desk" : "LobbyStack", logoUrl: null, final: true, ...(partner ? { partner } : {}) }}><SidebarProvider><NavUser user={{ email: "operator@example.invalid", name: "Operator" }} onFeedback={feedback ? onFeedback : undefined} onSignOut={onSignOut} showUpgradeToPro={upgrade} onUpgradeToPro={onUpgrade} /></SidebarProvider></BrandingProvider>);
+  render(<BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: partner ? "Bright Desk" : "RINGTOZ", logoUrl: null, final: true, ...(partner ? { partner } : {}) }}><SidebarProvider><NavUser user={{ email: "operator@example.invalid", name: "Operator" }} onFeedback={feedback ? onFeedback : undefined} onSignOut={onSignOut} showUpgradeToPro={upgrade} onUpgradeToPro={onUpgrade} /></SidebarProvider></BrandingProvider>);
   await userEvent.click(screen.getByRole("button", { name: /operator@example.invalid/ }));
   await screen.findByRole("menu");
   return { onFeedback, onUpgrade, onSignOut };
@@ -27,7 +27,7 @@ async function setup(upgrade = false, partner?: PartnerBranding, feedback = true
 describe("collapsed sidebar", () => {
   // Tailwind's CSS isn't loaded under jsdom, so this checks the classes that do the centering.
   it("centers the avatar by hiding everything beside it and centering what is left", async () => {
-    render(<BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "LobbyStack", logoUrl: null, final: true }}><SidebarProvider><NavUser onSignOut={vi.fn()} user={{ email: "operator@example.invalid", name: "Operator" }} /></SidebarProvider></BrandingProvider>);
+    render(<BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "RINGTOZ", logoUrl: null, final: true }}><SidebarProvider><NavUser onSignOut={vi.fn()} user={{ email: "operator@example.invalid", name: "Operator" }} /></SidebarProvider></BrandingProvider>);
     const button = screen.getByRole("button", { name: /operator@example.invalid/ });
     expect(button.className).toContain("group-data-[collapsible=icon]:justify-center");
     expect(button.querySelector("span.truncate")?.parentElement?.className).toContain("group-data-[collapsible=icon]:hidden");
@@ -78,7 +78,7 @@ describe("help in the account menu", () => {
     const { onFeedback } = await setup();
     expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["sidebar.accountSettings", "common:feedback.trigger", "common:feedback.helpCenter", "items.affiliate", "sidebar.toggleTheme", "sidebar.signOut"]);
     const helpCenter = screen.getByRole("menuitem", { name: "common:feedback.helpCenter" });
-    expect(helpCenter.getAttribute("href")).toBe("https://docs.lobbystack.com");
+    expect(helpCenter.getAttribute("href")).toBe("https://docs.ringtoz.com");
     expect(helpCenter.getAttribute("target")).toBe("_blank");
     expect(screen.getByRole("menuitem", { name: "items.affiliate" }).getAttribute("href")).toBe("/affiliate");
     await userEvent.click(screen.getByRole("menuitem", { name: "common:feedback.trigger" }));

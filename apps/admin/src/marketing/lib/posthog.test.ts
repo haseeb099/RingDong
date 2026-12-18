@@ -35,7 +35,7 @@ function stubBrowser(storedConsent: string | null) {
     localStorage,
     sessionStorage: localStorage,
     document: { addEventListener: vi.fn(), cookie: "" },
-    location: { hostname: "lobbystack.com" },
+    location: { hostname: "ringtoz.com" },
     dispatchEvent: vi.fn(),
     addEventListener: vi.fn(),
   })
@@ -49,6 +49,7 @@ const loadModule = async () => {
 
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "phc_test_key")
+  vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com")
   Object.values(posthogMock).forEach((fn) => {
     if (typeof fn === "function" && "mockClear" in fn) fn.mockClear()
   })
@@ -135,6 +136,14 @@ describe("startup mode", () => {
 
   it("collects nothing after an explicit decline", async () => {
     stubBrowser(JSON.stringify(createCookieConsent(false)))
+    await loadModule()
+
+    expect(posthogMock.init).not.toHaveBeenCalled()
+  })
+
+  it("stays off until the deployment names its own host", async () => {
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "")
+    stubBrowser(null)
     await loadModule()
 
     expect(posthogMock.init).not.toHaveBeenCalled()

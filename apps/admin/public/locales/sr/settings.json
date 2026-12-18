@@ -815,6 +815,19 @@
         "invalidCurrent": "Trenutna lozinka nije ispravna.",
         "failed": "Nismo uspeli da promenimo lozinku. Pokušajte ponovo."
       }
+    },
+    "privacy": {
+      "title": "Vaši podaci",
+      "export": "Preuzmi",
+      "exportFailed": "Nismo uspeli da preuzmemo vaše podatke. Pokušajte ponovo.",
+      "delete": "Obriši nalog",
+      "deleteDescription": "Briše vašu prijavu.",
+      "confirmLabel": "Unesite {{email}} da potvrdite",
+      "confirm": "Obriši nalog",
+      "deleteFailed": "Nismo uspeli da obrišemo nalog. Pokušajte ponovo.",
+      "soleOwner": "Vi ste jedini vlasnik za {{businesses}}. Brisanje naloga briše i njih.",
+      "confirmBusinesses": "Obriši nalog i firme",
+      "blocked": "Ovaj nalog ne može da se obriše dok ste jedini vlasnik za {{names}}."
     }
   },
   "workspaceTeam": {
@@ -1080,11 +1093,11 @@
     "phoneVerification": {
       "phone": {
         "title": "Vaš broj mobilnog telefona",
-        "consent": "Slanjem koda pristajete da primate LobbyStack upozorenja putem SMS-a. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć."
+        "consent": "Slanjem koda pristajete da primate RINGTOZ upozorenja putem SMS-a. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć."
       },
       "confirm": {
         "title": "Uključite SMS upozorenja",
-        "consent": "Uključivanjem pristajete da primate LobbyStack upozorenja putem SMS-a na Vaš potvrđeni broj. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć.",
+        "consent": "Uključivanjem pristajete da primate RINGTOZ upozorenja putem SMS-a na Vaš potvrđeni broj. Učestalost varira. Mogu se naplatiti troškovi poruka i podataka. Odgovorite STOP da biste se odjavili, HELP za pomoć.",
         "turnOn": "Uključi"
       },
       "fields": {

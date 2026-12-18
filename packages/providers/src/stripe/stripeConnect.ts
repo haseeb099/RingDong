@@ -26,7 +26,7 @@ export type StripeConnectAccount = {
 /** A package's prices on the partner's account. */
 export type PackagePrices = { productId: string; priceId: string; setupPriceId: string | null };
 
-/** A package as Stripe sells it. Amounts are in the currency's smallest unit, as LobbyStack stores them. */
+/** A package as Stripe sells it. Amounts are in the currency's smallest unit, as RINGTOZ stores them. */
 export type PackageTerms = {
   packageId: string;
   name: string;
@@ -113,7 +113,7 @@ export type OverageReport = {
   /** The business's customer on the partner's account. */
   customerId: string;
   meter: OverageMeter;
-  /** What the overage costs, in the smallest unit of `currency`, as LobbyStack stores amounts, fractions included. Below 0 when a correction lowered it. */
+  /** What the overage costs, in the smallest unit of `currency`, as RINGTOZ stores amounts, fractions included. Below 0 when a correction lowered it. */
   amountMinor: number;
   /** ISO 4217, uppercase: the currency of the business's subscription. */
   currency: string;
@@ -160,11 +160,11 @@ export type StripeConnectConfig = {
 };
 
 // Stripe takes ISK and UGX with two decimals that are always 00, and MGA with
-// none, unlike ISO 4217, which LobbyStack's amounts follow.
+// none, unlike ISO 4217, which RINGTOZ's amounts follow.
 const STRIPE_TWO_DECIMAL_FORMAT = new Set(["ISK", "UGX"]);
 const STRIPE_ZERO_DECIMAL = new Set(["MGA"]);
 
-/** An amount in LobbyStack's smallest unit as Stripe's API takes it. */
+/** An amount in RINGTOZ's smallest unit as Stripe's API takes it. */
 export function stripeUnitAmount(amountMinor: number, currency: string): number {
   const ours = currencyFractionDigits(currency);
   const stripe = STRIPE_TWO_DECIMAL_FORMAT.has(currency) ? 2 : STRIPE_ZERO_DECIMAL.has(currency) ? 0 : ours;
@@ -177,7 +177,7 @@ export function stripeUnitAmount(amountMinor: number, currency: string): number 
  * The meter each kind of overage goes to on a partner's account, and the
  * product its price sells, whose name the business's invoices show. A meter
  * sums what the overage costs in the currency's major unit, and its price
- * charges one major unit for each, so an invoice charges what LobbyStack
+ * charges one major unit for each, so an invoice charges what RINGTOZ
  * priced at the rates each usage event recorded, whatever the partner's
  * rates are now. Partners can rename the products in their Stripe Dashboard.
  */
@@ -224,7 +224,7 @@ export function eventSubscriptionId(type: string, object: Record<string, unknown
   return null;
 }
 
-/** A subscription as LobbyStack keeps it, from Stripe's subscription object. Its period end lives on its items. */
+/** A subscription as RINGTOZ keeps it, from Stripe's subscription object. Its period end lives on its items. */
 export function subscriptionFromStripe(subscription: Stripe.Subscription): StripeConnectSubscription {
   const periodEnds = subscription.items.data.map((item) => item.current_period_end).filter((value): value is number => typeof value === "number");
   return {
@@ -239,7 +239,7 @@ export function subscriptionFromStripe(subscription: Stripe.Subscription): Strip
 // Tags these checkouts in the partner's Dashboard, so it can tell them from its own.
 const CHECKOUT_INTEGRATION_IDENTIFIER = "lobbystack_package_checkout_qvkrmhwt";
 
-/** The connected account as LobbyStack keeps it, from Stripe's account object. */
+/** The connected account as RINGTOZ keeps it, from Stripe's account object. */
 export function connectAccountFromStripe(account: Stripe.Account): StripeConnectAccount {
   return {
     accountId: account.id,
@@ -296,7 +296,7 @@ export class StripeConnectAdapter implements StripeConnectProvider {
     this.stripe = new Stripe(config.secretKey, {
       maxNetworkRetries: 2,
       timeout: 15_000,
-      appInfo: { name: "LobbyStack" },
+      appInfo: { name: "RINGTOZ" },
       ...(config.httpClient ? { httpClient: config.httpClient } : {}),
     });
   }
