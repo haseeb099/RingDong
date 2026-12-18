@@ -72,7 +72,7 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
               <p className="mt-2 text-sm text-muted-foreground">{price.note}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:min-h-[4.5rem]">{card.description}</p>
 
-              {tone === "site" ? (
+              {href ? (tone === "site" ? (
                 <a
                   href={href}
                   className={cn(
@@ -94,7 +94,7 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
                 >
                   {card.cta}
                 </PillLink>
-              )}
+              )) : null}
 
               <ul className="mt-6 flex flex-col gap-2.5 border-t border-border/50 pt-5">
                 {card.lines.map((line) => (

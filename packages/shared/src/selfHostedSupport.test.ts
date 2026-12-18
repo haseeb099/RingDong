@@ -4,6 +4,7 @@ import {
   isSelfHostedSupportProduct,
   selfHostedSupportAudiences,
   selfHostedSupportCatalog,
+  selfHostedSupportCheckoutUrls,
   selfHostedSupportProduct,
   selfHostedSupportTiers,
 } from "./selfHostedSupport";
@@ -22,22 +23,26 @@ describe("self-hosted support catalog", () => {
     expect(plans.filter(({ plan }) => plan.perBusiness).map(({ audience }) => audience)).toEqual(["business", "business"]);
   });
 
-  it("sends every plan to a distinct Polar checkout link and product", () => {
-    const urls = plans.flatMap(({ plan }) => Object.values(plan.checkoutUrls));
-    const ids = plans.flatMap(({ plan }) => Object.values(plan.productIds));
-    expect(new Set(urls).size).toBe(8);
-    expect(new Set(ids).size).toBe(8);
-    for (const url of urls) expect(url).toMatch(/^https:\/\/buy\.polar\.sh\/polar_cl_\w+$/);
+  it("hides checkout links until the deployment sets its own https URLs", () => {
+    expect(selfHostedSupportCheckoutUrls("business", "premium", {})).toEqual({ monthly: "", annual: "" });
+    expect(selfHostedSupportCheckoutUrls("white_label", "enterprise", {
+      SELF_HOSTED_SUPPORT_WHITE_LABEL_ENTERPRISE_MONTHLY_CHECKOUT_URL: " http://billing.example.com/month ",
+      SELF_HOSTED_SUPPORT_WHITE_LABEL_ENTERPRISE_ANNUAL_CHECKOUT_URL: "https://billing.example.com/year",
+    })).toEqual({ monthly: "", annual: "https://billing.example.com/year" });
   });
 
-  it("recognizes its own products and nothing else", () => {
-    expect(isSelfHostedSupportProduct(selfHostedSupportCatalog.white_label.enterprise.productIds.annual)).toBe(true);
-    expect(isSelfHostedSupportProduct("fc07b74d-3dc7-4efb-9270-be74de48e187")).toBe(false);
-    expect(isSelfHostedSupportProduct(undefined)).toBe(false);
-  });
-
-  it("names the plan and interval a product sells", () => {
-    expect(selfHostedSupportProduct(selfHostedSupportCatalog.business.enterprise.productIds.monthly)).toEqual({ audience: "business", tier: "enterprise", billingInterval: "monthly" });
-    expect(selfHostedSupportProduct("prod_pro_monthly")).toBeNull();
+  it("matches a support product only when the deployment names that product id", () => {
+    const premiumMonthly = "11111111-1111-4111-8111-111111111111";
+    const enterpriseMonthly = "22222222-2222-4222-8222-222222222222";
+    const env = {
+      SELF_HOSTED_SUPPORT_BUSINESS_PREMIUM_MONTHLY_PRODUCT_ID: premiumMonthly,
+      SELF_HOSTED_SUPPORT_BUSINESS_ENTERPRISE_MONTHLY_PRODUCT_ID: enterpriseMonthly,
+    };
+    expect(selfHostedSupportProduct(premiumMonthly, {})).toBeNull();
+    expect(isSelfHostedSupportProduct(premiumMonthly, {})).toBe(false);
+    expect(isSelfHostedSupportProduct(undefined, env)).toBe(false);
+    expect(selfHostedSupportProduct(premiumMonthly, env)).toEqual({ audience: "business", tier: "premium", billingInterval: "monthly" });
+    expect(selfHostedSupportProduct(enterpriseMonthly, env)).toEqual({ audience: "business", tier: "enterprise", billingInterval: "monthly" });
+    expect(selfHostedSupportProduct("2dc10b8c-7288-4c85-a915-c78e69a13af9", env)).toBeNull();
   });
 });

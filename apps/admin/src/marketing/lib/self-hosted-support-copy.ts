@@ -4,7 +4,8 @@ import type { Locale } from "@/marketing/i18n"
 
 // The self-hosted plans in each language: the view of /pricing/self-hosted/
 // for businesses and the self-hosted view of the white-label tiers. Prices
-// and checkout links come from selfHostedSupportCatalog in @lobbystack/shared.
+// come from selfHostedSupportCatalog in @lobbystack/shared. Checkout links
+// come from SELF_HOSTED_SUPPORT_*_CHECKOUT_URL and stay empty until set.
 
 export const supportPlanSlugs = ["complete", "premium", "enterprise"] as const
 export type SupportPlanSlug = (typeof supportPlanSlugs)[number]

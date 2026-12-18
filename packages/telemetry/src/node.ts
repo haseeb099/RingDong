@@ -411,10 +411,14 @@ export async function captureExceptionToPostHog(
   properties: ExceptionProperties = {},
 ): Promise<void> {
   const key = postHogProjectKey();
+  // PostHog's own ingestion host. A deployment that names POSTHOG_HOST or
+  // NEXT_PUBLIC_POSTHOG_HOST uses that instead, so events never default to a
+  // third-party proxy.
+  const host = process.env.POSTHOG_HOST?.trim() || process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "https://us.i.posthog.com";
   if (!key || !exceptionCaptureEnabled()) return;
   try {
     exceptionClient ??= new PostHog(key, {
-      host: process.env.POSTHOG_HOST ?? process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
+      host,
       flushAt: 1,
       flushInterval: 0,
     });

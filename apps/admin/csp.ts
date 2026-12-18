@@ -1,22 +1,20 @@
-/** The first-party PostHog proxy the browser SDK uses when `NEXT_PUBLIC_POSTHOG_HOST` is unset. */
-export const DEFAULT_POSTHOG_HOST = "https://ts.lobbystack.com";
-
 /**
  * Origins the browser needs for PostHog ingestion, session replay assets, and
- * error reporting. PostHog serves its SDK bundles from changing posthog.com
- * subdomains, so the wildcard is kept alongside the configured ingestion host,
- * which is the first-party reverse proxy in deployed environments.
+ * error reporting. Empty when NEXT_PUBLIC_POSTHOG_HOST is unset or malformed,
+ * so a deployment sends nothing until it names its own host. PostHog serves
+ * its SDK bundles from changing posthog.com subdomains, so the wildcard is
+ * kept alongside the configured ingestion host.
  */
 export function posthogSources(
   source: Readonly<Record<string, string | undefined>> = process.env,
 ): string[] {
-  const origins = ["https://*.posthog.com"];
+  const configured = source.NEXT_PUBLIC_POSTHOG_HOST?.trim();
+  if (!configured) return [];
   try {
-    origins.unshift(new URL(source.NEXT_PUBLIC_POSTHOG_HOST?.trim() || DEFAULT_POSTHOG_HOST).origin);
+    return Array.from(new Set([new URL(configured).origin, "https://*.posthog.com"]));
   } catch {
-    // Keep the PostHog defaults when a public analytics URL is malformed.
+    return [];
   }
-  return Array.from(new Set(origins));
 }
 
 export function recordingStorageSource(

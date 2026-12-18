@@ -5,16 +5,16 @@ import {
   readCookieConsent,
 } from "@/marketing/lib/cookie-consent"
 
-const DEFAULT_POSTHOG_HOST = "https://ts.lobbystack.com"
 const DEFAULT_POSTHOG_UI_HOST = "https://us.posthog.com"
 const SIGNUP_CTA_SELECTOR = "[data-ph-signup-cta]"
 
 // The dashboard's project, so an anonymous visitor merges into the user they
-// become at signup (see src/lib/client-analytics.ts).
-const projectKey = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
-const apiHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || DEFAULT_POSTHOG_HOST
+// become at signup (see src/lib/client-analytics.ts). Capture stays off until
+// both the project token and the deployment's own ingestion host are set.
+const projectKey = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim()
+const apiHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim()
 const uiHost = DEFAULT_POSTHOG_UI_HOST
-const canCapture = typeof window !== "undefined" && Boolean(projectKey)
+const canCapture = typeof window !== "undefined" && Boolean(projectKey) && Boolean(apiHost)
 let isInitialized = false
 let isSignupCtaListenerAttached = false
 
@@ -104,9 +104,9 @@ const attachSignupCtaListener = () => {
 }
 
 const start = (consented: boolean) => {
-  if (isInitialized) return
+  if (isInitialized || !projectKey || !apiHost) return
 
-  posthog.init(projectKey!, {
+  posthog.init(projectKey, {
     api_host: apiHost,
     ui_host: uiHost,
     defaults: "2026-05-30",

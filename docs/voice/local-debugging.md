@@ -61,13 +61,13 @@ Both `http://localhost:13000/api/health/ready` and `http://localhost:13002/healt
 
 Open the dashboard at `http://localhost:13000` exactly. Sign-in only trusts `APP_BASE_URL` unless you list more origins in `AUTH_TRUSTED_ORIGINS`, so `http://127.0.0.1:13000` gets `Invalid origin`.
 
-Sign up there. The sign-up form then waits for an emailed code, which only arrives once the worker can send email, for example through Mailpit (below). With `REQUIRE_EMAIL_VERIFICATION=false`, as in `.env.example`, you can sign in with the same email and password instead.
+Sign up there. The sign-up form then waits for an emailed code, which only arrives once the worker can send email, for example through Mailpit (below). `.env.example` sets `REQUIRE_EMAIL_VERIFICATION=true`. Set it to `false` in `.env.local` when you want to sign in with the email and password and skip the code.
 
 On a fresh database, the first account starts onboarding by naming the deployment and choosing its logo. Skip that step to keep LobbyStack, or see [Brand a deployment](../branding.md). Onboarding then creates your business, and the worker publishes its first snapshot.
 
-With `DEPLOYMENT_MODE=self_hosted_standard`, as in `.env.example`, your business is self-hosted. It has unlimited call minutes, and onboarding skips the mobile number check after the test call. On the number step, choose **I'll add a number later**. The local worker can't buy numbers without `TWILIO_SIP_TRUNK_SID`, which this setup leaves empty, so [Attach the number to a local business](#attach-the-number-to-a-local-business) adds a test number instead.
+`.env.example` sets `DEPLOYMENT_MODE=cloud`. The business you create is on the free plan, and its minutes run out. Onboarding texts a code to your mobile before it offers a 14-day trial number. Sending that code needs a Twilio Verify service in `TWILIO_VERIFY_SERVICE_SID`.
 
-Any other `DEPLOYMENT_MODE` makes it a cloud business on the free plan, whose minutes run out. Onboarding then texts a code to your mobile before it offers a 14-day trial number, and sending that code needs a Twilio Verify service in `TWILIO_VERIFY_SERVICE_SID`. Keep `self_hosted_standard` for local work.
+For local work, set `DEPLOYMENT_MODE=self_hosted_standard` in `.env.local`. That business has unlimited call minutes, and onboarding skips the mobile number check after the test call. On the number step, choose **I'll add a number later**. The local worker can't buy numbers without `TWILIO_SIP_TRUNK_SID`, which this setup leaves empty, so [Attach the number to a local business](#attach-the-number-to-a-local-business) adds a test number instead.
 
 `pnpm db:seed` only adds a Demo Business that no one owns, so you can't sign in to it.
 

@@ -69,6 +69,11 @@ const adminEnv = {
   } : {}),
   ...fullStackEnv,
   NODE_ENV: "production",
+  // The test server runs with NODE_ENV=production. cloud is the paid default.
+  // Specs sign up at .test addresses, which a production cloud build refuses
+  // unless this is set. Specs that need a self-hosted business set it on the row.
+  DEPLOYMENT_MODE: "cloud",
+  E2E_ALLOW_RESERVED_EMAIL: "true",
 };
 
 export default defineConfig({

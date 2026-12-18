@@ -73,7 +73,7 @@ export default defineRailway((ctx) => {
   };
   const runtime = {
     NODE_ENV: "production",
-    DEPLOYMENT_MODE: "self_hosted_standard",
+    DEPLOYMENT_MODE: "cloud",
     REDIS_URL: redisUrl,
     REDIS_PREFIX: "lobbystack",
   };
@@ -120,7 +120,7 @@ export default defineRailway((ctx) => {
       SITE_URL: "${{APP_BASE_URL}}",
       AUTH_TRUSTED_ORIGINS: "${{APP_BASE_URL}}",
       BETTER_AUTH_USE_SECURE_COOKIES: "true",
-      REQUIRE_EMAIL_VERIFICATION: "false",
+      REQUIRE_EMAIL_VERIFICATION: "true",
       // GPT-Live answers browser and phone calls; the worker runs each call.
       LIVE_PROTOTYPE_ENABLED: "true",
       WORKER_INTERNAL_URL: "http://${{worker.RAILWAY_PRIVATE_DOMAIN}}:3002",

@@ -1,6 +1,9 @@
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  const { assertProductionSecrets, brandLinkEnvironment, invalidBrandLinkVariables, partnerFeatureWarnings } = await import("@lobbystack/shared");
+  const { assertProductionDeploymentMode, assertProductionSecrets, brandLinkEnvironment, deploymentModeWarning, invalidBrandLinkVariables, partnerFeatureWarnings } = await import("@lobbystack/shared");
+  assertProductionDeploymentMode(process.env);
+  const modeWarning = deploymentModeWarning(process.env);
+  if (modeWarning) console.warn(`[deployment] ${modeWarning}`);
   assertProductionSecrets(process.env, [
     "BETTER_AUTH_SECRET",
     "INTERNAL_SERVICE_SECRET",
