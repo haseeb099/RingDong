@@ -135,7 +135,7 @@ Nosotros hacemos RINGTOZ, así que lea esta parte sabiéndolo. Para una recepcio
 - **Funciona con el modelo de ChatGPT Voice.** Cada llamada usa `gpt-live-1` con la voz predeterminada de OpenAI, `marin`. No usa una de las nueve voces de la aplicación ChatGPT, porque la API no las ofrece.
 - **La voz es una línea de código.** En su propia instalación, cambie `DEFAULT_VOICE` en [`packages/agent-core/src/live/session.ts`](https://github.com/haseeb099/RingDong/blob/main/packages/agent-core/src/live/session.ts) por cualquier voz de GPT-Live. Las cuentas alojadas usan `marin`; el panel no tiene selector de voz por ahora.
 - **Es de código abierto con licencia MIT.** Lea la [licencia](https://github.com/haseeb099/RingDong/blob/main/LICENSE), haga un fork del código, cambie las instrucciones o revéndalo.
-- **Se despliega con un botón en Railway.** La [plantilla de RINGTOZ para Railway](https://ringtoz.com/deploy) despliega el admin, el worker, un servicio de migración, PostgreSQL, Redis y un bucket de almacenamiento. Railway genera todos los secretos y las contraseñas de las bases de datos. Usted pega una clave de API de OpenAI y sus credenciales de Twilio.
+- **Se despliega en Railway.** La [guía de autoalojamiento](https://docs.ringtoz.com/es/self-hosting/overview) describe el admin, el worker, un servicio de migración, PostgreSQL, Redis y un bucket de almacenamiento. Railway puede generar los secretos. Usted pega una clave de API de OpenAI y sus credenciales de Twilio.
 
 Las llamadas de prueba en el navegador funcionan en cuanto termina el despliegue. El correo, las llamadas telefónicas, la importación del sitio web y Google Calendar requieren más ajustes. Para el teléfono, eso significa un webhook de OpenAI, con su secreto en el admin, y un trunk Twilio Elastic SIP, con su identificador en el worker. La [guía de autoalojamiento](https://docs.ringtoz.com/es/self-hosting/overview) explica ambos pasos, y una [guía de Docker Compose](https://docs.ringtoz.com/es/self-hosting/docker-compose) cubre sus propios servidores.
 
@@ -159,4 +159,4 @@ Solo si le da una herramienta de reservas. GPT-Live habla; su servidor revisa el
 
 ## Escuche la voz antes de construir
 
-La prueba más rápida es una llamada. Pulse el botón de llamada de [nuestra página de inicio](/es/) y pregunte por RINGTOZ. Para probarlo con su negocio, [cree una cuenta gratis](https://app.ringtoz.com/es/signup), o despliegue la [plantilla de Railway](https://ringtoz.com/deploy) y alójelo usted. Vea los [precios](/es/pricing/) cuando quiera un número de teléfono.
+La prueba más rápida es una llamada. Pulse el botón de llamada de [nuestra página de inicio](/es/) y pregunte por RINGTOZ. Para probarlo con su negocio, [cree una cuenta gratis](https://app.ringtoz.com/es/signup), o siga los [pasos de Railway](https://docs.ringtoz.com/es/self-hosting/overview) y alójelo usted. Vea los [precios](/es/pricing/) cuando quiera un número de teléfono.

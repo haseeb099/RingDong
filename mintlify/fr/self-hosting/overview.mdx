@@ -24,6 +24,7 @@ Le [démarrage rapide](/fr/self-hosting/quickstart) lance RINGTOZ à partir d'im
 Créez les services admin, worker et de migration à partir de `ghcr.io/haseeb099/ringdong-admin:latest`, `ghcr.io/haseeb099/ringdong-worker:latest` et `ghcr.io/haseeb099/ringdong-migrator:latest`, avec PostgreSQL, Redis et un bucket de stockage. Railway peut générer les secrets listés dans `.railway/template.ts`. Vous saisissez une clé API OpenAI et vos identifiants Twilio, puis vous créez votre compte sur le domaine de l'admin et suivez les étapes ci-dessous.
 
 `https://railway.com/deploy/lobbystack` installe les images de LobbyStack et les met à jour chaque nuit. Utilisez les trois noms d'image ci-dessus.
+
 ### Après le déploiement
 
 Les appels de test dans le navigateur fonctionnent dès la fin du déploiement. Les courriels, les appels téléphoniques, l'import de sites Web et Google Calendar demandent plus de configuration, et les étapes pour le téléphone et le calendrier utilisent le domaine de l'admin que Railway attribue. Définissez chaque variable sur le service indiqué, puis déployez les modifications en attente dans Railway.

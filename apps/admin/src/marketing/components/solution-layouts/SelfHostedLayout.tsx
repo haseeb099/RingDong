@@ -27,7 +27,7 @@ import { cn } from "@/marketing/lib/utils"
 
 const overviewUrl = "https://docs.ringtoz.com/self-hosting/overview"
 const composeUrl = "https://docs.ringtoz.com/self-hosting/docker-compose"
-const railwayUrl = "https://ringtoz.com/deploy"
+const railwayUrl = overviewUrl
 
 /** A short list under a split card's body. */
 function Points({ points }: { points: string[] }) {

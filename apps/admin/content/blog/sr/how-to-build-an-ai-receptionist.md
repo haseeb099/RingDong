@@ -134,7 +134,7 @@ Mi pravimo RINGTOZ, pa ovaj deo čitajte imajući to u vidu. Za recepcionera sa 
 - **Radi na modelu koji pokreće ChatGPT Voice.** Svaki poziv koristi `gpt-live-1` sa podrazumevanim OpenAI glasom, `marin`. Ne koristi nijedan od devet glasova iz ChatGPT aplikacije, jer ih API ne nudi.
 - **Glas je jedan red koda.** Na sopstvenoj instalaciji promenite `DEFAULT_VOICE` u [`packages/agent-core/src/live/session.ts`](https://github.com/haseeb099/RingDong/blob/main/packages/agent-core/src/live/session.ts) u bilo koji GPT-Live glas. Hostovani nalozi koriste `marin`; panel za sada nema izbor glasa.
 - **Otvorenog je koda, pod MIT licencom.** Pročitajte [licencu](https://github.com/haseeb099/RingDong/blob/main/LICENSE), forkujte kod, promenite uputstva ili ga preprodajte.
-- **Postavlja se jednim dugmetom na Railway-ju.** [RINGTOZ šablon za Railway](https://ringtoz.com/deploy) postavlja admin, worker, servis za migracije, PostgreSQL, Redis i bucket za skladištenje. Railway generiše sve tajne ključeve i lozinke baza. Vi unosite OpenAI API ključ i Twilio pristupne podatke.
+- **Postavlja se na Railway-ju.** [Vodič za hostovanje](https://docs.ringtoz.com/self-hosting/overview) opisuje admin, worker, servis za migracije, PostgreSQL, Redis i bucket za skladištenje. Railway može da generiše tajne ključeve. Vi unosite OpenAI API ključ i Twilio pristupne podatke.
 
 Probni pozivi u pregledaču rade čim se postavljanje završi. Email, telefonski pozivi, uvoz sajta i Google kalendar traže dodatna podešavanja. Za telefon Vam trebaju OpenAI webhook, sa njegovom tajnom na adminu, i Twilio Elastic SIP trunk, sa njegovim ID-jem na workeru. [Vodič za hostovanje na sopstvenom serveru](https://docs.ringtoz.com/self-hosting/overview) opisuje oba koraka, a [Docker Compose vodič](https://docs.ringtoz.com/self-hosting/docker-compose) pokriva Vaše servere. Oba vodiča su na engleskom.
 
@@ -158,4 +158,4 @@ Samo ako mu date alat za zakazivanje. GPT-Live razgovara; Vaš server proverava 
 
 ## Čujte glas pre nego što počnete
 
-Najbrži test je poziv. Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i pitajte recepcionera o RINGTOZ-u. Da ga probate sa svojom firmom, [napravite besplatan nalog](https://app.ringtoz.com/sr/signup), ili postavite [šablon za Railway](https://ringtoz.com/deploy) i hostujte ga sami. Pogledajte [cene](/sr/pricing/) kad Vam zatreba broj telefona.
+Najbrži test je poziv. Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i pitajte recepcionera o RINGTOZ-u. Da ga probate sa svojom firmom, [napravite besplatan nalog](https://app.ringtoz.com/sr/signup), ili pratite [korake za Railway](https://docs.ringtoz.com/self-hosting/overview) i hostujte ga sami. Pogledajte [cene](/sr/pricing/) kad Vam zatreba broj telefona.

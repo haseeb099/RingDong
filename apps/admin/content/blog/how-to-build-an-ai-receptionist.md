@@ -135,7 +135,7 @@ We build RINGTOZ, so weigh this section with that in mind. For a receptionist wi
 - **It runs on the model behind ChatGPT Voice.** Every call uses `gpt-live-1` with OpenAI's default voice, `marin`. It doesn't use one of the nine ChatGPT app voices, because the API doesn't offer them.
 - **The voice is one line of code.** On your own install, change `DEFAULT_VOICE` in [`packages/agent-core/src/live/session.ts`](https://github.com/haseeb099/RingDong/blob/main/packages/agent-core/src/live/session.ts) to any GPT-Live voice. Hosted accounts use `marin`; the dashboard has no voice picker today.
 - **It's open source under the MIT license.** Read the [license](https://github.com/haseeb099/RingDong/blob/main/LICENSE), fork the code, change the prompts or resell it.
-- **It deploys from one button on Railway.** The [RINGTOZ Railway template](https://ringtoz.com/deploy) deploys the admin, the worker, a migration service, PostgreSQL, Redis and a storage bucket. Railway generates every secret and database password. You paste an OpenAI API key and your Twilio credentials.
+- **It deploys on Railway.** The [self-hosting guide](https://docs.ringtoz.com/self-hosting/overview) covers the admin, the worker, a migration service, PostgreSQL, Redis and a storage bucket. Railway can generate the secrets. You paste an OpenAI API key and your Twilio credentials.
 
 Browser test calls work as soon as the deploy finishes. Email, phone calls, website import and Google Calendar need more setup. For phone calls, that means an OpenAI webhook, with its secret on the admin, and a Twilio Elastic SIP trunk, with its ID on the worker. The [self-hosting guide](https://docs.ringtoz.com/self-hosting/overview) walks through both, and a [Docker Compose guide](https://docs.ringtoz.com/self-hosting/docker-compose) covers your own servers.
 
@@ -159,4 +159,4 @@ Only if you give it a booking tool. GPT-Live talks, and your backend checks the 
 
 ## Hear the voice before you build
 
-The fastest test is a call. Press the call button on [our homepage](/) and ask the receptionist about RINGTOZ. To try it with your own business, [create a free account](https://app.ringtoz.com/en/signup), or deploy the [Railway template](https://ringtoz.com/deploy) and run it yourself. See [pricing](/pricing/) when you want a phone number.
+The fastest test is a call. Press the call button on [our homepage](/) and ask the receptionist about RINGTOZ. To try it with your own business, [create a free account](https://app.ringtoz.com/en/signup), or follow the [Railway steps](https://docs.ringtoz.com/self-hosting/overview) and run it yourself. See [pricing](/pricing/) when you want a phone number.
