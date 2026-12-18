@@ -313,7 +313,12 @@
       "label": "Saludo",
       "placeholder": "Hola, gracias por llamar…",
       "hint": "Lo primero que dice su agente.",
-      "notice": "Las llamadas se graban y las atiende una IA. Según la ley aplicable, informar a quienes llaman es su responsabilidad."
+      "notice": "Se dice después del aviso de la llamada."
+    },
+    "disclosure": {
+      "label": "Aviso de la llamada",
+      "hint": "Se dice antes del saludo. Déjelo en blanco para el texto estándar.",
+      "enabled": "Avisar a quien llama"
     },
     "defaultLocale": {
       "label": "Idioma de las llamadas",

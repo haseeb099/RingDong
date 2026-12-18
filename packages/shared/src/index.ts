@@ -478,6 +478,11 @@ export type BusinessContextSnapshot = {
     smsNumber?: string;
     email?: string;
   };
+  /**
+   * Spoken before the greeting. Absent on snapshots built before the setting
+   * existed: those calls still disclose. `enabled: false` is the only way off.
+   */
+  callDisclosure?: { enabled: boolean; text?: string };
 };
 
 export type AvailabilitySlot = {
@@ -732,6 +737,7 @@ export { OPERATOR_SMS_ACCEPTED_DISCLOSURE_VERSIONS, OPERATOR_SMS_DISCLOSURE_TEXT
 export { canTextNumber, permanentSmsErrorCode, smsRecipientRegion, type SmsRecipientRegion } from "./smsReach";
 
 export { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "./testCall";
+export { CALL_DISCLOSURE_MAX_LENGTH, defaultCallDisclosure, LIVE_CALLS_RECORDED, spokenCallOpening, type CallDisclosureSettings } from "./callDisclosure";
 
 export * from "./publicApi";
 export * from "./errorCode";

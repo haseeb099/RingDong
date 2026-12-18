@@ -815,6 +815,19 @@
         "invalidCurrent": "La contraseña actual es incorrecta.",
         "failed": "No pudimos cambiar su contraseña. Inténtelo de nuevo."
       }
+    },
+    "privacy": {
+      "title": "Sus datos",
+      "export": "Descargar",
+      "exportFailed": "No pudimos descargar sus datos. Inténtelo de nuevo.",
+      "delete": "Eliminar cuenta",
+      "deleteDescription": "Elimina su acceso.",
+      "confirmLabel": "Escriba {{email}} para confirmar",
+      "confirm": "Eliminar cuenta",
+      "deleteFailed": "No pudimos eliminar su cuenta. Inténtelo de nuevo.",
+      "soleOwner": "Usted es el único propietario de {{businesses}}. Eliminar su cuenta también los elimina.",
+      "confirmBusinesses": "Eliminar la cuenta y los negocios",
+      "blocked": "Esta cuenta no se puede eliminar mientras usted sea el único propietario de {{names}}."
     }
   },
   "workspaceTeam": {

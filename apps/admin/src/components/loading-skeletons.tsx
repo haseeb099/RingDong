@@ -804,6 +804,10 @@ export function AccountSkeleton({ label }: { label: string }) {
         <AccountSettingSkeleton />
       </div>
       <PasskeysCardSkeleton />
+      <div className="grid gap-8 md:grid-cols-2">
+        <AccountSettingSkeleton />
+        <AccountSettingSkeleton />
+      </div>
     </div>
   );
 }

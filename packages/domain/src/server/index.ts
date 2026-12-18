@@ -13,6 +13,8 @@ export * from "./brands";
 export * from "./businessAccess";
 export * from "./businessOverageSync";
 export * from "./businessDeletion";
+export * from "./accountPrivacy";
+export * from "./callDisclosure";
 export * from "./businessTemplates";
 export * from "./analytics";
 export * from "./booking";

@@ -58,6 +58,7 @@ type SnapshotBuilderInput = {
   phoneNumber?: string;
   smsNumber?: string;
   email?: string;
+  callDisclosure?: { enabled: boolean; text?: string };
 };
 
 export const MAX_AGENT_RULES_PER_SNAPSHOT = RULES_CALL_MAX;
@@ -167,6 +168,7 @@ export function buildBusinessContextSnapshot(
       ...(input.smsNumber ? { smsNumber: input.smsNumber } : {}),
       ...(input.email ? { email: input.email } : {}),
     },
+    ...(input.callDisclosure ? { callDisclosure: { enabled: input.callDisclosure.enabled, ...(input.callDisclosure.text ? { text: input.callDisclosure.text } : {}) } } : {}),
   };
 }
 

@@ -46,6 +46,8 @@ describe("readAgentSettingsChange", () => {
     [{ bookingMode: "later", transferMode: "sometimes" }, "transferMode is invalid."],
     [{ locale: "ja", bookingMode: "later" }, "bookingMode is invalid."],
     [{ regenerateSummary: false, locale: "ja" }, "locale is invalid."],
+    [{ callDisclosureEnabled: "yes" }, "callDisclosureEnabled must be true or false."],
+    [{ callDisclosureText: "x".repeat(401) }, "callDisclosureText is invalid."],
   ])("refuses %j with a 400", (body, message) => {
     expect(() => readAgentSettingsChange(body)).toThrow(message);
     try {
@@ -73,6 +75,11 @@ describe("readAgentSettingsChange", () => {
   it("keeps a voice from the shared list", () => {
     expect(readAgentSettingsChange({ voice: "cedar" })).toEqual({ patch: { voice: "cedar" }, regenerateSummary: false });
     expect(readAgentSettingsChange({ voice: "brise" })).toEqual({ patch: { voice: "brise" }, regenerateSummary: false });
+  });
+
+  it("reads the call disclosure, and a blank wording as the standard line", () => {
+    expect(readAgentSettingsChange({ callDisclosureEnabled: false, callDisclosureText: "  " })).toEqual({ patch: {}, callDisclosure: { enabled: false, text: null }, regenerateSummary: false });
+    expect(readAgentSettingsChange({ callDisclosureText: " This call is recorded. " })).toEqual({ patch: {}, callDisclosure: { text: "This call is recorded." }, regenerateSummary: false });
   });
 
   it("reads the team language, and null as going back to the customer language", () => {

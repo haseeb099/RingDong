@@ -807,6 +807,19 @@
         "invalidCurrent": "Current password is incorrect.",
         "failed": "We couldn't change your password. Try again."
       }
+    },
+    "privacy": {
+      "title": "Your data",
+      "export": "Download",
+      "exportFailed": "We couldn't download your data. Try again.",
+      "delete": "Delete account",
+      "deleteDescription": "Deletes your login.",
+      "confirmLabel": "Type {{email}} to confirm",
+      "confirm": "Delete account",
+      "deleteFailed": "We couldn't delete your account. Try again.",
+      "soleOwner": "You are the only owner of {{businesses}}. Deleting your account deletes them too.",
+      "confirmBusinesses": "Delete account and businesses",
+      "blocked": "This account can't be deleted while you are the only owner of {{names}}."
     }
   },
   "workspaceTeam": {

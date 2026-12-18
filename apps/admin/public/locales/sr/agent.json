@@ -313,7 +313,12 @@
       "label": "Pozdrav",
       "placeholder": "Dobar dan, hvala što ste nas pozvali…",
       "hint": "Prvo što vaš agent kaže.",
-      "notice": "Pozivi se snimaju i na njih odgovara AI. Prema važećem zakonu, obaveštavanje pozivalaca je vaša odgovornost."
+      "notice": "Izgovara se posle obaveštenja na početku poziva."
+    },
+    "disclosure": {
+      "label": "Obaveštenje o pozivu",
+      "hint": "Izgovara se pre pozdrava. Ostavite prazno za standardni tekst.",
+      "enabled": "Obavesti pozivaoce"
     },
     "defaultLocale": {
       "label": "Jezik pozivalaca",

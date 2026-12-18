@@ -9,6 +9,7 @@ import {
   defaultAgentVoice,
   DEFAULT_STAFF_FIRST_RING_SECONDS,
   defaultAgentName,
+  CALL_DISCLOSURE_MAX_LENGTH,
   defaultGreeting,
   isCurrencyCode,
   isAgentVoice,
@@ -90,6 +91,8 @@ export type AgentSettingsChange = {
   teamLocale?: RuntimeLocale | null;
   timezone?: string;
   currency?: string;
+  /** Spoken before the greeting. Text null clears a custom line back to the standard wording. */
+  callDisclosure?: { enabled?: boolean; text?: string | null };
   /** Has AI write the business profile again from the knowledge sources, even when they haven't changed. */
   regenerateSummary: boolean;
 };
@@ -160,8 +163,28 @@ export function readAgentSettingsChange(body: unknown): AgentSettingsChange {
   if (timezone !== undefined && typeof timezone !== "string") throw invalid("timezone must be a string.");
   if (currency !== undefined && !isCurrencyCode(currency)) throw invalid("currency is invalid.");
   if (regenerateSummary !== undefined && regenerateSummary !== true) throw invalid("regenerateSummary must be true.");
-  if (Object.keys(patch).length === 0 && name === undefined && locale === undefined && teamLocale === undefined && timezone === undefined && currency === undefined && !regenerateSummary) throw invalid("At least one profile field is required.");
-  return { patch, ...(name !== undefined ? { name } : {}), ...(locale !== undefined ? { locale } : {}), ...(teamLocale !== undefined ? { teamLocale } : {}), ...(timezone !== undefined ? { timezone } : {}), ...(currency !== undefined ? { currency } : {}), regenerateSummary: regenerateSummary === true };
+  const callDisclosure = readCallDisclosure(input);
+  if (Object.keys(patch).length === 0 && name === undefined && locale === undefined && teamLocale === undefined && timezone === undefined && currency === undefined && !regenerateSummary && !callDisclosure) throw invalid("At least one profile field is required.");
+  return { patch, ...(name !== undefined ? { name } : {}), ...(locale !== undefined ? { locale } : {}), ...(teamLocale !== undefined ? { teamLocale } : {}), ...(timezone !== undefined ? { timezone } : {}), ...(currency !== undefined ? { currency } : {}), ...(callDisclosure ? { callDisclosure } : {}), regenerateSummary: regenerateSummary === true };
+}
+
+function readCallDisclosure(input: Record<string, unknown>): { enabled?: boolean; text?: string | null } | undefined {
+  if (!("callDisclosureEnabled" in input) && !("callDisclosureText" in input)) return undefined;
+  const change: { enabled?: boolean; text?: string | null } = {};
+  if ("callDisclosureEnabled" in input) {
+    if (typeof input.callDisclosureEnabled !== "boolean") throw invalid("callDisclosureEnabled must be true or false.");
+    change.enabled = input.callDisclosureEnabled;
+  }
+  if ("callDisclosureText" in input) {
+    if (input.callDisclosureText === null) change.text = null;
+    else if (typeof input.callDisclosureText !== "string") throw invalid("callDisclosureText must be a string.");
+    else {
+      const text = input.callDisclosureText.trim();
+      if (text.length > CALL_DISCLOSURE_MAX_LENGTH) throw invalid("callDisclosureText is invalid.");
+      change.text = text || null;
+    }
+  }
+  return change;
 }
 
 /** The settings an agent has before anyone edits them. */
