@@ -8,13 +8,13 @@ describe("production smoke helpers", () => {
   });
 
   it("normalizes trailing slashes", () => {
-    expect(normalizeUrl("https://app.lobbystack.com/api/webhooks/twilio/sms/")).toBe("https://app.lobbystack.com/api/webhooks/twilio/sms");
+    expect(normalizeUrl("https://app.ringdong.example/api/webhooks/twilio/sms/")).toBe("https://app.ringdong.example/api/webhooks/twilio/sms");
   });
 
   it("matches webhook URLs regardless of trailing slash", () => {
-    expect(webhookMatches("https://app.lobbystack.com/api/webhooks/twilio/sms/", "https://app.lobbystack.com/api/webhooks/twilio/sms")).toBe(true);
-    expect(webhookMatches(null, "https://app.lobbystack.com/api/webhooks/twilio/sms")).toBe(false);
-    expect(webhookMatches("https://example.com/other", "https://app.lobbystack.com/api/webhooks/twilio/sms")).toBe(false);
+    expect(webhookMatches("https://app.ringdong.example/api/webhooks/twilio/sms/", "https://app.ringdong.example/api/webhooks/twilio/sms")).toBe(true);
+    expect(webhookMatches(null, "https://app.ringdong.example/api/webhooks/twilio/sms")).toBe(false);
+    expect(webhookMatches("https://example.com/other", "https://app.ringdong.example/api/webhooks/twilio/sms")).toBe(false);
   });
 
   it("requires each number to sit on the SIP trunk", () => {
@@ -35,10 +35,10 @@ describe("production smoke helpers", () => {
 
   it("defaults to the production base URLs and known numbers", () => {
     const config = buildConfig({});
-    expect(config.adminBaseUrl).toBe("https://app.lobbystack.com");
+    expect(config.adminBaseUrl).toBe("https://app.ringdong.example");
     expect(config.expectedTrunkSid).toBeUndefined();
-    expect(config.expectedSmsUrl).toBe("https://app.lobbystack.com/api/webhooks/twilio/sms");
-    expect(config.expectedFallbackUrl).toBe("https://app.lobbystack.com/api/webhooks/twilio/voice");
+    expect(config.expectedSmsUrl).toBe("https://app.ringdong.example/api/webhooks/twilio/sms");
+    expect(config.expectedFallbackUrl).toBe("https://app.ringdong.example/api/webhooks/twilio/voice");
     expect(config.expectedNumbers).toEqual(["+12136686869", "+18446562290"]);
     expect(config.enableCall).toBe(false);
   });

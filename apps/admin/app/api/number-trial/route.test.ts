@@ -43,7 +43,7 @@ it("passes the browser's time zone, whose country decides where numbers come fro
 it("gives the browser its device cookie, which the trial checks read", async () => {
   vi.stubEnv("NUMBER_CLAIM_TOKEN_SECRET", "s".repeat(40));
   const response = await GET(request({}));
-  expect(response.headers.get("set-cookie")).toMatch(/^lobbystack\.device=[^;]+; Path=\/api; HttpOnly/);
+  expect(response.headers.get("set-cookie")).toMatch(/^ringdong\.device=[^;]+; Path=\/api; HttpOnly/);
 });
 
 it.each(["number_country_restricted", "number_country_unavailable", "number_country_unknown", "number_country_mismatch"])("shows %s as number_country_unavailable, never the reason", async (refusal) => {

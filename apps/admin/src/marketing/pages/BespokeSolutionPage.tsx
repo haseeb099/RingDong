@@ -26,7 +26,7 @@ export const bespokeSolutionVariants = {
   phone: {
     path: "/solutions/ai-phone-answering/",
     image: "/illustrations/call-capture.webp",
-    imageAlt: "LobbyStack's AI phone answering service picking up a call while the team is busy",
+    imageAlt: "RingDong's AI phone answering service picking up a call while the team is busy",
     breadcrumb: {
       en: "AI Phone Answering",
       fr: "Réponse téléphonique IA",
@@ -36,31 +36,31 @@ export const bespokeSolutionVariants = {
     faqs: aiPhoneAnsweringFaqs,
     seo: {
       en: {
-        title: "AI Phone Answering Service for Small Businesses | LobbyStack",
+        title: "AI Phone Answering Service for Small Businesses | RingDong",
         description:
-          "LobbyStack's AI phone answering service picks up your calls, books into Google Calendar, Cal.com or Calendly and transfers urgent calls. Try it free.",
+          "RingDong's AI phone answering service picks up your calls, books into Google Calendar, Cal.com or Calendly and transfers urgent calls. Try it free.",
       },
       fr: {
         title: "Réponse téléphonique IA pour petites entreprises",
         description:
-          "Répondez aux appels entrants, collectez les détails, prenez des rendez‑vous et transférez les demandes urgentes avec LobbyStack.",
+          "Répondez aux appels entrants, collectez les détails, prenez des rendez‑vous et transférez les demandes urgentes avec RingDong.",
       },
       es: {
         title: "Atención telefónica con IA para pequeñas empresas",
         description:
-          "Conteste las llamadas entrantes, recopile datos, reserve citas y transfiera las solicitudes urgentes con LobbyStack.",
+          "Conteste las llamadas entrantes, recopile datos, reserve citas y transfiera las solicitudes urgentes con RingDong.",
       },
       sr: {
         title: "AI odgovaranje na pozive za male firme",
         description:
-          "Odgovarajte na dolazne pozive, prikupljajte podatke, zakazujte termine i preusmeravajte hitne zahteve uz LobbyStack.",
+          "Odgovarajte na dolazne pozive, prikupljajte podatke, zakazujte termine i preusmeravajte hitne zahteve uz RingDong.",
       },
     },
   },
   scheduler: {
     path: "/solutions/ai-appointment-scheduler/",
     image: "/illustrations/booking-flow.webp",
-    imageAlt: "LobbyStack's AI appointment setter booking a caller into an open slot",
+    imageAlt: "RingDong's AI appointment setter booking a caller into an open slot",
     breadcrumb: {
       en: "AI Appointment Setter",
       fr: "Planification IA",
@@ -70,31 +70,31 @@ export const bespokeSolutionVariants = {
     faqs: appointmentSchedulerFaqs,
     seo: {
       en: {
-        title: "AI Appointment Setter for Inbound Calls | LobbyStack",
+        title: "AI Appointment Setter for Inbound Calls | RingDong",
         description:
-          "An AI appointment setter for inbound calls. LobbyStack offers open times from Google Calendar, Cal.com or Calendly, books the visit and texts a confirmation.",
+          "An AI appointment setter for inbound calls. RingDong offers open times from Google Calendar, Cal.com or Calendly, books the visit and texts a confirmation.",
       },
       fr: {
         title: "Planificateur de rendez‑vous IA pour petites entreprises",
         description:
-          "LobbyStack planifie les rendez‑vous depuis les appels, collecte les détails, envoie les confirmations et transfère les demandes urgentes.",
+          "RingDong planifie les rendez‑vous depuis les appels, collecte les détails, envoie les confirmations et transfère les demandes urgentes.",
       },
       es: {
         title: "Programador de citas con IA para pequeñas empresas",
         description:
-          "LobbyStack reserva citas durante las llamadas, recopila datos, envía confirmaciones y transfiere las solicitudes urgentes.",
+          "RingDong reserva citas durante las llamadas, recopila datos, envía confirmaciones y transfiere las solicitudes urgentes.",
       },
       sr: {
         title: "AI zakazivanje termina za male firme",
         description:
-          "LobbyStack zakazuje termine tokom poziva, prikuplja podatke, šalje potvrde i preusmerava hitne zahteve.",
+          "RingDong zakazuje termine tokom poziva, prikuplja podatke, šalje potvrde i preusmerava hitne zahteve.",
       },
     },
   },
   homeServices: {
     path: "/solutions/ai-receptionist-for-home-services/",
     image: "/illustrations/industry-bookings.webp",
-    imageAlt: "LobbyStack's AI receptionist for home services booking a job from a phone call",
+    imageAlt: "RingDong's AI receptionist for home services booking a job from a phone call",
     breadcrumb: {
       en: "AI Receptionist for Home Services",
       fr: "Services à domicile",
@@ -104,24 +104,24 @@ export const bespokeSolutionVariants = {
     faqs: homeServicesFaqs,
     seo: {
       en: {
-        title: "AI Receptionist for Home Services Businesses | LobbyStack",
+        title: "AI Receptionist for Home Services Businesses | RingDong",
         description:
           "An AI receptionist for home services that answers while your crew works, books jobs into Google Calendar, Cal.com or Calendly and transfers emergencies.",
       },
       fr: {
-        title: "Réceptionniste IA pour services à domicile | LobbyStack",
+        title: "Réceptionniste IA pour services à domicile | RingDong",
         description:
-          "LobbyStack répond aux appels pour CVC, plomberie, électricité, toiture, paysagement et autres services pendant que vos équipes travaillent.",
+          "RingDong répond aux appels pour CVC, plomberie, électricité, toiture, paysagement et autres services pendant que vos équipes travaillent.",
       },
       es: {
-        title: "Recepcionista con IA para servicios del hogar | LobbyStack",
+        title: "Recepcionista con IA para servicios del hogar | RingDong",
         description:
-          "LobbyStack contesta llamadas de climatización, plomería, electricidad, techado, jardinería y otros servicios mientras sus equipos trabajan.",
+          "RingDong contesta llamadas de climatización, plomería, electricidad, techado, jardinería y otros servicios mientras sus equipos trabajan.",
       },
       sr: {
-        title: "AI recepcioner za kućne usluge | LobbyStack",
+        title: "AI recepcioner za kućne usluge | RingDong",
         description:
-          "LobbyStack odgovara na pozive za grejanje i klimatizaciju, vodoinstalaterske, električarske, krovopokrivačke, baštovanske i druge usluge dok su Vaše ekipe na terenu.",
+          "RingDong odgovara na pozive za grejanje i klimatizaciju, vodoinstalaterske, električarske, krovopokrivačke, baštovanske i druge usluge dok su Vaše ekipe na terenu.",
       },
     },
   },

@@ -22,9 +22,9 @@ const docsLocales = new Set<Locale>(["fr", "es"])
 
 /** The self-hosting guide in the reader's language, where the docs have one. */
 export const selfHostingGuideUrl = (locale: Locale) =>
-  `https://docs.lobbystack.com/${docsLocales.has(locale) ? `${locale}/` : ""}self-hosting/overview`
+  `https://docs.ringdong.example/${docsLocales.has(locale) ? `${locale}/` : ""}self-hosting/overview`
 
-export const selfHostedSupportEmail = "mailto:support@lobbystack.com?subject=Self-hosted%20support"
+export const selfHostedSupportEmail = "mailto:support@ringdong.example?subject=Self-hosted%20support"
 
 const audienceCopy = (locale: Locale, audience: SelfHostedSupportAudience): SupportAudienceCopy => {
   const copy = getSelfHostedSupportCopy(locale)

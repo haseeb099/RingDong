@@ -31,7 +31,7 @@ function parse(body: unknown): LiveWebCallRequest | undefined {
   const agentId = text("agentId", 64);
   if (agentId && !isUuid(agentId)) return undefined;
   // Only the landing site's demo lets a visitor choose the language the agent speaks.
-  const language = widgetId === "lobbystack-landing" ? (runtimeLocales as readonly string[]).find((locale) => locale === value.language) as RuntimeLocale | undefined : undefined;
+  const language = widgetId === "ringdong-landing" ? (runtimeLocales as readonly string[]).find((locale) => locale === value.language) as RuntimeLocale | undefined : undefined;
   const optional = { language, businessSlug: text("businessSlug", 128), visitorId: text("visitorId", 128), pageUrl: text("pageUrl"), prospectDemoToken: text("prospectDemoToken", 512), agentId };
   return { sdp, widgetId, ...Object.fromEntries(Object.entries(optional).filter(([, entry]) => entry !== undefined)) };
 }
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
     if (!loadedSnapshot) return denied(409, "snapshot_missing", cors);
     const snapshot = withCallLanguage(loadedSnapshot, body.language);
     // The widget offers voice only to businesses with a phone number. That number can be another agent's.
-    if (access.widgetId === "lobbystack-widget" && !businessHasPhoneNumber(snapshot)) return denied(403, "voice_unavailable", cors);
+    if (access.widgetId === "ringdong-widget" && !businessHasPhoneNumber(snapshot)) return denied(403, "voice_unavailable", cors);
     if (covered === "dashboard_test_call") {
       const { allowed, country } = browserCallAllowedForRequest(request, covered, { businessHasPhoneNumber: businessHasPhoneNumber(snapshot) });
       if (!allowed) return await refusedForCountry(domain, { businessId: access.businessId, call: covered, country }, cors);

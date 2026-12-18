@@ -56,7 +56,7 @@ it("passes the domain's refusals through, such as a partner without a domain", a
 });
 
 it("acts only on the partner of the host the request came from", async () => {
-  const response = await call(GET, "GET", undefined, { "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-lobbystack-brand-origin": "https://acme.portal.example.test" });
+  const response = await call(GET, "GET", undefined, { "x-ringdong-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-ringdong-brand-origin": "https://acme.portal.example.test" });
   expect(response.status).toBe(404);
   expect(fixture.list).not.toHaveBeenCalled();
 });

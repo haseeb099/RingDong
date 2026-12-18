@@ -439,7 +439,7 @@ export async function readUsageStatusInTransaction(tx: DatabaseTransaction, inpu
  * dashboard shows them to every operator. It carries no prices or spend: a
  * partner's business sees prices only on its partner's invoices. A null
  * allowance has no limit, as for a partner's business billed outside
- * LobbyStack.
+ * RingDong.
  */
 export type AllowanceUsage = {
   periodKey: string;

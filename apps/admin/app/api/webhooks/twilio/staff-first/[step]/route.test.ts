@@ -60,7 +60,7 @@ it("doesn't treat a withheld number as a caller", async () => {
 it("goes straight to the agent outside the mode's hours", async () => {
   mocks.decide.mockResolvedValue({ action: "agent", locale: "en" });
   const { body } = await post("incoming", { To: NUMBER });
-  expect(body).toContain(`<Sip>sip:proj_1@sip.api.openai.com;transport=tls;secure=true?X-LobbyStack-Called=tel:${NUMBER}</Sip>`);
+  expect(body).toContain(`<Sip>sip:proj_1@sip.api.openai.com;transport=tls;secure=true?X-RingDong-Called=tel:${NUMBER}</Sip>`);
 });
 
 it("rejects a blocked caller", async () => {
@@ -81,7 +81,7 @@ it("answers 500 when the decision fails, so Twilio tries the fallback URL", asyn
 
 it("reaches the agent from the fallback URL without touching the database", async () => {
   const { body } = await post("fallback", { To: NUMBER });
-  expect(body).toContain(`X-LobbyStack-Called=tel:${NUMBER}`);
+  expect(body).toContain(`X-RingDong-Called=tel:${NUMBER}`);
   expect(mocks.execute).not.toHaveBeenCalled();
 });
 
@@ -129,7 +129,7 @@ it.each(["no-answer", "busy", "failed", "completed"])("hands a %s ring to the ag
   mocks.handover.mockResolvedValue({ locale: "en", message: "Connecting you now." });
   const { body } = await post("staff-result", { DialCallStatus, DialBridged: "false" }, routed);
   expect(body).toContain("Connecting you now.");
-  expect(body).toContain(`X-LobbyStack-Called=tel:${NUMBER}`);
+  expect(body).toContain(`X-RingDong-Called=tel:${NUMBER}`);
   expect(body).toContain(`referUrl="https://admin.example.invalid/api/webhooks/twilio/staff-first/refer"`);
 });
 

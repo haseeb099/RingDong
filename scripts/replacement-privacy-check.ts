@@ -10,13 +10,13 @@ const postgresPort = process.env.POSTGRES_PORT ?? "15433";
 const postgresPassword = process.env.POSTGRES_PASSWORD ?? "replace-with-a-long-local-password";
 const workerPassword = process.env.LOBBYSTACK_WORKER_PASSWORD ?? "replace-with-worker-password";
 const migrator = createDatabaseClient("lobbystack_migrator", {
-  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/ringdong`,
 });
 const worker = createDatabaseClient("lobbystack_worker", {
-  DATABASE_URL: process.env.REPLACEMENT_WORKER_DATABASE_URL ?? `postgres://lobbystack_worker:${workerPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+  DATABASE_URL: process.env.REPLACEMENT_WORKER_DATABASE_URL ?? `postgres://lobbystack_worker:${workerPassword}@127.0.0.1:${postgresPort}/ringdong`,
 });
 const storage = new S3StorageProvider({
-  bucket: process.env.S3_BUCKET ?? "lobbystack",
+  bucket: process.env.S3_BUCKET ?? "ringdong",
   region: process.env.S3_REGION ?? "us-east-1",
   endpoint: process.env.REPLACEMENT_S3_ENDPOINT ?? "http://127.0.0.1:9000",
   accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "minioadmin",

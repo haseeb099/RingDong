@@ -141,7 +141,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
       expect(stored.demo).toEqual({ partnerId: bright.partnerId, operatorUserId: bright.owner.userId });
       // The agent names the partner, never the host.
       expect(stored.instructions).toContain("This is a prospect demo from Bright Desk.");
-      expect(stored.instructions).not.toMatch(/LobbyStack|Front Desk/);
+      expect(stored.instructions).not.toMatch(/RingDong|Front Desk/);
 
       // Everyone on the team sees it on the Demos page, and it stays off the Businesses page until it's claimed.
       for (const actor of [bright.ownerActor, bright.memberActor]) {
@@ -276,7 +276,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
       expect(capabilityNames.filter((capability) => access.can(capability))).toEqual(["activity"]);
       expect(await refusal(withBusinessTransaction(bright.context.db, { userId: prospect!.userId, businessId: demo.businessId, actorType: "operator" }, async (inner) => await requireBusinessAccess(inner, { userId: prospect!.userId, businessId: demo.businessId, brand: HOST_BRAND_SCOPE })))).toMatchObject({ status: 403 });
 
-      // It moves to the Businesses page with its owner, billed outside LobbyStack until an owner or admin sells it a package, and the Demos page shows it claimed.
+      // It moves to the Businesses page with its owner, billed outside RingDong until an owner or admin sells it a package, and the Demos page shows it claimed.
       expect((await listPartnerBusinesses(bright.context, bright.ownerActor)).map((row) => [row.businessId, row.accessLevel, row.owner, row.billing])).toEqual([[demo.businessId, "activity", { email: prospect!.email, status: "joined" }, { kind: "outside" }]]);
       expect(await groups()).toEqual([bright.partnerId]);
       expect((await listPartnerDemos(bright.context, bright.memberActor)).map((row) => [row.demoId, row.status])).toEqual([[demo.demoId, "claimed"]]);
@@ -297,7 +297,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
       const demo = await createPartnerDemo(bright.context, bright.memberActor, demoInput("Harbor Dental"));
       await publish(tx, demo.demoId);
 
-      // A partner's demo has no package, so it's billed outside LobbyStack and draws on the partner's pool, as its businesses do.
+      // A partner's demo has no package, so it's billed outside RingDong and draws on the partner's pool, as its businesses do.
       expect(await asWorker(tx, async (context) => await withBusinessTransaction(context.db, { businessId: demo.businessId, actorType: "worker" }, async (inner) => await loadEntitlement(inner, demo.businessId)))).toMatchObject({ live: true, source: "billed_outside", poolPartnerId: bright.partnerId });
       // The call route starts a partner's demo call as billable.
       const started = await asWorker(tx, async (context) => await startLiveWebCall(context, { businessId: demo.businessId, sessionId: `live_${randomUUID()}`, widgetId: PROSPECT_DEMO_WIDGET_ID, billable: true, maxDurationMs: 120_000, sessionPurpose: "prospect_demo", prospectDemoId: demo.demoId }));

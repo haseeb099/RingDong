@@ -68,7 +68,7 @@ function EndpointForm({ initial, onSubmit, pending, submitLabel, onCancel }: { i
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="webhook-url">{t("webhooks.form.urlLabel")}</FieldLabel>
-          <Input id="webhook-url" inputMode="url" onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/webhooks/lobbystack" value={url} />
+          <Input id="webhook-url" inputMode="url" onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/webhooks/ringdong" value={url} />
           <FieldDescription>{t("webhooks.form.urlHint")}</FieldDescription>
         </Field>
         <Field>

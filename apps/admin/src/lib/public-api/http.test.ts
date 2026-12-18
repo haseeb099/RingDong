@@ -143,7 +143,7 @@ describe("v1 request pipeline", () => {
   });
 
   it("lets a per-business key name its own business and refuses any other", async () => {
-    const own = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "lobbystack-business": businessA.toUpperCase() } }), "listContacts", async () => ({ body: { ok: true } }), { resolveKey: async () => key, rateLimit: allow });
+    const own = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "LobbyStack-Business": businessA.toUpperCase() } }), "listContacts", async () => ({ body: { ok: true } }), { resolveKey: async () => key, rateLimit: allow });
     expect(own.status).toBe(200);
     const handler = vi.fn();
     const other = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "LobbyStack-Business": businessB } }), "listContacts", handler, { resolveKey: async () => key, rateLimit: allow });
@@ -229,7 +229,7 @@ describe("platform keys in the v1 request pipeline", () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it("refuses a key whose owner has no LobbyStack account", async () => {
+  it("refuses a key whose owner has no RingDong account", async () => {
     const dependencies = platform({ owner: null });
     const handler = vi.fn();
     const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", handler, dependencies);

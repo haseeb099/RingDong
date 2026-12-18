@@ -41,8 +41,8 @@ it("answers a missing business with 400 before changing anything", async () => {
   expect(fixture.set).not.toHaveBeenCalled();
 });
 
-it("passes a refusal on, such as a business billed outside LobbyStack", async () => {
-  fixture.set.mockRejectedValue(Object.assign(new Error("This business is billed outside LobbyStack."), { status: 409, code: "billed_outside" }));
+it("passes a refusal on, such as a business billed outside RingDong", async () => {
+  fixture.set.mockRejectedValue(Object.assign(new Error("This business is billed outside RingDong."), { status: 409, code: "billed_outside" }));
   const response = await put({ businessId, enabled: true, voiceMinuteRateMinor: 25, chatRateMinor: 5, capMinor: null });
   expect(response.status).toBe(409);
   expect(await response.json()).toMatchObject({ code: "billed_outside" });

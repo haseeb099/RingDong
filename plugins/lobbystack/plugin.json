@@ -1,29 +1,29 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lobbystack",
+  "name": "ringdong",
   "version": "1.0.0",
-  "description": "Install, run and troubleshoot a self-hosted LobbyStack with Docker and an OpenAI API key, then add a phone number",
+  "description": "Install, run and troubleshoot a self-hosted RingDong with Docker and an OpenAI API key, then add a phone number",
   "author": {
-    "name": "LobbyStack",
-    "url": "https://lobbystack.com"
+    "name": "RingDong",
+    "url": "https://ringdong.example"
   },
-  "homepage": "https://docs.lobbystack.com/self-hosting/quickstart",
-  "repository": "https://github.com/lobbystack/lobbystack",
+  "homepage": "https://docs.ringdong.example/self-hosting/quickstart",
+  "repository": "https://github.com/haseeb099/RingDong",
   "license": "MIT",
-  "keywords": ["lobbystack", "self-hosting", "docker", "ai-receptionist", "voice-agent"],
+  "keywords": ["ringdong", "self-hosting", "docker", "ai-receptionist", "voice-agent"],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
       "interface": {
-        "displayName": "LobbyStack",
-        "shortDescription": "Run a self-hosted LobbyStack AI receptionist",
-        "longDescription": "Installs LobbyStack with Docker and an OpenAI API key, checks that it's healthy, fixes common problems, and walks you through adding a phone number.",
-        "developerName": "LobbyStack",
+        "displayName": "RingDong",
+        "shortDescription": "Run a self-hosted RingDong AI receptionist",
+        "longDescription": "Installs RingDong with Docker and an OpenAI API key, checks that it's healthy, fixes common problems, and walks you through adding a phone number.",
+        "developerName": "RingDong",
         "category": "Coding",
-        "websiteURL": "https://lobbystack.com",
+        "websiteURL": "https://ringdong.example",
         "defaultPrompt": [
-          "Set up LobbyStack on this machine.",
-          "My LobbyStack test call won't start. Find out why."
+          "Set up RingDong on this machine.",
+          "My RingDong test call won't start. Find out why."
         ]
       }
     }

@@ -2,13 +2,13 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { callLanguage } from "@/marketing/components/web-voice/LobbyStackAuraVoiceDemo"
-import { LobbyStackHeroVoiceDemo } from "@/marketing/components/web-voice/LobbyStackWebVoiceWidget"
+import { callLanguage } from "@/marketing/components/web-voice/RingDongAuraVoiceDemo"
+import { RingDongHeroVoiceDemo } from "@/marketing/components/web-voice/RingDongWebVoiceWidget"
 import { resetCallAvailability } from "@/marketing/components/web-voice/call-availability"
 import { DISCONNECT_GRACE_MS } from "@lobbystack/web-voice"
 
-// Drives the real hero voice demo (LobbyStackHeroVoiceDemo,
-// LobbyStackAuraVoiceDemo and useWebVoiceCall) with fake WebRTC, and checks
+// Drives the real hero voice demo (RingDongHeroVoiceDemo,
+// RingDongAuraVoiceDemo and useWebVoiceCall) with fake WebRTC, and checks
 // what reaches PostHog.
 
 const capture = vi.hoisted(() => vi.fn())
@@ -95,7 +95,7 @@ afterEach(() => {
 })
 
 async function startConnectedCall(): Promise<FakePeerConnection> {
-  render(<LobbyStackHeroVoiceDemo locale="en" />)
+  render(<RingDongHeroVoiceDemo locale="en" />)
   fireEvent.click(await screen.findByRole("button", { name: "Start call" }))
   await waitFor(() =>
     expect(FakePeerConnection.last?.setRemoteDescription).toHaveBeenCalled()
@@ -121,7 +121,7 @@ describe("landing hero voice demo language", () => {
   const sentLanguage = () => JSON.parse(vi.mocked(fetch).mock.calls.at(-1)![1]!.body as string).language
 
   it("asks for the page's own language", async () => {
-    render(<LobbyStackHeroVoiceDemo locale="es" />)
+    render(<RingDongHeroVoiceDemo locale="es" />)
     fireEvent.click(await screen.findByRole("button", { name: "Iniciar llamada" }))
     await waitFor(() => expect(fetch).toHaveBeenCalled())
     expect(sentLanguage()).toBe("es")
@@ -129,7 +129,7 @@ describe("landing hero voice demo language", () => {
 
   it("asks for the browser's language on the English page when the site has no pages in it", async () => {
     vi.stubGlobal("navigator", { ...navigator, languages: ["de-DE", "de", "en"] })
-    render(<LobbyStackHeroVoiceDemo locale="en" />)
+    render(<RingDongHeroVoiceDemo locale="en" />)
     fireEvent.click(await screen.findByRole("button", { name: "Start call" }))
     await waitFor(() => expect(fetch).toHaveBeenCalled())
     expect(sentLanguage()).toBe("de")
@@ -162,15 +162,15 @@ describe("landing hero voice demo availability", () => {
 
   it("asks the app beside the call endpoint, and offers the call when it may", async () => {
     answer(true)
-    render(<LobbyStackHeroVoiceDemo locale="en" />)
+    render(<RingDongHeroVoiceDemo locale="en" />)
     expect(await screen.findByRole("button", { name: "Start AI voice demo" })).toBeTruthy()
     expect(screen.getByRole("button", { name: "Start call" })).toBeTruthy()
-    expect(vi.mocked(fetch).mock.calls[0]).toEqual(["https://app.lobbystack.com/api/voice/live/availability", { cache: "no-store", credentials: "omit" }])
+    expect(vi.mocked(fetch).mock.calls[0]).toEqual(["https://app.ringdong.example/api/voice/live/availability", { cache: "no-store", credentials: "omit" }])
   })
 
   it("keeps the aura's square and leaves out the call where the visitor can't call", async () => {
     answer(false)
-    const { container } = render(<LobbyStackHeroVoiceDemo locale="en" />)
+    const { container } = render(<RingDongHeroVoiceDemo locale="en" />)
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1))
     await act(async () => {})
     expect(screen.queryByRole("button")).toBeNull()
@@ -180,7 +180,7 @@ describe("landing hero voice demo availability", () => {
 
   it("holds the same square, without the call, while the answer loads", () => {
     answer(null)
-    const { container } = render(<LobbyStackHeroVoiceDemo locale="en" />)
+    const { container } = render(<RingDongHeroVoiceDemo locale="en" />)
     expect(screen.queryByRole("button")).toBeNull()
     expect(container.querySelector(".aspect-square")).toBeTruthy()
   })
@@ -188,7 +188,7 @@ describe("landing hero voice demo availability", () => {
 
 describe("landing hero voice demo start failures", () => {
   it("tells the visitor in a toast when the demo's call limit is reached", async () => {
-    render(<LobbyStackHeroVoiceDemo locale="en" />)
+    render(<RingDongHeroVoiceDemo locale="en" />)
     // The page asks whether it can call first; the start request is the one that fails.
     const start = await screen.findByRole("button", { name: "Start call" })
     vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ code: "web_voice_rate_limited", error: "The call couldn't start." }), { status: 429, headers: { "content-type": "application/json" } }))
@@ -197,7 +197,7 @@ describe("landing hero voice demo start failures", () => {
   })
 
   it("says it in the page's language", async () => {
-    render(<LobbyStackHeroVoiceDemo locale="fr" />)
+    render(<RingDongHeroVoiceDemo locale="fr" />)
     // The page asks whether it can call first; the start request is the one that fails.
     const start = await screen.findByRole("button", { name: "Lancer l’appel" })
     vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ code: "web_voice_rate_limited" }), { status: 429, headers: { "content-type": "application/json" } }))
@@ -219,7 +219,7 @@ describe("landing hero voice demo call endings", () => {
     const events = await capturedEvents()
     expect(events).toContainEqual([
       "landing.web_voice_call_ended",
-      expect.objectContaining({ endedBy: "agent", widgetId: "lobbystack-landing" }),
+      expect.objectContaining({ endedBy: "agent", widgetId: "ringdong-landing" }),
     ])
     expect(events.map(([name]) => name)).not.toContain("landing.web_voice_call_error")
     expect(JSON.stringify(events)).not.toContain("Goodbye")
@@ -263,7 +263,7 @@ describe("landing hero voice demo call endings", () => {
   })
 
   it("goes live when it recovers from a disconnect before ever connecting", async () => {
-    render(<LobbyStackHeroVoiceDemo locale="en" />)
+    render(<RingDongHeroVoiceDemo locale="en" />)
     fireEvent.click(await screen.findByRole("button", { name: "Start call" }))
     await waitFor(() =>
       expect(FakePeerConnection.last?.setRemoteDescription).toHaveBeenCalled()

@@ -20,9 +20,9 @@ import { createDatabaseClient, type DatabaseClient } from "@lobbystack/db";
 //
 // Usage:
 //   ALLOW_QUERY_PLAN_CHECK=true \
-//   QUERY_PLAN_CHECK_DATABASE_URL=postgres://owner@127.0.0.1:55432/lobbystack \
-//   QUERY_PLAN_CHECK_APP_DATABASE_URL=postgres://lobbystack_app:pw@127.0.0.1:55432/lobbystack \
-//   QUERY_PLAN_CHECK_WORKER_DATABASE_URL=postgres://lobbystack_worker:pw@127.0.0.1:55432/lobbystack \
+//   QUERY_PLAN_CHECK_DATABASE_URL=postgres://owner@127.0.0.1:55432/ringdong \
+//   QUERY_PLAN_CHECK_APP_DATABASE_URL=postgres://lobbystack_app:pw@127.0.0.1:55432/ringdong \
+//   QUERY_PLAN_CHECK_WORKER_DATABASE_URL=postgres://lobbystack_worker:pw@127.0.0.1:55432/ringdong \
 //   pnpm exec tsx --tsconfig tsconfig.base.json scripts/query-plan-check.ts --label=before --out=/tmp/qp-before.json
 //
 // Pass --reseed to drop and recreate the synthetic tenants.
@@ -441,7 +441,7 @@ async function main(): Promise<void> {
 
   const startedAt = Date.now();
   try {
-    for (const [client, expected] of [[migrator, "lobbystack"], [app, "lobbystack_app"], [worker, "lobbystack_worker"]] as const) {
+    for (const [client, expected] of [[migrator, "ringdong"], [app, "lobbystack_app"], [worker, "lobbystack_worker"]] as const) {
       const identity = await client.pool.query<{ current_user: string }>("select current_user");
       if (identity.rows[0]?.current_user !== expected) {
         throw new Error(`Expected ${client.role} to connect as ${expected}, got ${identity.rows[0]?.current_user ?? "none"}.`);

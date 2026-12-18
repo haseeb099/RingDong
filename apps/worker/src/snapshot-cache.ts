@@ -6,7 +6,7 @@ let store: ReturnType<typeof createRedisConnection> | undefined;
 
 export function getWorkerSnapshotCache(): SnapshotCacheClient {
   if (!store) {
-    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "ringdong" });
     store.on("error", () => undefined);
   }
   const connection = store;

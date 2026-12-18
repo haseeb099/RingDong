@@ -47,8 +47,7 @@ const MAX_DEPTH = 10;
 const PUSH = {
   "github.event_name": "push",
   "github.ref": "refs/heads/main",
-  "github.repository": "haseeb099/RingDong",
-};
+  "github.repository": "haseeb099/RingDong",};
 
 // Against the LobbyStack main this repository was copied from, a push to main
 // on haseeb099/RingDong differs in these five places and no others. That

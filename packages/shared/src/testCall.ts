@@ -5,10 +5,10 @@
  * than the transport: otherwise a real customer's call would be mistaken for
  * the operator having heard their agent.
  */
-export const DASHBOARD_TEST_CALL_WIDGET_ID = "lobbystack-dashboard-test-call";
+export const DASHBOARD_TEST_CALL_WIDGET_ID = "ringdong-dashboard-test-call";
 
 /** The embedded website widget, the only browser call that comes from a customer. */
-export const WIDGET_VOICE_ID = "lobbystack-widget";
+export const WIDGET_VOICE_ID = "ringdong-widget";
 
 /** The widget behind a prospect demo, which is a visitor rather than an operator. */
-export const PROSPECT_DEMO_WIDGET_ID = "lobbystack-prospect-demo";
+export const PROSPECT_DEMO_WIDGET_ID = "ringdong-prospect-demo";

@@ -146,7 +146,7 @@ describe.skipIf(!testUrl)("platform keys partners make, against PostgreSQL with 
       expect(resolved?.ownerEmail).toBeUndefined();
 
       // The host's keys come first, from PLATFORM_API_KEYS.
-      const host = generatePlatformKey({ name: "Host", group: "lobbystack", ownerEmail: "ops@lobbystack.example", access: "all" });
+      const host = generatePlatformKey({ name: "Host", group: "ringdong", ownerEmail: "ops@lobbystack.example", access: "all" });
       const environment = { PLATFORM_API_KEYS: JSON.stringify([host.entry, { ...generatePlatformKey({ name: "Same prefix", group: "other", ownerEmail: "ops@other.example" }).entry, prefix: platformKey.prefix }]) };
       expect(await asWorker(tx, async () => await resolvePlatformKey(acme.context, host.key, environment))).toMatchObject({ platformKeyId: host.entry.id, ownerEmail: "ops@lobbystack.example", access: "all" });
       // A host entry with the same prefix but another key doesn't hide the partner's key.
@@ -328,8 +328,8 @@ describe.skipIf(!testUrl)("platform keys partners make, against PostgreSQL with 
   it("leaves owner_email and access_level to a partner's keys", async () => {
     await rollbackTest(async (tx) => {
       const [owner] = await people(tx, 1);
-      const host = generatePlatformKey({ name: "Host", group: "lobbystack", ownerEmail: owner!.email });
-      const hostKey = { platformKeyId: host.entry.id, prefix: host.entry.prefix, name: host.entry.name, group: "lobbystack", ownerEmail: owner!.email, access: "group" as const, scopes: ["businesses:create" as const], createdAt: host.entry.created_at };
+      const host = generatePlatformKey({ name: "Host", group: "ringdong", ownerEmail: owner!.email });
+      const hostKey = { platformKeyId: host.entry.id, prefix: host.entry.prefix, name: host.entry.name, group: "ringdong", ownerEmail: owner!.email, access: "group" as const, scopes: ["businesses:create" as const], createdAt: host.entry.created_at };
       expect(await refusal(asWorker(tx, async () => await createBusinessForApi({ db: tx as unknown as Database }, { key: hostKey, actingUserId: owner!.userId, idempotencyKey: "host", requestHash: "h", body: { name: "Host Business", timezone: "UTC", owner_email: "client@example.invalid", access_level: "activity" } })))).toMatchObject({ status: 400, code: "invalid_request", details: [{ path: "owner_email" }, { path: "access_level" }] });
       expect(await asMigrator(tx, async () => await tx.select({ id: businesses.id }).from(businesses).where(eq(businesses.id, platformBusinessId(host.entry.id, "host"))))).toEqual([]);
     });

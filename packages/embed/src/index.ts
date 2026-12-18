@@ -1,4 +1,4 @@
-type LobbyStackApi = {
+type RingDongApi = {
   open: () => void;
   close: () => void;
   toggle: () => void;
@@ -104,7 +104,7 @@ type WidgetAppearance = { color?: string; position?: WidgetPosition; locale?: Wi
 
 // Filled by the dashboard's keyed loader (`/embed.js?key=…`) before this code
 // runs; the name matches WIDGET_APPEARANCE_GLOBAL in @lobbystack/shared.
-const APPEARANCE_GLOBAL = "__lobbyStackWidgetAppearance";
+const APPEARANCE_GLOBAL = "__ringDongWidgetAppearance";
 const POSITIONS: ReadonlyArray<WidgetPosition> = ["bottom-left", "bottom-right"];
 const LOCALES: ReadonlyArray<WidgetLocale> = ["en", "fr", "es", "sr"];
 // Matches WIDGET_COLOR_PATTERN in @lobbystack/shared, which this bundle doesn't import.
@@ -145,7 +145,7 @@ function randomUuid(): string {
 }
 
 function makeVisitorId(widgetKey: string): string {
-  const storageKey = `lobbystack.visitorId.${widgetKey}`;
+  const storageKey = `ringdong.visitorId.${widgetKey}`;
   try {
     // Older loaders stored non-UUID ids on http pages, which the session API rejects.
     const existing = window.localStorage.getItem(storageKey);
@@ -349,7 +349,7 @@ export function initWidget(): boolean {
     }
   });
 
-  window.LobbyStack = {
+  window.RingDong = {
     open: () => setOpen(true),
     close: () => setOpen(false),
     toggle: () => setOpen(!open),
@@ -360,7 +360,7 @@ export function initWidget(): boolean {
 
 declare global {
   interface Window {
-    LobbyStack?: LobbyStackApi;
+    RingDong?: RingDongApi;
   }
 }
 

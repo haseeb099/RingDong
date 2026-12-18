@@ -106,7 +106,7 @@ export class OpenAiCompatibleEmbeddingProvider {
         isEnabled: true,
         recordInputs: false,
         recordOutputs: false,
-        functionId: "lobbystack.embeddingAi.embed",
+        functionId: "ringdong.embeddingAi.embed",
       },
     });
     const { tokens } = result.usage;

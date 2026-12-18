@@ -88,22 +88,22 @@ describe("HELP and START replies", () => {
     return inserts.find((row) => row.providerStatus === "compliance_reply")?.body;
   };
 
-  it("names LobbyStack and the business when the deployment has no name of its own", async () => {
-    expect(await reply("HELP", [])).toBe("LobbyStack sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+  it("names RingDong and the business when the deployment has no name of its own", async () => {
+    expect(await reply("HELP", [])).toBe("RingDong sends appointment texts for Axum Barbershop. For help, contact support@ringdong.example or visit https://ringdong.example. Reply STOP to opt out.");
   });
 
   it("names the deployment its first owner chose", async () => {
-    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Acme Desk sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Acme Desk sends appointment texts for Axum Barbershop. For help, contact support@ringdong.example or visit https://ringdong.example. Reply STOP to opt out.");
   });
 
   it("prefers BRAND_APP_NAME without reading the database", async () => {
     vi.stubEnv("BRAND_APP_NAME", "Front Desk");
-    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Front Desk sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Front Desk sends appointment texts for Axum Barbershop. For help, contact support@ringdong.example or visit https://ringdong.example. Reply STOP to opt out.");
     expect(selects).toEqual([[{ appName: "Acme Desk", logoVersion: null }]]);
   });
 
   it("confirms the opt-in on START, naming the business", async () => {
-    expect(await reply("START", [])).toBe("LobbyStack: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
+    expect(await reply("START", [])).toBe("RingDong: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
   });
 });
 

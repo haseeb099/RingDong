@@ -45,7 +45,7 @@ import { embedKnowledgeChunks, embedKnowledgeEntries, type KnowledgeEmbeddingPro
 import { emitInfoLog, emitWarnLog, getMeter } from "@lobbystack/telemetry/node";
 import { bucketOutboxBacklog, getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForDeploymentSystem, redactTelemetryProperties, validateTelemetryEvent, type TelemetryProperties } from "@lobbystack/telemetry";
 
-const ragMeter = getMeter("lobbystack-rag");
+const ragMeter = getMeter("ringdong-rag");
 const extractionDuration = ragMeter.createHistogram("rag.extraction.duration_ms", { unit: "ms" });
 const ocrDuration = ragMeter.createHistogram("rag.ocr.duration_ms", { unit: "ms" });
 const recordOcr: OcrRecorder = (durationMs, attributes) => ocrDuration.record(durationMs, attributes);
@@ -170,7 +170,7 @@ function providerRetryAt(elapsedMs: number): Date {
  * second OTel record.
  */
 function logCheckout(event: string, attributes: Record<string, string | number | boolean>): void {
-  emitInfoLog("lobbystack-worker", event, attributes);
+  emitInfoLog("ringdong-worker", event, attributes);
   console.info(JSON.stringify({ event, ...attributes }));
 }
 
@@ -212,7 +212,7 @@ function checkCarrierPrice(pricing: { providerPrice?: unknown; providerPriceUnit
  */
 function logPriceMissing(event: "sms.price_missing" | "call.price_missing", attributes: Record<string, string | undefined>): void {
   const record = Object.fromEntries(Object.entries(attributes).filter((entry): entry is [string, string] => entry[1] !== undefined && entry[1] !== ""));
-  emitWarnLog("lobbystack-worker", event, record);
+  emitWarnLog("ringdong-worker", event, record);
   console.warn(JSON.stringify({ event, ...record }));
 }
 
@@ -1470,7 +1470,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
         else {
           // A number from a business's own registration goes under it, not the deployment's.
           const registration = await purchaseRegistrationFor(dependencies.domain, { businessId, selection: claim.selection });
-          const result = await inventory.purchasePhoneNumber({ e164: claim.e164, countryCode, kind, label: `LobbyStack ${businessId}`, ...(claim.providerOrderId ? { pendingOrderId: claim.providerOrderId } : {}), ...(registration ? { registration } : {}) });
+          const result = await inventory.purchasePhoneNumber({ e164: claim.e164, countryCode, kind, label: `RingDong ${businessId}`, ...(claim.providerOrderId ? { pendingOrderId: claim.providerOrderId } : {}), ...(registration ? { registration } : {}) });
           providerPhoneId = result.providerPhoneId; smsUrl = result.smsUrl; boughtConnectionId = result.carrierConnectionId; purchased = true;
         }
         // Calls reach GPT-Live only through the carrier's SIP path, so a number that can't join it is released.
@@ -1640,7 +1640,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
       if (!dependencies.email) return { status: "skipped", entityId: phoneNumberId };
       const content = await loadNumberReleaseEmail(dependencies.domain, { businessId, phoneNumberId });
       if (!content) return { status: "skipped", entityId: phoneNumberId };
-      // The host's own email, with the host's prices, from LobbyStack. A
+      // The host's own email, with the host's prices, from RingDong. A
       // partner's businesses never get it, so its job carries no brand.
       const brand = await emailBrand(dependencies.domain, HOST_EMAIL_BRAND);
       const date = (value: unknown) => (typeof value === "string" ? new Intl.DateTimeFormat(intlLocale(content.locale), { month: "long", day: "numeric", timeZone: content.timezone }).format(new Date(value)) : "");
@@ -1664,7 +1664,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
       if (!trialId || (kind !== "day10" && kind !== "day13" && kind !== "ended" && kind !== "minutes_out")) throw new Error("Invalid number trial email payload.");
       const content = await loadNumberTrialEmail(dependencies.domain, { businessId, trialId, email: kind });
       if (!content) return { status: "skipped", entityId: trialId };
-      // The host's own email, with the host's prices, from LobbyStack. A
+      // The host's own email, with the host's prices, from RingDong. A
       // partner's businesses never get it, so its job carries no brand.
       const brand = await emailBrand(dependencies.domain, HOST_EMAIL_BRAND);
       const endDate = content.endsAt
@@ -1751,7 +1751,7 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
     case "realtime.publish": {
       if (!dependencies.realtime) return { status: "skipped" };
       const event = realtimeEventSchema.parse({ id: randomUUID(), type: String(job.payload.type ?? "document.progressed"), businessId: businessIdOrThrow(job), entityId: typeof job.payload.entityId === "string" ? job.payload.entityId : undefined, revision: typeof job.payload.revision === "number" ? job.payload.revision : undefined, occurredAt: new Date().toISOString(), payload: job.payload, trace: job.trace });
-      await dependencies.realtime.publish(`${process.env.REDIS_PREFIX ?? "lobbystack"}:realtime:${event.businessId}`, JSON.stringify(event));
+      await dependencies.realtime.publish(`${process.env.REDIS_PREFIX ?? "ringdong"}:realtime:${event.businessId}`, JSON.stringify(event));
       return { status: "completed", ...(event.entityId ? { entityId: event.entityId } : {}) };
     }
   }

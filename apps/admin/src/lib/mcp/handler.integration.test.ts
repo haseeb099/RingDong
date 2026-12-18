@@ -10,7 +10,7 @@ import { generateApiKey, type DomainContext } from "@lobbystack/domain";
 import type { ApiKeyScope } from "@lobbystack/shared";
 
 import { v1 } from "../public-api/routes";
-import { createLobbyStackMcpHttpHandler } from "./handler";
+import { createRingDongMcpHttpHandler } from "./handler";
 
 vi.mock("../error-reporting", () => ({ reportServerError: vi.fn(async () => undefined) }));
 // The phone number routes' server-only modules, which these tests never reach.
@@ -66,14 +66,14 @@ async function createFixture(label: string): Promise<Fixture> {
   return { businessId, serviceId: service!.id, apiKeyId: key.id, key: key.key };
 }
 
-const handler = testUrl ? createLobbyStackMcpHttpHandler({ context: () => ({ db: worker!.db }) as DomainContext, rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
+const handler = testUrl ? createRingDongMcpHttpHandler({ context: () => ({ db: worker!.db }) as DomainContext, rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
 
 async function connect(key: string): Promise<Client> {
   const transport = new StreamableHTTPClientTransport(new URL("http://localhost/api/mcp"), {
     requestInit: { headers: { authorization: `Bearer ${key}` } },
     fetch: async (input, init) => await handler!(new Request(input, init)),
   });
-  const client = new Client({ name: "lobbystack-integration", version: "1.0.0" });
+  const client = new Client({ name: "ringdong-integration", version: "1.0.0" });
   await client.connect(transport);
   clients.push(client);
   return client;

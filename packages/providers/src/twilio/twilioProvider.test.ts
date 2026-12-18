@@ -60,10 +60,10 @@ describe("TwilioProvider phone provisioning", () => {
 
   it("purchases and can reconcile an already-owned number", async () => {
     mocks.incomingPhoneNumbers.create.mockResolvedValue({ sid: "PN123", phoneNumber: "+14165550100", smsUrl: "https://app.test/sms", voiceUrl: "https://app.test/voice" });
-    mocks.incomingPhoneNumbers.list.mockResolvedValue([{ sid: "PN123", phoneNumber: "+14165550100", friendlyName: "LobbyStack" }]);
+    mocks.incomingPhoneNumbers.list.mockResolvedValue([{ sid: "PN123", phoneNumber: "+14165550100", friendlyName: "RingDong" }]);
     const twilio = provider();
-    expect(await twilio.purchasePhoneNumber({ e164: "+14165550100", friendlyName: "LobbyStack", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", smsUrl: "https://app.test/sms" });
-    expect(await twilio.findOwnedPhoneNumber({ e164: "+14165550100" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", friendlyName: "LobbyStack" });
+    expect(await twilio.purchasePhoneNumber({ e164: "+14165550100", friendlyName: "RingDong", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", smsUrl: "https://app.test/sms" });
+    expect(await twilio.findOwnedPhoneNumber({ e164: "+14165550100" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", friendlyName: "RingDong" });
   });
 
   it("lists mobile inventory and buys a number under its regulatory bundle and address", async () => {
@@ -72,7 +72,7 @@ describe("TwilioProvider phone provisioning", () => {
     const twilio = provider();
     expect(await twilio.listAvailablePhoneNumbers({ countryCode: "AU", kind: "mobile", limit: 10 })).toEqual([{ phoneE164: "+61491570006", countryCode: "AU", capabilities: { sms: true, voice: true } }]);
     expect(mocks.localList).not.toHaveBeenCalled();
-    await twilio.purchasePhoneNumber({ e164: "+61491570006", friendlyName: "LobbyStack", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status", bundleSid: "BU123", addressSid: "AD123" });
+    await twilio.purchasePhoneNumber({ e164: "+61491570006", friendlyName: "RingDong", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status", bundleSid: "BU123", addressSid: "AD123" });
     expect(mocks.incomingPhoneNumbers.create).toHaveBeenCalledWith(expect.objectContaining({ phoneNumber: "+61491570006", bundleSid: "BU123", addressSid: "AD123" }));
   });
 

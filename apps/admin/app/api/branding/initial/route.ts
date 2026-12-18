@@ -42,9 +42,9 @@ async function readBody(request: Request): Promise<unknown> {
 
 /**
  * Saves the name and logo the deployment's first owner chose in onboarding:
- * `{ appName, logo }`, the logo in base64. Leaving both out keeps LobbyStack
+ * `{ appName, logo }`, the logo in base64. Leaving both out keeps RingDong
  * and ends the choice. A field the environment sets is not theirs to choose,
- * and LobbyStack's own cloud keeps its brand.
+ * and RingDong's own cloud keeps its brand.
  */
 export async function POST(request: Request) {
   try {

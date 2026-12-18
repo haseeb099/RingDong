@@ -25,7 +25,7 @@ describe("the API client", () => {
       url: `https://app.example.com/api/v1/rules/${ruleId}`,
       method: "PATCH",
       redirect: "manual",
-      headers: { authorization: "Bearer lsp_1a2b3c4d_secret", accept: "application/json", "user-agent": "lobbystack-cli", "LobbyStack-Business": business, "content-type": "application/json" },
+      headers: { authorization: "Bearer lsp_1a2b3c4d_secret", accept: "application/json", "user-agent": "ringdong-cli", "LobbyStack-Business": business, "content-type": "application/json" },
       body: { title: "Hours" },
     });
   });

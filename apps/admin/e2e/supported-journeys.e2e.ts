@@ -45,19 +45,19 @@ test.afterAll(cleanupFixtures);
 
 test("English signup proves the verification email and reaches onboarding", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("ringdong.locale", "en"));
   await signUpAndVerify(page, "en", testInfo);
   await expect(page.getByLabel(enOnboarding.businessName.label)).toBeVisible();
   await expect(page.getByRole("button", { name: enOnboarding.businessName.continue })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("en");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ringdong.locale"))).toBe("en");
 });
 
 test("French signup keeps its locale through verification and onboarding", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "fr"));
+  await page.addInitScript(() => localStorage.setItem("ringdong.locale", "fr"));
   await signUpAndVerify(page, "fr", testInfo);
   await expect(page.getByLabel(frOnboarding.businessName.label)).toBeVisible();
   await expect(page.getByRole("button", { name: frOnboarding.businessName.continue })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("fr");
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("fr");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("ringdong.locale"))).toBe("fr");
 });

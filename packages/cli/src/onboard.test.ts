@@ -372,7 +372,7 @@ describe("the manifest", () => {
   });
 });
 
-describe("lobbystack onboard", () => {
+describe("ringdong onboard", () => {
   it("sets up the whole business with an operator's key, then changes nothing on a rerun", async () => {
     const { world, fetch } = fakeWorld();
     const first = await onboard(["--yes"], fetch);
@@ -822,7 +822,7 @@ describe("lobbystack onboard", () => {
     const reported = await onboard([], fetch);
     expect(reported.code).toBe(exitCodes.ok);
     expect(world.writes).toEqual([]);
-    expect(reported.out).toContain(`The business matches the manifest, except:\n- https://acmeplumbing.ca couldn't be read: The site refused the crawler. lobbystack knowledge retry ${String(site!.id)} reads it again.`);
+    expect(reported.out).toContain(`The business matches the manifest, except:\n- https://acmeplumbing.ca couldn't be read: The site refused the crawler. ringdong knowledge retry ${String(site!.id)} reads it again.`);
   });
 
   it("reads a website whose first read failed once it's fixed", async () => {

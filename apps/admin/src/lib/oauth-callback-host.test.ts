@@ -96,10 +96,10 @@ const businessId = "c3a1e9d2-5b7f-4c80-9e1d-2f3a4b5c6d7e";
 const base = "http://localhost:3000";
 const subdomain = "http://acme.partners.localhost:3000";
 const own = "http://app.acme.example";
-const hostBrand = { host: "localhost:3000", "x-lobbystack-brand": "host" };
-const subdomainBrand = { host: "acme.partners.localhost:3000", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": subdomain };
-const ownBrand = { host: "app.acme.example", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": own };
-const otherBrand = { host: "beta.partners.localhost:3000", "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "http://beta.partners.localhost:3000" };
+const hostBrand = { host: "localhost:3000", "x-ringdong-brand": "host" };
+const subdomainBrand = { host: "acme.partners.localhost:3000", "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": subdomain };
+const ownBrand = { host: "app.acme.example", "x-ringdong-brand": `partner:${partnerId}`, "x-ringdong-brand-origin": own };
+const otherBrand = { host: "beta.partners.localhost:3000", "x-ringdong-brand": `partner:${otherPartnerId}`, "x-ringdong-brand-origin": "http://beta.partners.localhost:3000" };
 const acme: FakeBrandPartner = { partnerId, name: "Acme Agency", subdomain: "acme.partners.localhost", customDomain: "app.acme.example" };
 const beta: FakeBrandPartner = { partnerId: otherPartnerId, name: "Beta Agency", subdomain: "beta.partners.localhost" };
 

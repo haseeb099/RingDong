@@ -73,7 +73,7 @@ export function localizeMarketingHref(
   }
 
   const { siteUrl } = brandLinks();
-  // Another site keeps the path as it is: only LobbyStack's has these pages
+  // Another site keeps the path as it is: only RingDong's has these pages
   // under /fr/, /es/ and /sr/. A site served under a path keeps that path.
   if (siteUrl !== LOBBYSTACK_SITE_URL) {
     return new URL(href.replace(/^\/+/, ""), `${siteUrl}/`).toString();
@@ -99,7 +99,7 @@ export function privacyHref(locale: MarketingLocale): string {
 
 /**
  * The affiliate program's terms. The deployment's own terms page opens at the
- * top, since only LobbyStack's is known to have an #affiliate-program section.
+ * top, since only RingDong's is known to have an #affiliate-program section.
  */
 export function affiliateTermsHref(locale: MarketingLocale): string {
   return brandLinks().termsUrl ?? localizeMarketingHref(locale, "/terms/#affiliate-program");

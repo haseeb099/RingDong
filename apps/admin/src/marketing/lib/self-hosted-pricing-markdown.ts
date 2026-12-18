@@ -53,7 +53,7 @@ ${supportPlansTable(locale, "business")}
 
 - [${t.cloudLink}](${absoluteUrl(localizePath(locale, "/pricing/"))})
 - [${t.clientsLink}](${absoluteUrl(localizePath(locale, "/white-label/"))}#self-hosted-tiers)
-- [${t.questionsLink}](mailto:support@lobbystack.com)
+- [${t.questionsLink}](mailto:support@ringdong.example)
 
 ## ${t.faqHeading}
 

@@ -242,7 +242,7 @@ export function startupConfigAttributes(record: StartupConfigSummary | StartupCo
  * records have an exporter.
  */
 export function logStartupConfig(service: StartupService, env: Env = process.env): void {
-  const loggerName = `lobbystack-${service}`;
+  const loggerName = `ringdong-${service}`;
   try {
     const { summary, warning } = startupConfig(service, { version: telemetryRelease(env), env });
     console.info(JSON.stringify(summary));

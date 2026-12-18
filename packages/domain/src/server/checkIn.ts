@@ -21,7 +21,7 @@ function signingSecret(environment: Readonly<Record<string, string | undefined>>
 
 /**
  * The email variables holding one signed token per answer, as the founder's
- * check-in carried them. LobbyStack no longer sends that email; its tests mint
+ * check-in carried them. RingDong no longer sends that email; its tests mint
  * links with this to check the answer page, which stays while sent links last.
  */
 export function checkInTokenVariables(businessId: string, now = Date.now()): Record<string, string> {

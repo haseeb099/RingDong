@@ -42,7 +42,7 @@ import { listOAuthGrants, revokeOAuthGrant } from "@lobbystack/domain";
 
 import { getAuth } from "./auth";
 import { getDatabase } from "./databases";
-import { createLobbyStackMcpHttpHandler } from "./mcp/handler";
+import { createRingDongMcpHttpHandler } from "./mcp/handler";
 import { handWrittenMcpTools, mcpTools } from "./mcp/tools";
 import { authorizationServerMetadataResponse } from "./mcp/oauth-metadata";
 import { decideConsent } from "./oauth-consent";
@@ -82,7 +82,7 @@ async function signedInOwner(): Promise<Session> {
   const email = `oauth-it-${userId.slice(0, 8)}@example.com`;
   const password = `Pw-${randomBytes(12).toString("base64url")}9!`;
   const hash = await hashReplacementPassword(password);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "ringdong-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   cleanup.users.push(userId);
   const response = await auth("/sign-in/email", { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify({ email, password }) });
@@ -124,7 +124,7 @@ async function grant(businessId: string, scopes: string[]): Promise<{ access: st
   return { access: String(issued.body.access_token), refresh: String(issued.body.refresh_token) };
 }
 
-const mcpHandler = setup.testUrl ? createLobbyStackMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
+const mcpHandler = setup.testUrl ? createRingDongMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
 
 async function mcp(accessToken: string): Promise<Client> {
   const client = new Client({ name: "oauth-integration", version: "1.0.0" });

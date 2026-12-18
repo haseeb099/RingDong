@@ -14,7 +14,7 @@ describe("the brand the proxy passes on", () => {
   });
 
   it("replaces whatever a client sent with what the proxy resolved", () => {
-    const forged = new Headers({ "x-lobbystack-brand": "host", "x-lobbystack-brand-origin": "https://evil.example", cookie: "a=b" });
+    const forged = new Headers({ "x-ringdong-brand": "host", "x-ringdong-brand-origin": "https://evil.example", cookie: "a=b" });
     const stripped = withoutBrandHeaders(forged);
     expect([...stripped.keys()]).toEqual(["cookie"]);
     expect(readResolvedBrand(setBrandHeaders(stripped, { kind: "partner", partnerId, origin: "https://bright.portal.example.test" }))).toEqual({ kind: "partner", partnerId, origin: "https://bright.portal.example.test" });

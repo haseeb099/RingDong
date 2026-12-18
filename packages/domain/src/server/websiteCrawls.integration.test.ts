@@ -208,21 +208,21 @@ describe.skipIf(!testUrl)("the business's website", () => {
   it("stays when a set-up business adds another site, even from a request that says it's onboarding", async () => {
     await rollbackTest(async (tx) => {
       const { businessId } = await seed(tx);
-      await tx.update(businesses).set({ onboardingStage: "complete", websiteUrl: "https://lobbystack.example/" }).where(eq(businesses.id, businessId));
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.lobbystack.example/" });
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Help", sourceUrl: "https://help.lobbystack.example/", onboarding: true });
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.lobbystack.example/", sample: true });
-      expect(await websiteOf(tx, businessId)).toBe("https://lobbystack.example/");
+      await tx.update(businesses).set({ onboardingStage: "complete", websiteUrl: "https://ringdong.example/" }).where(eq(businesses.id, businessId));
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.ringdong.example/" });
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Help", sourceUrl: "https://help.ringdong.example/", onboarding: true });
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.ringdong.example/", sample: true });
+      expect(await websiteOf(tx, businessId)).toBe("https://ringdong.example/");
     });
   });
 
   it("stays when a business on its website step adds a site from the knowledge page, or through the API once it has one", async () => {
     await rollbackTest(async (tx) => {
       const { businessId } = await seed(tx);
-      await tx.update(businesses).set({ onboardingStage: "website", websiteUrl: "https://lobbystack.example/" }).where(eq(businesses.id, businessId));
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.lobbystack.example/" });
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.lobbystack.example/", sample: true });
-      expect(await websiteOf(tx, businessId)).toBe("https://lobbystack.example/");
+      await tx.update(businesses).set({ onboardingStage: "website", websiteUrl: "https://ringdong.example/" }).where(eq(businesses.id, businessId));
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.ringdong.example/" });
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.ringdong.example/", sample: true });
+      expect(await websiteOf(tx, businessId)).toBe("https://ringdong.example/");
     });
   });
 

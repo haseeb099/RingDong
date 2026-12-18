@@ -37,7 +37,7 @@ type PackageBillingPage =
  * price, which only Stripe shows. It opens the partner's customer
  * portal to update the card and download invoices, and opens a checkout when
  * the subscription isn't live. A business its partner bills outside
- * LobbyStack learns to ask the partner.
+ * RingDong learns to ask the partner.
  */
 export function PackageBillingSurface() {
   const { t, i18n } = useTranslation("settings");

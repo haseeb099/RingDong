@@ -3,14 +3,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { COOKIE_CONSENT_STORAGE_KEY, COOKIE_CONSENT_VERSION } from "../src/marketing/lib/cookie-consent";
 import { MARKETING_CHAT_WIDGET_KEY } from "../src/marketing/lib/chat-widget";
 
-// The marketing site loads LobbyStack's own chat widget from the production
-// dashboard host. The test serves that loader from the local admin instead, so
-// it never reaches production, and the bubble only talks to the host once
-// someone opens it.
+// The marketing site loads its chat widget only after the widget key is set.
+// Until then the homepage must not request the loader. The dashboard never loads it.
 
 const app = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
-const site = `http://lobbystack.localhost:${new URL(app).port || "13000"}`;
-const PRODUCTION_LOADER = "https://app.lobbystack.com/embed.js**";
+const site = `http://ringdong.localhost:${new URL(app).port || "13000"}`;
+const PRODUCTION_LOADER = "https://app.ringdong.example/embed.js**";
 
 async function serveLoaderLocally(page: Page): Promise<string[]> {
   const requested: string[] = [];
@@ -26,21 +24,14 @@ async function serveLoaderLocally(page: Page): Promise<string[]> {
   return requested;
 }
 
-test("the marketing homepage loads the chat widget after the page, in the page's language", async ({ page }) => {
+test("the marketing homepage does not load the chat widget while its key is still a placeholder", async ({ page }) => {
   const requested = await serveLoaderLocally(page);
-  const errors: string[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error" && /Content Security Policy/i.test(message.text())) errors.push(message.text());
-  });
-
   await page.goto(`${site}/`);
-  await expect(page.getByRole("button", { name: "Open chat" })).toBeVisible();
-  expect(requested).toEqual([`https://app.lobbystack.com/embed.js?key=${MARKETING_CHAT_WIDGET_KEY}`]);
-  await expect(page.locator(`script[data-widget-key="${MARKETING_CHAT_WIDGET_KEY}"]`)).toHaveCount(1);
-
-  await page.goto(`${site}/fr/`);
-  await expect(page.getByRole("button", { name: "Ouvrir la discussion" })).toBeVisible();
-  expect(errors).toEqual([]);
+  await page.waitForLoadState("load");
+  await page.evaluate(() => new Promise((resolve) => requestIdleCallback(() => resolve(null), { timeout: 3000 })));
+  expect(requested).toEqual([]);
+  await expect(page.getByRole("button", { name: "Open chat" })).toHaveCount(0);
+  await expect(page.locator(`script[data-widget-key="${MARKETING_CHAT_WIDGET_KEY}"]`)).toHaveCount(0);
 });
 
 test("the dashboard doesn't load the marketing chat widget", async ({ page }) => {

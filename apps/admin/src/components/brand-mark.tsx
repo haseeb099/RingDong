@@ -7,7 +7,7 @@ import { brandLogoSrc } from "@/lib/branding-snapshot";
 import { cn } from "@/lib/utils";
 import { versionedAssetUrl } from "@/lib/versioned-assets";
 
-/** A logo beside a name, centered. Without a logo of its own, LobbyStack shows its mark and any other name, or any partner, stands alone. */
+/** A logo beside a name, centered. Without a logo of its own, RingDong shows its mark and any other name, or any partner, stands alone. */
 export function BrandLockup({ appName, logoUrl, partner = false, className }: { appName: string; logoUrl: string | null; partner?: boolean; className?: string | undefined }) {
   const logo = brandLogoSrc({ appName, logoUrl, partner });
   return (
@@ -26,12 +26,12 @@ export function BrandMark({ className }: { className?: string }) {
   return <BrandLockup appName={appName} className={className} logoUrl={logoUrl} partner={partner !== null} />;
 }
 
-/** The marketing header's logo: LobbyStack's wordmark, or the deployment's logo and name. */
+/** The marketing header's logo: the product wordmark, or the deployment's logo and name. */
 export function BrandWordmark() {
   const { appName, logoUrl, ready } = useBranding();
   if (!ready) return <span aria-hidden="true" className="block h-7 w-[155px]" />;
   if (!logoUrl && appName === DEFAULT_APP_NAME) {
-    return <img alt={appName} className="h-7 w-auto" decoding="async" height={43} src={versionedAssetUrl("/lobbystack-logo.svg")} width={155} />;
+    return <img alt={appName} className="h-7 w-auto" decoding="async" height={32} src={versionedAssetUrl("/brand/wordmark.svg")} width={168} />;
   }
   return (
     <span aria-label={appName} className="flex items-center gap-2">

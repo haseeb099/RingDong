@@ -1,6 +1,6 @@
 # Add a phone number to a quickstart install
 
-A phone call reaches the agent through the carrier, then OpenAI's SIP endpoint, then a webhook to the dashboard. That webhook needs a public HTTPS address, so the quickstart's `http://localhost:3000` isn't enough. Work through the sections in order. Every setting goes in the install's env file (`lobbystack/.env`, or `.env.quickstart` in a clone); after editing it, rerun the quickstart script, or run `docker compose up -d` from the install directory, so the containers pick it up.
+A phone call reaches the agent through the carrier, then OpenAI's SIP endpoint, then a webhook to the dashboard. That webhook needs a public HTTPS address, so the quickstart's `http://localhost:3000` isn't enough. Work through the sections in order. Every setting goes in the install's env file (`ringdong/.env`, or `.env.quickstart` in a clone); after editing it, rerun the quickstart script, or run `docker compose up -d` from the install directory, so the containers pick it up.
 
 Tell the user what each step costs before they start: a domain or tunnel, a carrier account with a paid number, and OpenAI usage per call minute.
 
@@ -41,7 +41,7 @@ Use Twilio unless the user prefers Telnyx. One deployment can use both.
 2. Create an Elastic SIP trunk. Under **Origination**, add the URI `sip:<OPENAI_PROJECT_ID>@sip.api.openai.com;transport=tls`, and set the disaster recovery URL to `https://<host>/api/webhooks/twilio/voice` with `POST`. Allow transfers to any number, so the agent can hand calls to staff.
 3. Set the trunk's SID, which starts with `TK`, as `TWILIO_SIP_TRUNK_SID`. The worker refuses to buy a number without it.
 
-Twilio sells numbers in the US, Canada and Puerto Rico without paperwork. The UK, Australia and New Zealand need an approved regulatory bundle per country; the [voice runtime guide](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md#sell-numbers-in-the-uk-australia-and-new-zealand) lists the variables.
+Twilio sells numbers in the US, Canada and Puerto Rico without paperwork. The UK, Australia and New Zealand need an approved regulatory bundle per country; the [voice runtime guide](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#sell-numbers-in-the-uk-australia-and-new-zealand) lists the variables.
 
 ### Telnyx
 
@@ -53,7 +53,7 @@ The worker creates the SIP connection for each Telnyx number itself. Set up the 
 4. Create a messaging profile whose webhook URL is `https://<host>/api/webhooks/telnyx/sms`, and set its ID as `TELNYX_MESSAGING_PROFILE_ID`.
 5. Send numbers to Telnyx with `TELEPHONY_NUMBERS=*:telnyx`, or by country such as `US:telnyx,*:twilio`. Without Twilio credentials, also set `TELEPHONY_LOOKUP=telnyx`.
 
-The [voice runtime guide](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md#use-telnyx) lists the parts of the Telnyx path that haven't been tested against a live account.
+The [voice runtime guide](https://github.com/haseeb099/RingDong/blob/main/docs/voice/runtime.md#use-telnyx) lists the parts of the Telnyx path that haven't been tested against a live account.
 
 ## 4. Buy the number
 

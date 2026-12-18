@@ -77,12 +77,12 @@ function formatEmailSender(name: string, address: string): string {
 }
 
 /** The sender the worker uses when EMAIL_FROM is unset. */
-export const DEFAULT_EMAIL_FROM = "LobbyStack <no-reply@localhost>";
+export const DEFAULT_EMAIL_FROM = "RingDong <no-reply@localhost>";
 
 /** Where links point when APP_BASE_URL is unset, as auth and the worker already assume. */
 const DEFAULT_ORIGIN = "http://localhost:3000";
 
-/** The display name and address of a sender such as `LobbyStack <no-reply@example.com>`, or of a bare address. */
+/** The display name and address of a sender such as `RingDong <no-reply@example.com>`, or of a bare address. */
 export function parseEmailSender(value: string): { name: string; address: string } {
   // Split on the angle brackets instead of one regex, which backtracks on long runs of spaces.
   const trimmed = value.trim();
@@ -97,7 +97,7 @@ export function parseEmailSender(value: string): { name: string; address: string
 
 /**
  * The host brand: the name and logo from deployment branding (the
- * environment, then the saved choice, then LobbyStack), the links from the
+ * environment, then the saved choice, then RingDong), the links from the
  * NEXT_PUBLIC_ link variables, the origin from APP_BASE_URL, and the sender
  * from EMAIL_FROM and EMAIL_REPLY_TO.
  */

@@ -544,7 +544,7 @@ describe("services", () => {
 describe("billing", () => {
   const billing = { plan: "free_cloud", managed: false, subscription_state: null, billing_interval: null, current_period_end: null, spending_cap_cents: null, overage_spend_cents: 0, spending_cap_reached: false };
   const checkoutId = "3f0f6f2e-7c1a-4b8e-9a5d-2c3b4a5d6e7f";
-  const platformKey = () => generatePlatformKey({ name: "Operator", group: "lobbystack", ownerEmail: "ops@example.com", access: "all" });
+  const platformKey = () => generatePlatformKey({ name: "Operator", group: "ringdong", ownerEmail: "ops@example.com", access: "all" });
 
   it("reads the plan and sets the spending cap", async () => {
     domain.getBillingForApi.mockResolvedValue(billing);
@@ -880,7 +880,7 @@ describe("calendars", () => {
   const businessId = "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f";
   const connectionId = "8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f";
   const connection = { id: connectionId, provider: "google", account_id: "1234", calendar_id: null, staff_id: null, status: "connected", sync_error: null, last_synced_at: null, created_at: "2026-10-11T12:00:00.000Z", updated_at: "2026-10-11T12:00:00.000Z" };
-  const google = { GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.lobbystack.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key" };
+  const google = { GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.ringdong.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key" };
   const setGoogle = (configured: boolean) => { for (const [name, value] of Object.entries(google)) vi.stubEnv(name, configured ? value : ""); };
   const params = (id = connectionId) => ({ params: Promise.resolve({ connection_id: id }) });
   const connect = () => v1.createCalendarConnectLink(call("/calendars/google/connect", { method: "POST" }));
@@ -897,7 +897,7 @@ describe("calendars", () => {
     vi.stubEnv("BETTER_AUTH_SECRET", "");
     expect(await (await connect()).json()).toMatchObject({ error: { code: "forbidden" } });
     expect(domain.createCalendarConnectLinkForApi).not.toHaveBeenCalled();
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example/dashboard");
+    vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example/dashboard");
     vi.stubEnv("BETTER_AUTH_SECRET", "link-test-secret");
     domain.createCalendarConnectLinkForApi.mockImplementation(async (_context: unknown, _caller: unknown, options: { link: (input: { businessId: string }) => { url: string; expiresAt: Date } }) => {
       const { url, expiresAt } = options.link({ businessId });
@@ -906,7 +906,7 @@ describe("calendars", () => {
     const response = await connect();
     expect(response.status).toBe(201);
     const url = new URL(((await response.json()) as { data: { url: string } }).data.url);
-    expect(`${url.origin}${url.pathname}`).toBe("https://app.lobbystack.example/api/calendar/google/connect");
+    expect(`${url.origin}${url.pathname}`).toBe("https://app.ringdong.example/api/calendar/google/connect");
     expect(url.searchParams.get("businessId")).toBe(businessId);
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!)).toMatchObject({ businessId });
   });
@@ -917,11 +917,11 @@ describe("calendars", () => {
     expect(await (await connectCalcom()).json()).toMatchObject({ error: { code: "forbidden", message: "Cal.com isn't available on this deployment." } });
     vi.stubEnv("CALCOM_CLIENT_ID", "client");
     vi.stubEnv("CALCOM_CLIENT_SECRET", "secret");
-    vi.stubEnv("CALCOM_REDIRECT_URI", "https://app.lobbystack.example/api/calendar/calcom/callback");
+    vi.stubEnv("CALCOM_REDIRECT_URI", "https://app.ringdong.example/api/calendar/calcom/callback");
     // Without the stand-in domain, Cal.com stays off.
     expect((await connectCalcom()).status).toBe(403);
-    vi.stubEnv("CALCOM_PLACEHOLDER_EMAIL_DOMAIN", "bookings.lobbystack.example");
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
+    vi.stubEnv("CALCOM_PLACEHOLDER_EMAIL_DOMAIN", "bookings.ringdong.example");
+    vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example");
     vi.stubEnv("BETTER_AUTH_SECRET", "link-test-secret");
     domain.createCalendarConnectLinkForApi.mockImplementation(async (_context: unknown, _caller: unknown, options: { link: (input: { businessId: string }) => { url: string; expiresAt: Date } }) => {
       const { url, expiresAt } = options.link({ businessId });
@@ -931,7 +931,7 @@ describe("calendars", () => {
     expect(response.status).toBe(201);
     expect(domain.createCalendarConnectLinkForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), expect.objectContaining({ provider: "calcom" }));
     const url = new URL(((await response.json()) as { data: { url: string } }).data.url);
-    expect(`${url.origin}${url.pathname}`).toBe("https://app.lobbystack.example/api/calendar/calcom/connect");
+    expect(`${url.origin}${url.pathname}`).toBe("https://app.ringdong.example/api/calendar/calcom/connect");
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!, "calcom")).toMatchObject({ businessId });
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!)).toBeNull();
   });
@@ -942,12 +942,12 @@ describe("calendars", () => {
     expect(await (await connectCalendly()).json()).toMatchObject({ error: { code: "forbidden", message: "Calendly isn't available on this deployment." } });
     vi.stubEnv("CALENDLY_CLIENT_ID", "client");
     vi.stubEnv("CALENDLY_CLIENT_SECRET", "secret");
-    vi.stubEnv("CALENDLY_REDIRECT_URI", "https://app.lobbystack.example/api/calendar/calendly/callback");
+    vi.stubEnv("CALENDLY_REDIRECT_URI", "https://app.ringdong.example/api/calendar/calendly/callback");
     vi.stubEnv("CALENDLY_WEBHOOK_SIGNING_KEY", "signing-key");
     // Without the stand-in domain, Calendly stays off.
     expect((await connectCalendly()).status).toBe(403);
-    vi.stubEnv("CALENDLY_PLACEHOLDER_EMAIL_DOMAIN", "bookings.lobbystack.example");
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
+    vi.stubEnv("CALENDLY_PLACEHOLDER_EMAIL_DOMAIN", "bookings.ringdong.example");
+    vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example");
     vi.stubEnv("BETTER_AUTH_SECRET", "link-test-secret");
     domain.createCalendarConnectLinkForApi.mockImplementation(async (_context: unknown, _caller: unknown, options: { link: (input: { businessId: string }) => { url: string; expiresAt: Date } }) => {
       const { url, expiresAt } = options.link({ businessId });
@@ -957,7 +957,7 @@ describe("calendars", () => {
     expect(response.status).toBe(201);
     expect(domain.createCalendarConnectLinkForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), expect.objectContaining({ provider: "calendly", requireAdmin: true }));
     const url = new URL(((await response.json()) as { data: { url: string } }).data.url);
-    expect(`${url.origin}${url.pathname}`).toBe("https://app.lobbystack.example/api/calendar/calendly/connect");
+    expect(`${url.origin}${url.pathname}`).toBe("https://app.ringdong.example/api/calendar/calendly/connect");
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!, "calendly")).toMatchObject({ businessId });
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!)).toBeNull();
   });
@@ -1016,12 +1016,12 @@ describe("widget keys", () => {
   it("lists keys and creates one with the script tag served from the dashboard", async () => {
     domain.listWidgetKeysForApi.mockResolvedValue([widgetKey]);
     expect(await (await v1.listWidgetKeys(call("/widget-keys"))).json()).toEqual({ data: [widgetKey], next_cursor: null, has_more: false });
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example/dashboard");
+    vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example/dashboard");
     try {
       domain.createWidgetKeyForApi.mockResolvedValue({ ...widgetKey, key: "wk_live_x", embed_snippet: "<script></script>" });
       const response = await create({ label: "Site", allowed_origins: ["https://example.com/contact"], config: { color: "#0f766e", lead_form: { enabled: true, require_email: true } } });
       expect(response.status).toBe(201);
-      expect(domain.createWidgetKeyForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), { label: "Site", allowed_origins: ["https://example.com/contact"], config: { color: "#0f766e", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.lobbystack.example" });
+      expect(domain.createWidgetKeyForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), { label: "Site", allowed_origins: ["https://example.com/contact"], config: { color: "#0f766e", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.ringdong.example" });
       for (const bad of [{ allowed_origins: ["javascript:alert(1)"] }, { allowed_origins: ["example.com"] }, { allowed_origins: [], config: { color: "teal" } }, { allowed_origins: [], config: { localeOverride: "fr" } }, {}]) {
         expect((await create(bad)).status, JSON.stringify(bad)).toBe(400);
       }
@@ -1335,13 +1335,13 @@ describe("platform keys on v1 routes", () => {
   describe("POST /users", () => {
     const invitation = { email: "owner@acmeplumbing.ca", locale: "fr" };
     const post = (body: unknown, headers: Record<string, string> = { "Idempotency-Key": "owner-acme" }) => v1.createUser(platformCall("/users", { method: "POST", headers, body: JSON.stringify(body) }));
-    beforeEach(() => vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example/dashboard"));
+    beforeEach(() => vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example/dashboard"));
 
     it("builds the email's link from APP_BASE_URL, never from the request's host, and sends nothing without it", async () => {
       domain.inviteUserForApi.mockResolvedValue(invitation);
       const spoofed = new Request("https://attacker.example/api/v1/users", { method: "POST", headers: { authorization: `Bearer ${key}`, "Idempotency-Key": "owner-acme", host: "attacker.example" }, body: JSON.stringify({ email: "owner@acmeplumbing.ca" }) });
       expect((await v1.createUser(spoofed)).status).toBe(202);
-      expect(domain.inviteUserForApi).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ appBaseUrl: "https://app.lobbystack.example" }));
+      expect(domain.inviteUserForApi).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ appBaseUrl: "https://app.ringdong.example" }));
       domain.inviteUserForApi.mockClear();
       invites.limit.mockClear();
       vi.stubEnv("APP_BASE_URL", "");
@@ -1626,7 +1626,7 @@ describe("a partner's platform keys on v1 routes", () => {
   });
 
   it("invites an owner to make an account under the partner's brand, with links to the partner's dashboard", async () => {
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
+    vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example");
     domain.brandForHostReference.mockResolvedValue({ kind: "partner", origin: "https://acme.portal.example" });
     domain.inviteUserForApi.mockResolvedValue({ email: "owner@harbor.example", locale: "en" });
     const response = await v1.createUser(partnerCall("/users", { method: "POST", headers: { "Idempotency-Key": "owner-harbor" }, body: JSON.stringify({ email: "owner@harbor.example" }) }));
@@ -1671,8 +1671,8 @@ describe("a partner's platform keys on v1 routes", () => {
   });
 
   it("puts a partner business's widget script tag and calendar link on the partner's domain", async () => {
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
-    for (const [name, value] of Object.entries({ GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.lobbystack.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key", BETTER_AUTH_SECRET: "link-test-secret" })) vi.stubEnv(name, value);
+    vi.stubEnv("APP_BASE_URL", "https://app.ringdong.example");
+    for (const [name, value] of Object.entries({ GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.ringdong.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key", BETTER_AUTH_SECRET: "link-test-secret" })) vi.stubEnv(name, value);
     domain.brandForBusiness.mockResolvedValue({ kind: "partner", origin: "https://acme.portal.example" });
     domain.createWidgetKeyForApi.mockResolvedValue({ id: "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e", key: "wk_live_x", embed_snippet: "<script></script>" });
     expect((await v1.createWidgetKey(partnerCall("/widget-keys", { method: "POST", body: JSON.stringify({ allowed_origins: ["https://harbor.example"] }) }))).status).toBe(201);

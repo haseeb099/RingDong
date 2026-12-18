@@ -39,14 +39,12 @@ function stubHost() {
 describe("client analytics initialization", () => {
   it("initializes once with the documented Next.js configuration", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
-    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com");
-    await start();
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://eu.i.posthog.com");    await start();
     expect(mocks.posthog.init).toHaveBeenCalledTimes(1);
     const [token, config] = mocks.posthog.init.mock.calls[0]!;
     expect(token).toBe("fixture-key");
     expect(config).toMatchObject({
-      api_host: "https://eu.i.posthog.com",
-      ui_host: "https://us.posthog.com",
+      api_host: "https://eu.i.posthog.com",      ui_host: "https://us.posthog.com",
       defaults: "2026-05-30",
       autocapture: false,
       capture_dead_clicks: false,

@@ -20,7 +20,7 @@ import { Surface } from "./ui/surface";
 type Checkout = { synced: boolean; target: "starter" | "pro" };
 type Numbers = { phoneNumbers: Array<{ e164: string; reclaimScheduledAt: string | null }> };
 
-const REPORTED_CHECKOUT_KEY = "lobbystack.onboarding.checkoutReported";
+const REPORTED_CHECKOUT_KEY = "ringdong.onboarding.checkoutReported";
 
 /**
  * The funnel should count checkouts, not visits to the return URL. A ref only

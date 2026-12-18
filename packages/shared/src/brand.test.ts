@@ -5,17 +5,17 @@ import { resolveBrandLinks } from "./brandLinks";
 import { LINEAR_TIME_TEST_TIMEOUT_MS, expectLinearTime } from "./linearTime.testing";
 
 describe("the host brand", () => {
-  it("is LobbyStack's on a deployment that sets nothing", () => {
+  it("is RingDong's on a deployment that sets nothing", () => {
     expect(hostBrand({ environment: {}, saved: null, links: resolveBrandLinks({}) })).toEqual({
       kind: "host",
       partnerId: null,
-      name: "LobbyStack",
+      name: "RingDong",
       logoUrl: null,
       faviconUrl: null,
       color: null,
       origin: "http://localhost:3000",
-      links: { website: "https://lobbystack.com", terms: "https://lobbystack.com/terms", privacy: "https://lobbystack.com/privacy", support: "mailto:support@lobbystack.com" },
-      email: { fromName: "LobbyStack", fromAddress: "no-reply@localhost", replyTo: null },
+      links: { website: "https://ringdong.example", terms: "https://ringdong.example/terms", privacy: "https://ringdong.example/privacy", support: "mailto:support@ringdong.example" },
+      email: { fromName: "RingDong", fromAddress: "no-reply@localhost", replyTo: null },
     });
   });
 
@@ -36,7 +36,7 @@ describe("the host brand", () => {
   });
 
   it("reads a sender with or without a display name", () => {
-    expect(parseEmailSender("LobbyStack <no-reply@localhost>")).toEqual({ name: "LobbyStack", address: "no-reply@localhost" });
+    expect(parseEmailSender("RingDong <no-reply@localhost>")).toEqual({ name: "RingDong", address: "no-reply@localhost" });
     expect(parseEmailSender('"Acme, Inc." <a@example.test>')).toEqual({ name: "Acme, Inc.", address: "a@example.test" });
     expect(parseEmailSender(" a@example.test ")).toEqual({ name: "", address: "a@example.test" });
     expect(parseEmailSender("<a@example.test>")).toEqual({ name: "", address: "a@example.test" });
@@ -81,7 +81,7 @@ describe("the brand an email goes out under", () => {
 });
 
 describe("an email's sender and Reply-To", () => {
-  const host = hostBrand({ environment: { EMAIL_FROM: "LobbyStack <no-reply@example.test>", EMAIL_REPLY_TO: "support@example.test" }, saved: null, links: resolveBrandLinks({}) });
+  const host = hostBrand({ environment: { EMAIL_FROM: "RingDong <no-reply@example.test>", EMAIL_REPLY_TO: "support@example.test" }, saved: null, links: resolveBrandLinks({}) });
 
   it("leaves the host's sender to EMAIL_FROM as written, with the host's Reply-To", () => {
     expect(emailSender(host, {})).toEqual({ replyTo: "support@example.test" });

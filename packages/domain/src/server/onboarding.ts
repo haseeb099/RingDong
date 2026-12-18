@@ -328,10 +328,10 @@ const WELCOME_RETRY_MS = 30_000;
 export type WelcomeEmailResult = { status: "queued" | "skipped" } | { status: "waiting"; retryAt: Date };
 
 const WELCOME_SUBJECTS: Record<InterfaceLocale, (firstName: string) => string> = {
-  en: (name) => (name ? `Welcome to LobbyStack, ${name}` : "Welcome to LobbyStack"),
-  fr: (name) => (name ? `Bienvenue chez LobbyStack, ${name}` : "Bienvenue chez LobbyStack"),
-  es: (name) => (name ? `Le damos la bienvenida a LobbyStack, ${name}` : "Le damos la bienvenida a LobbyStack"),
-  sr: (name) => (name ? `Dobro došli u LobbyStack, ${name}` : "Dobro došli u LobbyStack"),
+  en: (name) => (name ? `Welcome to RingDong, ${name}` : "Welcome to RingDong"),
+  fr: (name) => (name ? `Bienvenue chez RingDong, ${name}` : "Bienvenue chez RingDong"),
+  es: (name) => (name ? `Le damos la bienvenida a RingDong, ${name}` : "Le damos la bienvenida a RingDong"),
+  sr: (name) => (name ? `Dobro došli u RingDong, ${name}` : "Dobro došli u RingDong"),
 };
 
 /** Where the welcome email's button lands: Home, with the phone step open on its forwarding steps or its number picker. */

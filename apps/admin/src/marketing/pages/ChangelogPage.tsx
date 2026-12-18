@@ -26,27 +26,27 @@ import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
 const pageCopy = {
   en: {
-    h1: "LobbyStack changelog: AI receptionist product updates",
+    h1: "RingDong changelog: AI receptionist product updates",
     intro:
-      "Follow new AI receptionist features, dashboard improvements, integrations, and shipped changes from the LobbyStack team.",
+      "Follow new AI receptionist features, dashboard improvements, integrations, and shipped changes from the RingDong team.",
     breadcrumb: "Changelog",
   },
   fr: {
-    h1: "Journal LobbyStack: mises à jour du réceptionniste IA",
+    h1: "Journal RingDong: mises à jour du réceptionniste IA",
     intro:
-      "Suivez les nouveautés du réceptionniste IA, les améliorations du tableau de bord, les intégrations et les changements publiés par l'équipe LobbyStack.",
+      "Suivez les nouveautés du réceptionniste IA, les améliorations du tableau de bord, les intégrations et les changements publiés par l'équipe RingDong.",
     breadcrumb: "Journal des changements",
   },
   es: {
-    h1: "Registro de cambios de LobbyStack: novedades de la recepcionista con IA",
+    h1: "Registro de cambios de RingDong: novedades de la recepcionista con IA",
     intro:
-      "Siga las nuevas funciones de la recepcionista con IA, las mejoras del panel, las integraciones y los cambios que publica el equipo de LobbyStack.",
+      "Siga las nuevas funciones de la recepcionista con IA, las mejoras del panel, las integraciones y los cambios que publica el equipo de RingDong.",
     breadcrumb: "Registro de cambios",
   },
   sr: {
-    h1: "LobbyStack dnevnik izmena: novosti o AI recepcioneru",
+    h1: "RingDong dnevnik izmena: novosti o AI recepcioneru",
     intro:
-      "Pratite nove funkcije AI recepcionera, poboljšanja kontrolne table, integracije i izmene koje objavljuje LobbyStack tim.",
+      "Pratite nove funkcije AI recepcionera, poboljšanja kontrolne table, integracije i izmene koje objavljuje RingDong tim.",
     breadcrumb: "Dnevnik izmena",
   },
 } satisfies Record<

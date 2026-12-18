@@ -12,7 +12,7 @@ export const GET = operatorRoute(async ({ request, businessId, transaction }) =>
   if (!redisUrl) {
     return new Response("Realtime is not configured", { status: 503 });
   }
-  const channel = `${process.env.REDIS_PREFIX ?? "lobbystack"}:realtime:${businessId}`;
+  const channel = `${process.env.REDIS_PREFIX ?? "ringdong"}:realtime:${businessId}`;
   const encoder = new TextEncoder();
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   let cleanup: (closeController?: boolean) => Promise<void> = async () => undefined;
@@ -23,7 +23,7 @@ export const GET = operatorRoute(async ({ request, businessId, transaction }) =>
         protocol: 2,
         maxRetriesPerRequest: 1,
         lazyConnect: true,
-        connectionName: `lobbystack:sse:${businessId}`,
+        connectionName: `ringdong:sse:${businessId}`,
       });
       let closed = false;
       const onAbort = () => { void cleanup(); };

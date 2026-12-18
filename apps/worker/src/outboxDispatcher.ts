@@ -17,12 +17,12 @@ const PRUNE_INTERVAL_MS = 60 * 60_000;
 
 export class OutboxDispatcher {
   private readonly dispatcherId = randomUUID();
-  private readonly dispatchFailures = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.dispatch_failures");
-  private readonly deadLettered = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.dead_lettered");
-  private readonly pollFailures = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.poll_failures");
-  private readonly publishDuration = getMeter("lobbystack-worker").createHistogram("lobbystack.outbox.publish_duration_ms", { unit: "ms" });
-  private readonly published = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.published");
-  private readonly publishAge = getMeter("lobbystack-worker").createHistogram("lobbystack.outbox.publish_age_ms", { unit: "ms" });
+  private readonly dispatchFailures = getMeter("ringdong-worker").createCounter("ringdong.outbox.dispatch_failures");
+  private readonly deadLettered = getMeter("ringdong-worker").createCounter("ringdong.outbox.dead_lettered");
+  private readonly pollFailures = getMeter("ringdong-worker").createCounter("ringdong.outbox.poll_failures");
+  private readonly publishDuration = getMeter("ringdong-worker").createHistogram("ringdong.outbox.publish_duration_ms", { unit: "ms" });
+  private readonly published = getMeter("ringdong-worker").createCounter("ringdong.outbox.published");
+  private readonly publishAge = getMeter("ringdong-worker").createHistogram("ringdong.outbox.publish_age_ms", { unit: "ms" });
   private nextPruneAt = 0;
 
   constructor(private readonly db: Database, private readonly queues: Map<string, ReturnType<typeof createQueue>>) {}
@@ -59,7 +59,7 @@ export class OutboxDispatcher {
         this.publishAge.record(Math.max(0, Date.now() - row.createdAt.getTime()), { topic });
       } catch (error) {
         outcome = "error";
-        const attributes = { "lobbystack.outbox.topic": row.topic };
+        const attributes = { "ringdong.outbox.topic": row.topic };
         const deadLettered = await markOutboxFailed(this.db, row, error, new Date(Date.now() + Math.min(300_000, 2 ** row.attempts * 1000)));
         this.dispatchFailures.add(1, attributes);
         if (deadLettered) {

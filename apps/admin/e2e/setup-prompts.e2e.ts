@@ -10,7 +10,7 @@ import { COOKIE_CONSENT_STORAGE_KEY, COOKIE_CONSENT_VERSION } from "../src/marke
 // Mintlify hosts the Help Center's buttons, so this suite can't reach them.
 // scripts/write-setup-prompts.test.ts keeps their text equal to the same source.
 
-const site = `http://lobbystack.localhost:${new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000").port || "13000"}`;
+const site = `http://ringdong.localhost:${new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000").port || "13000"}`;
 
 const surfaces: { path: string; locale: InterfaceLocale; prompts: SetupPromptId[] }[] = [
   { path: "/features/mcp/", locale: "en", prompts: ["no-code", "saas", "white-label"] },

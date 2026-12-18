@@ -1,18 +1,21 @@
+import { DEFAULT_APP_NAME, brandLinks } from "@lobbystack/shared"
+
 import { DEFAULT_LOCALE, localeTag, type Locale } from "@/marketing/i18n/config"
 
-export const SITE_URL = "https://lobbystack.com"
+/** The marketing origin. NEXT_PUBLIC_LANDING_SITE_URL overrides it at build time. */
+export const SITE_URL = brandLinks().siteUrl
 
-export const SITE_NAME = "LobbyStack"
+export const SITE_NAME = DEFAULT_APP_NAME
 
 export const DEFAULT_TITLE =
-  "AI Receptionist Software for Small Businesses | LobbyStack"
+  "AI Receptionist Software for Small Businesses | RingDong"
 
 export const DEFAULT_DESCRIPTION =
-  "LobbyStack answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
+  "RingDong answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
 
 export const DEFAULT_OG_IMAGE = "/og/index.jpg"
 
-export const HOMEPAGE_OG_IMAGE = "/og/lobbystack-og.webp"
+export const HOMEPAGE_OG_IMAGE = "/og/index.jpg"
 
 export const OG_IMAGE_WIDTH = 1200
 
@@ -21,21 +24,12 @@ export const OG_IMAGE_HEIGHT = 675
 export const SEARCH_PATH = "/search/"
 
 const BRAND_ALIASES = [
-  "lobbystack",
-  "Lobby Stack",
-  "LobbyStack AI receptionist",
-  "LobbyStack open-source AI receptionist",
+  "ringdong",
+  "Ring Dong",
+  "RingDong AI receptionist",
 ]
 
-const BRAND_SAME_AS = [
-  "https://github.com/lobbystack",
-  "https://github.com/lobbystack/lobbystack",
-  "https://www.capterra.com/p/10046185/LobbyStack/",
-  "https://sourceforge.net/software/product/LobbyStack/",
-  "https://www.g2.com/products/lobbystack/reviews",
-  "https://alternativeto.net/software/lobbystack/about/",
-  "https://www.saashub.com/lobbystack",
-]
+const BRAND_SAME_AS = [SITE_URL]
 
 export type JsonLd = Record<string, unknown>
 
@@ -131,18 +125,18 @@ export const organizationJsonLd = (): JsonLd => ({
   "@type": "Organization",
   "@id": absoluteUrl("/#organization"),
   name: SITE_NAME,
-  legalName: "Lobbystack Inc.",
+  legalName: SITE_NAME,
   alternateName: BRAND_ALIASES,
   url: absoluteUrl("/"),
   logo: {
     "@type": "ImageObject",
     "@id": absoluteUrl("/#logo"),
-    url: absoluteUrl("/lobbystack-logo-long.webp"),
-    width: 1030,
-    height: 286,
+    url: absoluteUrl("/brand/wordmark.svg"),
+    width: 168,
+    height: 32,
   },
   description:
-    "LobbyStack is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
+    "RingDong is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
   sameAs: BRAND_SAME_AS,
   knowsAbout: [
     "AI receptionist software",
@@ -154,8 +148,8 @@ export const organizationJsonLd = (): JsonLd => ({
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    email: "support@lobbystack.com",
-    url: "https://docs.lobbystack.com",
+    email: "support@ringdong.example",
+    url: "https://docs.ringdong.example",
   },
 })
 
@@ -195,7 +189,7 @@ export const webPageJsonLd = ({
   image?: string | undefined
   type?: "WebPage" | "CollectionPage"
   locale?: Locale | undefined
-  /** The @id of the thing the page is about, when it isn't LobbyStack itself. */
+  /** The @id of the thing the page is about, when it isn't RingDong itself. */
   about?: string | undefined
 }): JsonLd => {
   const url = absoluteUrl(normalizedPath(path))
@@ -272,7 +266,7 @@ export const softwareApplicationJsonLd = (
   inLanguage: localeLanguage(options.locale),
   isAccessibleForFree: true,
   keywords:
-    "LobbyStack, lobbystack, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
+    "RingDong, ringdong, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
   brand: {
     "@id": absoluteUrl("/#organization"),
   },
@@ -286,10 +280,10 @@ export const softwareApplicationJsonLd = (
     "@id": absoluteUrl("/#organization"),
   },
   sameAs: BRAND_SAME_AS,
-  codeRepository: "https://github.com/lobbystack/lobbystack",
+  codeRepository: "https://github.com/haseeb099/RingDong",
   softwareHelp: {
     "@type": "CreativeWork",
-    url: "https://docs.lobbystack.com",
+    url: "https://docs.ringdong.example",
   },
   featureList: [
     "AI phone answering",
@@ -406,17 +400,17 @@ const blogCopy: Record<Locale, { name: string; description: string }> = {
       "Product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
   },
   fr: {
-    name: "Blog et mises a jour produit LobbyStack",
+    name: "Blog et mises a jour produit RingDong",
     description:
       "Mises a jour produit et guides pratiques sur les receptionnistes IA, la reponse telephonique et la reservation.",
   },
   es: {
-    name: "Blog y novedades de producto de LobbyStack",
+    name: "Blog y novedades de producto de RingDong",
     description:
       "Novedades de producto y guías prácticas sobre recepcionistas con IA, atención telefónica, reserva de citas y automatización de llamadas para pequeños negocios.",
   },
   sr: {
-    name: "LobbyStack blog i novosti o proizvodu",
+    name: "RingDong blog i novosti o proizvodu",
     description:
       "Novosti o proizvodu i praktični vodiči o AI recepcionerima, odgovaranju na pozive, zakazivanju termina i automatizaciji poziva za male firme.",
   },

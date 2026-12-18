@@ -10,7 +10,7 @@ describe("greetingName", () => {
 
   it("greets nobody by the name sign-up took from the email address", () => {
     expect(greetingName("raphael.morency", "raphael.morency@icloud.com")).toBe("");
-    expect(greetingName("Hello", "hello@lobbystack.com")).toBe("");
+    expect(greetingName("Hello", "hello@ringdong.example")).toBe("");
   });
 
   it("greets nobody without a name", () => {

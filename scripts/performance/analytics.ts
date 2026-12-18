@@ -88,5 +88,5 @@ try {
 } finally {
   await auth.db.delete(users).where(eq(users.id, userId));
   await Promise.all([auth.pool.end(), worker.pool.end(), app.pool.end(), migrator.pool.end()]);
-  await writeFile(process.env.PERFORMANCE_OUTPUT ?? "/tmp/lobbystack-performance/analytics.json", JSON.stringify({ ...metadata, providerMode: "not-invoked", results }, null, 2));
+  await writeFile(process.env.PERFORMANCE_OUTPUT ?? "/tmp/ringdong-performance/analytics.json", JSON.stringify({ ...metadata, providerMode: "not-invoked", results }, null, 2));
 }

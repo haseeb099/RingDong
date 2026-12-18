@@ -1,3 +1,4 @@
+import "./zodJitless";
 import { z } from "zod";
 
 export { isMaintenanceMode } from "./maintenance";
@@ -290,7 +291,7 @@ export function defaultGreeting(businessName: string, locale: RuntimeLocale = "e
 }
 
 /**
- * Whether LobbyStack wrote this greeting for the language, so it can follow a
+ * Whether RingDong wrote this greeting for the language, so it can follow a
  * change of caller language. Businesses created before the default asked a
  * question have "Thanks for calling {name}.", and Portuguese ones from before
  * the greeting dropped "Obrigado" have that one.
@@ -326,7 +327,7 @@ export function defaultAgentName(locale: RuntimeLocale = "en"): string {
   return agentNames[locale];
 }
 
-/** Whether LobbyStack gave an agent this name in some language, so it can follow a change of caller language. */
+/** Whether RingDong gave an agent this name in some language, so it can follow a change of caller language. */
 export function isDefaultAgentName(name: string): boolean {
   return Object.values(agentNames).includes(name);
 }
@@ -584,7 +585,7 @@ export { normalizeWidgetOrigin, WIDGET_COLOR_PATTERN, widgetEmbedSnippet, widget
 export type WidgetAppearance = { color?: string; position?: WidgetPosition; locale?: InterfaceLocale; defaultLocale?: InterfaceLocale };
 
 /** The global the keyed loader fills before its own code runs, one entry per widget key. */
-export const WIDGET_APPEARANCE_GLOBAL = "__lobbyStackWidgetAppearance";
+export const WIDGET_APPEARANCE_GLOBAL = "__ringDongWidgetAppearance";
 
 export type WidgetLeadFormConfig = {
   enabled: boolean;

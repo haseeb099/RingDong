@@ -25,7 +25,7 @@ const render = (locale: Locale) => renderToStaticMarkup(<WhiteLabelPage locale={
 describe("white-label page", () => {
   it.each(SUPPORTED_LOCALES)("sends partner signups to White Label signup in %s", (locale) => {
     const html = render(locale)
-    const signup = `https://app.lobbystack.com/partner/signup?lng=${locale}`
+    const signup = `https://app.ringdong.example/partner/signup?lng=${locale}`
     const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href?.replaceAll("&amp;", "&"))
     // The hero, the four tier cards and the closing section.
     expect(hrefs.filter((href) => href === signup)).toHaveLength(6)
@@ -109,7 +109,7 @@ describe("white-label page", () => {
   it.each(SUPPORTED_LOCALES)("publishes %s metadata with its FAQ as structured data", (locale) => {
     const seo = whiteLabelPageSeo(locale)
     expect(seo.canonicalPath).toBe(locale === "en" ? "/white-label/" : `/${locale}/white-label/`)
-    expect(seo.title).toContain("LobbyStack")
+    expect(seo.title).toContain("RingDong")
     expect(seo.description?.length).toBeLessThanOrEqual(160)
     const faqPage = seo.jsonLd?.find((item) => item["@type"] === "FAQPage")
     expect(faqPage?.mainEntity).toHaveLength(getWhiteLabelFaqs(locale).length)

@@ -4,7 +4,7 @@ seoTitle: "AI Receptionist API: Add Call Answering to Your SaaS"
 description: "Use an AI receptionist API to give each customer of your SaaS a receptionist and a phone number, with curl examples for setup, numbers, webhooks and limits."
 pubDate: 2026-11-01T09:00:00-05:00
 updatedDate: 2026-11-01T09:00:00-05:00
-author: "LobbyStack Team"
+author: "RingDong Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/ai-receptionist-api-hero.webp"
@@ -13,7 +13,7 @@ locale: "en"
 canonicalSlug: "ai-receptionist-api"
 ---
 
-An **AI receptionist API** lets your software create a receptionist for each of your customers, buy it a phone number and read every call from your own code. With LobbyStack, one platform key does all of that through the v1 API, and your customers stay inside your product.
+An **AI receptionist API** lets your software create a receptionist for each of your customers, buy it a phone number and read every call from your own code. With RingDong, one platform key does all of that through the v1 API, and your customers stay inside your product.
 
 This guide walks through the requests in order. It suits a booking tool, a practice management system, a field service app or any SaaS whose customers miss calls. You need a server that can make HTTPS requests and receive a webhook.
 
@@ -21,7 +21,7 @@ This guide walks through the requests in order. It suits a booking tool, a pract
 
 A voice agent API gives you a talking agent, and you build the job around it. A receptionist API starts one level higher: the job already exists, and you configure it for each customer.
 
-| You need | Voice agent API | LobbyStack v1 API |
+| You need | Voice agent API | RingDong v1 API |
 | --- | --- | --- |
 | The conversation | Your prompt, tools and call logic | A receptionist on [GPT-Live](/blog/ai-voice-agent-gpt-live/), set up with a greeting, rules and knowledge |
 | What it knows | Your own retrieval | Website reads, files, FAQs and notes through `/knowledge` |
@@ -34,21 +34,21 @@ If you need outbound campaigns or a custom call flow, a voice agent API fits bet
 
 ## Step 1: Get a platform key
 
-[Sign up as a partner](https://docs.lobbystack.com/white-label/sign-up), the account LobbyStack gives companies that serve many businesses. Then open the partner console's **API keys** page and create a key with these scopes:
+[Sign up as a partner](https://docs.ringdong.example/white-label/sign-up), the account RingDong gives companies that serve many businesses. Then open the partner console's **API keys** page and create a key with these scopes:
 
 - `businesses:create`, `business:read` and `business:write`
 - `knowledge:read` and `knowledge:write`
 - `phone_numbers:manage` and `phone_numbers:purchase`, which you turn on as **Find, buy and replace phone numbers**
 - `calls:read`, `appointments:read`, `messages:read` and `webhooks:manage`
 
-Keep the key on your server. The Free tier lets you build and test every step except buying a number, which needs a [paid tier](https://docs.lobbystack.com/white-label/tiers).
+Keep the key on your server. The Free tier lets you build and test every step except buying a number, which needs a [paid tier](https://docs.ringdong.example/white-label/tiers).
 
 ## Step 2: Create a business for each customer
 
-Each of your customers becomes one business. Leave `owner_email` out, so LobbyStack sends nobody an invitation and your key runs the business:
+Each of your customers becomes one business. Leave `owner_email` out, so RingDong sends nobody an invitation and your key runs the business:
 
 ```bash
-curl https://app.lobbystack.com/api/v1/businesses \
+curl https://app.ringdong.example/api/v1/businesses \
   -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
   -H "Idempotency-Key: $YOUR_CUSTOMER_ID-business" \
   -H "Content-Type: application/json" \
@@ -62,7 +62,7 @@ curl https://app.lobbystack.com/api/v1/businesses \
 Point it at the customer's website. The first read takes a sample of the site, and `POST /knowledge/sources/{source_id}/expand` reads the rest:
 
 ```bash
-curl https://app.lobbystack.com/api/v1/knowledge/sources \
+curl https://app.ringdong.example/api/v1/knowledge/sources \
   -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
   -H "LobbyStack-Business: $BUSINESS_ID" \
   -H "Content-Type: application/json" \
@@ -72,29 +72,29 @@ curl https://app.lobbystack.com/api/v1/knowledge/sources \
 Then set how it answers:
 
 ```bash
-curl -X PATCH https://app.lobbystack.com/api/v1/receptionist \
+curl -X PATCH https://app.ringdong.example/api/v1/receptionist \
   -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
   -H "LobbyStack-Business: $BUSINESS_ID" \
   -H "Content-Type: application/json" \
   -d '{"greeting":"Thanks for calling Harbor Dental, how can I help?","transfer_mode":"on_urgent","transfer_number":"+14165550100","booking_mode":"request"}'
 ```
 
-Set `transfer_number` on every business your key runs. A business with no owner has nobody else to reach, so LobbyStack refuses calls the receptionist can't take when the number is missing.
+Set `transfer_number` on every business your key runs. A business with no owner has nobody else to reach, so RingDong refuses calls the receptionist can't take when the number is missing.
 
 Your product already holds much of this data. Map your customer's services to `POST /services`, their FAQs to `POST /knowledge` and their policies to `POST /rules`, so a settings page in your app becomes the receptionist's setup.
 
 ## Step 4: Buy a phone number
 
-Search, then claim an offer within 5 minutes. LobbyStack sells numbers in the United States, Canada, Puerto Rico, the United Kingdom, Australia and New Zealand:
+Search, then claim an offer within 5 minutes. RingDong sells numbers in the United States, Canada, Puerto Rico, the United Kingdom, Australia and New Zealand:
 
 ```bash
-curl https://app.lobbystack.com/api/v1/phone-numbers/search \
+curl https://app.ringdong.example/api/v1/phone-numbers/search \
   -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
   -H "LobbyStack-Business: $BUSINESS_ID" \
   -H "Content-Type: application/json" \
   -d '{"country":"CA","area_code":"416"}'
 
-curl https://app.lobbystack.com/api/v1/phone-numbers/claims \
+curl https://app.ringdong.example/api/v1/phone-numbers/claims \
   -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
   -H "LobbyStack-Business: $BUSINESS_ID" \
   -H "Idempotency-Key: $YOUR_CUSTOMER_ID-number" \
@@ -111,20 +111,20 @@ Finish with `POST /onboarding/complete`. Send `{"skip_number":true}` for a busin
 Subscribe an endpoint for each business, so you never need to poll:
 
 ```bash
-curl https://app.lobbystack.com/api/v1/webhooks \
+curl https://app.ringdong.example/api/v1/webhooks \
   -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
   -H "LobbyStack-Business: $BUSINESS_ID" \
   -H "Content-Type: application/json" \
-  -d '{"url":"https://api.yourapp.example/hooks/lobbystack","events":["call.completed","appointment.booked","message.taken"]}'
+  -d '{"url":"https://api.yourapp.example/hooks/ringdong","events":["call.completed","appointment.booked","message.taken"]}'
 ```
 
-The response carries the signing secret once, so store it then. Payloads follow the [Standard Webhooks format](https://docs.lobbystack.com/api/webhooks), and the `data` of `call.completed` has the same shape as `GET /calls`: `outcome`, `summary`, `caller_phone`, `duration_seconds` and more. `GET /calls/{call_id}` returns the transcript.
+The response carries the signing secret once, so store it then. Payloads follow the [Standard Webhooks format](https://docs.ringdong.example/api/webhooks), and the `data` of `call.completed` has the same shape as `GET /calls`: `outcome`, `summary`, `caller_phone`, `duration_seconds` and more. `GET /calls/{call_id}` returns the transcript.
 
 Show those in your customer's dashboard. Sum `duration_seconds` by business if you want to meter usage on your own invoices.
 
 ## How do you bill your customers?
 
-You bill them yourself, inside your SaaS. LobbyStack's [packages](https://docs.lobbystack.com/white-label/packages) need an owner to pay at checkout, so a business with no owner can't take one. You pay LobbyStack one [tier](/white-label/) for a pool of minutes that all your businesses share:
+You bill them yourself, inside your SaaS. RingDong's [packages](https://docs.ringdong.example/white-label/packages) need an owner to pay at checkout, so a business with no owner can't take one. You pay RingDong one [tier](/white-label/) for a pool of minutes that all your businesses share:
 
 | Tier | Monthly price | Pool | Numbers included | Extra minute |
 | --- | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ You bill them yourself, inside your SaaS. LobbyStack's [packages](https://docs.l
 | Growth | $199 | 1,300 minutes | 10 | $0.15 |
 | Scale | $499 | 4,000 minutes | 25 | $0.12 |
 
-Annual billing takes 20% off. Each extra number costs what LobbyStack pays for it, billed monthly. Prices are in US dollars, as of November 1, 2026.
+Annual billing takes 20% off. Each extra number costs what RingDong pays for it, billed monthly. Prices are in US dollars, as of November 1, 2026.
 
 ## What limits should you plan around?
 
@@ -140,17 +140,17 @@ Annual billing takes 20% off. Each extra number costs what LobbyStack pays for i
 - **Number limits.** Your businesses buy up to 2 numbers a day or your tier's included count, whichever is more. Over 30 days they buy up to 5, or twice your included count. A business can replace its number once.
 - **Calendars.** Google, Cal.com and Calendly each ask a person to agree in a browser, so the API can't connect a calendar alone. `POST /calendars/google/connect` and the matching `calcom` and `calendly` routes return a link, and whoever opens it signs in as an admin of the business. Invite that person with `POST /team/invitations`, which needs `team:manage`, or use `booking_mode` `off` or `request` if your product holds the calendar.
 - **Handover.** A key can't invite an owner later, so you can't release a business you created without one. Use `owner_email` for customers who may want their own login.
-- **Alerts.** Your partner's owners and admins get the operational emails, such as a failed transfer or a calendar that stopped syncing. [The Help Center lists them](https://docs.lobbystack.com/white-label/api-keys#run-businesses-from-your-own-product).
+- **Alerts.** Your partner's owners and admins get the operational emails, such as a failed transfer or a calendar that stopped syncing. [The Help Center lists them](https://docs.ringdong.example/white-label/api-keys#run-businesses-from-your-own-product).
 
 ## Can a coding assistant do this for you?
 
 Yes. Keep the key in your environment and give Claude Code, Codex or Cursor a prompt like this:
 
 ```text
-Read https://app.lobbystack.com/api/v1/openapi.json and
-https://docs.lobbystack.com/white-label/api-keys.
+Read https://app.ringdong.example/api/v1/openapi.json and
+https://docs.ringdong.example/white-label/api-keys.
 
-Add a server-side LobbyStack client to this app. When a customer turns on call
+Add a server-side RingDong client to this app. When a customer turns on call
 answering, create a business with no owner_email, read their website, set the
 greeting and transfer number from their settings, and save the business ID.
 Add a webhook route that verifies the signature and stores call.completed.
@@ -158,30 +158,30 @@ Read the key from LOBBYSTACK_PLATFORM_KEY. Never send it to the browser.
 Show me the plan before you write code.
 ```
 
-The OpenAPI document needs no key, and LobbyStack generates it from the schemas the server validates against. The `lobbystack onboard` command also builds a business from [one YAML or JSON file](https://docs.lobbystack.com/api/cli), which helps when your team sets up customers by hand.
+The OpenAPI document needs no key, and RingDong generates it from the schemas the server validates against. The `ringdong onboard` command also builds a business from [one YAML or JSON file](https://docs.ringdong.example/api/cli), which helps when your team sets up customers by hand.
 
 ## FAQ
 
 ### What is an AI receptionist API?
 
-An AI receptionist API is a set of HTTP endpoints that create and run a phone receptionist from your own software. You set its knowledge, greeting and rules, give it a number, and read calls, messages and appointments back. LobbyStack's API lives at `https://app.lobbystack.com/api/v1`.
+An AI receptionist API is a set of HTTP endpoints that create and run a phone receptionist from your own software. You set its knowledge, greeting and rules, give it a number, and read calls, messages and appointments back. RingDong's API lives at `https://app.ringdong.example/api/v1`.
 
-### Do my customers see LobbyStack?
+### Do my customers see RingDong?
 
-Callers hear the business's name, and your customers use your product. Text messages run on LobbyStack's verified number, so a customer's first appointment text and the reply to HELP name LobbyStack. The [White Label overview](https://docs.lobbystack.com/white-label/overview) lists each place.
+Callers hear the business's name, and your customers use your product. Text messages run on RingDong's verified number, so a customer's first appointment text and the reply to HELP name RingDong. The [White Label overview](https://docs.ringdong.example/white-label/overview) lists each place.
 
 ### Can my customers choose the voice?
 
-Yes, from GPT-Live's voices, with `voice` on `PATCH /receptionist`. LobbyStack doesn't clone voices.
+Yes, from GPT-Live's voices, with `voice` on `PATCH /receptionist`. RingDong doesn't clone voices.
 
 ### Does the receptionist answer text messages or website chat?
 
-No. LobbyStack sends alerts and appointment texts, and its receptionist doesn't reply to inbound texts with AI. Website chat isn't part of hosted plans, so `POST /widget-keys` returns `403` there.
+No. RingDong sends alerts and appointment texts, and its receptionist doesn't reply to inbound texts with AI. Website chat isn't part of hosted plans, so `POST /widget-keys` returns `403` there.
 
 ### Can I self-host instead?
 
-Yes. LobbyStack is [MIT licensed](https://github.com/lobbystack/lobbystack), and the [Railway template](https://docs.lobbystack.com/self-hosting/overview) deploys the admin, the worker and their data stores. You supply OpenAI and Twilio credentials, then finish the email and phone steps the guide lists. On your own deployment, you make host keys with `pnpm platform-key:create`.
+Yes. RingDong is [MIT licensed](https://github.com/haseeb099/RingDong), and the [Railway template](https://docs.ringdong.example/self-hosting/overview) deploys the admin, the worker and their data stores. You supply OpenAI and Twilio credentials, then finish the email and phone steps the guide lists. On your own deployment, you make host keys with `pnpm platform-key:create`.
 
 ## Build your first business
 
-[Sign up as a partner](/white-label/) on the Free tier and run steps 1 to 3 against one test business, then open it in the console and place a browser test call. The [API overview](https://docs.lobbystack.com/api/overview) and [platform key guide](https://docs.lobbystack.com/white-label/api-keys) cover the rest.
+[Sign up as a partner](/white-label/) on the Free tier and run steps 1 to 3 against one test business, then open it in the console and place a browser test call. The [API overview](https://docs.ringdong.example/api/overview) and [platform key guide](https://docs.ringdong.example/white-label/api-keys) cover the rest.

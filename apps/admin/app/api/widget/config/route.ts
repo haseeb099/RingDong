@@ -36,7 +36,7 @@ export async function GET(request: Request) {
       greeting: session.config.greeting ?? agentSnapshot?.greeting ?? undefined,
       snapshotPresent: snapshot !== null,
       businessSlug: session.businessSlug,
-      // LobbyStack's own chat offers its call only where the landing demo would.
+      // RingDong's own chat offers its call only where the landing demo would.
       voiceEnabled: snapshot !== null && businessHasPhoneNumber(snapshot) && browserCallAllowedForRequest(request, session.hostSiteWidget ? "host_site_widget" : null).allowed,
     });
   } catch (error) {

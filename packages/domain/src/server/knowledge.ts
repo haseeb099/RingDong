@@ -24,7 +24,7 @@ import { resolveSmsSender } from "./smsSender";
 import { documentInScope, knowledgeScopeFor, snippetInScope, type KnowledgeScope } from "./knowledgeScope";
 import { isWebsiteImportStalled, websiteImportDispatchSql, type WebsiteImportDispatch } from "./websiteImportHealth";
 
-const ragMeter = getMeter("lobbystack-rag");
+const ragMeter = getMeter("ringdong-rag");
 const searchDuration = ragMeter.createHistogram("rag.search.duration_ms", { unit: "ms" });
 const searchResultCount = ragMeter.createHistogram("rag.search.result_count", { unit: "{result}" });
 const snapshotRefreshDuration = ragMeter.createHistogram("rag.snapshot_refresh.duration_ms", { unit: "ms" });
