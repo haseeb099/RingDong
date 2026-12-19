@@ -5,7 +5,7 @@ sidebarTitle: "ChatGPT"
 contentType: "How-to"
 ---
 
-The server URL is `https://app.ringtoz.com/api/mcp`. Replace `app.ringtoz.com` with your own domain if you self-host. ChatGPT connects to it from the internet, so a self-hosted RINGTOZ needs a public HTTPS address.
+The server URL is `https://app.ringtoz.com/api/mcp`.
 
 See [MCP server](/ai/mcp) for the tools each permission unlocks.
 
@@ -44,7 +44,7 @@ curl https://api.openai.com/v1/responses \
       "type": "mcp",
       "server_label": "ringdong",
       "server_url": "https://app.ringtoz.com/api/mcp",
-      "headers": { "Authorization": "Bearer '"$LOBBYSTACK_API_KEY"'" },
+      "headers": { "Authorization": "Bearer '"$RINGTOZ_API_KEY"'" },
       "require_approval": "always"
     }],
     "input": "Who called yesterday and asked for a callback?"
@@ -71,7 +71,7 @@ To use an API key instead, add RINGTOZ to `~/.codex/config.toml`. Codex reads th
 ```toml ~/.codex/config.toml
 [mcp_servers.ringdong]
 url = "https://app.ringtoz.com/api/mcp"
-bearer_token_env_var = "LOBBYSTACK_API_KEY"
+bearer_token_env_var = "RINGTOZ_API_KEY"
 ```
 
-Export `LOBBYSTACK_API_KEY` in your shell before you start Codex.
+Export `RINGTOZ_API_KEY` in your shell before you start Codex.

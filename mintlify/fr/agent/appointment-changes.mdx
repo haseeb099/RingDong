@@ -66,15 +66,11 @@ Avec **Code PIN sur le clavier**, l'agent demande à l'appelant de saisir son co
   </Step>
 </Steps>
 
-Pour donner un code PIN à de nombreux clients à la fois, utilisez la [ligne de commande](/fr/api/cli) ou l'[API](/fr/api/overview). `ringdong contacts generate-pins --all` crée un code PIN pour chaque contact qui a un numéro de téléphone et aucun code PIN, et affiche chaque code PIN cette seule fois. `ringdong contacts set-pins` définit les codes PIN que vous choisissez. Dans l'API, ce sont `POST /contacts/passcodes/generate` et `POST /contacts/passcodes`.
+Pour donner un code PIN à de nombreux clients à la fois, utilisez la [ligne de commande](/fr/api/cli) ou l'[API](/fr/api/overview). `ringtoz contacts generate-pins --all` crée un code PIN pour chaque contact qui a un numéro de téléphone et aucun code PIN, et affiche chaque code PIN cette seule fois. `ringtoz contacts set-pins` définit les codes PIN que vous choisissez. Dans l'API, ce sont `POST /contacts/passcodes/generate` et `POST /contacts/passcodes`.
 
 L'appelant peut essayer son code PIN 3 fois par modification. Après 5 codes PIN erronés d'affilée, même sur plusieurs appels, le code PIN est bloqué et la fiche contact l'indique. Définir un nouveau code PIN le débloque.
 
 Un appelant sans code PIN, ou dont le code PIN est bloqué, ne peut pas modifier ses rendez-vous par téléphone. L'agent transmet plutôt sa demande d'annulation ou de report à votre équipe. Chaque demande apparaît sous **Action requise** sur **Accueil**, et un clic dessus ouvre l'appel dans la **Boîte de réception**. Dans l'onglet **Détails** de l'appel, cliquez sur **Approuver l’annulation** pour annuler le rendez-vous, ou sur **Approuver le report** pour le déplacer à l'horaire demandé par l'appelant. Cliquez sur **Autre heure** pour choisir un autre horaire. Si cet horaire n'est plus libre, le rendez-vous reste inchangé et la demande reste ouverte.
-
-<Warning>
-  Sur une installation auto-hébergée de RINGTOZ, les codes PIN sont vérifiés avec le `OTP_HASH_SECRET` du serveur (ou `ENCRYPTION_KEY` s'il n'est pas défini). Si ce secret change, tous les codes PIN enregistrés cessent de fonctionner et doivent être redéfinis.
-</Warning>
 
 ## Mises à jour automatiques du calendrier
 

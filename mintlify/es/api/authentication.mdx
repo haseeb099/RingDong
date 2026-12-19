@@ -29,7 +29,7 @@ Ponga la clave en el encabezado `Authorization`:
 
 ```bash
 curl https://app.ringtoz.com/api/v1/calls \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  -H "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 Una clave ausente, desconocida o revocada devuelve `401` con el código `unauthorized`.
@@ -80,7 +80,7 @@ Para suscribir un endpoint a un evento o cambiar su URL, su clave también neces
 
 ## Claves de plataforma
 
-Una clave de plataforma (`lsp_...`) incorpora y gestiona muchos negocios, mientras que una clave de API actúa sobre uno solo. Puede usarlas para configurar los negocios que atiende, por ejemplo con [`ringtoz onboard`](/es/api/cli). Un socio crea sus propias claves de plataforma en su consola de socios. El anfitrión, es decir, quien opera el despliegue, define las demás en `PLATFORM_API_KEYS`.
+Una clave de plataforma (`lsp_...`) incorpora y gestiona muchos negocios, mientras que una clave de API actúa sobre uno solo. Puede usarlas para configurar los negocios que atiende, por ejemplo con [`ringtoz onboard`](/es/api/cli). Un socio crea sus propias claves de plataforma en su consola de socios. RINGTOZ emite las claves de plataforma del anfitrión.
 
 ### Cree la clave de plataforma de un socio
 
@@ -102,7 +102,7 @@ Con la clave de plataforma de un socio, `POST /businesses` crea un negocio del s
 
 Omita `owner_email` para un negocio que el socio gestiona por sí mismo. Nadie recibe una invitación, y una clave no puede invitar a un propietario más tarde, así que el negocio no se puede entregar. `package_id` devuelve entonces `400`, porque el pago se abre desde la invitación del propietario.
 
-Con `phone_numbers:manage` y `phone_numbers:purchase`, la clave de un socio busca, reserva y reemplaza números en su propio nombre. En un despliegue que factura los niveles, esto necesita un nivel de pago, y Free devuelve `409`. Una clave solo puede reservar una oferta que ella misma buscó, y nunca recibe una oferta de prueba. Las claves del socio comparten 20 búsquedas cada 10 minutos.
+Con `phone_numbers:manage` y `phone_numbers:purchase`, la clave de un socio busca, reserva y reemplaza números en su propio nombre. Esto necesita un nivel de pago, y Free devuelve `409`. Una clave solo puede reservar una oferta que ella misma buscó, y nunca recibe una oferta de prueba. Las claves del socio comparten 20 búsquedas cada 10 minutos.
 
 Los enlaces que devuelve la API para el negocio de un socio, como la etiqueta de script de un widget o un enlace para conectar un calendario, también llevan al panel del socio.
 
@@ -128,20 +128,18 @@ Una clave actúa con los derechos de un administrador, así que nunca cambia a u
 
 ### Cree una clave del anfitrión
 
-El panel no tiene una página para las claves del anfitrión. En un despliegue autoalojado, `pnpm platform-key:create` escribe una clave nueva en `.platform-keys/<prefix>.json` e imprime su entrada para [`PLATFORM_API_KEYS`](/es/self-hosting/environment-variables). Cada entrada define:
+El panel no tiene una página para las claves del anfitrión. Para pedir una, escriba a [hello@ringtoz.com](mailto:hello@ringtoz.com). Cada clave del anfitrión tiene:
 
-- El grupo al que pertenece la clave (`group`; pase `--group`). Las claves de un mismo grupo llegan a los mismos negocios.
-- La cuenta verificada de RINGTOZ en cuyo nombre actúa la clave (`owner_email`), que es la propietaria de los negocios que crea.
-- Si la clave llega a todos los negocios (`"access": "all"`; pase `--access all`) o, de forma predeterminada, solo a los que incorporaron las claves de su grupo (`"access": "group"`).
-- Sus permisos. Salvo que usted indique algunos, una clave nueva recibe los permisos que puede tener una clave API. `POST /businesses` necesita `businesses:create` y `POST /users` necesita `users:create`. Solo las claves de plataforma pueden tener estos dos, y una clave nueva los recibe solo si usted pasa `--create-businesses` o `--create-users`. `GET /businesses` necesita `business:read`. El comando rechaza los permisos de socio, porque una clave del anfitrión no tiene un socio en cuyo nombre actuar.
-
-Las entradas más antiguas llaman `partner` al grupo y pueden indicar `"access": "partner"`. Ambos siguen funcionando, y la clave llega a los mismos negocios. Para actualizar una, cambie `partner` por `group` y `"access": "partner"` por `"access": "group"`. Actualice primero el admin: las versiones anteriores rechazan `group`. El admin rechaza una entrada que define a la vez `partner` y `group`, y con ella todas las claves de `PLATFORM_API_KEYS`.
+- Un grupo. Las claves de un mismo grupo llegan a los mismos negocios.
+- Una cuenta verificada de RINGTOZ en cuyo nombre actúa, que es la propietaria de los negocios que crea.
+- Su alcance: todos los negocios (`all`), o solo los que incorporaron las claves de su grupo (`group`).
+- Sus permisos. `POST /businesses` necesita `businesses:create` y `POST /users` necesita `users:create`. Solo las claves de plataforma pueden tener estos dos. `GET /businesses` necesita `business:read`. Una clave del anfitrión no puede tener los permisos de socio, porque no tiene un socio en cuyo nombre actuar.
 
 <Warning>
-Una clave con `"access": "all"` actúa en nombre de la cuenta de su `owner_email` en todos los negocios del despliegue, sin formar parte de ningún equipo, y puede leerlos y cambiarlos todos. Esa clave, y esa cuenta con su contraseña, sus sesiones y su bandeja de entrada, son credenciales raíz. Déselas a la menor cantidad de personas posible, proteja la contraseña de la cuenta como la de la base de datos y quite la entrada de la clave de `PLATFORM_API_KEYS` si alguna se filtra. `pnpm platform-key:create --access all` muestra la misma advertencia.
+Una clave que llega a todos los negocios actúa en nombre de su cuenta en cada uno de ellos, sin formar parte de ningún equipo, y puede leerlos y cambiarlos todos. Trate esa clave, y esa cuenta con su contraseña, sus sesiones y su bandeja de entrada, como sus credenciales más sensibles. Déselas a la menor cantidad de personas posible. Si alguna se filtra, escriba a [hello@ringtoz.com](mailto:hello@ringtoz.com) para revocar la clave.
 </Warning>
 
-Cuando el admin se reinicia sin la entrada de una clave en `PLATFORM_API_KEYS`, las solicitudes con esa clave fallan y RINGTOZ desactiva los endpoints de webhook que creó la clave. Para conservar uno, vuelva a activarlo con otra de sus claves de plataforma.
+Cuando RINGTOZ revoca una clave del anfitrión, las solicitudes con esa clave fallan y RINGTOZ desactiva los endpoints de webhook que creó la clave. Para conservar uno, vuelva a activarlo con otra de sus claves de plataforma.
 
 ### Use una clave de plataforma
 
@@ -149,7 +147,7 @@ Cuando el admin se reinicia sin la entrada de una clave en `PLATFORM_API_KEYS`, 
 
 ```bash
 curl https://app.ringtoz.com/api/v1/services \
-  -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
+  -H "Authorization: Bearer $RINGTOZ_PLATFORM_KEY" \
   -H "RingToz-Business: 75795511-9ee2-4cb2-a89d-f173ec1dd82d"
 ```
 
@@ -173,7 +171,7 @@ Para revocar una clave de plataforma de un socio, haga clic en **Revocar** junto
 
 ## Límites de frecuencia
 
-Cada clave puede hacer 120 solicitudes por minuto. Las implementaciones autoalojadas pueden cambiar este valor con `PUBLIC_API_RATE_LIMIT_PER_MINUTE`. La ventana se reinicia al comienzo de cada minuto.
+Cada clave puede hacer 120 solicitudes por minuto. La ventana se reinicia al comienzo de cada minuto.
 
 Cada respuesta incluye estos encabezados:
 

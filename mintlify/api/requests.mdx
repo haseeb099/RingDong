@@ -21,7 +21,7 @@ List filters, such as `status`, `starts_after`, `starts_before` and `contact_id`
 
 ```bash
 curl "https://app.ringtoz.com/api/v1/contacts?limit=50&cursor=your_next_cursor" \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  -H "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 `GET /services`, `GET /staff`, `GET /availability` and `GET /webhooks` return every item on one page.
@@ -43,7 +43,7 @@ To list yesterday's calls for a business in Toronto:
 
 ```bash
 curl "https://app.ringtoz.com/api/v1/calls?started_after=2026-09-26T00:00:00-04:00&started_before=2026-09-27T00:00:00-04:00" \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  -H "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 URL-encode the `+` in an offset such as `+01:00` as `%2B01:00`.
@@ -70,7 +70,7 @@ Network errors can leave you unsure whether a request worked. Send an `Idempoten
 
 ```bash
 curl https://app.ringtoz.com/api/v1/appointments \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+  -H "Authorization: Bearer $RINGTOZ_API_KEY" \
   -H "Idempotency-Key: 7d4a6c6e-booking-for-order-1182" \
   -H "Content-Type: application/json" \
   -d '{"service_id":"df8a2c34-d306-4292-a055-1b739ef74991","starts_at":"2026-09-29T09:30:00-04:00","contact_phone":"+14165550134"}'
@@ -116,7 +116,7 @@ Errors use one shape:
 | 422 | `idempotency_key_reused` | The `Idempotency-Key` was used with a different body. |
 | 429 | `rate_limited` | The key made too many requests. Wait for `Retry-After` seconds. |
 | 503 | `rate_limit_unavailable` | RINGTOZ can't check the rate limit right now. Retry shortly. |
-| 503 | `phone_numbers_unavailable` | The deployment has no phone provider, so it can't search for or buy numbers. |
+| 503 | `phone_numbers_unavailable` | RINGTOZ can't search for or buy numbers right now. Try again later. |
 | 500 | `internal_error` | Something failed on RINGTOZ's side. The message includes a reference to share with support. |
 
 ## Booking through the API
@@ -126,7 +126,7 @@ The API follows the same rules as the AI agent:
 - `POST /appointments` and `POST /appointments/{appointment_id}/reschedule` work only when the business's `booking_mode` is `instant`. Read it from `GET /business`.
 - The requested time must fall within opening hours, avoid closures and other appointments, and be free on a connected Google Calendar. When RINGTOZ can't confirm the calendar is up to date, it treats the time as busy.
 - A day can have several opening windows, such as 09:00 to 12:00 and 13:00 to 17:00. Send each one as its own entry in `hours`. A business with no opening hours has no bookable time.
-- New bookings sync to the connected calendar and queue the usual confirmation and reminder texts. RINGTOZ sends them only to contacts who agreed to texts. On a self-hosted instance, pass `"sms_consent": true` when the customer agreed while booking. On RINGTOZ Cloud, texts come from RINGTOZ's shared number, and only the agent can collect that consent, on a call, so `sms_consent` has no effect.
+- New bookings sync to the connected calendar and queue the usual confirmation and reminder texts. RINGTOZ sends them only to contacts who agreed to texts. Texts come from RINGTOZ's shared number, and only the agent can collect that consent, on a call, so `sms_consent` has no effect.
 - Changing a contact's `phone` with `PATCH /contacts/{contact_id}` clears their agreement to texts, since they gave it for the old number. A contact who opted out stays opted out.
 - To book with a specific person, pass `staff_id`. Without it, RINGTOZ picks a free staff member who takes the service.
 - Cancelling works in any booking mode. Cancelling an appointment that is already cancelled returns it unchanged. When you cancel an upcoming appointment and the customer agreed to texts, RINGTOZ texts them that it's cancelled.

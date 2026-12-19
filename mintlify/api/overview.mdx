@@ -21,8 +21,6 @@ A rule's `channel` keeps it to `voice`, `sms`, `web_chat` or `instagram`, and `n
 https://app.ringtoz.com/api/v1
 ```
 
-On a self-hosted deployment, use your `APP_BASE_URL` followed by `/api/v1`.
-
 ## Make your first request
 
 <Steps>
@@ -32,7 +30,7 @@ On a self-hosted deployment, use your `APP_BASE_URL` followed by `/api/v1`.
   <Step title="Call the API">
     ```bash
     curl https://app.ringtoz.com/api/v1/business \
-      -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+      -H "Authorization: Bearer $RINGTOZ_API_KEY"
     ```
   </Step>
 </Steps>

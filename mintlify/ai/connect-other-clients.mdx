@@ -35,7 +35,7 @@ If the server doesn't connect, open the Output panel (Cmd+Shift+U) and select **
 
 ### Cursor with an API key
 
-To use an API key instead, add an `Authorization` header. Cursor reads the key from the `LOBBYSTACK_API_KEY` environment variable:
+To use an API key instead, add an `Authorization` header. Cursor reads the key from the `RINGTOZ_API_KEY` environment variable:
 
 ```json mcp.json
 {
@@ -43,7 +43,7 @@ To use an API key instead, add an `Authorization` header. Cursor reads the key f
     "ringdong": {
       "url": "https://app.ringtoz.com/api/mcp",
       "headers": {
-        "Authorization": "Bearer ${env:LOBBYSTACK_API_KEY}"
+        "Authorization": "Bearer ${env:RINGTOZ_API_KEY}"
       }
     }
   }
@@ -79,13 +79,13 @@ To use an API key instead, add an `Authorization` header that reads the key from
     "ringdong": {
       "type": "http",
       "url": "https://app.ringtoz.com/api/mcp",
-      "headers": { "Authorization": "Bearer ${LOBBYSTACK_API_KEY}" }
+      "headers": { "Authorization": "Bearer ${RINGTOZ_API_KEY}" }
     }
   }
 }
 ```
 
-Set `LOBBYSTACK_API_KEY` in the environment VS Code runs in. In a remote window or a dev container, set it there.
+Set `RINGTOZ_API_KEY` in the environment VS Code runs in. In a remote window or a dev container, set it there.
 
 ## Clients without header support
 
@@ -105,7 +105,7 @@ With an API key:
 ```bash
 npx @modelcontextprotocol/inspector --cli https://app.ringtoz.com/api/mcp \
   --transport http \
-  --header "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+  --header "Authorization: Bearer $RINGTOZ_API_KEY" \
   --method tools/list
 ```
 
@@ -114,7 +114,7 @@ Call a tool the same way:
 ```bash
 npx @modelcontextprotocol/inspector --cli https://app.ringtoz.com/api/mcp \
   --transport http \
-  --header "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+  --header "Authorization: Bearer $RINGTOZ_API_KEY" \
   --method tools/call --tool-name get_business
 ```
 
@@ -127,7 +127,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 
 const client = new Client({ name: "my-app", version: "1.0.0" });
 await client.connect(new StreamableHTTPClientTransport(new URL("https://app.ringtoz.com/api/mcp"), {
-  requestInit: { headers: { Authorization: `Bearer ${process.env.LOBBYSTACK_API_KEY}` } },
+  requestInit: { headers: { Authorization: `Bearer ${process.env.RINGTOZ_API_KEY}` } },
 }));
 
 const result = await client.callTool({ name: "list_messages", arguments: { status: "open" } });

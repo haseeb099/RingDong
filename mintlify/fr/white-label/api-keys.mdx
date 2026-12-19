@@ -1,13 +1,13 @@
 ---
 title: "Automatiser la configuration avec des clés de plateforme et la ligne de commande"
-description: "Créez une clé de plateforme dans la console partenaire, créez et configurez vos entreprises par l'API, et intégrez une entreprise à partir d'un seul fichier avec ringdong onboard."
+description: "Créez une clé de plateforme dans la console partenaire, créez et configurez vos entreprises par l'API, et intégrez une entreprise à partir d'un seul fichier avec ringtoz onboard."
 sidebarTitle: "Clés API et ligne de commande"
 contentType: "How-to"
 ---
 
 import SaasPrompt from "/snippets/fr/setup-prompts/saas.mdx";
 
-Une clé de plateforme permet à votre propre code de créer des entreprises et de les configurer par l'[API](/fr/api/overview) de RINGTOZ. Elle permet aussi à la commande `ringdong onboard` de créer une entreprise à partir d'un seul fichier. Les propriétaires et les administrateurs créent les clés sur la page **Clés API** de la console. Une clé agit au nom de votre partenaire et n'atteint que vos entreprises.
+Une clé de plateforme permet à votre propre code de créer des entreprises et de les configurer par l'[API](/fr/api/overview) de RINGTOZ. Elle permet aussi à la commande `ringtoz onboard` de créer une entreprise à partir d'un seul fichier. Les propriétaires et les administrateurs créent les clés sur la page **Clés API** de la console. Une clé agit au nom de votre partenaire et n'atteint que vos entreprises.
 
 ## Créer une clé de plateforme
 
@@ -70,22 +70,22 @@ Une entreprise sans propriétaire n'a personne dans son équipe, ce qui change q
 
 ## Gérer votre partenaire depuis du code
 
-Avec les accès partenaire, une clé fait ce que fait la console. Elle crée et publie des démos, gère les formules, modifie votre image de marque et votre domaine, enregistre des modèles, invite votre équipe, cède ou supprime des entreprises, et affiche votre palier et votre compte Stripe. Un assistant de programmation ou vos propres scripts peuvent alors faire votre travail en marque blanche par l'API ou la commande `ringdong` :
+Avec les accès partenaire, une clé fait ce que fait la console. Elle crée et publie des démos, gère les formules, modifie votre image de marque et votre domaine, enregistre des modèles, invite votre équipe, cède ou supprime des entreprises, et affiche votre palier et votre compte Stripe. Un assistant de programmation ou vos propres scripts peuvent alors faire votre travail en marque blanche par l'API ou la commande `ringtoz` :
 
 ```bash
-ringdong demos create "Harbor Dental" https://harbordental.example
-ringdong packages list
-ringdong partner-team invite sam@youragency.example member
+ringtoz demos create "Harbor Dental" https://harbordental.example
+ringtoz packages list
+ringtoz partner-team invite sam@youragency.example member
 ```
 
 La clé agit comme un administrateur : elle ne peut pas inviter de propriétaire ni changer le rôle d'un propriétaire. Seuls les propriétaires peuvent donner à une clé l'accès à la facturation, et un paiement de palier lancé par la clé est établi au nom du propriétaire qui lui a donné cet accès, en créant la clé ou en la modifiant en dernier. L'accès à la facturation dure tant que cette personne reste propriétaire. Si elle devient administrateur ou quitte votre équipe, la clé perd l'accès à la facturation et garde le reste. L'écriture de la facturation comprend sa lecture. [Points de terminaison partenaire](/fr/api/authentication#points-de-terminaison-partenaire) liste ce que permet chaque accès.
 
 ## Intégrer une entreprise à partir d'un fichier
 
-`ringdong onboard` lit un fichier YAML ou JSON qui décrit une entreprise, crée l'entreprise et la configure. Connectez-vous d'abord avec la clé de votre partenaire. Sur la version hébergée de RINGTOZ, utilisez `https://app.ringtoz.com` :
+`ringtoz onboard` lit un fichier YAML ou JSON qui décrit une entreprise, crée l'entreprise et la configure. Connectez-vous d'abord avec la clé de votre partenaire, sur `https://app.ringtoz.com` :
 
 ```bash
-ringdong login --url https://app.ringtoz.com --key-stdin < key.txt
+ringtoz login --url https://app.ringtoz.com --key-stdin < key.txt
 ```
 
 La clé a besoin de `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` et `team:manage`, plus `phone_numbers:manage` et `phone_numbers:purchase` pour un numéro. Le manifeste d'une clé de partenaire peut nommer le propriétaire, qui reçoit votre invitation quand la commande crée l'entreprise :
@@ -106,8 +106,8 @@ owner:
 Laissez `plan` hors du manifeste : vos entreprises n'achètent pas les forfaits de RINGTOZ. Sur un palier payant, ajoutez `phone_number` et la commande réserve le premier numéro que la recherche propose. Laissez `owner` de côté pour une entreprise sans propriétaire, et la commande termine son intégration. Prévisualisez l'exécution avec `--plan`, puis lancez-la :
 
 ```bash
-ringdong onboard harbor-dental.yaml --plan
-ringdong onboard harbor-dental.yaml
+ringtoz onboard harbor-dental.yaml --plan
+ringtoz onboard harbor-dental.yaml
 ```
 
 Relancez la commande chaque fois que le fichier change : elle ne change que ce qui diffère. Votre clé continue d'atteindre l'entreprise après l'arrivée de son propriétaire. [Intégrer une entreprise en ligne de commande](/fr/api/cli) couvre chaque section du fichier.

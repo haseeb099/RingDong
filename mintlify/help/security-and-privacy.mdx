@@ -1,0 +1,38 @@
+---
+title: "Security and privacy"
+description: "See how RINGTOZ protects your account, keys and caller data, and which settings you control."
+sidebarTitle: "Security and privacy"
+contentType: "Reference"
+---
+
+RINGTOZ runs and maintains the service. You decide who signs in, what each key and assistant can do, and when your data goes away.
+
+## Your account
+
+Change your email address or password in **Settings** > **Profile and security**. See [Manage account security](/settings/account).
+
+RINGTOZ never asks you to send a password, reset token or verification link to support staff.
+
+## Your team
+
+Give each teammate the role they need: **Owner**, **Admin** or **Viewer**. Remove anyone who no longer needs access. See [Manage workspace members](/settings/team).
+
+## Keys and connected tools
+
+RINGTOZ shows each API key once and keeps only a hash of it. Give a key only the scopes its tool needs, and revoke keys you no longer use. See [Authentication](/api/authentication).
+
+Each webhook delivery carries a signature, so your endpoint can check that RINGTOZ sent it. See [Verify signatures](/api/webhooks#verify-signatures).
+
+An AI assistant can do only what you allowed when you connected it, and the business's audit log records each change it makes. See [MCP server](/ai/mcp).
+
+## Calls, transcripts and texts
+
+RINGTOZ stores call transcripts and can store call recordings. See [Recording and transcripts](/agent/rules#recording-and-transcripts).
+
+RINGTOZ texts a customer only after they agree on a call. A reply of `STOP` ends the texts. See [SMS alerts and consent](/integrations/sms).
+
+## Delete your data
+
+The workspace owner can delete the workspace with its calls, chats, contacts, appointments, knowledge and settings. Nobody at RINGTOZ can restore it afterward. See [Delete the workspace](/settings/team#delete-the-workspace).
+
+For other questions about your data, email [hello@ringtoz.com](mailto:hello@ringtoz.com).

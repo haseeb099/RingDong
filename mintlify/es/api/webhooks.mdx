@@ -46,7 +46,7 @@ Puede agregar endpoints en el panel o con la API.
 
     ```bash
     curl https://app.ringtoz.com/api/v1/webhooks \
-      -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+      -H "Authorization: Bearer $RINGTOZ_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"url":"https://example.com/hooks/ringtoz","events":["appointment.booked","call.completed"]}'
     ```
@@ -103,7 +103,7 @@ La firma abarca `{webhook-id}.{webhook-timestamp}.{raw body}`, con la parte del 
 ```ts
 import { Webhook } from "standardwebhooks";
 
-const webhook = new Webhook(process.env.LOBBYSTACK_WEBHOOK_SECRET!);
+const webhook = new Webhook(process.env.RINGTOZ_WEBHOOK_SECRET!);
 
 export async function POST(request: Request) {
   const body = await request.text();
@@ -134,4 +134,4 @@ Haga clic en **Cambiar secreto** en el endpoint. El secreto anterior deja de fun
 
 ## Reglas de red
 
-Los endpoints deben usar `https://` y resolverse en una dirección pública. RINGTOZ rechaza las URL que apuntan a direcciones privadas, de loopback, de enlace local o de metadatos de la nube, tanto al guardar el endpoint como en cada entrega. Las implementaciones autoalojadas siguen la misma regla.
+Los endpoints deben usar `https://` y resolverse en una dirección pública. RINGTOZ rechaza las URL que apuntan a direcciones privadas, de loopback, de enlace local o de metadatos de la nube, tanto al guardar el endpoint como en cada entrega.

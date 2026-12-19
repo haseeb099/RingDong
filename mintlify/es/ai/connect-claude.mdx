@@ -5,7 +5,7 @@ sidebarTitle: "Claude"
 contentType: "How-to"
 ---
 
-La URL del servidor es `https://app.ringtoz.com/api/mcp`. Si usa una implementación autoalojada, reemplace `app.ringtoz.com` por su propio dominio. Claude se conecta a ella desde internet, así que un RINGTOZ autoalojado necesita una dirección HTTPS pública.
+La URL del servidor es `https://app.ringtoz.com/api/mcp`.
 
 Consulte [Servidor MCP](/es/ai/mcp) para ver qué herramientas habilita cada permiso.
 
@@ -46,7 +46,7 @@ Para usar una clave de API en su lugar, pásela como encabezado:
 
 ```bash
 claude mcp add --transport http ringdong https://app.ringtoz.com/api/mcp \
-  --header "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  --header "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 ## Claude Desktop con una clave de API
@@ -70,10 +70,10 @@ Si prefiere usar una clave de API en lugar del conector, ejecute [`mcp-remote`](
             "mcp-remote",
             "https://app.ringtoz.com/api/mcp",
             "--header",
-            "Authorization:${LOBBYSTACK_AUTH}"
+            "Authorization:${RINGTOZ_AUTH}"
           ],
           "env": {
-            "LOBBYSTACK_AUTH": "Bearer lsk_..."
+            "RINGTOZ_AUTH": "Bearer lsk_..."
           }
         }
       }
@@ -104,7 +104,7 @@ curl https://api.anthropic.com/v1/messages \
       "type": "url",
       "url": "https://app.ringtoz.com/api/mcp",
       "name": "ringdong",
-      "authorization_token": "'"$LOBBYSTACK_API_KEY"'"
+      "authorization_token": "'"$RINGTOZ_API_KEY"'"
     }],
     "tools": [{ "type": "mcp_toolset", "mcp_server_name": "ringdong" }],
     "messages": [{ "role": "user", "content": "Which messages are still open?" }]

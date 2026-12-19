@@ -1,13 +1,13 @@
 ---
 title: "Automatice la configuración con claves de plataforma y la línea de comandos"
-description: "Cree una clave de plataforma en la consola de socios, cree y configure sus negocios a través de la API, e incorpore un negocio desde un archivo con ringdong onboard."
+description: "Cree una clave de plataforma en la consola de socios, cree y configure sus negocios a través de la API, e incorpore un negocio desde un archivo con ringtoz onboard."
 sidebarTitle: "Claves de API y CLI"
 contentType: "How-to"
 ---
 
 import SaasPrompt from "/snippets/es/setup-prompts/saas.mdx";
 
-Una clave de plataforma permite que su propio código cree negocios y los configure a través de la [API](/es/api/overview) de RINGTOZ. También permite que el comando `ringdong onboard` cree un negocio a partir de un archivo. Los propietarios y administradores crean las claves en la página **Claves de API** de la consola. Una clave actúa en nombre de su cuenta de socio y solo llega a sus negocios.
+Una clave de plataforma permite que su propio código cree negocios y los configure a través de la [API](/es/api/overview) de RINGTOZ. También permite que el comando `ringtoz onboard` cree un negocio a partir de un archivo. Los propietarios y administradores crean las claves en la página **Claves de API** de la consola. Una clave actúa en nombre de su cuenta de socio y solo llega a sus negocios.
 
 ## Cree una clave de plataforma
 
@@ -70,22 +70,22 @@ Un negocio sin propietario no tiene a nadie en su equipo, lo que cambia cuatro c
 
 ## Gestione su socio desde código
 
-Con los accesos de socio, una clave hace lo que hace la consola. Crea y publica demos, gestiona paquetes, cambia su marca y su dominio, guarda plantillas, invita a su equipo, cede o elimina negocios, y muestra su nivel y su cuenta de Stripe. Un asistente de programación o sus propios scripts pueden hacer entonces su trabajo de marca blanca con la API o el comando `ringdong`:
+Con los accesos de socio, una clave hace lo que hace la consola. Crea y publica demos, gestiona paquetes, cambia su marca y su dominio, guarda plantillas, invita a su equipo, cede o elimina negocios, y muestra su nivel y su cuenta de Stripe. Un asistente de programación o sus propios scripts pueden hacer entonces su trabajo de marca blanca con la API o el comando `ringtoz`:
 
 ```bash
-ringdong demos create "Harbor Dental" https://harbordental.example
-ringdong packages list
-ringdong partner-team invite sam@youragency.example member
+ringtoz demos create "Harbor Dental" https://harbordental.example
+ringtoz packages list
+ringtoz partner-team invite sam@youragency.example member
 ```
 
 La clave actúa como un administrador, así que no puede invitar a un propietario ni cambiar el rol de un propietario. Solo los propietarios pueden dar a una clave acceso a la facturación, y un pago de nivel que inicie la clave se emite a nombre del propietario que le dio ese acceso, al crear la clave o al actualizarla por última vez. El acceso a la facturación dura mientras esa persona siga siendo propietaria. Si pasa a administrador o deja su equipo, la clave pierde el acceso a la facturación y conserva lo demás. La escritura de la facturación incluye su lectura. [Endpoints de socio](/es/api/authentication#endpoints-de-socio) enumera lo que permite cada acceso.
 
 ## Incorpore un negocio desde un archivo
 
-`ringdong onboard` lee un archivo YAML o JSON que describe un negocio, crea el negocio y lo configura. Primero inicie sesión con la clave de su cuenta de socio. En la nube de RINGTOZ, use `https://app.ringtoz.com`:
+`ringtoz onboard` lee un archivo YAML o JSON que describe un negocio, crea el negocio y lo configura. Primero inicie sesión con la clave de su cuenta de socio, en `https://app.ringtoz.com`:
 
 ```bash
-ringdong login --url https://app.ringtoz.com --key-stdin < key.txt
+ringtoz login --url https://app.ringtoz.com --key-stdin < key.txt
 ```
 
 La clave necesita `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` y `team:manage`, además de `phone_numbers:manage` y `phone_numbers:purchase` para un número. Un manifiesto para la clave de un socio puede indicar el propietario, que recibe su invitación cuando el comando crea el negocio:
@@ -106,8 +106,8 @@ owner:
 Deje `plan` fuera: sus negocios no compran los planes de RINGTOZ. En un nivel de pago, agregue `phone_number` y el comando reserva el primer número que ofrece la búsqueda. Omita `owner` para un negocio sin propietario, y el comando termina su incorporación. Revise la ejecución con `--plan` y luego ejecútela:
 
 ```bash
-ringdong onboard harbor-dental.yaml --plan
-ringdong onboard harbor-dental.yaml
+ringtoz onboard harbor-dental.yaml --plan
+ringtoz onboard harbor-dental.yaml
 ```
 
 Ejecute el comando de nuevo cada vez que cambie el archivo, y solo cambia lo que difiere. Su clave sigue llegando al negocio después de que su propietario se une. [Incorpore un negocio desde la línea de comandos](/es/api/cli) cubre cada sección del archivo.

@@ -1,6 +1,3 @@
-#navbar a[href*="github.com/haseeb099/RingDong"],
-#navbar *:has(> a[href*="github.com/haseeb099/RingDong"]),
-navbar-link[href*="github.com/haseeb099/RingDong"],
 #navbar a[href="https://ringtoz.com"],
 #navbar *:has(> a[href="https://ringtoz.com"]),
 navbar-link[href="https://ringtoz.com"],
@@ -23,21 +20,6 @@ topbar-right-container navbar-link,
   box-shadow: none !important;
   border-radius: 0 !important;
   font-weight: 400 !important;
-}
-
-#navbar a[href*="github.com/haseeb099/RingDong"] span,
-#navbar a[href*="github.com/haseeb099/RingDong"] p,
-#navbar *:has(> a[href*="github.com/haseeb099/RingDong"]) span,
-#navbar *:has(> a[href*="github.com/haseeb099/RingDong"]) p,
-navbar-link[href*="github.com/haseeb099/RingDong"] span,
-navbar-link[href*="github.com/haseeb099/RingDong"] p {
-  display: none !important;
-}
-
-#navbar a[href*="github.com/haseeb099/RingDong"] svg,
-#navbar *:has(> a[href*="github.com/haseeb099/RingDong"]) svg,
-navbar-link[href*="github.com/haseeb099/RingDong"] svg {
-  margin: 0 !important;
 }
 
 #navbar a[href="https://ringtoz.com"],

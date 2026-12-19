@@ -9,19 +9,10 @@ La commande `ringtoz` travaille avec RINGTOZ par l'[API](/fr/api/overview). `rin
 
 ## Installer la commande
 
-La commande fait partie du [dépôt RINGTOZ](https://github.com/haseeb099/RingDong). Il vous faut Node.js 26 et pnpm 10.
+La commande tient en un seul fichier, `bin.js`, qui s'exécute avec Node.js 26. Pour l'obtenir, écrivez à [hello@ringtoz.com](mailto:hello@ringtoz.com). Enregistrez le fichier où vous voulez, puis créez un alias :
 
 ```bash
-git clone https://github.com/haseeb099/RingDong.git
-cd RingDong
-pnpm install
-pnpm --filter "@lobbystack/cli..." build
-```
-
-Le résultat tient en un seul fichier, `packages/cli/dist/bin.js`, qui s'exécute avec Node.js seul. Copiez-le où vous voulez, ou créez un alias :
-
-```bash
-alias ringtoz="node $PWD/packages/cli/dist/bin.js"
+alias ringtoz="node /path/to/bin.js"
 ```
 
 ## Se connecter
@@ -32,12 +23,12 @@ alias ringtoz="node $PWD/packages/cli/dist/bin.js"
 ringtoz login --url https://app.ringtoz.com --key-stdin < key.txt
 ```
 
-`--key-stdin` garde la clé hors de l'historique de votre shell. Sur un déploiement auto-hébergé, utilisez votre `APP_BASE_URL`. `ringtoz whoami` affiche la clé utilisée et son entreprise.
+`--key-stdin` garde la clé hors de l'historique de votre shell. `ringtoz whoami` affiche la clé utilisée et son entreprise.
 
 La clé que vous utilisez détermine ce que `onboard` peut faire :
 
 - **Une clé API** de **Réglages** > **Clés API** configure sa propre entreprise, à condition que l'entreprise porte déjà le nom du manifeste ou que le manifeste donne son ID. Donnez-lui `business:read`, `business:write`, `knowledge:read` et `knowledge:write`, plus `billing:manage` pour un forfait, `phone_numbers:manage` pour un numéro et `team:manage` pour remettre l'entreprise, ce que seule une clé créée par un propriétaire peut faire. Consultez [Authentification](/fr/api/authentication).
-- **Une clé de plateforme de l'hôte** crée de nouvelles entreprises. La personne qui gère le déploiement crée ces clés ; consultez [Clés de plateforme](/fr/api/authentication#clés-de-plateforme). Une clé qui a accès à toutes les entreprises peut aussi donner à une entreprise un forfait et un numéro. Une clé avec un accès de groupe ne le peut pas : le propriétaire paie les deux, et une fois qu'il a réclamé l'entreprise, la clé ne l'atteint plus. Laissez `plan` et `phone_number` hors de son manifeste : le propriétaire les choisit dans le tableau de bord. Une clé avec un accès de groupe laisse aussi au propriétaire la lecture complète d'un site.
+- **Une clé de plateforme de l'hôte** crée de nouvelles entreprises. RINGTOZ émet ces clés ; consultez [Clés de plateforme](/fr/api/authentication#clés-de-plateforme). Une clé qui a accès à toutes les entreprises peut aussi donner à une entreprise un forfait et un numéro. Une clé avec un accès de groupe ne le peut pas : le propriétaire paie les deux, et une fois qu'il a réclamé l'entreprise, la clé ne l'atteint plus. Laissez `plan` et `phone_number` hors de son manifeste : le propriétaire les choisit dans le tableau de bord. Une clé avec un accès de groupe laisse aussi au propriétaire la lecture complète d'un site.
 - **Une clé de plateforme de partenaire**, créée dans la page **Clés API** de la console partenaire, crée des entreprises pour le partenaire. Donnez-lui `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` et `team:manage`, plus `phone_numbers:manage` et `phone_numbers:purchase` pour un numéro, ce qui demande un palier payant. Avec `owner` dans son manifeste, le partenaire invite le propriétaire en créant l'entreprise. Sans ce champ, personne ne reçoit d'invitation et l'entreprise n'a pas de propriétaire. `business.access_level` définit ce que l'équipe de l'entreprise peut utiliser. Laissez `plan` hors du manifeste : les entreprises d'un partenaire n'achètent pas les forfaits de l'hôte.
 
 Dans un script ou une CI, définissez `LOBBYSTACK_URL` et `LOBBYSTACK_API_KEY` au lieu de vous connecter.
@@ -226,4 +217,4 @@ ringtoz numbers search-extra --country CA
 ringtoz numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
 ```
 
-`--accept-monthly-price-cents` doit correspondre au prix de l'offre, sinon l'API refuse l'achat. Envoyez `null` pour une offre sans prix, comme sur un serveur auto-hébergé. `ringtoz numbers list` montre l'agent et le prix mensuel de chaque numéro. `--kind toll_free` cherche des numéros sans frais aux États-Unis et au Canada, à 2,15 $ US par mois.
+`--accept-monthly-price-cents` doit correspondre au prix de l'offre, sinon l'API refuse l'achat. Envoyez `null` pour une offre sans prix. `ringtoz numbers list` montre l'agent et le prix mensuel de chaque numéro. `--kind toll_free` cherche des numéros sans frais aux États-Unis et au Canada, à 2,15 $ US par mois.

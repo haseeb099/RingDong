@@ -12,7 +12,7 @@ Use this guide to update the public RINGTOZ Help Center and preview your work be
 
 ### Preview changes locally
 
-1. Fork and clone this repository.
+1. Clone this repository.
 2. Run `pnpm install` from the repository root.
 3. Create a branch for your changes.
 4. Edit the MDX files under `mintlify/`.

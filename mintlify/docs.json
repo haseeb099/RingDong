@@ -23,11 +23,6 @@
         "href": "https://ringtoz.com"
       },
       {
-        "label": "",
-        "icon": "github",
-        "href": "https://github.com/haseeb099/RingDong"
-      },
-      {
         "label": "Log in",
         "href": "https://app.ringtoz.com/login"
       }
@@ -183,6 +178,150 @@
     {
       "source": "/es/agent/employees",
       "destination": "/es/settings/employees"
+    },
+    {
+      "source": "/self-hosting/overview",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/self-hosting/quickstart",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/self-hosting/docker-compose",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/self-hosting/environment-variables",
+      "destination": "/api/overview"
+    },
+    {
+      "source": "/self-hosting/providers",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/self-hosting/white-label",
+      "destination": "/white-label/overview"
+    },
+    {
+      "source": "/self-hosting",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/self-hosting/:slug*",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/build/architecture",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/build/add-a-capability",
+      "destination": "/api/overview"
+    },
+    {
+      "source": "/build",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/build/:slug*",
+      "destination": "/introduction"
+    },
+    {
+      "source": "/fr/self-hosting/overview",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/fr/self-hosting/quickstart",
+      "destination": "/fr/quickstart"
+    },
+    {
+      "source": "/fr/self-hosting/docker-compose",
+      "destination": "/fr/quickstart"
+    },
+    {
+      "source": "/fr/self-hosting/environment-variables",
+      "destination": "/fr/api/overview"
+    },
+    {
+      "source": "/fr/self-hosting/providers",
+      "destination": "/fr/integrations/overview"
+    },
+    {
+      "source": "/fr/self-hosting/white-label",
+      "destination": "/fr/white-label/overview"
+    },
+    {
+      "source": "/fr/self-hosting",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/fr/self-hosting/:slug*",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/fr/build/architecture",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/fr/build/add-a-capability",
+      "destination": "/fr/api/overview"
+    },
+    {
+      "source": "/fr/build",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/fr/build/:slug*",
+      "destination": "/fr/introduction"
+    },
+    {
+      "source": "/es/self-hosting/overview",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/es/self-hosting/quickstart",
+      "destination": "/es/quickstart"
+    },
+    {
+      "source": "/es/self-hosting/docker-compose",
+      "destination": "/es/quickstart"
+    },
+    {
+      "source": "/es/self-hosting/environment-variables",
+      "destination": "/es/api/overview"
+    },
+    {
+      "source": "/es/self-hosting/providers",
+      "destination": "/es/integrations/overview"
+    },
+    {
+      "source": "/es/self-hosting/white-label",
+      "destination": "/es/white-label/overview"
+    },
+    {
+      "source": "/es/self-hosting",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/es/self-hosting/:slug*",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/es/build/architecture",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/es/build/add-a-capability",
+      "destination": "/es/api/overview"
+    },
+    {
+      "source": "/es/build",
+      "destination": "/es/introduction"
+    },
+    {
+      "source": "/es/build/:slug*",
+      "destination": "/es/introduction"
     }
   ],
   "navigation": {
@@ -299,6 +438,13 @@
             ]
           },
           {
+            "group": "Help",
+            "pages": [
+              "help/get-help",
+              "help/security-and-privacy"
+            ]
+          },
+          {
             "group": "API",
             "pages": [
               "api/overview",
@@ -322,24 +468,6 @@
           {
             "group": "API reference",
             "openapi": "api-reference/openapi.json"
-          },
-          {
-            "group": "Self-hosting",
-            "pages": [
-              "self-hosting/quickstart",
-              "self-hosting/overview",
-              "self-hosting/docker-compose",
-              "self-hosting/environment-variables",
-              "self-hosting/providers",
-              "self-hosting/white-label"
-            ]
-          },
-          {
-            "group": "Build on RINGTOZ",
-            "pages": [
-              "build/architecture",
-              "build/add-a-capability"
-            ]
           }
         ]
       },
@@ -350,11 +478,6 @@
             {
               "label": "RINGTOZ",
               "href": "https://ringtoz.com/fr/"
-            },
-            {
-              "label": "",
-              "icon": "github",
-              "href": "https://github.com/haseeb099/RingDong"
             },
             {
               "label": "Se connecter",
@@ -477,6 +600,13 @@
             ]
           },
           {
+            "group": "Aide",
+            "pages": [
+              "fr/help/get-help",
+              "fr/help/security-and-privacy"
+            ]
+          },
+          {
             "group": "API",
             "pages": [
               "fr/api/overview",
@@ -503,24 +633,6 @@
               "source": "api-reference/openapi.json",
               "directory": "fr/api-reference"
             }
-          },
-          {
-            "group": "Auto-hébergement",
-            "pages": [
-              "fr/self-hosting/quickstart",
-              "fr/self-hosting/overview",
-              "fr/self-hosting/docker-compose",
-              "fr/self-hosting/environment-variables",
-              "fr/self-hosting/providers",
-              "fr/self-hosting/white-label"
-            ]
-          },
-          {
-            "group": "Développer avec RINGTOZ",
-            "pages": [
-              "fr/build/architecture",
-              "fr/build/add-a-capability"
-            ]
           }
         ]
       },
@@ -531,11 +643,6 @@
             {
               "label": "RINGTOZ",
               "href": "https://ringtoz.com/es/"
-            },
-            {
-              "label": "",
-              "icon": "github",
-              "href": "https://github.com/haseeb099/RingDong"
             },
             {
               "label": "Iniciar sesión",
@@ -658,6 +765,13 @@
             ]
           },
           {
+            "group": "Ayuda",
+            "pages": [
+              "es/help/get-help",
+              "es/help/security-and-privacy"
+            ]
+          },
+          {
             "group": "API",
             "pages": [
               "es/api/overview",
@@ -684,24 +798,6 @@
               "source": "api-reference/openapi.json",
               "directory": "es/api-reference"
             }
-          },
-          {
-            "group": "Autoalojamiento",
-            "pages": [
-              "es/self-hosting/quickstart",
-              "es/self-hosting/overview",
-              "es/self-hosting/docker-compose",
-              "es/self-hosting/environment-variables",
-              "es/self-hosting/providers",
-              "es/self-hosting/white-label"
-            ]
-          },
-          {
-            "group": "Desarrollar con RINGTOZ",
-            "pages": [
-              "es/build/architecture",
-              "es/build/add-a-capability"
-            ]
           }
         ]
       }
