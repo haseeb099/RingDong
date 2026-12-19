@@ -155,7 +155,7 @@ it.each([
   ["subscription.created", { id: "sub-9", status: "incomplete", product_id: premiumMonthly, customer: { id: "cust-9" } }],
   ["order.paid", { id: "order-9", subscription_id: "sub-9", product_id: supportProducts.whiteLabelEnterpriseAnnual, customer: { id: "cust-9" } }],
   ["checkout.updated", { id: "checkout-9", product: { id: supportProducts.businessEnterpriseAnnual } }],
-])("accepts a self-hosted support %s that names no account without logging it as unresolved", async (type, data) => {
+])("accepts a retired support %s that names no account without logging it as unresolved", async (type, data) => {
   const body = JSON.stringify({ type, data });
   expect(await (await POST(request(businessId, { body }))).json()).toEqual({ accepted: true, ignored: true });
   expect(mocks.lookup).not.toHaveBeenCalled();
@@ -165,14 +165,14 @@ it.each([
   expect(mocks.report).not.toHaveBeenCalled();
 });
 
-it("logs ops.billing.support_plan_purchased once, when Polar creates a support subscription", async () => {
-  const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
-  const purchases = () => info.mock.calls.map(([line]) => JSON.parse(String(line)) as Record<string, unknown>);
+it("warns ops.billing.retired_support_subscription_created once, when Polar creates a retired support subscription", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  const purchases = () => warn.mock.calls.map(([line]) => JSON.parse(String(line)) as Record<string, unknown>);
   const created = JSON.stringify({ type: "subscription.created", data: { id: "sub-9", status: "incomplete", product_id: premiumMonthly, customer: { id: "cust-9" } } });
   const active = JSON.stringify({ type: "subscription.active", data: { id: "sub-9", status: "active", product_id: premiumMonthly, customer: { id: "cust-9" } } });
   await POST(request(businessId, { body: created }));
   await POST(request(businessId, { id: "delivery-2", body: active }));
-  expect(purchases()).toEqual([{ event: "ops.billing.support_plan_purchased", provider: "polar", audience: "business", tier: "premium", billingInterval: "monthly", subscriptionId: "sub-9", customerId: "cust-9" }]);
+  expect(purchases()).toEqual([{ event: "ops.billing.retired_support_subscription_created", provider: "polar", audience: "business", tier: "premium", billingInterval: "monthly", subscriptionId: "sub-9", customerId: "cust-9" }]);
 });
 
 it("routes a support subscription to the business its customer names, so reconcile can end that business's plan", async () => {

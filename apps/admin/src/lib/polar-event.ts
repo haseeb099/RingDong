@@ -1,4 +1,4 @@
-import { extraNumbersProductId, isUuid, partnerTierForProduct, selfHostedSupportProduct } from "@lobbystack/shared";
+import { extraNumbersProductId, isUuid, partnerTierForProduct, retiredSupportProduct } from "@lobbystack/shared";
 
 type RecordValue = Record<string, unknown>;
 const record = (value: unknown): RecordValue => value && typeof value === "object" && !Array.isArray(value) ? value as RecordValue : {};
@@ -44,9 +44,10 @@ export function normalizePolarEvent(type: string, data: RecordValue, env: Record
   // to a partner's tier. Reconcile ends what the subscription sold instead of keeping it. A
   // product no catalog names, such as a retired one, still keeps it.
   const foreignProduct = productId !== undefined && (partnerId ? directPlan !== undefined : partnerTierForProduct(env, productId) !== null);
-  // A self-hosted support product sells no plan or tier, but a hosted customer can buy one, and can
-  // even switch its plan's subscription to one in the portal. Reconcile reads the flag to decide.
-  const supportPlan = [productId, text(data.product_id), text(record(data.product).id)].map((id) => selfHostedSupportProduct(id, env)).find(plan => plan !== null) ?? null;
+  // A retired support subscription sells no plan or tier, but an existing subscriber may share a
+  // customer with a hosted plan, or switch the plan's subscription to it in the portal. Reconcile
+  // reads the flag, stored under its original payload key, to decide.
+  const supportPlan = [productId, text(data.product_id), text(record(data.product).id)].map((id) => retiredSupportProduct(id, env)).find(plan => plan !== null) ?? null;
   // The monthly extra numbers add-on sells a business no plan. Reconcile keeps it apart from the plan's subscription.
   const addonProductId = extraNumbersProductId(env);
   const extraNumbersAddon = !partnerId && addonProductId !== undefined && [productId, text(data.product_id), text(record(data.product).id)].includes(addonProductId);

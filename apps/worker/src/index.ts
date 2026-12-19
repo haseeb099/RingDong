@@ -2,7 +2,7 @@ import type { Server } from "node:http";
 
 import { assertDatabaseRole, businesses, createDatabaseClient, createSchemaReadiness, databaseHealthCheck, enqueueOutbox, listSchedulerBusinesses, listSummaryBackfillBusinesses, withBusinessTransaction, withDispatcherTransaction } from "@lobbystack/db";
 import { createBusinessHoursExtractor, createBusinessProfileWriter, createCallSummarizer } from "@lobbystack/agent-core";
-import { DEFAULT_EMAIL_FROM, assertProductionDeploymentMode, assertProductionSecrets, deploymentModeWarning, isMaintenanceMode, partnerFeatureWarnings, partnerFeatures } from "@lobbystack/shared";
+import { DEFAULT_EMAIL_FROM, assertProductionDeploymentMode, assertProductionSecrets, isMaintenanceMode, partnerFeatureWarnings, partnerFeatures } from "@lobbystack/shared";
 import { brandChangesChannel, encodeBrandChange, listenForBrandChanges, logStartupConfig, recordPartnerTierBilling, type BrandChangePublisher } from "@lobbystack/domain";
 import { createQueue, createRedisConnection, createWorkerOptions, enqueueJob, isKnownJobType, jobQueues, type JobEnvelope, type JobQueue } from "@lobbystack/jobs";
 import { createEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
@@ -127,8 +127,6 @@ async function main(): Promise<void> {
     return;
   }
   assertProductionDeploymentMode(process.env);
-  const modeWarning = deploymentModeWarning(process.env);
-  if (modeWarning) console.warn(`[deployment] ${modeWarning}`);
   assertProductionSecrets(process.env, [
     "ENCRYPTION_KEY",
     "OTP_HASH_SECRET",

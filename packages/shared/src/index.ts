@@ -32,7 +32,7 @@ export * from "./partners";
 export * from "./slugs";
 export * from "./partnerDomains";
 export * from "./partnerStripe";
-export * from "./selfHostedSupport";
+export * from "./retiredSupportProducts";
 export * from "./setupPrompts";
 export * from "./businessSetup";
 export * from "./businessProfile";
@@ -55,23 +55,24 @@ export function parseDeploymentMode(value: string | undefined): DeploymentMode |
   return deploymentModes.find((mode) => mode === trimmed);
 }
 
-const PRODUCTION_DEPLOYMENT_MODE_ERROR = "DEPLOYMENT_MODE must be cloud or self_hosted_standard in production. A paid multi-tenant deployment sets cloud. self_hosted_standard gives every business unlimited use and lets the first account rebrand the site. development is for local work.";
+const PRODUCTION_DEPLOYMENT_MODE_ERROR = "DEPLOYMENT_MODE must be cloud in production. self_hosted_standard and development are for local work and tests only.";
 
-/** Stops a production process whose mode is missing or is not a production mode. */
+/** Stops a production process whose mode is anything but cloud. */
 export function assertProductionDeploymentMode(source: Record<string, unknown>): void {
   if (source.NODE_ENV !== "production") return;
   const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
-  const mode = parseDeploymentMode(raw);
-  if (mode === "cloud" || mode === "self_hosted_standard") return;
+  if (parseDeploymentMode(raw) === "cloud") return;
   throw new Error(PRODUCTION_DEPLOYMENT_MODE_ERROR);
 }
 
-/** Logged when a production process opts into unlimited self-hosted use. */
-export function deploymentModeWarning(source: Record<string, unknown>): string | null {
-  if (source.NODE_ENV !== "production") return null;
-  const raw = typeof source.DEPLOYMENT_MODE === "string" ? source.DEPLOYMENT_MODE : undefined;
-  if (parseDeploymentMode(raw) !== "self_hosted_standard") return null;
-  return "DEPLOYMENT_MODE=self_hosted_standard gives every business unlimited use and lets the first account rebrand the site. A paid multi-tenant deployment sets cloud.";
+/**
+ * The mode a business is billed and limited under. A business row may still
+ * carry self_hosted_standard or development from local work or an old install;
+ * in production every business is billed as cloud, whatever its row says.
+ */
+export function enforcedDeploymentMode(stored: string | null | undefined, env: Record<string, string | undefined> = process.env): string {
+  if (env.NODE_ENV === "production") return "cloud";
+  return stored ?? "cloud";
 }
 
 export const DEFAULT_WEB_CALL_MAX_DURATION_MS = 10 * 60 * 1000;

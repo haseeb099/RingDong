@@ -1,7 +1,7 @@
 import { billingIntervals, extraNumbersProductId, hasLiveEntitlement, hostedCheckoutPlanSlugs, liveSubscriptionStates } from "./billing";
 import { partnerTierForProduct } from "./partnerFeatures";
 import { isUuid } from "./publicApi/constants";
-import { selfHostedSupportProduct } from "./selfHostedSupport";
+import { retiredSupportProduct } from "./retiredSupportProducts";
 
 /**
  * Compares businesses' billing accounts with their Polar subscriptions. The
@@ -188,7 +188,7 @@ export function buildReconcileReport(input: { subscriptions: PolarSubscriptionSn
   const appColumns = (account: AppBillingAccount | null): MismatchRow["app"] => account && { source: account.source, plan: account.plan, status: account.subscriptionState, periodEnd: isoTime(account.currentPeriodEnd) };
 
   for (const subscription of input.subscriptions) {
-    if (selfHostedSupportProduct(subscription.productId, input.env)) { skipped.support += 1; continue; }
+    if (retiredSupportProduct(subscription.productId, input.env)) { skipped.support += 1; continue; }
     if (addonProduct && subscription.productId === addonProduct) { skipped.extraNumbers += 1; continue; }
     const references = customerReferences(subscription);
     if (references.partner || partnerTierForProduct(input.env, subscription.productId)) { skipped.partner += 1; continue; }
