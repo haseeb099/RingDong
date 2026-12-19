@@ -61,7 +61,7 @@ const bookAppointment = {
         type: 'boolean',
         required: false,
         default: 'false',
-        helpText: 'Set to true only if the customer agreed to receive confirmation and reminder text messages. Self-hosted RINGTOZ only: on RINGTOZ Cloud, only the receptionist collects text consent, on a call.',
+        helpText: 'Set to true only if the customer agreed to receive confirmation and reminder text messages. It counts only when the business texts from its own number. Texts from RINGTOZ\'s shared number need consent the receptionist collects on a call.',
       },
     ],
     perform: async (z, bundle) => {
