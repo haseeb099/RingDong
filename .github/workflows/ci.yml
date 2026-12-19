@@ -231,9 +231,10 @@ jobs:
         run: |
           node -e 'const results = JSON.parse(process.env.RESULTS); if (Object.values(results).some(job => job.result !== "success")) process.exit(1);'
 
-  # Publishes ghcr.io/<owner>/ringdong-{admin,worker,migrator} once every check
-  # above and the post-merge certification passed. A published release tags its
-  # own version (public-images.yml).
+  # Publishes ghcr.io/<owner>/ringdong-{admin,worker,migrator}, the images the
+  # Railway services run, once every check above and the post-merge
+  # certification passed. A published release tags its own version
+  # (public-images.yml).
   public-images:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'haseeb099/RingDong'
     needs: [validate, replacement]

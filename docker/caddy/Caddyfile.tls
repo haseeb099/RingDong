@@ -1,4 +1,4 @@
-# HTTPS for a public self-hosted deployment: the dashboard and every
+# HTTPS for a deployment served from Docker Compose: the dashboard and every
 # partner's domain, with certificates Caddy issues on demand. Before it
 # issues one, Caddy asks the admin at /api/tls/ask, which approves only the
 # host's own domain and partners' verified domains. docker-compose.tls.yml

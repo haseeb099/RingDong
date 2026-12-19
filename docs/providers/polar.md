@@ -44,27 +44,20 @@ A partner's Polar customer has the external ID `partner:<partner ID>`, never a b
 
 When a partner's paid tier ends or a payment fails, its businesses keep answering for 30 days, and the partner can release them. Then the hourly `partnerLifecycle.advance` job pauses them, and their calls forward until the partner pays for a tier again. Ninety days after the tier ended, the job deletes them, and the worker releases their phone numbers. The console's **Businesses** page shows the partner's owners and admins both dates. [The partner architecture](../architecture/partners.md#partner-lifecycle) lists each step.
 
-## Sell self-hosted support
+## Retired self-hosted support plans
 
-Premium support and Enterprise support are for people who run the software on their own servers. Buyers pay through Polar checkout links and need no account on the hosted service. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the prices. Checkout links and product IDs come from the environment. `/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button only when the matching `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https URL from your Polar organization. Set `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product's ID so the webhook treats the purchase as support. Leave the URLs unset and the buttons stay off.
+RINGTOZ no longer sells support plans for self-run installs. The `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` variables are retired, and no page links to a support checkout. Archive the support products in Polar so nobody can buy them from an old link.
 
-| Plan | Price | Sold to |
-| --- | --- | --- |
-| Premium support | $25 per business each month, or $240 each year | A business that runs its own install |
-| Enterprise support | $100 per business each month, or $960 each year | A business that runs its own install |
-| Premium support | $199 each month, or $1,908 each year | An agency that runs the partner program on its own servers |
-| Enterprise support | $499 each month, or $4,788 each year | An agency that runs the partner program on its own servers |
-
-Turn on **Allow multiple subscriptions** in your Polar organization's settings. A hosted business or a partner can then buy support with the same email, and the support plan is a second subscription on the same Polar customer.
+Customers who bought a support plan keep it until it ends. While any of those subscriptions exist, keep each `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` set to its Polar product. `retiredSupportProduct` in `packages/shared/src/retiredSupportProducts.ts` matches webhook events against those IDs, so the webhook recognises a support event and ignores it safely. With the variables unset, it recognises none. Remove them once the last support subscription has ended.
 
 The worker matches every event to a billing account by subscription ID, never by customer. A business's or partner's account follows the subscription it stores, so:
 
 - An event about another of the customer's subscriptions leaves the plan or tier alone, unless it starts a live plan or tier that replaces the stored one. The worker still records its orders.
 - A support subscription changes a plan or tier only when it's the stored subscription, after the customer switched it to a support product in Polar's portal. The hosted plan or tier then ends.
-- A product from the other catalog works the same way: if a partner switches its tier's subscription to a business's plan in the portal, or a business switches its plan's subscription to a partner's tier, the tier or plan ends instead of staying as it was. A product no catalog names, such as a retired one, leaves it as it was.
+- A product from the other catalog works the same way: if a partner switches its tier's subscription to a business's plan in the portal, or a business switches its plan's subscription to a partner's tier, the tier or plan ends instead of staying as it was. A product no catalog names leaves it as it was.
 - A support plan's orders are no hosted payment, so they earn no affiliate commission.
 
-A support purchase names no account, so nothing in the dashboard shows it. The webhook route logs `ops.billing.support_plan_purchased` when Polar creates a support subscription, with the plan, interval, subscription ID and customer ID. It doesn't log support events as `ops.billing.webhook_unresolved`. Each support product carries a benefit with a note on how to reach support, which Polar shows the buyer after checkout.
+The webhook route doesn't log support events as `ops.billing.webhook_unresolved`. When Polar creates a new support subscription, it logs `ops.billing.retired_support_subscription_created` with the plan, interval, subscription ID and customer ID. A new one means someone reached a checkout that should be gone, so find and archive that product.
 
 ## Charge partners for extra numbers
 
@@ -83,7 +76,7 @@ A partner on Free gets no number past its included ones, and Free includes none.
 
 ## Charge businesses for extra numbers
 
-Starter, Pro and Enterprise include one phone number. A business on any of them can buy more from an agent's **Channels**, each for that agent. An extra number costs what Twilio charges you for that country and kind of number, with no markup, and bills every month, apart from the plan, even when the plan bills yearly. Self-hosted servers have no hosted billing, so their extra numbers cost nothing.
+Starter, Pro and Enterprise include one phone number. A business on any of them can buy more from an agent's **Channels**, each for that agent. An extra number costs what Twilio charges you for that country and kind of number, with no markup, and bills every month, apart from the plan, even when the plan bills yearly.
 
 ### Prices
 
@@ -282,4 +275,4 @@ Run these checks in the Polar sandbox before enabling production billing:
 - Confirm annual subscriptions send monthly overage quantities.
 - Confirm worker logs identify usage-sync failures and that requeueing recovers them.
 
-Self-hosted workspaces remain outside hosted billing enforcement.
+Businesses created with `DEPLOYMENT_MODE=self_hosted_standard`, which only local development and tests use, stay outside billing enforcement.

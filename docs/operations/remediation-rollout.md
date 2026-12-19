@@ -84,7 +84,7 @@ See [query-plan remediation](../validation/query-plan-remediation.md) for the me
 
 ## Confirm content retention
 
-Content retention runs by default and follows the business plan. Free content expires 30 days after creation. Paid and self-host plans keep the longer periods below.
+Content retention runs by default and follows the business plan. Free content expires 30 days after creation. Paid plans keep the longer periods below, and so does `self_host`, the plan that `self_hosted_standard` businesses in local development and tests get.
 
 | Plan | messages | transcripts | recordings | follow-ups |
 | --- | ---: | ---: | ---: | ---: |

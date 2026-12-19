@@ -39,7 +39,7 @@ The worker emails each new owner a welcome two minutes after they finish onboard
 
 ## Send the plan reminders
 
-An owner who claims a trial number and meets their agent lands on the plans, and onboarding finishes when they choose one. The worker emails an owner who hasn't chosen twice: one hour after they reached the plans, and again 24 hours after, at any hour. Each names their number and links to the plans, and the second has its own subject and wording. Each goes out once per business, in the owner's dashboard language, and only if the business is still on the plans, its trial is active and it has no paid plan. A partner's businesses, self-hosted businesses and businesses a platform key onboarded never get them, and neither does an owner who unsubscribed from marketing emails. They need no settings of their own beyond SMTP.
+An owner who claims a trial number and meets their agent lands on the plans, and onboarding finishes when they choose one. The worker emails an owner who hasn't chosen twice: one hour after they reached the plans, and again 24 hours after, at any hour. Each names their number and links to the plans, and the second has its own subject and wording. Each goes out once per business, in the owner's dashboard language, and only if the business is still on the plans, its trial is active and it has no paid plan. A partner's businesses, `self_hosted_standard` businesses in local development and tests, and businesses a platform key onboarded never get them, and neither does an owner who unsubscribed from marketing emails. They need no settings of their own beyond SMTP.
 
 ## Let people unsubscribe from marketing emails
 

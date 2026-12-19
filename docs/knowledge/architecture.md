@@ -32,7 +32,7 @@ Nothing marks a crawl as stuck, because the worker that would mark it is often t
 
 Getting started, the onboarding reading step and the knowledge list then say the site couldn't be read in full and offer Try again, which queues a new crawl. Onboarding's crawl keeps its sample page limit. A crawl that starts moving again reads as running, with nothing to reset. The v1 API keeps reporting the source as `processing`: cancel it, then retry it.
 
-If you self-host and see this message, check that the worker is running and can reach Redis and the crawl provider.
+If you see this message locally or on staging, check that the worker is running and can reach Redis and the crawl provider.
 
 ## Use knowledge during voice calls
 

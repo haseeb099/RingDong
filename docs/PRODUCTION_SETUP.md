@@ -1,14 +1,14 @@
 # Production setup
 
-Use this checklist before a paid multi-tenant deployment takes a signup or a payment. Set the values on the admin and the worker. A production process refuses to start when `DEPLOYMENT_MODE` is missing, `development`, or any value other than `cloud` or `self_hosted_standard`.
+Use this checklist before RINGTOZ's hosted service takes a signup or a payment. Set the values on the admin and the worker. A production process refuses to start unless `DEPLOYMENT_MODE` is `cloud`.
 
 ## Mode and sign-up
 
-Set `DEPLOYMENT_MODE=cloud` on the admin and the worker before the first account exists. In `cloud`, each business is billed on a Polar plan. `self_hosted_standard` gives every business unlimited use and lets the first account rename the site. `.env.example` and `docker-compose.yml` default to `cloud`. `docker-compose.quickstart.yml` sets `self_hosted_standard` for a private install. Use the quickstart file for a private install, and use `docker-compose.yml` for the paid service.
+Set `DEPLOYMENT_MODE=cloud` on the admin and the worker before the first account exists. In `cloud`, each business is billed on a Polar plan. `.env.example`, `docker-compose.yml` and `.railway/template.ts` set `cloud`.
 
-`.railway/template.ts` sets `DEPLOYMENT_MODE=self_hosted_standard` and `REQUIRE_EMAIL_VERIFICATION=false`. Override both in the Railway service variables before the first signup.
+`self_hosted_standard` is no longer a production mode. Local development and tests still use it to give a business unlimited usage, as [Debug calls locally](voice/local-debugging.md) describes. Never set it on a production service.
 
-Production requires the emailed sign-up code when `REQUIRE_EMAIL_VERIFICATION` is unset. Docker Compose defaults it to `true`. Set it to `false` when you intend to skip the code.
+Production requires the emailed sign-up code when `REQUIRE_EMAIL_VERIFICATION` is unset. Docker Compose and `.railway/template.ts` set it to `true`. Keep it on in production.
 
 Set `APP_BASE_URL` to the public `https` origin of the admin. Turnstile, auth cookies, and the Polar webhook URL all use it.
 
@@ -37,7 +37,7 @@ Optional products are in [Configure Polar billing](providers/polar.md):
 - `POLAR_EXTRA_NUMBERS_PRODUCT_ID` for metered extra numbers
 - six `POLAR_PARTNER_*` products, priced from `partnerTierCatalog` in `packages/shared/src/billing.ts`: Starter $49 per month or $468 per year, Growth $199 per month or $1,908 per year, Scale $499 per month or $4,788 per year
 
-`/pricing/self-hosted/` and the self-hosted view of `/white-label/` show a buy button when `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` is an https link from your Polar organization. Set the matching `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` to that product so the webhook treats it as support. Leave the URLs empty when you do not sell those plans. The buttons then stay off.
+RINGTOZ no longer sells self-hosted support plans, and the `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` variables are retired. Keep `SELF_HOSTED_SUPPORT_*_PRODUCT_ID` set only if support subscriptions already exist in Polar: the webhook then recognises their events and ignores them. See [Configure Polar billing](providers/polar.md#retired-self-hosted-support-plans).
 
 ## Turnstile
 
@@ -82,8 +82,6 @@ Set `STORAGE_PROVIDER=s3`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, and `S3
 ## Analytics
 
 Leave `NEXT_PUBLIC_POSTHOG_HOST` and `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` empty until the project is yours. The browser sends nothing while the host is empty. Server error tracking, once a project key is set and `POSTHOG_HOST` is empty, uses `https://us.i.posthog.com`. Set `POSTHOG_HOST` to your ingestion host, such as `https://eu.i.posthog.com`, when the project lives there. Keep every host off `https://ts.lobbystack.com`.
-
-Set `SELF_HOSTED_SUPPORT_*_CHECKOUT_URL` in the environment that builds the admin. Those two marketing pages are prerendered, so a URL set only at runtime does not appear until the next build.
 
 ## Before the first signup
 

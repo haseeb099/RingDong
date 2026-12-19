@@ -1,21 +1,18 @@
 # Security policy
 
-## Supported deployments
-
-- Cloud deployments are fully supported by default.
-- Self-hosted deployments are supported through the documented install path only.
-- Local development environments are not covered by formal support guarantees.
+This policy covers RINGTOZ's hosted service: the dashboard and partner console at `app.ringtoz.com`, its API, MCP server and website chat widget, the marketing site and the Help Center. RINGTOZ runs the only deployment, so every report concerns that service or the code in this repository.
 
 ## Reporting
 
-Report security issues privately to the maintainers before opening public issues.
+Report security issues privately to the maintainers. Don't post them in a public issue, a forum or social media.
 
 Include:
 
-- affected version or commit
-- deployment profile
+- the affected page, endpoint or commit
 - reproduction steps
 - expected impact
+
+Don't access, change or delete data that isn't yours, and don't degrade the service while you test.
 
 ## Security principles
 

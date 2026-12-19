@@ -111,7 +111,7 @@ Test each channel with two agents.
 
 - Port create, resolve, archive, set default and channel moves from `feat/inbox-calendar-staff`, without the opt-outs.
 - Scope rules by agent, and split `PATCH /api/agent` into agent and workspace fields.
-- Add `includedAgents` to the plan catalog: 1 on Free, no limit on paid plans, self-hosting and partners. Check it in `createAgent` under an advisory lock, and return `agent_limit_reached`, which opens the upgrade dialog.
+- Add `includedAgents` to the plan catalog: 1 on Free, no limit on paid plans, `self_hosted_standard` (local and tests) and partners. Check it in `createAgent` under an advisory lock, and return `agent_limit_reached`, which opens the upgrade dialog.
 - Remove the view, its name trigger and the unique index, change `is_default`'s default to false, and add a partial index for one default agent per business. This needs slice 4 live first, so that no old code remains.
 - Move the `summary*` columns to `businesses`, because they describe the business. They wait for the view to go: old code writes them through it, a view that joins `businesses` isn't automatically updatable, and the old `ON CONFLICT (business_id)` fails on a joined view even with `INSTEAD OF` triggers.
 
@@ -184,7 +184,7 @@ Ticket 14. The add-on costs what the carrier charges us each month for a number 
 Built:
 
 - **Catalog:** `extraNumberPrices` in `packages/shared/src/billing.ts` holds Twilio's monthly price, from its Pricing API, for each country and kind of number we sell. A search returns mobile numbers in GB and AU, local ones in NZ, and the kind asked for elsewhere, local by default.
-- **Plans:** Starter, Pro and Enterprise each include one number and sell more at the same prices. A self-hosted server's extra numbers are free.
+- **Plans:** Starter, Pro and Enterprise each include one number and sell more at the same prices. In `self_hosted_standard`, used only for local development and tests, extra numbers are free.
 - **Claims:** migration 0216 adds the `extra` claim purpose, with the agent and the price on the claim. `app.reserve_extra_number_claim` needs a direct business that holds a number, on a live plan, a price that matches the plan, and since 0217, a live add-on for a priced number. The signed offer carries the price, so the operator pays what they saw.
 - **Rollout:** a trigger on the claim, not the worker, moves the bought number to its agent and records its price in `business_number_charges`.
 - **Billing:** extra numbers bill monthly, apart from the plan, through the extra numbers add-on: a monthly Polar product whose only price is metered on `billing.extra_numbers` (`POLAR_EXTRA_NUMBERS_PRODUCT_ID`). The first purchase sends the operator through a Polar checkout for it, because Polar creates paid subscriptions only through a checkout. The hourly `billing.chargeExtraNumbers` job reports each month of each number past the included one, and Polar bills them at the end of the add-on's monthly period. A month waits while the add-on isn't live. When the plan ends, the worker sets the add-on to cancel at the end of its period, and the numbers go 30 days later as before. When the add-on ends while the plan is live, the extra numbers go 30 days later unless it's set up again. `docs/providers/polar.md` has the details.

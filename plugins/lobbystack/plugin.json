@@ -2,27 +2,26 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ringtoz",
   "version": "1.0.0",
-  "description": "Install, run and troubleshoot a self-hosted RINGTOZ with Docker and an OpenAI API key, then add a phone number",
+  "description": "Set up a RINGTOZ AI receptionist account, connect the MCP server, get the agent to a test call, then add a phone number",
   "author": {
     "name": "RINGTOZ",
     "url": "https://ringtoz.com"
   },
-  "homepage": "https://docs.ringtoz.com/self-hosting/quickstart",
-  "repository": "https://github.com/haseeb099/RingDong",
+  "homepage": "https://docs.ringtoz.com/quickstart",
   "license": "MIT",
-  "keywords": ["ringtoz", "self-hosting", "docker", "ai-receptionist", "voice-agent"],
+  "keywords": ["ringtoz", "ai-receptionist", "voice-agent", "mcp"],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
       "interface": {
         "displayName": "RINGTOZ",
-        "shortDescription": "Run a self-hosted RINGTOZ AI receptionist",
-        "longDescription": "Installs RINGTOZ with Docker and an OpenAI API key, checks that it's healthy, fixes common problems, and walks you through adding a phone number.",
+        "shortDescription": "Set up your RINGTOZ AI receptionist",
+        "longDescription": "Walks you through creating a RINGTOZ account, connects your assistant to your business, gets your agent to a test call, and helps you add a phone number.",
         "developerName": "RINGTOZ",
         "category": "Coding",
         "websiteURL": "https://ringtoz.com",
         "defaultPrompt": [
-          "Set up RINGTOZ on this machine.",
+          "Set up a RINGTOZ receptionist for my business.",
           "My RINGTOZ test call won't start. Find out why."
         ]
       }

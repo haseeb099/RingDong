@@ -1,85 +1,56 @@
 ---
 name: setup
-description: Installs, starts, checks and troubleshoots a self-hosted RINGTOZ (open-source AI receptionist) on this machine with Docker and an OpenAI API key. Use when the user asks to set up, install, run, try, update or fix RINGTOZ locally, or to add a phone number to a self-hosted RINGTOZ.
+description: Sets up a RINGTOZ AI receptionist account for a business on RINGTOZ's hosted service, connects this assistant to the business through the RINGTOZ MCP server, gets the agent to a browser test call, and troubleshoots setup. Use when the user asks to set up, try, configure or fix their RINGTOZ receptionist, or to add a phone number to it.
 ---
 
 # Set up RINGTOZ
 
-RINGTOZ's quickstart runs the whole stack from prebuilt images with Docker Compose: PostgreSQL, Redis, Mailpit, a migrator, the dashboard (`admin`) and the `worker`. It needs Docker and an OpenAI API key, and nothing else. The dashboard ends up at `http://localhost:3000`, where the user signs up and hears their agent in a browser test call.
+RINGTOZ is a hosted AI receptionist. The user's business gets an account at `https://app.ringtoz.com`, where its agent answers calls. There is nothing to install. Your job is to prepare the business's details, guide the user through the steps only they can do, connect to the business, and get the agent to a test call the user approves.
 
-`scripts/quickstart.sh` does the work. Your job is to get the machine ready, run it, prove the stack is healthy, and hand the browser part to the user.
+Only the user can create the account, verify their email and mobile, and pay. Never ask for their password, and never ask them to paste an API key into the conversation.
 
-The OpenAI API key is a secret. Keep it out of the conversation: never print it, echo it, or ask the user to paste it into chat. If they paste it anyway, write it to the env file with a command that doesn't print it, and don't repeat it.
+## 1. Gather the business's details
 
-## 1. Check the machine
+Ask for the business's name, website, opening hours, main services, callers' language, and the phone number that should take urgent calls. Read the website first and ask only for what's missing.
 
-Run `uname -s` (and `grep -i microsoft /proc/version` on Linux, to spot WSL), `docker info` and `docker compose version`.
+Then reply with a short plan: what you'll do, what the user will do, and what it costs. RINGTOZ's free plan needs no card. The plans are at `https://docs.ringtoz.com/billing/plans`. Wait for the user's OK.
 
-- macOS: Docker Desktop, or OrbStack or Colima with the Compose plugin.
-- Linux: Docker Engine with the `docker-compose-plugin` package. A `permission denied` from `docker info` means the user isn't in the `docker` group: they run `sudo usermod -aG docker "$USER"` and log in again.
-- Windows: WSL 2 with Docker Desktop's WSL integration turned on, and every command runs inside the WSL terminal. Git Bash, Cygwin and PowerShell aren't supported.
+## 2. Create the account
 
-Done when `docker info` succeeds and `docker compose version` reports v2 or later. If Docker is missing or stopped, tell the user what to install or start for their OS and wait for them.
+The user signs up at `https://app.ringtoz.com/signup` and follows onboarding. Write the greeting and business details for them to paste. [The setup guide](https://docs.ringtoz.com/quickstart) lists each step:
 
-## 2. Find an existing install
+1. Create the account with an email and password.
+2. Name the business, and enter its website or select **I don't have a website**.
+3. Pick the agent's phone number. Without a paid plan, the number starts a 14-day free trial. Leave real callers off it for now.
+4. On **Meet your agent**, test the agent in the browser and allow the microphone when the browser asks.
+5. Select **Go to dashboard**.
 
-Look for one before you make a new one:
+A reseller who wants their own brand signs up at `https://app.ringtoz.com/partner/signup` instead. Point them to `https://docs.ringtoz.com/white-label/overview`.
 
-- a `lobbystack/` directory with `.env` and `docker-compose.quickstart.yml`, from the one-line install, usually in the user's home or the directory they name;
-- a clone of `haseeb099/RingDong` with `.env.quickstart` at its root;
-- running containers: `docker ps --filter label=com.docker.compose.project=lobbystack`.
-Rerunning the script on an existing install is safe: it keeps the secrets, the database and the saved key, pulls newer images and restarts what changed. That is also how the user updates.
+Done when the user reaches **Home** in the dashboard.
 
-## 3. Get the key to the script
+## 3. Connect to the business
 
-The script reads `OPENAI_API_KEY` from its environment, then from the install's env file, and only asks in a terminal as a last resort. You have no terminal for that prompt, so pick one:
+If you can add MCP servers, add `https://app.ringtoz.com/api/mcp` with Streamable HTTP. The user signs in, picks the business, and chooses what you can do. You can then read calls, update opening hours and add knowledge. [The MCP server guide](https://docs.ringtoz.com/ai/mcp) lists the tools.
 
-- `OPENAI_API_KEY` is already set in your shell (check with `[ -n "$OPENAI_API_KEY" ] && echo set`): run the script yourself.
-- The install already has a key saved (`grep -c '^OPENAI_API_KEY=.' ringtoz/.env`): run the script yourself.
-- Neither: ask the user to run the install command from step 4 in their own terminal, where the script asks for the key with hidden input, and to tell you when it finishes. Then continue at step 5.
+For a client that can't sign in with OAuth, the user creates a key under **Settings** > **API keys** and saves it where you can read it, such as an environment variable. The REST API at `https://app.ringtoz.com/api/v1` follows the spec at `https://app.ringtoz.com/api/v1/openapi.json`. Treat that spec as the source of truth.
 
-## 4. Run the quickstart
+If you can do neither, tell the user exactly where to click in the dashboard.
 
-From the directory that should contain `ringtoz/`:
+Done when you can read the business's details back.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
-```
+## 4. Set up the agent
 
-From a clone of the repository, run `./scripts/quickstart.sh` at its root instead.
+Set the greeting, opening hours, services, knowledge and rules from step 1. Then have the user run a browser test call: **Hear your agent** on **Home** starts one. Fix what they don't like, and test again.
 
-The first run downloads about 600 MB of images, so give the command a timeout of 15 minutes or run it in the background. The script checks the key with OpenAI before it starts anything and stops with a clear message if OpenAI rejects it.
+If the call doesn't start, read [references/troubleshooting.md](references/troubleshooting.md).
 
-Settings go in the environment of the script, and the script saves them in the env file for later runs:
+## 5. Go live
 
-| Variable | Use |
-| --- | --- |
-| `LOBBYSTACK_PORT`, `LOBBYSTACK_MAIL_PORT` | Dashboard and Mailpit ports on 127.0.0.1, when 3000 or 8025 is taken. |
-| `LOBBYSTACK_VERSION` | An image tag, such as `1.2.0`, instead of `latest`. |
-| `LOBBYSTACK_DIR` | Where the one-line install creates its directory. |
+Treat the business as a test until the user approves the agent. Don't buy a plan, buy a number or forward a real line until they say so. When they do, follow [references/phone-numbers.md](references/phone-numbers.md).
 
-Done when the script prints `RINGTOZ is running at http://localhost:<port>`.
+Tell the user about these limits before they count on them:
 
-## 5. Prove it's healthy
-
-Run Compose commands from the install directory: plain `docker compose` in `ringtoz/`, or `docker compose -p ringtoz -f docker-compose.quickstart.yml --env-file .env.quickstart` in a clone.
-
-- `curl -fsS http://localhost:3000/api/health/ready` returns `"ok":true` with `database`, `redis` and `storage` all `ok`.
-- `docker compose ps` shows `admin` and `worker` as `healthy`, and `migrator` exited with code 0.
-
-Done when both hold. If either fails, or the script stopped with an error, read [references/troubleshooting.md](references/troubleshooting.md) and work through the matching case.
-
-## 6. Hand over to the user
-
-The rest happens in their browser. Tell them:
-
-1. Open `http://localhost:3000` and create an account. The dashboard answers only on `localhost`: `http://127.0.0.1:3000` shows a 404.
-2. The verification code arrives in Mailpit at `http://localhost:8025`, which catches every email the stack sends.
-3. On **Make this app your own**, set an app name and logo or select **Skip and keep RINGTOZ**. Name the business, select **I don't have a website**, keep the language, select **I'll add a number later**, and pick any answer to **How did you hear about RINGTOZ?**
-4. On **Meet your agent**, select **Start test call** and allow the microphone. Later, **Hear your agent** on the dashboard home starts the same call.
-
-If the call doesn't start, go to the "Test call" case in [references/troubleshooting.md](references/troubleshooting.md).
-
-## Phone numbers
-
-The quickstart answers browser calls only. Phone calls need a public HTTPS address and a carrier, Twilio or Telnyx. When the user asks for a phone number, follow [references/phone-numbers.md](references/phone-numbers.md).
+- The agent doesn't reply to text messages.
+- It can't copy someone's voice. The user picks one of the voices on the agent's **Name, greeting and voice** page.
+- Website chat isn't part of the hosted plans.

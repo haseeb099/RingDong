@@ -23,7 +23,7 @@ A person on a partner's team, as its owner, an admin, or a member.
 _Avoid_: Partner staff, agency user
 
 **Host**:
-The company that runs a RINGTOZ deployment: RINGTOZ on its cloud, or a self-hoster on its own. The host's brand appears on its main domain and is the verified sender of its texts.
+The company that runs a RINGTOZ deployment. RINGTOZ is the only host, on its hosted service. The host's brand appears on its main domain and is the verified sender of its texts.
 _Avoid_: Operator, platform, deployment owner
 
 **Operator**:

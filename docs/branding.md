@@ -1,6 +1,6 @@
 # Brand a deployment
 
-A self-hosted deployment can show its own app name and logo instead of RINGTOZ, and send its outside links to its own website. This page covers how to set them, how the admin picks which to show, and where the RINGTOZ brand still appears, with the variable proposed for each of those places. Partners on a deployment set brands of their own, which show on their domains instead, as [Partner brands](#partner-brands) describes.
+The admin reads its app name, logo and outside links from deployment branding settings. RINGTOZ's hosted service leaves them at RINGTOZ's defaults. This page covers how to set them, how the admin picks which to show, and where the RINGTOZ brand still appears, with the variable proposed for each of those places. Partners on a deployment set brands of their own, which show on their domains instead, as [Partner brands](#partner-brands) describes.
 
 ## RINGTOZ by default
 
@@ -10,7 +10,7 @@ Every branding variable is empty in `.env.example`, `Dockerfile.admin`, and `doc
 - Links to `https://ringtoz.com`, its `/terms` and `/privacy` pages, and `https://docs.ringtoz.com`.
 - RINGTOZ's contact addresses in the feedback panel, the Enterprise contact button, and the SMS HELP replies.
 
-A self-hosted deployment's first owner can still pick a name and logo in onboarding, as described in [The onboarding step](#the-onboarding-step).
+With `DEPLOYMENT_MODE=self_hosted_standard`, which only local development and tests use, the first owner can pick a name and logo in onboarding, as described in [The onboarding step](#the-onboarding-step).
 
 ### RINGTOZ's cloud
 
@@ -130,7 +130,7 @@ Health checks (`/api/health/*`), provider webhooks (`/api/webhooks/*`), the fina
 
 When the database can't say whether a hostname belongs to a partner, the proxy answers `503`, so no page goes out under the wrong brand. The host's own domain never needs the database to resolve. When the admin can't read the host brand's saved choice, those pages fall back to the environment's.
 
-If you reach a self-hosted deployment on a hostname outside that list, such as the server's IP address or a LAN name, you now get the 404. To keep that hostname, add its origin, such as `http://192.0.2.10:3000`, to `AUTH_TRUSTED_ORIGINS`.
+If you reach a local or test deployment on a hostname outside that list, such as the server's IP address or a LAN name, you now get the 404. To keep that hostname, add its origin, such as `http://192.0.2.10:3000`, to `AUTH_TRUSTED_ORIGINS`.
 
 #### The brand header
 

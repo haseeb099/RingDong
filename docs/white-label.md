@@ -6,7 +6,7 @@ A partner resells LobbyStack to businesses under its own brand, domain, and bill
 
 The code, the docs, and the dashboard all use these words:
 
-- **Host**: the company that runs a deployment. LobbyStack hosts the cloud, and a self-hoster hosts its own.
+- **Host**: the company that runs a deployment. RINGTOZ is the host of its hosted service, and LobbyStack hosts the upstream cloud.
 - **Partner**: a company that resells LobbyStack under its own brand and keeps the businesses it sets up.
 - **Operator**: a person on a business's team who uses its dashboard.
 - **Tier** and **pool**: what a partner buys from the host. A tier is a monthly fee plus a pool of minutes and chats that all the partner's businesses share.
@@ -99,7 +99,7 @@ Partners make their own platform keys in the console ([ADR 0010](adr/0010-partne
 - A partner's keys reach only its businesses, through today's Platform endpoints and `lobbystack onboard`.
 - With the partner scopes, a partner's key also does what the console does through the v1 Partner endpoints: demos, packages, brand, domain, templates, team, Stripe and tier billing. It acts as an admin, and only an owner grants the billing scopes.
 - Keys in `PLATFORM_API_KEYS` belong to the host.
-- Each entry's `partner` field becomes `group`, and `platform_partner_businesses` becomes `platform_key_businesses`. Entries keep accepting `partner`, so existing self-hosted keys keep working.
+- Each entry's `partner` field becomes `group`, and `platform_partner_businesses` becomes `platform_key_businesses`. Entries keep accepting `partner`, so existing keys keep working.
 - Webhooks stay per business, as today. Partner-wide webhooks come after v1.
 
 ## Branding
@@ -139,14 +139,14 @@ Direct businesses work the same way.
 
 The partner agreement makes each partner responsible for its businesses' legal duties: recording consent, AI disclosure where the law requires it, and consent for texts. Partners pass the host's acceptable use policy on to their businesses.
 
-## Self-hosted deployments
+## What each partner feature needs
 
-Every partner feature works on any deployment. Each piece turns on when the host configures what it needs:
+Each piece of the partner program turns on when the deployment configures what it needs. Production configures all of them. Local and staging deployments can leave some out:
 
 - **Stripe Connect**: packages bill on partners' Stripe accounts. Without it, every partner business is billed outside LobbyStack.
 - **Tier products in Polar**: partners pay for tiers. Without them, a partner's pool has no limit unless the host sets one with `pnpm partner-pool:set`. Nothing prices overage then, so the pool is the limit: no overage and no cap. At the pool, the partner's businesses fall back as an exhausted pool does. The partner's owners and admins get alerts at 80% and 100%.
 - **A partner base domain**: partners get default subdomains, and their emails go out from it. Without it, each partner needs a custom domain.
-- **On-demand TLS in the proxy, or Cloudflare for SaaS**: partners' custom domains get certificates. Self-hosted Compose already runs Caddy, which can issue them.
+- **On-demand TLS in the proxy, or Cloudflare for SaaS**: partners' custom domains get certificates. Docker Compose runs Caddy, which can issue them.
 
 On LobbyStack's cloud:
 

@@ -26,7 +26,7 @@ The package stays outside the pnpm workspace. Zapier builds it with npm and runs
 
 Triggers are REST hooks. Turning on a Zap calls `POST /webhooks` for one event, and turning it off calls `DELETE /webhooks/{id}`. Hidden triggers fill the service, staff, contact and appointment dropdowns. Each trigger checks the Standard Webhooks signature on every delivery with the secret RINGTOZ returned when the Zap subscribed. If Zapier ever stops passing the raw request, run `zapier-platform env:set 1.0.0 LOBBYSTACK_SKIP_WEBHOOK_SIGNATURE=1` to turn the check off while you ship a fix.
 
-Users connect with an API key and an optional RINGTOZ URL for self-hosted installs. The connection test calls `GET /me`, so a key with any scopes connects. The URL must use HTTPS. Plain HTTP works only for `localhost`, for local testing.
+Users connect with an API key and an optional RINGTOZ URL, which defaults to the hosted service and points elsewhere only for staging or local testing. The connection test calls `GET /me`, so a key with any scopes connects. The URL must use HTTPS. Plain HTTP works only for `localhost`, for local testing.
 
 ## Develop
 

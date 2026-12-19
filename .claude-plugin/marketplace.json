@@ -1,15 +1,15 @@
 {
   "name": "lobbystack",
-  "description": "Agent plugins for LobbyStack, the open-source AI receptionist",
+  "description": "Agent plugins for RINGTOZ, the hosted AI receptionist",
   "owner": {
-    "name": "LobbyStack",
-    "url": "https://lobbystack.com"
+    "name": "RINGTOZ",
+    "url": "https://ringtoz.com"
   },
   "plugins": [
     {
       "name": "lobbystack",
       "source": "./plugins/lobbystack",
-      "description": "Install, run and troubleshoot a self-hosted LobbyStack with Docker and an OpenAI API key, then add a phone number"
+      "description": "Set up a RINGTOZ AI receptionist account, connect the MCP server, get the agent to a test call, then add a phone number"
     }
   ]
 }

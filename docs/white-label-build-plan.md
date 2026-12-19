@@ -4,6 +4,8 @@ This plan builds v1 of the partner program that [How partners resell LobbyStack]
 
 Planned on 2026-10-24 from the code as it stood at commit `49765094`. Nothing is built yet.
 
+> RINGTOZ is now a hosted service only. The plan's steps for self-hosted deployments and the `mintlify/self-hosting/` pages it names are historical.
+
 ## Phase 0: groundwork
 
 These changes keep today's behavior and remove what blocks the later phases.
