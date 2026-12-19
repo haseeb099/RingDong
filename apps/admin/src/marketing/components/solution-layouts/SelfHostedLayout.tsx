@@ -5,7 +5,6 @@ import { SetupPromptsSection } from "@/marketing/components/setup-prompts/SetupP
 import type { SeoLandingPageProps } from "@/marketing/components/solution-layouts/types"
 import {
   container,
-  githubUrl,
   linkAttributes,
   RelatedLinks,
   sectionSpacing,
@@ -49,7 +48,10 @@ export function SelfHostedLayout({ page }: SeoLandingPageProps) {
   const locale = "en"
   const [compose, railway, records, code] = page.sections
   const primaryHref = page.ctaPrimaryHref ?? overviewUrl
-  const secondaryHref = page.ctaSecondaryHref ?? githubUrl
+  const secondary =
+    page.ctaSecondaryHref && page.ctaSecondaryLabel
+      ? { href: page.ctaSecondaryHref, label: page.ctaSecondaryLabel }
+      : undefined
   const deployCards = [
     { section: compose, scene: "terminal" as const, cta: t.deploy.composeCta, href: composeUrl, action: "read_compose_guide" },
     { section: railway, scene: "railway" as const, cta: t.deploy.railwayCta, href: railwayUrl, action: "deploy_railway" },
@@ -71,9 +73,11 @@ export function SelfHostedLayout({ page }: SeoLandingPageProps) {
             <ButtonLink href={primaryHref} {...linkAttributes(primaryHref, "self_hosted_hero", "read_self_hosting_guide")}>
               {page.ctaPrimaryLabel}
             </ButtonLink>
-            <ButtonLink href={secondaryHref} variant="secondary" {...linkAttributes(secondaryHref, "self_hosted_hero", "view_github")}>
-              {page.ctaSecondaryLabel}
-            </ButtonLink>
+            {secondary && (
+              <ButtonLink href={secondary.href} variant="secondary" {...linkAttributes(secondary.href, "self_hosted_hero", "navigate")}>
+                {secondary.label}
+              </ButtonLink>
+            )}
           </>
         }
         footnote={t.heroFootnote}
@@ -144,11 +148,6 @@ export function SelfHostedLayout({ page }: SeoLandingPageProps) {
               headingLevel="h2"
               title={code.title}
               body={code.body}
-              action={
-                <ButtonLink href={githubUrl} variant="secondary" {...linkAttributes(githubUrl, "self_hosted_code", "view_github")}>
-                  {t.code.cta}
-                </ButtonLink>
-              }
             >
               <Points points={code.points} />
             </SplitCard>
@@ -181,11 +180,15 @@ export function SelfHostedLayout({ page }: SeoLandingPageProps) {
           href: primaryHref,
           attributes: linkAttributes(primaryHref, "self_hosted_closing", "read_self_hosting_guide"),
         }}
-        secondary={{
-          label: page.ctaSecondaryLabel ?? "GitHub",
-          href: secondaryHref,
-          attributes: linkAttributes(secondaryHref, "self_hosted_closing", "view_github"),
-        }}
+        {...(secondary
+          ? {
+              secondary: {
+                label: secondary.label,
+                href: secondary.href,
+                attributes: linkAttributes(secondary.href, "self_hosted_closing", "navigate"),
+              },
+            }
+          : {})}
         footnote={t.heroFootnote}
       />
     </>

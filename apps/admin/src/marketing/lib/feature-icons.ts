@@ -4,7 +4,6 @@ import {
   BellRing,
   BookOpen,
   CalendarCheck,
-  Code,
   Inbox,
   MessageCircle,
   Pencil,
@@ -37,5 +36,4 @@ export const featureIcons: Record<FeatureId, LucideIcon> = {
   api: Terminal,
   selfHosting: Server,
   whiteLabel: Tag,
-  source: Code,
 }

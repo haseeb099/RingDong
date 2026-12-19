@@ -16,7 +16,6 @@ import { appSignupUrl } from "@/marketing/lib/app-links"
 
 const container = "mx-auto w-full max-w-site px-6"
 
-// These shared scenes are wider than a phone-width panel at the panel fit, so they take the wide fit.
 const wideScenes = new Set<string>(["answeredBooked", "guardrails"])
 
 function SceneArt({ scene, locale, hero, neutral }: { scene: PickedScene; locale: Locale; hero?: boolean; neutral?: boolean }) {
@@ -31,8 +30,8 @@ function Points({ points }: { points: string[] }) {
     <ul className="mt-6 space-y-3">
       {points.map((point) => (
         <li key={point} className="flex items-start gap-3 text-base leading-6 text-foreground/85">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-beige-strong">
-            <Check className="size-3 text-foreground/80" strokeWidth={2.5} aria-hidden="true" />
+          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+            <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
           </span>
           <span className="min-w-0">{point}</span>
         </li>
@@ -41,13 +40,11 @@ function Points({ points }: { points: string[] }) {
   )
 }
 
-/** Every other solution page: salons, about, and the French, Spanish and Serbian trade pages. Modelled on GitBook's industry pages. */
+/** Shared layout for salons, about, and localized trade/solution pages. */
 export function GeneralLayout({ page, locale }: SeoLandingPageProps) {
-  // The shared scenes speak plumbing; every other page gets lines that fit any trade.
   const neutral = page.slug !== "ai-receptionist-for-plumbers"
   const copy = getCopy(locale)
   const t = getGeneralLayoutCopy(locale)
-  // localizeHref leaves absolute URLs alone, so the signup URL carries its own locale.
   const primaryHref = page.ctaPrimaryHref ? localizeHref(locale, page.ctaPrimaryHref) : appSignupUrl(locale)
   const primaryLabel = page.ctaPrimaryLabel ?? copy.common.tryFree
   const secondaryHref = localizeHref(locale, page.ctaSecondaryHref ?? "/pricing/")
@@ -111,19 +108,19 @@ export function GeneralLayout({ page, locale }: SeoLandingPageProps) {
             <h2 id="related-resources" className="eyebrow">
               {copy.common.relatedResources}
             </h2>
-            <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {page.relatedLinks.map((link) => {
                 const external = /^https?:\/\//.test(link.href)
                 return (
-                  <li key={link.href} className="bg-background">
+                  <li key={link.href}>
                     <a
                       href={localizeHref(locale, link.href)}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex h-full items-center justify-between gap-4 px-5 py-5 text-base font-medium text-foreground transition-colors hover:bg-beige"
+                      className="glass-card glass-card-hover group flex h-full items-center justify-between gap-4 px-5 py-4.5 text-[0.9375rem] font-medium text-foreground"
                     >
                       <span className="min-w-0">{link.label}</span>
                       <ArrowRight
-                        className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-(--ease-out) group-hover:translate-x-0.5"
+                        className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-(--ease-out) group-hover:translate-x-0.5 group-hover:text-primary"
                         aria-hidden="true"
                       />
                     </a>

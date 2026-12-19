@@ -13,9 +13,6 @@ export const container = "mx-auto w-full max-w-site px-6"
 
 export const sectionSpacing = "pt-20 md:pt-30"
 
-export const githubUrl = "https://github.com/haseeb099/RingDong"
-
-/** Link attributes for a page outside the site, opened in a new tab. */
 export function externalLink(href: string, section: string, action: string) {
   return {
     target: "_blank",
@@ -26,7 +23,6 @@ export function externalLink(href: string, section: string, action: string) {
   }
 }
 
-/** The signup analytics attributes the site's signup buttons carry. */
 export function signupLink(href: string, section: string) {
   return {
     "data-ph-signup-cta": true,
@@ -36,7 +32,6 @@ export function signupLink(href: string, section: string) {
   }
 }
 
-/** Attributes for a button link: a new tab for other sites, the page's own for ours. */
 export function linkAttributes(href: string, section: string, action: string) {
   return /^https?:\/\//.test(href)
     ? externalLink(href, section, action)
@@ -47,7 +42,6 @@ export function linkAttributes(href: string, section: string, action: string) {
       }
 }
 
-/** The server tile field, faded at its edges so it floats on the white hero. */
 export function ServerFieldArt() {
   return (
     <div className="absolute inset-0 [mask-image:radial-gradient(58%_62%_at_50%_50%,black_45%,transparent)]">
@@ -56,24 +50,20 @@ export function ServerFieldArt() {
   )
 }
 
-/**
- * A command or config snippet with a copy button. The button copies the
- * snippet as shown. Put one CopyCommandButtons on the page to wire them up.
- */
 export function CodeBlock({ code, copyLabel, className }: { code: string; copyLabel: string; className?: string }) {
   return (
-    <div className={cn("flex items-start rounded-xl bg-beige-strong/60", className)}>
-      <pre className="min-w-0 flex-1 overflow-x-auto py-3 pl-4 font-mono text-[13px] leading-6 text-foreground [font-variant-ligatures:none]">
+    <div className={cn("flex items-start rounded-xl border border-slate-900/[0.08] bg-[#0B1120] text-slate-100 shadow-inner", className)}>
+      <pre className="min-w-0 flex-1 overflow-x-auto py-3 pl-4 font-mono text-[13px] leading-6 [font-variant-ligatures:none]">
         <code>{code}</code>
       </pre>
       <button
         type="button"
-        className="m-1.5 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="m-1.5 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         data-copy-command={code}
         aria-label={copyLabel}
       >
         <Copy className="size-4" data-copy-idle aria-hidden="true" />
-        <Check className="hidden size-4" data-copy-done aria-hidden="true" />
+        <Check className="hidden size-4 text-emerald-400" data-copy-done aria-hidden="true" />
       </button>
     </div>
   )
@@ -81,7 +71,6 @@ export function CodeBlock({ code, copyLabel, className }: { code: string; copyLa
 
 export { CopyCommandButtons }
 
-/** The row of related pages above the closing call to action. */
 export function RelatedLinks({ locale, links, section }: { locale: Locale; links: SeoLandingPage["relatedLinks"]; section: string }) {
   if (links.length === 0) return null
   return (

@@ -1,8 +1,11 @@
-import { GoogleIcon } from "@/marketing/components/GoogleIcon"
-import { ButtonLink } from "@/marketing/components/system/ButtonLink"
-import { appSignupUrl } from "@/marketing/lib/app-links"
-import { getCopy, type Locale } from "@/marketing/i18n"
+import { AudioLines } from "lucide-react"
 import type { ReactNode } from "react"
+
+import { HeroGlassStage } from "@/marketing/components/home/HeroGlassStage"
+import { ButtonLink } from "@/marketing/components/system/ButtonLink"
+import { AtmosphericBackdrop, StatusPill } from "@/marketing/components/system/GlassSurface"
+import { getCopy, type Locale } from "@/marketing/i18n"
+import { appSignupUrl } from "@/marketing/lib/app-links"
 
 type HeroSectionProps = {
   children?: ReactNode
@@ -11,87 +14,93 @@ type HeroSectionProps = {
 
 const heroCopy = {
   en: {
-    h1Start: "RINGTOZ is the AI receptionist that turns",
-    h1Emphasis: "missed calls",
-    h1End: "into booked work.",
-    googleSignup: "Sign up with Google",
-    body: "It answers your phone, books appointments, and sends urgent calls to your team. Use it for every call, or only when you're busy.",
+    pill: "AI Receptionist & Voice Automation",
+    headline: "Your business never misses a call.",
+    body: "Meet RINGTOZ, your AI receptionist that answers calls, books appointments and helps customers while you focus on running your business.",
+    primaryCta: "Get started",
+    secondaryCta: "Try the AI receptionist",
   },
   fr: {
-    h1Start: "RINGTOZ est le réceptionniste IA qui transforme les",
-    h1Emphasis: "appels manqués",
-    h1End: "en rendez‑vous.",
-    googleSignup: "S’inscrire avec Google",
-    body: "Il répond au téléphone, planifie les rendez‑vous et transfère les appels urgents à votre équipe. Activez-le pour tous vos appels ou seulement quand vous êtes occupé."
+    pill: "Réceptionniste IA et téléphonie intelligente",
+    headline: "Votre entreprise ne manque plus aucun appel.",
+    body: "Découvrez RINGTOZ, votre réceptionniste IA qui répond aux appels, planifie les rendez-vous et accompagne vos clients pendant que vous gérez votre activité.",
+    primaryCta: "Commencer",
+    secondaryCta: "Essayer le réceptionniste IA",
   },
   es: {
-    h1Start: "RINGTOZ es la recepcionista con IA que convierte las",
-    h1Emphasis: "llamadas perdidas",
-    h1End: "en citas confirmadas.",
-    googleSignup: "Regístrese con Google",
-    body: "Atiende su teléfono, reserva citas y pasa las llamadas urgentes a su equipo. Úsela para todas las llamadas o solo cuando esté ocupado.",
+    pill: "Recepcionista con IA y automatización de voz",
+    headline: "Su negocio nunca vuelve a perder una llamada.",
+    body: "Conozca a RINGTOZ, su recepcionista con IA que atiende llamadas, reserva citas y ayuda a sus clientes mientras usted se concentra en dirigir su empresa.",
+    primaryCta: "Empezar",
+    secondaryCta: "Probar la recepcionista con IA",
   },
   sr: {
-    h1Start: "RINGTOZ je AI recepcioner koji pretvara",
-    h1Emphasis: "propuštene pozive",
-    h1End: "u zakazane poslove.",
-    googleSignup: "Registrujte se preko Google naloga",
-    body: "Javlja se na Vaš telefon, zakazuje termine i preusmerava hitne pozive Vašem timu. Koristite ga za sve pozive ili samo kada ste zauzeti.",
+    pill: "AI recepcioner i glasovna automatizacija",
+    headline: "Vaša firma više ne propušta nijedan poziv.",
+    body: "Upoznajte RINGTOZ, Vašeg AI recepcionera koji odgovara na pozive, zakazuje termine i pomaže klijentima dok se Vi posvećujete svom poslu.",
+    primaryCta: "Započnite",
+    secondaryCta: "Isprobajte AI recepcionera",
   },
 } satisfies Record<Locale, Record<string, string>>
 
 export function HeroSection({ children, locale = "en" }: HeroSectionProps) {
   const copy = getCopy(locale)
   const localCopy = heroCopy[locale]
+  const signupHref = appSignupUrl(locale)
 
   return (
     <section
       className="relative overflow-x-clip"
       id="hero"
     >
-      <div className="mx-auto w-full max-w-site px-6 pt-10 pb-8 md:pt-11 md:pb-10">
-        <div className="grid min-w-0 items-center gap-6 md:gap-12 xl:grid-cols-2 xl:gap-16">
+      <AtmosphericBackdrop variant="hero" />
+      <div className="relative mx-auto w-full max-w-site px-6 pt-10 pb-14 md:pt-14 md:pb-20">
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-16">
           <div className="max-w-3xl min-w-0 text-left">
-            {/* No fade on the h1: it's the page's largest text, and a heading that starts
-                transparent can't count as the largest paint, so phones measured the logo
-                image instead, which loads late. */}
-            <h1 className="display-heading">
-              {localCopy.h1Start} {localCopy.h1Emphasis} {localCopy.h1End}
+            <div className="mb-5">
+              <StatusPill tone="indigo">{localCopy.pill}</StatusPill>
+            </div>
+
+            {/* No fade on the h1: it's the page's largest text, so it paints immediately for fast LCP. */}
+            <h1 className="display-heading hero-heading">
+              {localCopy.headline}
             </h1>
 
-            <p className="animate-fade-up mt-4 max-w-[34.5rem] text-lg leading-[1.6] text-muted-foreground stagger-2">
+            <p className="animate-fade-up mt-5 max-w-[35rem] text-lg leading-[1.65] text-muted-foreground stagger-2 md:text-[1.1875rem]">
               {localCopy.body}
             </p>
 
-            <div className="animate-fade-up mt-8 flex flex-wrap gap-2.5 stagger-3">
+            <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-3 stagger-3">
               <ButtonLink
-                href={appSignupUrl(locale)}
+                href={signupHref}
+                size="lg"
                 data-ph-signup-cta
                 data-ph-capture-attribute-section="hero"
                 data-ph-capture-attribute-action="try_for_free"
-                data-ph-capture-attribute-destination={appSignupUrl(locale)}
+                data-ph-capture-attribute-destination={signupHref}
               >
-                {copy.common.tryFree}
+                {localCopy.primaryCta}
               </ButtonLink>
               <ButtonLink
-                href={appSignupUrl(locale, { google: true })}
+                href="#experience-ai"
                 variant="secondary"
-                data-ph-signup-cta
+                size="lg"
                 data-ph-capture-attribute-section="hero"
-                data-ph-capture-attribute-action="sign_up_google"
-                data-ph-capture-attribute-destination={appSignupUrl(locale, { google: true })}
+                data-ph-capture-attribute-action="scroll_to_voice_demo"
+                data-ph-capture-attribute-destination="#experience-ai"
               >
-                <GoogleIcon className="size-4" />
-                {localCopy.googleSignup}
+                <AudioLines className="size-4 text-primary" aria-hidden="true" />
+                {localCopy.secondaryCta}
               </ButtonLink>
             </div>
+
             <p className="animate-fade-up fine-print mt-5 stagger-4">
               {copy.common.noCreditCard}
             </p>
           </div>
 
-          <div className="animate-fade-up mx-auto flex w-full max-w-[22rem] min-w-0 justify-center stagger-5 md:max-w-[30rem] xl:mr-0 xl:max-w-[28rem]">
-            {children}
+          <div className="animate-fade-up mx-auto flex w-full min-w-0 justify-center stagger-5 lg:justify-end">
+            {children ?? <HeroGlassStage locale={locale} />}
           </div>
         </div>
       </div>

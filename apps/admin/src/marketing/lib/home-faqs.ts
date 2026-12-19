@@ -10,42 +10,42 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "What happens when a caller asks something unusual?",
     answer:
-      "You decide. RINGTOZ takes a message for your team or transfers the caller to a person.",
+      "You decide. RINGTOZ takes a detailed message for your team or transfers the caller to a person.",
   },
   {
     question: "Can RINGTOZ book appointments directly into my calendar?",
     answer:
-      "Yes. RINGTOZ checks availability, offers open times, books the appointment, and texts the caller a confirmation.",
+      "Yes. RINGTOZ checks availability in Google Calendar, Cal.com, Calendly, or your built-in schedule, offers open times, books the appointment, and texts the caller a confirmation.",
   },
   {
     question: "Which languages can callers speak?",
     answer:
-      "RINGTOZ speaks 70+ languages. If the caller asks to switch or speaks another language, the receptionist answers in that language. You pick the language the greeting uses.",
+      "Calls open in your business's default language and switch naturally when a caller speaks another language, covering English, French, Spanish, Serbian, German, Portuguese, Italian, Dutch, Polish, Turkish, Vietnamese, Tagalog, Swedish, Russian, Ukrainian, and more.",
   },
   {
-    question: "Can the AI receptionist send a call summary to my phone?",
+    question: "Does RINGTOZ send call summaries and notifications?",
     answer:
-      "Not after every call. RINGTOZ saves a summary of each call in your dashboard. When it takes a message, it sends your team an email alert, and on paid plans you can also turn on SMS notifications.",
+      "RINGTOZ saves a full recording, transcript, and structured summary of every call in your dashboard. When a call needs follow-up, your team gets an email alert, and paid plans include SMS notifications.",
   },
   {
     question: "What types of calls should still go to a human?",
     answer:
-      "RINGTOZ is a strong fit for routine questions, bookings, intake, and lead qualification. Transfer complex negotiations, sensitive situations, urgent cases, and specialized troubleshooting to your team.",
+      "RINGTOZ handles routine questions, appointment bookings, caller intake, and after-hours coverage. Transfer urgent emergencies, sensitive conversations, and complex negotiations directly to your team.",
   },
   {
     question: "Is RINGTOZ open source?",
     answer:
-      "Yes. RINGTOZ is an open-source AI receptionist. You can use RINGTOZ Cloud for a hosted setup or self-host the stack when you want more control over infrastructure and customer data.",
+      "Yes. RINGTOZ is open source under the MIT license. Use RINGTOZ Cloud for a managed setup or self-host the platform when you want full control over your infrastructure and customer data.",
   },
   {
-    question: "How much does an AI receptionist cost?",
+    question: "How much does RINGTOZ cost?",
     answer:
-      "RINGTOZ's free plan includes 30 voice minutes a month and a phone number for 14 days. Paid plans start at $30 per month for Starter and $100 per month for Pro, with usage-based overages. Enterprise pricing covers higher volume and self-hosted support.",
+      "The Free plan includes 30 voice minutes a month and a phone number for 14 days. Paid plans start at $30 per month for Starter and $100 per month for Pro, with usage-based overages. Enterprise covers higher volume and dedicated onboarding.",
   },
   {
-    question: "How is RINGTOZ different from a call tree or voicemail?",
+    question: "How is RINGTOZ different from a phone tree or voicemail?",
     answer:
-      "A call tree pushes callers through rigid menus, and voicemail asks them to wait for a callback. RINGTOZ answers naturally, uses your business knowledge, books appointments during the call, and saves a summary of each call for your team instead of a raw message.",
+      "Phone trees push callers through rigid keypad menus, and voicemail asks them to wait for a callback. RINGTOZ answers naturally from your business knowledge, books appointments during the call, and logs a clear summary for your team.",
   },
 ]
 
@@ -60,43 +60,43 @@ export const homeFaqsFr: FaqItem[] = [
     question:
       "Que se passe-t-il si un appelant demande quelque chose d'inhabituel ?",
     answer:
-      "Vous décidez. RINGTOZ prend un message pour votre équipe ou transfère l'appelant à une personne.",
+      "Vous décidez. RINGTOZ prend un message précis pour votre équipe ou transfère l'appelant à une personne.",
   },
   {
     question: "RINGTOZ peut-il planifier directement dans mon calendrier ?",
     answer:
-      "Oui. RINGTOZ vérifie les disponibilités, propose des créneaux, planifie le rendez‑vous et envoie une confirmation par SMS à l'appelant.",
+      "Oui. RINGTOZ vérifie les disponibilités sur Google Calendar, Cal.com, Calendly ou l'agenda intégré, propose des créneaux, planifie le rendez-vous et envoie une confirmation par SMS à l'appelant.",
   },
   {
     question: "Dans quelles langues les appelants peuvent-ils parler ?",
     answer:
-      "RINGTOZ parle plus de 70 langues. Si l'appelant demande à changer de langue ou en parle une autre, le réceptionniste lui répond dans cette langue. Vous choisissez la langue de l'accueil.",
+      "L'appel démarre dans la langue par défaut de votre entreprise et change naturellement lorsque l'appelant parle une autre langue prise en charge.",
   },
   {
-    question: "Le réceptionniste IA peut-il m'envoyer un résumé d'appel ?",
+    question: "RINGTOZ envoie-t-il un résumé après les appels ?",
     answer:
-      "Pas après chaque appel. RINGTOZ enregistre un résumé de chaque appel dans le tableau de bord. Quand il prend un message, il envoie une alerte par courriel à votre équipe, et sur les forfaits payants, vous pouvez aussi activer les notifications SMS.",
+      "RINGTOZ enregistre l'audio, la transcription et un résumé structuré de chaque appel dans le tableau de bord. Lorsqu'un suivi est requis, votre équipe reçoit un courriel, et les forfaits payants ajoutent les alertes SMS.",
   },
   {
     question: "Quels appels doivent encore revenir à une personne ?",
     answer:
-      "RINGTOZ convient très bien aux questions courantes, prises de rendez‑vous, collectes d'information et qualifications de prospects. Transférez à votre équipe les négociations complexes, les situations sensibles, les cas urgents et les dépannages spécialisés.",
+      "RINGTOZ convient aux questions courantes, prises de rendez-vous, collectes d'information et appels hors horaires. Transférez à votre équipe les cas urgents, les situations sensibles et les demandes complexes.",
   },
   {
     question: "RINGTOZ est-il open source ?",
     answer:
-      "Oui. RINGTOZ est un réceptionniste IA open source. Vous pouvez utiliser RINGTOZ Cloud pour une mise en place hébergée ou auto-héberger la pile quand vous voulez plus de contrôle sur l'infrastructure et les données clients.",
+      "Oui. RINGTOZ est publié sous licence MIT. Utilisez RINGTOZ Cloud pour une solution gérée ou auto-hébergez la plateforme sur votre propre infrastructure.",
   },
   {
-    question: "Combien coûte un réceptionniste IA ?",
+    question: "Combien coûte RINGTOZ ?",
     answer:
-      "Le forfait gratuit de RINGTOZ comprend 30 minutes vocales par mois et un numéro de téléphone pendant 14 jours. Les forfaits payants démarrent à 30 $/mois pour Starter et 100 $/mois pour Pro, avec des dépassements à l'usage. Enterprise couvre les volumes plus élevés et l'accompagnement à l'auto-hébergement.",
+      "Le forfait gratuit comprend 30 minutes vocales par mois et un numéro de téléphone pendant 14 jours. Les forfaits payants démarrent à 30 $/mois pour Starter et 100 $/mois pour Pro, avec dépassements à l'usage.",
   },
   {
     question:
       "En quoi RINGTOZ diffère-t-il d'un menu téléphonique ou d'une messagerie vocale ?",
     answer:
-      "Un menu téléphonique impose des choix rigides, et la messagerie vocale demande à l'appelant d'attendre un rappel. RINGTOZ répond naturellement, utilise vos connaissances d'entreprise, réserve pendant l'appel et enregistre pour votre équipe un résumé de chaque appel au lieu d'un simple message brut.",
+      "Un menu téléphonique impose des touches rigides, et la messagerie vocale fait attendre l'appelant. RINGTOZ répond naturellement, utilise vos informations métier, réserve pendant l'appel et consigne un résumé clair pour votre équipe.",
   },
 ]
 
@@ -105,49 +105,49 @@ export const homeFaqsEs: FaqItem[] = [
     question:
       "¿Puedo personalizar el saludo y el tono de mi recepcionista con IA?",
     answer:
-      "Sí. Usted define el saludo, el tono, las instrucciones del negocio y las reglas de atención de llamadas, para que su recepcionista con IA suene como su negocio.",
+      "Sí. Usted define el saludo, el tono, las instrucciones del negocio y las reglas de atención de llamadas, para que su recepcionista con IA suene como su empresa.",
   },
   {
     question: "¿Qué ocurre si la persona que llama pregunta algo inusual?",
     answer:
-      "Usted decide. RINGTOZ toma un mensaje para su equipo o transfiere la llamada a una persona.",
+      "Usted decide. RINGTOZ toma un mensaje detallado para su equipo o transfiere la llamada a una persona.",
   },
   {
     question: "¿Puede RINGTOZ reservar citas directamente en mi calendario?",
     answer:
-      "Sí. RINGTOZ consulta la disponibilidad, ofrece horarios, reserva la cita y envía la confirmación por SMS a la persona que llama.",
+      "Sí. RINGTOZ consulta la disponibilidad en Google Calendar, Cal.com, Calendly o su agenda integrada, ofrece horarios libres, reserva la cita y envía la confirmación por SMS.",
   },
   {
     question: "¿En qué idiomas pueden hablar quienes llaman?",
     answer:
-      "RINGTOZ habla más de 70 idiomas. Si la persona pide cambiar de idioma o habla otro, la recepcionista le responde en ese idioma. Usted elige el idioma del saludo.",
+      "Las llamadas comienzan en el idioma principal de su negocio y cambian con naturalidad si la persona habla otro idioma compatible.",
   },
   {
     question:
-      "¿Puede la recepcionista con IA enviar un resumen de la llamada a mi teléfono?",
+      "¿Envía RINGTOZ resúmenes y notificaciones de las llamadas?",
     answer:
-      "No después de cada llamada. RINGTOZ guarda un resumen de cada llamada en el panel. Cuando toma un mensaje, le envía a su equipo una alerta por correo electrónico, y en los planes de pago también puede activar las notificaciones por SMS.",
+      "RINGTOZ guarda la grabación, la transcripción y un resumen estructurado de cada llamada en su panel. Cuando hace falta seguimiento, su equipo recibe un aviso por correo electrónico y los planes de pago incluyen alertas por SMS.",
   },
   {
     question: "¿Qué llamadas debería seguir atendiendo una persona?",
     answer:
-      "RINGTOZ funciona muy bien para preguntas rutinarias, reservas, toma de datos y calificación de clientes potenciales. Transfiera a su equipo las negociaciones complejas, las situaciones delicadas, los casos urgentes y el soporte técnico especializado.",
+      "RINGTOZ resuelve preguntas frecuentes, reservas, toma de datos y atención fuera de horario. Transfiera a su equipo las urgencias, las situaciones delicadas y las negociaciones complejas.",
   },
   {
     question: "¿RINGTOZ es de código abierto?",
     answer:
-      "Sí. RINGTOZ es una recepcionista con IA de código abierto. Puede usar RINGTOZ Cloud como servicio alojado o autoalojar todo el sistema cuando quiera más control sobre la infraestructura y los datos de sus clientes.",
+      "Sí. RINGTOZ es de código abierto bajo licencia MIT. Puede usar RINGTOZ Cloud como servicio gestionado o autoalojar el sistema en sus propios servidores.",
   },
   {
-    question: "¿Cuánto cuesta una recepcionista con IA?",
+    question: "¿Cuánto cuesta RINGTOZ?",
     answer:
-      "El plan gratuito de RINGTOZ incluye 30 minutos de voz al mes y un número de teléfono durante 14 días. Los planes de pago empiezan en $30 al mes para Starter y $100 al mes para Pro, con cargos adicionales según el uso. Enterprise ofrece precios para mayor volumen y soporte de autoalojamiento.",
+      "El plan gratuito incluye 30 minutos de voz al mes y un número de teléfono durante 14 días. Los planes de pago empiezan en $30 al mes para Starter y $100 al mes para Pro, con cargos adicionales según el uso.",
   },
   {
     question:
       "¿En qué se diferencia RINGTOZ de un menú telefónico o un buzón de voz?",
     answer:
-      "Un menú telefónico obliga a quien llama a pasar por opciones rígidas, y el buzón de voz le pide esperar a que le devuelvan la llamada. RINGTOZ responde con naturalidad, usa el conocimiento de su negocio, reserva citas durante la llamada y guarda para su equipo un resumen de cada llamada en lugar de un simple mensaje.",
+      "Un menú telefónico obliga a pulsar opciones rígidas y el buzón de voz hace esperar una devolución de llamada. RINGTOZ conversa con naturalidad, usa la información de su negocio, agenda durante la llamada y guarda un resumen claro.",
   },
 ]
 
@@ -160,43 +160,43 @@ export const homeFaqsSr: FaqItem[] = [
   {
     question: "Šta se dešava kada pozivalac pita nešto neuobičajeno?",
     answer:
-      "Vi odlučujete. RINGTOZ prima poruku za Vaš tim ili preusmerava pozivaoca na čoveka.",
+      "Vi odlučujete. RINGTOZ beleži detaljnu poruku za Vaš tim ili preusmerava pozivaoca na čoveka.",
   },
   {
     question: "Može li RINGTOZ da zakazuje termine direktno u moj kalendar?",
     answer:
-      "Da. RINGTOZ proverava slobodne termine, nudi vreme, zakazuje termin i pozivaocu šalje potvrdu SMS porukom.",
+      "Da. RINGTOZ proverava slobodne termine u servisima Google Calendar, Cal.com, Calendly ili u ugrađenom kalendaru, nudi vreme, zakazuje termin i pozivaocu šalje SMS potvrdu.",
   },
   {
     question: "Na kojim jezicima pozivaoci mogu da govore?",
     answer:
-      "RINGTOZ govori više od 70 jezika. Ako pozivalac zatraži drugi jezik ili govori nekim drugim jezikom, recepcioner mu odgovara na tom jeziku. Vi birate jezik pozdrava.",
+      "Pozivi počinju na podrazumevanom jeziku Vaše firme i prirodno prelaze na drugi podržani jezik kada ga pozivalac koristi.",
   },
   {
-    question: "Može li AI recepcioner da mi pošalje rezime poziva na telefon?",
+    question: "Da li RINGTOZ čuva rezimee poziva i šalje obaveštenja?",
     answer:
-      "Ne posle svakog poziva. RINGTOZ čuva rezime svakog poziva na kontrolnoj tabli. Kada primi poruku, Vašem timu šalje obaveštenje imejlom, a na plaćenim paketima možete uključiti i SMS obaveštenja.",
+      "RINGTOZ čuva snimak, transkript i pregledan rezime svakog poziva na kontrolnoj tabli. Kada je potreban odgovor tima, stiže obaveštenje imejlom, dok plaćeni paketi uključuju i SMS obaveštenja.",
   },
   {
     question: "Koji pozivi i dalje treba da idu čoveku?",
     answer:
-      "RINGTOZ je odličan za rutinska pitanja, zakazivanje, prikupljanje podataka i procenu potencijalnih klijenata. Složene pregovore, osetljive situacije, hitne slučajeve i specijalizovanu tehničku podršku preusmerite Vašem timu.",
+      "RINGTOZ preuzima česta pitanja, zakazivanje termina, prijem podataka i pozive van radnog vremena. Hitne slučajeve, osetljive situacije i složene dogovore preusmerite svom timu.",
   },
   {
     question: "Da li je RINGTOZ otvorenog koda?",
     answer:
-      "Da. RINGTOZ je AI recepcioner otvorenog koda. Možete koristiti RINGTOZ Cloud kao hostovano rešenje ili sami hostovati ceo sistem kada želite veću kontrolu nad infrastrukturom i podacima klijenata.",
+      "Da. RINGTOZ je dostupan pod MIT licencom. Možete koristiti RINGTOZ Cloud ili sami hostovati ceo sistem na sopstvenim serverima.",
   },
   {
-    question: "Koliko košta AI recepcioner?",
+    question: "Koliko košta RINGTOZ?",
     answer:
-      "Besplatan RINGTOZ paket uključuje 30 minuta razgovora mesečno i broj telefona tokom 14 dana. Plaćeni paketi počinju od $30 mesečno za Starter i $100 mesečno za Pro, uz dodatnu naplatu prema potrošnji. Enterprise cene su dostupne za veći obim poziva i podršku za samostalno hostovanje.",
+      "Besplatan paket obuhvata 30 minuta razgovora mesečno i broj telefona tokom 14 dana. Plaćeni paketi počinju od $30 mesečno za Starter i $100 mesečno za Pro, uz obračun prekoračenja prema potrošnji.",
   },
   {
     question:
       "Po čemu se RINGTOZ razlikuje od glasovnog menija ili govorne pošte?",
     answer:
-      "Glasovni meni vodi pozivaoce kroz krute opcije, a govorna pošta traži od njih da čekaju povratni poziv. RINGTOZ odgovara prirodno, koristi znanje o Vašoj firmi, zakazuje termin tokom poziva i za Vaš tim čuva rezime svakog poziva umesto obične poruke.",
+      "Glasovni meni vodi pozivaoce kroz krute opcije, a govorna pošta traži čekanje povratnog poziva. RINGTOZ razgovara prirodno, koristi podatke Vaše firme, zakazuje termin tokom poziva i čuva jasan rezime za tim.",
   },
 ]
 

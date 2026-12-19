@@ -40,6 +40,6 @@ describe("product updates from the changelog", () => {
     const file = path.join(process.cwd(), PRODUCT_UPDATES_MODULE)
     const expected = productUpdatesModuleSource(productUpdatesFromChangelog(changelogCollection()))
     if (process.env.PRODUCT_UPDATES_WRITE === "1") writeFileSync(file, expected)
-    expect(readFileSync(file, "utf8"), "Run `pnpm product-updates:generate` after changing a changelog entry marked notify: true.").toBe(expected)
+    expect(readFileSync(file, "utf8").replaceAll("\r\n", "\n"), "Run `pnpm product-updates:generate` after changing a changelog entry marked notify: true.").toBe(expected)
   })
 })

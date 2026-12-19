@@ -49,6 +49,11 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-dark-surface: var(--dark-surface);
+  --color-success: var(--success);
   --color-beige: var(--beige);
   --color-beige-strong: var(--beige-strong);
   --color-beige-line: var(--beige-line);
@@ -62,56 +67,60 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* One content width for every section, so the navbar, hero and footer line
-   up. Change it here rather than per section. */
+/* Unified content width so navbar, hero, sections and footer align on one grid. */
 @theme {
-  --container-site: 72rem;
+  --container-site: 76rem;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  /* Motion: strong ease-out for entrances and presses, iOS sheet curve for
-     surfaces that slide in from an edge. */
+  /* RINGTOZ Light-First Professional Glassmorphism Palette */
+  --background: #F5F7FC;
+  --surface: #FFFFFF;
+  --foreground: #101828;
+  --card: #FFFFFF;
+  --card-foreground: #101828;
+  --popover: #FFFFFF;
+  --popover-foreground: #101828;
+  --primary: #4F46E5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF2FA;
+  --secondary-foreground: #101828;
+  --muted: #EEF2FA;
+  --muted-foreground: #475467;
+  --accent: #EEF2FA;
+  --accent-foreground: #101828;
+  --accent-purple: #8B5CF6;
+  --accent-cyan: #06B6D4;
+  --dark-surface: #0B1120;
+  --success: #16A34A;
+  --destructive: #DC2626;
+  --border: #DCE3F1;
+  --input: #D5DDEC;
+  --ring: #4F46E5;
+  --chart-1: #4F46E5;
+  --chart-2: #8B5CF6;
+  --chart-3: #06B6D4;
+  --chart-4: #16A34A;
+  --chart-5: #101828;
+  --radius: 0.75rem;
+  /* Motion curves */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  /* The warm off-white behind the homepage illustrations, and the darker
-     shades of it that panels, connector lines and labels use. */
-  --beige: oklch(0.973 0.003 48);
-  --beige-strong: oklch(0.938 0.007 60);
-  --beige-line: oklch(0.84 0.014 60);
-  --beige-foreground: oklch(0.5 0.022 55);
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #101828;
+  --sidebar-primary: #4F46E5;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EEF2FA;
+  --sidebar-accent-foreground: #101828;
+  --sidebar-border: #DCE3F1;
+  --sidebar-ring: #4F46E5;
+  /* Harmonized cool-slate neutral aliases so illustration planes, tables and
+     cards across every subpage share the RINGTOZ cool-glass palette. */
+  --beige: #EEF2FA;
+  --beige-strong: #E2E8F5;
+  --beige-line: #C7D2E8;
+  --beige-foreground: #475467;
 }
 
 @layer base {
@@ -119,7 +128,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-primary/15 selection:text-foreground;
   }
   html {
     @apply scroll-smooth font-sans;
@@ -144,15 +153,131 @@
   }
 
   :target {
-    scroll-margin-block: 6rem;
+    scroll-margin-block: 6.5rem;
   }
 }
 
 .skip-link {
-  @apply fixed top-3 left-3 z-[100] -translate-y-16 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-transform focus-visible:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none;
+  @apply fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-md transition-transform focus-visible:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none;
 }
 
-/* Staggered reveal animations */
+/* ============================================================================
+   Glassmorphism & Atmospheric Design System
+   ============================================================================ */
+
+.bg-atmosphere-hero {
+  background-image:
+    radial-gradient(48rem 32rem at 14% 8%, rgba(79, 70, 229, 0.11), transparent 68%),
+    radial-gradient(42rem 28rem at 86% 14%, rgba(139, 92, 246, 0.10), transparent 66%),
+    radial-gradient(36rem 26rem at 76% 68%, rgba(6, 182, 212, 0.09), transparent 70%),
+    linear-gradient(180deg, #F5F7FC 0%, #F8FAFF 52%, #F5F7FC 100%);
+}
+
+.bg-atmosphere-soft {
+  background-image:
+    radial-gradient(44rem 26rem at 18% 20%, rgba(79, 70, 229, 0.065), transparent 70%),
+    radial-gradient(40rem 24rem at 84% 75%, rgba(6, 182, 212, 0.06), transparent 70%);
+}
+
+.bg-atmosphere-dark {
+  background-color: #0B1120;
+  background-image:
+    radial-gradient(46rem 30rem at 18% 12%, rgba(79, 70, 229, 0.24), transparent 68%),
+    radial-gradient(38rem 26rem at 84% 22%, rgba(139, 92, 246, 0.18), transparent 66%),
+    radial-gradient(36rem 24rem at 52% 92%, rgba(6, 182, 212, 0.15), transparent 70%);
+}
+
+/* Primary elevated glass panel (hero showcase, featured containers, pricing highlight) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.055),
+    0 12px 36px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border-radius: 1.5rem;
+}
+
+/* Lighter glass card for grids (avoids heavy multi-element blur cost while keeping glass depth) */
+.glass-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.74) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  box-shadow:
+    0 4px 20px -4px rgba(15, 23, 42, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 1.375rem;
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(79, 70, 229, 0.22);
+  box-shadow:
+    0 14px 34px -10px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Subtle frosted surface */
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border-radius: 1.25rem;
+}
+
+/* Restrained dark glass panel for #0B1120 sections */
+.glass-dark {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 56px -12px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border-radius: 1.5rem;
+}
+
+/* Floating glass navigation bar */
+.site-header {
+  background-color: transparent;
+}
+
+.site-header-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.065),
+    0 8px 28px -6px rgba(15, 23, 42, 0.075),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Opaque fallbacks when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-card,
+  .glass-subtle,
+  .site-header-glass {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: #DCE3F1;
+  }
+
+  .glass-dark {
+    background: #111827;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* ============================================================================
+   Motion & Micro-Interactions
+   ============================================================================ */
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -190,7 +315,19 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes waveform-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }
 
@@ -210,8 +347,11 @@
   animation: float 6s ease-in-out infinite;
 }
 
-/* Stagger steps for reveals. Kept short so the whole hero lands in well
-   under a second and never holds content back from someone ready to read. */
+.animate-waveform {
+  transform-origin: center;
+  animation: waveform-pulse 1.4s ease-in-out infinite;
+}
+
 .stagger-1 {
   animation-delay: 60ms;
 }
@@ -228,8 +368,6 @@
   animation-delay: 300ms;
 }
 
-/* Elements that swap in place (a price, a status pill). Only the entrance
-   animates; the blur blends old and new so it reads as one morphing value. */
 .swap-in {
   transition:
     opacity 200ms var(--ease-out),
@@ -243,32 +381,6 @@
   }
 }
 
-/* Translucent chrome that content scrolls under. The bottom edge only
-   appears once something is actually underneath it. */
-.site-header {
-  background-color: oklch(1 0 0 / 72%);
-  backdrop-filter: blur(20px) saturate(180%);
-}
-
-@supports (animation-timeline: scroll()) {
-  .site-header {
-    border-bottom-color: transparent;
-    animation: header-edge linear both;
-    animation-timeline: scroll();
-    animation-range: 0 48px;
-  }
-}
-
-@keyframes header-edge {
-  to {
-    border-bottom-color: oklch(0.922 0 0 / 60%);
-  }
-}
-
-/* The phone menu lives inside <details>, whose content never passes through
-   display: none, so its entrance is keyed to [open] rather than
-   @starting-style. Closing removes it at once, which is the fast exit we
-   want. */
 @keyframes sheet-in {
   from {
     opacity: 0;
@@ -280,8 +392,6 @@ details[open] > .mobile-menu-sheet {
   animation: sheet-in 240ms var(--ease-drawer);
 }
 
-/* Disclosure panels open by height instead of snapping. Browsers without
-   ::details-content keep the native instant toggle. */
 .disclosure::details-content {
   block-size: 0;
   overflow-y: clip;
@@ -305,62 +415,96 @@ details[open] > .mobile-menu-sheet {
   }
 }
 
-/* Section spacing */
-/* 80px between sections on phones and 120px from md up, half on each side. */
+/* ============================================================================
+   Typography & Spacing Hierarchy
+   ============================================================================ */
+
+/* Generous vertical rhythm across sections */
 .section-spacing {
-  @apply py-10 md:py-15;
+  @apply py-16 md:py-24;
 }
 
-/* A flat scale, as on program pages: 45px page titles, 38px section titles,
-   32px feature titles and 20px card titles. */
-.display-heading,
+/* Hero display: ~36px mobile, ~52px tablet, ~70px desktop */
+.hero-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.3vw + 1rem, 4.375rem);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+}
+
+/* Page display heading: ~34px mobile, ~48px tablet, ~64px desktop */
+.display-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.125rem, 3.8vw + 0.9rem, 4rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.036em;
+}
+
 .display-heading-compact {
-  @apply font-heading text-[2rem] leading-[1.05] font-medium tracking-[-0.04em] md:text-[2.8125rem];
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw + 0.85rem, 3.25rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.034em;
 }
 
 .section-heading {
-  @apply font-heading text-[1.75rem] leading-[1.05] font-medium tracking-[-0.035em] md:text-[2.375rem];
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 2.4vw + 0.85rem, 2.75rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.032em;
 }
 
 .feature-heading {
-  @apply font-heading text-[1.625rem] leading-[1.2] font-medium tracking-[-0.03em] md:text-[2rem];
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.4vw + 0.85rem, 1.875rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .section-intro {
-  @apply mt-4 max-w-[44rem] text-lg leading-[1.6] text-muted-foreground;
+  @apply mt-4 max-w-[44rem] text-lg leading-[1.65] text-muted-foreground;
 }
 
 .card-heading {
-  @apply font-heading text-xl leading-[1.3] font-medium tracking-[-0.02em];
+  @apply font-heading text-xl leading-[1.3] font-semibold tracking-[-0.02em] text-foreground;
 }
 
 .body-copy {
-  @apply text-base leading-6 text-muted-foreground;
+  @apply text-base leading-relaxed text-muted-foreground;
 }
 
 .fine-print {
   @apply text-xs leading-relaxed text-muted-foreground;
 }
 
-/* The mono label over a section's heading. */
+/* Refined uppercase label above section headings */
 .eyebrow {
-  @apply font-mono text-sm leading-tight font-semibold tracking-[-0.02em] text-beige-foreground uppercase;
+  @apply inline-flex items-center gap-2 font-mono text-xs leading-tight font-semibold tracking-[0.06em] text-primary uppercase;
 }
+
+/* ============================================================================
+   Long-form Legal, Blog & Changelog Prose
+   ============================================================================ */
 
 .legal-copy {
   @apply space-y-10 text-sm leading-7 text-muted-foreground md:text-base;
 }
 
 .legal-copy section {
-  @apply scroll-mt-24;
+  @apply scroll-mt-28;
 }
 
 .legal-copy h2 {
-  @apply font-heading text-2xl font-medium tracking-[-0.02em] text-foreground;
+  @apply font-heading text-2xl font-semibold tracking-[-0.02em] text-foreground;
 }
 
 .legal-copy h3 {
-  @apply mt-6 font-heading text-lg font-medium tracking-[-0.01em] text-foreground;
+  @apply mt-6 font-heading text-lg font-semibold tracking-[-0.01em] text-foreground;
 }
 
 .legal-copy p {
@@ -376,7 +520,7 @@ details[open] > .mobile-menu-sheet {
 }
 
 .legal-copy a {
-  @apply font-medium text-foreground underline underline-offset-4;
+  @apply font-medium text-primary underline underline-offset-4 hover:text-primary/80;
 }
 
 .legal-copy strong {
@@ -384,16 +528,16 @@ details[open] > .mobile-menu-sheet {
 }
 
 .legal-copy table {
-  @apply w-full min-w-[760px] border-separate border-spacing-0 overflow-hidden rounded-2xl border border-border/60 text-left text-sm;
+  @apply w-full min-w-[760px] border-separate border-spacing-0 overflow-hidden rounded-2xl border border-border bg-surface text-left text-sm;
 }
 
 .legal-copy th,
 .legal-copy td {
-  @apply border-b border-border/60 px-4 py-3 align-top;
+  @apply border-b border-border/80 px-4 py-3 align-top;
 }
 
 .legal-copy th {
-  @apply bg-beige font-medium text-foreground;
+  @apply bg-secondary font-medium text-foreground;
 }
 
 .legal-copy tbody tr:last-child td {
@@ -404,6 +548,7 @@ details[open] > .mobile-menu-sheet {
   @apply text-base leading-8 text-foreground md:text-lg md:leading-9;
 }
 
+.hero-heading,
 .display-heading,
 .display-heading-compact,
 .section-heading,
@@ -422,19 +567,20 @@ details[open] > .mobile-menu-sheet {
 }
 
 .blog-copy h2 {
-  @apply mt-14 font-heading text-[1.75rem] leading-[1.15] font-medium tracking-[-0.03em] text-foreground md:text-[2rem];
+  @apply mt-14 font-heading text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-foreground md:text-[2rem];
 }
 
 .blog-copy h3 {
-  @apply mt-10 font-heading text-xl leading-[1.3] font-medium tracking-[-0.02em] text-foreground md:text-2xl;
+  @apply mt-10 font-heading text-xl leading-[1.3] font-semibold tracking-[-0.02em] text-foreground md:text-2xl;
 }
 
 .blog-copy p {
-  @apply max-w-3xl;
+  @apply max-w-3xl text-slate-700;
 }
 
 .blog-copy a {
-  @apply font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground;
+  @apply font-medium text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary;
+  overflow-wrap: anywhere;
 }
 
 .blog-copy strong {
@@ -443,7 +589,7 @@ details[open] > .mobile-menu-sheet {
 
 .blog-copy ul,
 .blog-copy ol {
-  @apply max-w-3xl space-y-3 pl-6;
+  @apply max-w-3xl space-y-3 pl-6 text-slate-700;
 }
 
 .blog-copy ul {
@@ -459,25 +605,26 @@ details[open] > .mobile-menu-sheet {
 }
 
 .blog-copy blockquote {
-  @apply max-w-3xl rounded-2xl bg-beige px-6 py-5 text-xl leading-9 font-medium text-foreground italic;
+  @apply max-w-3xl rounded-2xl border border-primary/15 bg-white/80 px-6 py-5 text-xl leading-9 font-medium text-foreground italic shadow-xs;
 }
 
 .blog-copy pre {
-  @apply max-w-full overflow-x-auto rounded-2xl bg-beige px-5 py-4 font-mono text-sm leading-6 text-foreground/80;
+  @apply max-w-full overflow-x-auto rounded-2xl border border-slate-800 bg-[#0B1120] px-5 py-4 font-mono text-sm leading-6 text-slate-100;
 }
 
 .blog-copy :not(pre) > code {
-  @apply rounded-md bg-beige px-1.5 py-0.5 font-mono text-[0.875em];
+  @apply rounded-md border border-border/80 bg-secondary px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
+  overflow-wrap: anywhere;
 }
 
 .blog-copy table {
-  @apply my-10 block w-full max-w-4xl overflow-x-auto rounded-2xl border border-border/60 text-left text-sm leading-6 md:text-base;
+  @apply my-10 block w-full max-w-4xl overflow-x-auto rounded-2xl border border-border bg-surface text-left text-sm leading-6 shadow-xs md:text-base;
   border-collapse: separate;
   border-spacing: 0;
 }
 
 .blog-copy thead {
-  @apply bg-beige text-foreground;
+  @apply bg-secondary text-foreground;
 }
 
 .blog-copy th,
@@ -486,86 +633,20 @@ details[open] > .mobile-menu-sheet {
 }
 
 .blog-copy th {
-  @apply font-medium;
+  @apply font-semibold;
 }
 
 .blog-copy td {
-  @apply border-t border-border/70 text-foreground;
+  @apply border-t border-border/80 text-foreground;
 }
 
 .blog-copy th + th,
 .blog-copy td + td {
-  @apply border-l border-border/70;
+  @apply border-l border-border/80;
 }
 
 .blog-copy tbody tr:nth-child(even) {
-  @apply bg-beige/40;
-}
-
-/* Reduced motion keeps feedback but drops travel: reveals become short
-   cross-fades, and anything that slides or scales settles in place. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    /* Only non-spatial properties may transition. Presses, arrow nudges and
-       icon rotations still apply, but snap instead of moving. */
-    transition-property:
-      color, background-color, border-color, outline-color,
-      text-decoration-color, fill, stroke, opacity, box-shadow !important;
-  }
-
-  .animate-fade-up,
-  .animate-slide-in-left {
-    animation: fade-in 200ms ease both !important;
-  }
-
-  details[open] > .mobile-menu-sheet {
-    animation: fade-in 150ms ease !important;
-  }
-
-  .swap-in,
-  .cookie-sheet {
-    transition-property: opacity;
-    transition-duration: 150ms;
-
-    @starting-style {
-      filter: none;
-      transform: none;
-      scale: 1;
-    }
-  }
-
-  .disclosure::details-content {
-    transition: none;
-  }
-
-  .site-header {
-    animation: none;
-    border-bottom-color: oklch(0.922 0 0 / 60%);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-header,
-  .cookie-sheet > * {
-    background-color: var(--background);
-    backdrop-filter: none;
-  }
-}
-
-@media (prefers-contrast: more) {
-  .site-header {
-    background-color: var(--background);
-    border-bottom-color: var(--foreground);
-  }
+  @apply bg-secondary/45;
 }
 
 .blog-copy hr {
@@ -574,7 +655,7 @@ details[open] > .mobile-menu-sheet {
 
 .changelog-copy {
   @apply text-base leading-8 text-foreground md:text-lg md:leading-9;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
   hyphens: none;
 }
@@ -584,28 +665,38 @@ details[open] > .mobile-menu-sheet {
 }
 
 .changelog-copy h2 {
-  @apply mt-12 font-heading text-2xl leading-[1.2] font-medium tracking-[-0.03em] text-foreground md:text-[1.75rem];
+  @apply mt-12 font-heading text-2xl leading-[1.2] font-semibold tracking-[-0.03em] text-foreground md:text-[1.75rem];
 }
 
 .changelog-copy h3 {
-  @apply mt-10 font-heading text-xl leading-[1.3] font-medium tracking-[-0.02em] text-foreground md:text-2xl;
+  @apply mt-10 font-heading text-xl leading-[1.3] font-semibold tracking-[-0.02em] text-foreground md:text-2xl;
 }
 
 .changelog-copy p {
-  @apply max-w-3xl;
+  @apply max-w-3xl text-slate-700;
 }
 
 .changelog-copy a {
-  @apply font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground;
+  @apply font-medium text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary;
+  overflow-wrap: anywhere;
 }
 
 .changelog-copy strong {
   @apply font-semibold text-foreground;
 }
 
+.changelog-copy pre {
+  @apply max-w-full overflow-x-auto rounded-2xl border border-slate-800 bg-[#0B1120] px-5 py-4 font-mono text-sm leading-6 text-slate-100;
+}
+
+.changelog-copy :not(pre) > code {
+  @apply rounded-md border border-border/80 bg-secondary px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
+  overflow-wrap: anywhere;
+}
+
 .changelog-copy ul,
 .changelog-copy ol {
-  @apply max-w-3xl space-y-3 pl-6;
+  @apply max-w-3xl space-y-3 pl-6 text-slate-700;
 }
 
 .changelog-copy ul {
@@ -621,14 +712,17 @@ details[open] > .mobile-menu-sheet {
 }
 
 .changelog-copy blockquote {
-  @apply max-w-3xl rounded-2xl bg-beige px-6 py-5 text-xl leading-9 font-medium text-foreground italic;
+  @apply max-w-3xl rounded-2xl border border-primary/15 bg-white/80 px-6 py-5 text-xl leading-9 font-medium text-foreground italic shadow-xs;
 }
 
 .changelog-copy hr {
-  @apply my-12 border-border/60;
+  @apply my-12 border-border/80;
 }
 
-/* Voice demo particle animations */
+/* ============================================================================
+   Voice Demo Orb & Aura Styling
+   ============================================================================ */
+
 @keyframes ringRotate {
   from {
     transform: rotate(0deg);
@@ -676,7 +770,7 @@ details[open] > .mobile-menu-sheet {
 .voice-aura-outer-ring {
   width: 72%;
   height: 72%;
-  border: 1px solid oklch(0.55 0.07 62 / 12%);
+  border: 1px solid rgba(79, 70, 229, 0.20);
 }
 
 .voice-aura-outer-ring-active {
@@ -685,21 +779,114 @@ details[open] > .mobile-menu-sheet {
 
 .voice-aura-button {
   background: radial-gradient(
-    circle at 35% 35%,
-    oklch(0.34 0 0) 0%,
-    oklch(0.19 0 0) 50%,
-    oklch(0.12 0 0) 100%
+    circle at 32% 28%,
+    #6366F1 0%,
+    #4F46E5 48%,
+    #1E1B4B 100%
   );
   box-shadow:
-    inset 0 0 0 1px oklch(1 0 0 / 8%),
-    0 20px 64px oklch(0.35 0.04 60 / 25%),
-    0 6px 20px oklch(0.35 0.04 60 / 15%);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(79, 70, 229, 0.35),
+    0 20px 56px rgba(79, 70, 229, 0.32),
+    0 6px 20px rgba(6, 182, 212, 0.18);
 }
 
 .voice-aura-button-highlight {
   background: linear-gradient(
     180deg,
-    oklch(1 0 0 / 10%) 0%,
-    oklch(1 0 0 / 0%) 40%
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 45%
   );
+}
+
+/* ============================================================================
+   Accessibility Preferences: Reduced Motion, Transparency & High Contrast
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-property:
+      color, background-color, border-color, outline-color,
+      text-decoration-color, fill, stroke, opacity, box-shadow !important;
+  }
+
+  .animate-fade-up,
+  .animate-slide-in-left {
+    animation: fade-in 200ms ease both !important;
+  }
+
+  .animate-waveform {
+    animation: none !important;
+    transform: scaleY(0.75) !important;
+  }
+
+  details[open] > .mobile-menu-sheet {
+    animation: fade-in 150ms ease !important;
+  }
+
+  .swap-in,
+  .cookie-sheet {
+    transition-property: opacity;
+    transition-duration: 150ms;
+
+    @starting-style {
+      filter: none;
+      transform: none;
+      scale: 1;
+    }
+  }
+
+  .disclosure::details-content {
+    transition: none;
+  }
+
+  .glass-card-interactive:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-card,
+  .glass-subtle,
+  .site-header-glass,
+  .cookie-sheet > * {
+    background: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .glass-dark {
+    background: #0B1120;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-panel,
+  .glass-card,
+  .glass-subtle,
+  .site-header-glass {
+    background: #FFFFFF;
+    border-color: #101828;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .glass-dark {
+    background: #0B1120;
+    border-color: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

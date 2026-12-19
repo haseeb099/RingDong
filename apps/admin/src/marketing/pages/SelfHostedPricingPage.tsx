@@ -6,6 +6,7 @@ import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
 import { PlanViewPrompt, planViewLinkClass } from "@/marketing/components/pricing/PlanViewPrompt"
 import { SupportPlans } from "@/marketing/components/pricing/SupportPlans"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { getCopy, getRouteSeo, localeTag, localizePath, type Locale } from "@/marketing/i18n"
 import { getSelfHostedPricingFaqs } from "@/marketing/lib/self-hosted-pricing-faqs"
 import { getSelfHostedSupportCopy } from "@/marketing/lib/self-hosted-support-copy"
@@ -66,10 +67,11 @@ export function SelfHostedPricingPage({ locale }: { locale: Locale }) {
       <Navbar locale={locale} />
       <main id="main-content" tabIndex={-1}>
         <section className="relative overflow-hidden">
-          <div className="mx-auto max-w-4xl px-6 pt-16 pb-8 text-center md:pt-20 md:pb-10 lg:pb-12">
+          <AtmosphericBackdrop variant="hero" />
+          <div className="relative mx-auto max-w-4xl px-6 pt-14 pb-8 text-center md:pt-18 md:pb-10 lg:pb-12">
             <h1 className="animate-fade-up display-heading-compact stagger-1">{t.heading}</h1>
             <p className="animate-fade-up body-copy mx-auto mt-5 max-w-[60ch] stagger-2 md:text-lg">{t.intro}</p>
-            <div className="animate-fade-up mt-6 stagger-2">
+            <div className="animate-fade-up mt-6 flex justify-center stagger-2">
               <PlanViewPrompt icon={Cloud} prompt={t.cloudPrompt}>
                 <a href={localizePath(locale, "/pricing/")} className={planViewLinkClass}>
                   {t.cloudLink}
@@ -106,7 +108,7 @@ export function SelfHostedPricingPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="mx-auto max-w-3xl px-6 pt-10 pb-14 md:pt-12 md:pb-16 lg:pt-14 lg:pb-20">
-          <h2 className="mb-10 text-center font-heading text-2xl leading-tight font-medium tracking-[-0.04em] md:text-3xl">
+          <h2 className="mb-10 text-center font-heading text-2xl leading-tight font-semibold tracking-[-0.03em] md:text-3xl">
             {t.faqHeading}
           </h2>
           <FaqAccordion faqs={getSelfHostedPricingFaqs(locale)} />

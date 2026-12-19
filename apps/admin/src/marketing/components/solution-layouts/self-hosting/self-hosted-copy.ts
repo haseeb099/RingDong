@@ -12,7 +12,7 @@ export const selfHostedLayoutCopy = {
     railwayCta: "Deploy on Railway",
   },
   architecture: { eyebrow: "Your data", cta: "Read the self-hosting overview" },
-  code: { eyebrow: "Open source", cta: "View the code on GitHub" },
+  code: { eyebrow: "Open source" },
   run: {
     eyebrow: "What you run",
     title: "Four jobs your team takes on",

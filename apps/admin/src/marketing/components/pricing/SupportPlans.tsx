@@ -50,21 +50,19 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
             <article
               key={card.slug}
               className={cn(
-                "flex min-w-0 flex-col rounded-2xl border p-6",
-                tone === "site"
-                  ? cn("bg-background", card.highlighted ? "border-foreground/20 ring-1 ring-foreground/10" : "border-border/60")
-                  : card.highlighted
-                    ? "border-primary bg-background ring-1 ring-primary"
-                    : "border-border/60 bg-beige"
+                "flex min-w-0 flex-col p-6 md:p-7",
+                card.highlighted
+                  ? "glass-panel border-primary/35 bg-white/90 ring-2 ring-primary/20 shadow-lg"
+                  : "glass-card"
               )}
             >
               <Heading
-                className={tone === "site" ? "font-heading text-lg font-medium tracking-[-0.03em]" : "text-xl font-medium tracking-[-0.02em]"}
+                className={tone === "site" ? "font-heading text-lg font-semibold tracking-[-0.02em]" : "text-xl font-semibold tracking-[-0.02em]"}
               >
                 {card.name}
               </Heading>
               <div className="mt-3 flex items-baseline gap-1">
-                <span key={price.amount} className="swap-in font-heading text-4xl font-medium tracking-[-0.05em] tabular-nums">
+                <span key={price.amount} className="swap-in font-heading text-4xl font-semibold tracking-[-0.04em] tabular-nums">
                   {price.amount}
                 </span>
                 <span className="text-sm text-muted-foreground">{card.period}</span>
@@ -96,16 +94,16 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
                 </PillLink>
               )) : null}
 
-              <ul className="mt-6 flex flex-col gap-2.5 border-t border-border/50 pt-5">
+              <ul className="mt-6 flex flex-col gap-2.5 border-t border-slate-900/[0.06] pt-5">
                 {card.lines.map((line) => (
                   <li
                     key={line.label}
                     className={cn("flex items-start gap-2.5 text-sm", !line.included && "text-muted-foreground")}
                   >
                     {line.included ? (
-                      <Check className="mt-0.5 size-3.5 shrink-0 text-foreground/60" aria-hidden="true" />
+                      <Check className="mt-0.5 size-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
                     ) : (
-                      <Minus className="mt-0.5 size-3.5 shrink-0 text-muted-foreground/40" aria-hidden="true" />
+                      <Minus className="mt-0.5 size-4 shrink-0 text-muted-foreground/40" aria-hidden="true" />
                     )}
                     <span>
                       {line.label}
@@ -126,7 +124,7 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
           aria-controls={tableId}
           aria-expanded={comparing}
           onClick={() => setComparing((open) => !open)}
-          className={cn(buttonVariants({ variant: "outline" }), "h-10 rounded-full px-4")}
+          className={cn(buttonVariants({ variant: "outline" }), "h-10 rounded-full px-5")}
         >
           {comparing ? labels.compareHide : labels.compareShow}
           <ChevronDown
@@ -138,12 +136,12 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
 
       {/* Rendered while closed, so the comparison is in the page's HTML and open without JavaScript. */}
       <div id={tableId} className={cn("mx-auto mt-8 max-w-5xl", !comparing && "hidden noscript:block")}>
-        <div className="overflow-x-auto" role="region" aria-label={labels.tableLabel} tabIndex={0}>
+        <div className="glass-panel overflow-x-auto" role="region" aria-label={labels.tableLabel} tabIndex={0}>
           <table className="w-full min-w-[720px] text-sm">
             <caption className="sr-only">{labels.caption}</caption>
             <thead>
-              <tr className="border-b border-border/60">
-                <th scope="col" className="py-4 pr-8 text-left text-xs font-medium text-muted-foreground">
+              <tr className="border-b border-slate-900/[0.07] bg-white/70">
+                <th scope="col" className="py-4 pr-8 pl-6 text-left font-mono text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
                   {labels.feature}
                 </th>
                 {cards.map((card) => (
@@ -151,8 +149,8 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
                     key={card.slug}
                     scope="col"
                     className={cn(
-                      "w-[170px] px-4 py-4 text-center font-heading text-base font-medium tracking-[-0.03em] text-foreground",
-                      card.highlighted && "rounded-t-xl bg-muted/60"
+                      "w-[170px] px-4 py-4 text-center font-heading text-base font-semibold tracking-[-0.02em] text-foreground",
+                      card.highlighted && "bg-primary/[0.06] text-primary"
                     )}
                   >
                     {card.name}
@@ -164,17 +162,17 @@ export function SupportPlans({ cards, groups, labels, tone, section }: SupportPl
               {groups.map((group) => (
                 <Fragment key={group.category}>
                   <tr>
-                    <td colSpan={cards.length + 1} className="pt-8 pb-3 text-xs font-medium tracking-wide text-muted-foreground">
+                    <td colSpan={cards.length + 1} className="pt-8 pb-3 pl-6 font-mono text-xs font-semibold tracking-[0.06em] text-primary uppercase">
                       {group.category}
                     </td>
                   </tr>
                   {group.rows.map((row) => (
-                    <tr key={row.feature} className="border-b border-border/40 last:border-0">
-                      <th scope="row" className="py-3 pr-8 text-left font-medium text-foreground">
+                    <tr key={row.feature} className="border-b border-slate-900/[0.06] last:border-0">
+                      <th scope="row" className="py-3.5 pr-8 pl-6 text-left font-medium text-foreground">
                         {row.feature}
                       </th>
                       {row.values.map((value, index) => (
-                        <td key={index} className={cn("px-4 py-3 text-center", cards[index]?.highlighted && "bg-muted/60")}>
+                        <td key={index} className={cn("px-4 py-3.5 text-center", cards[index]?.highlighted && "bg-primary/[0.035]")}>
                           <ComparisonCell includedLabel={labels.included} notIncludedLabel={labels.notIncluded} value={value} />
                         </td>
                       ))}

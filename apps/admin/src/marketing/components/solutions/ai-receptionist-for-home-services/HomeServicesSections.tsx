@@ -23,7 +23,6 @@ import { homeServicesFaqs } from "@/marketing/lib/home-services-faqs"
 const locale = "en"
 const signup = appSignupUrl(locale)
 
-// A quote call to a made-up plumbing company.
 const quoteCall: TranscriptLine[] = [
   { at: "0:03", speaker: "caller", text: "Hi, I need a price to replace my water heater. It's about fifteen years old." },
   {
@@ -113,7 +112,7 @@ export function HomeServicesSections() {
         id="quote-call"
         eyebrow="Example call"
         title="A quote request becomes an estimate visit"
-        body="RINGTOZ quotes only the prices you list. When a price depends on the job, it says so and books a visit. The call below went to Harbor Plumbing, a made-up company."
+        body="RINGTOZ quotes only the prices you list. When a price depends on the job, it says so and books a visit. The call below is an example for Harbor Plumbing, a sample company."
         media={
           <div className={`absolute inset-0 ${sceneFit("panel")}`}>
             <TranscriptScene lines={sceneLines} tilt="right" width={500} />

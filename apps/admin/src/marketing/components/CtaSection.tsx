@@ -1,6 +1,6 @@
 import { ClosingCta } from "@/marketing/components/system/ClosingCta"
-import { appSignupUrl } from "@/marketing/lib/app-links"
 import { getCopy, type Locale } from "@/marketing/i18n"
+import { appSignupUrl } from "@/marketing/lib/app-links"
 
 type CtaSectionProps = {
   locale?: Locale
@@ -8,28 +8,24 @@ type CtaSectionProps = {
 
 const ctaCopy = {
   en: {
-    headingStart: "Never miss another",
-    headingMiddle: "ready-to-book",
-    headingEnd: "caller",
-    body: "Start free with 30 voice minutes a month and a phone number for 14 days.",
+    heading: "Let RINGTOZ answer your next call.",
+    body: "Start free with 30 voice minutes a month and a dedicated phone number for 14 days.",
+    cta: "Get started",
   },
   fr: {
-    headingStart: "Ne manquez plus aucun",
-    headingMiddle: "appel prêt à réserver",
-    headingEnd: "",
+    heading: "Confiez votre prochain appel à RINGTOZ.",
     body: "Commencez gratuitement avec 30 minutes vocales par mois et un numéro de téléphone pendant 14 jours.",
+    cta: "Commencer",
   },
   es: {
-    headingStart: "No vuelva a perder",
-    headingMiddle: "ninguna llamada",
-    headingEnd: "lista para reservar",
+    heading: "Deje que RINGTOZ conteste su próxima llamada.",
     body: "Empiece gratis con 30 minutos de voz al mes y un número de teléfono durante 14 días.",
+    cta: "Empezar",
   },
   sr: {
-    headingStart: "Ne propustite više nijednog",
-    headingMiddle: "klijenta koji",
-    headingEnd: "želi termin",
+    heading: "Prepustite svoj sledeći poziv servisu RINGTOZ.",
     body: "Počnite besplatno uz 30 minuta razgovora mesečno i broj telefona tokom 14 dana.",
+    cta: "Započnite",
   },
 } satisfies Record<Locale, Record<string, string>>
 
@@ -39,10 +35,10 @@ export function CtaSection({ locale = "en" }: CtaSectionProps) {
   const signup = appSignupUrl(locale)
   return (
     <ClosingCta
-      titleLines={[localCopy.headingStart, [localCopy.headingMiddle, localCopy.headingEnd].filter(Boolean).join(" ")]}
+      titleLines={[localCopy.heading]}
       body={localCopy.body}
       primary={{
-        label: copy.common.tryFree,
+        label: localCopy.cta,
         href: signup,
         attributes: {
           "data-ph-signup-cta": true,

@@ -2,6 +2,7 @@ import { Footer } from "@/marketing/components/Footer"
 import { FuzzyRedirect } from "@/marketing/components/FuzzyRedirect"
 import { Navbar } from "@/marketing/components/Navbar"
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { getRouteSeo, localizeHref, type Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
@@ -16,8 +17,8 @@ const copy = {
   },
   fr: {
     h1: "Page introuvable",
-    body: "La page a peut-être été déplacée, ou l’URL contient une faute.",
-    home: "Retour à l’accueil",
+    body: "La page a peut-être été déplacée, ou l'URL contient une faute.",
+    home: "Retour à l'accueil",
     search: "Recherche",
   },
   es: {
@@ -50,19 +51,22 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
     <>
       <PageJsonLd seo={seo} />
       <Navbar locale={locale} />
-      <main id="main-content" className="min-h-screen bg-background text-foreground">
-        <section className="mx-auto flex max-w-3xl flex-col items-center px-6 pt-20 pb-24 text-center md:pt-30 md:pb-30">
-          <SectionTitle as="h1" centered eyebrow={eyebrow(locale, "notFound.hero")} intro={copy[locale].body}>
-            {copy[locale].h1}
-          </SectionTitle>
-          <div className="mt-8 text-base font-medium text-foreground">
-            <FuzzyRedirect />
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-2.5">
-            <ButtonLink href={localizeHref(locale, "/")}>{copy[locale].home}</ButtonLink>
-            <ButtonLink href={localizeHref(locale, "/search/")} variant="secondary">
-              {copy[locale].search}
-            </ButtonLink>
+      <main id="main-content" className="relative min-h-screen overflow-hidden bg-background text-foreground">
+        <AtmosphericBackdrop variant="hero" />
+        <section className="relative mx-auto flex max-w-3xl flex-col items-center px-6 pt-20 pb-24 text-center md:pt-28 md:pb-30">
+          <div className="glass-panel w-full p-8 md:p-14">
+            <SectionTitle as="h1" centered eyebrow={eyebrow(locale, "notFound.hero")} intro={copy[locale].body}>
+              {copy[locale].h1}
+            </SectionTitle>
+            <div className="mt-8 text-base font-medium text-foreground">
+              <FuzzyRedirect />
+            </div>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <ButtonLink href={localizeHref(locale, "/")}>{copy[locale].home}</ButtonLink>
+              <ButtonLink href={localizeHref(locale, "/search/")} variant="secondary">
+                {copy[locale].search}
+              </ButtonLink>
+            </div>
           </div>
         </section>
       </main>

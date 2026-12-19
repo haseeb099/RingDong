@@ -2,6 +2,7 @@ import { BookOpen, CalendarCheck, Check, PhoneIncoming, UserRound, type LucideIc
 import { Fragment } from "react"
 
 import { FaqSection } from "@/marketing/components/FaqSection"
+import { McpInstall } from "@/marketing/components/mcp/McpInstall"
 import {
   BookingAskScene,
   CallsAskScene,
@@ -10,7 +11,6 @@ import {
   HubScene,
   McpScene,
 } from "@/marketing/components/mcp/McpScenes"
-import { McpInstall } from "@/marketing/components/mcp/McpInstall"
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
 import { ClosingCta } from "@/marketing/components/system/ClosingCta"
 import { FactStrip } from "@/marketing/components/system/FactStrip"
@@ -55,11 +55,10 @@ function signupAttributes(locale: Locale, section: string) {
   }
 }
 
-/** Inline code. A URL may wrap after a slash on narrow screens, never inside a word. */
 function Code({ children }: { children: string }) {
   const parts = children.split(/(?<=\/)(?=[^/])/)
   return (
-    <code className="rounded-md bg-beige-strong/70 px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+    <code className="rounded-md border border-primary/15 bg-primary/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-primary">
       {parts.map((part, index) => (
         <Fragment key={index}>
           {index > 0 && <wbr />}
@@ -70,7 +69,6 @@ function Code({ children }: { children: string }) {
   )
 }
 
-/** Renders text with `backticked` parts as inline code. */
 function WithCode({ text }: { text: string }) {
   return (
     <>
@@ -86,8 +84,8 @@ function Points({ points }: { points: string[] }) {
     <ul className="mt-6 space-y-3">
       {points.map((point) => (
         <li key={point} className="flex items-start gap-3 text-base leading-6 text-foreground/85">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-beige-strong">
-            <Check className="size-3 text-foreground/80" strokeWidth={2.5} aria-hidden="true" />
+          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+            <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
           </span>
           <span className="min-w-0">{point}</span>
         </li>
@@ -220,7 +218,7 @@ export function McpTools({ locale }: SectionProps) {
                 {mcpToolGroups[key].map((tool) => (
                   <li key={tool.name}>
                     <span
-                      className="inline-flex rounded-full bg-beige px-2.5 py-0.5 font-mono text-[0.75rem] text-foreground/80"
+                      className="inline-flex rounded-full border border-slate-900/[0.06] bg-white/90 px-2.5 py-0.5 font-mono text-[0.75rem] text-slate-700"
                       title={tool.scope}
                     >
                       {tool.name}
@@ -241,7 +239,7 @@ export function McpAgencies({ locale }: SectionProps) {
   return (
     <section className="pt-20 md:pt-30" id="agencies">
       <div className={container}>
-        <div className="mx-auto max-w-[44rem]">
+        <div className="glass-panel mx-auto max-w-[48rem] p-8 md:p-10">
           <SectionTitle eyebrow={t.eyebrow} lines={[t.title]} intro={t.body} />
           <Points points={t.points} />
           <ButtonLink className="mt-8" href={mcpAgencyDocsUrl(locale)} variant="secondary">
@@ -261,7 +259,7 @@ export function McpConnect({ locale }: SectionProps) {
   return (
     <section className="pt-16 md:pt-24" id="install">
       <div className={container}>
-        <h2 className="text-center text-3xl font-semibold tracking-tight md:text-4xl">{t.title}</h2>
+        <h2 className="section-heading text-center">{t.title}</h2>
         <div className="mt-8">
           <McpInstall
             url={MCP_SERVER_URL}
@@ -272,11 +270,11 @@ export function McpConnect({ locale }: SectionProps) {
               key,
               label: t.clients[key].label,
               panel: (
-                <div className="rounded-2xl border border-border bg-background p-6">
-                  <ol className="space-y-3">
+                <div className="glass-panel p-6 md:p-8">
+                  <ol className="space-y-3.5">
                     {t.clients[key].steps.map((step, index) => (
                       <li key={step} className="flex items-start gap-3 text-base leading-6 text-foreground/85">
-                        <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-[0.6875rem] font-semibold text-primary-foreground tabular-nums">
+                        <span className="mt-0.5 flex size-5.5 shrink-0 items-center justify-center rounded-full bg-primary text-[0.6875rem] font-semibold text-primary-foreground tabular-nums">
                           {index + 1}
                         </span>
                         <span className="min-w-0">

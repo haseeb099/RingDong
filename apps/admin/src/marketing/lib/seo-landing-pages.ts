@@ -15,7 +15,6 @@ import {
   roofingFaqs,
   contractorFaqs,
 } from "@/marketing/lib/trade-faqs"
-import { openSourceReceptionistFaqs } from "@/marketing/lib/open-source-receptionist-faqs"
 import { tradeMarkdownAfterSections, tradeMarkdownBeforeSections } from "@/marketing/lib/trade-markdown"
 export type SeoLandingPageGroup = "company" | "solution"
 
@@ -116,12 +115,10 @@ export const companyPages: SeoLandingPage[] = [
     relatedLinks: [
       { label: "Features", href: "/features/" },
       { label: "Public documentation", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
+      { label: "Pricing", href: "/pricing/" },
     ],
     ctaHeading: "Try RINGTOZ on your own calls",
     ctaBody: "Start on the free plan with 30 voice minutes a month and no card, or read the code on GitHub first.",
-    ctaSecondaryLabel: "Read the code on GitHub",
-    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   },
 ]
 
@@ -187,10 +184,6 @@ export const solutionPages: SeoLandingPage[] = [
       {
         label: "After-hours answering for contractors",
         href: "/solutions/after-hours-answering-service-for-contractors/",
-      },
-      {
-        label: "What an answering service costs",
-        href: "/blog/how-much-does-an-answering-service-cost/",
       },
       {
         label: "Missed-call calculator",
@@ -289,14 +282,6 @@ export const solutionPages: SeoLandingPage[] = [
       {
         label: "Self-hosted AI receptionist",
         href: "/solutions/self-hosted-ai-receptionist/",
-      },
-      {
-        label: "What an answering service costs",
-        href: "/blog/how-much-does-an-answering-service-cost/",
-      },
-      {
-        label: "AI receptionist vs. virtual receptionist",
-        href: "/blog/ai-receptionist-vs-virtual-receptionist/",
       },
       { label: "Pricing", href: "/pricing/" },
     ],
@@ -427,9 +412,7 @@ export const solutionPages: SeoLandingPage[] = [
     faqs: selfHostedFaqs,
     faqHeading: "Questions about self-hosted AI receptionists",
     relatedLinks: [
-      { label: "Open-source AI receptionist", href: "/solutions/open-source-ai-receptionist/" },
       { label: "Self-hosting guide", href: "https://docs.ringtoz.com/self-hosting/overview" },
-      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
       { label: "Self-hosted pricing", href: "/pricing/self-hosted/" },
       { label: "White Label", href: "/white-label/" },
     ],
@@ -438,8 +421,6 @@ export const solutionPages: SeoLandingPage[] = [
       "The self-hosting guide lists the services, provider accounts and backups you'll look after. The Docker Compose guide takes you through a one-server install.",
     ctaPrimaryLabel: "Read the self-hosting guide",
     ctaPrimaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-    ctaSecondaryLabel: "View on GitHub",
-    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   },
 
   // ── Trade-specific solution pages ──────────────────────────────
@@ -478,10 +459,6 @@ export const solutionPages: SeoLandingPage[] = [
     faqs: plumberFaqs,
     faqHeading: "Questions about plumbing answering services",
     relatedLinks: [
-      {
-        label: "Compare plumbing answering services",
-        href: "/blog/best-plumbing-answering-services/",
-      },
       {
         label: "After-hours answering for contractors",
         href: "/solutions/after-hours-answering-service-for-contractors/",
@@ -533,10 +510,6 @@ export const solutionPages: SeoLandingPage[] = [
     faqs: hvacFaqs,
     faqHeading: "Questions about HVAC answering services",
     relatedLinks: [
-      {
-        label: "Compare HVAC answering services",
-        href: "/blog/best-hvac-answering-services/",
-      },
       {
         label: "After-hours answering for contractors",
         href: "/solutions/after-hours-answering-service-for-contractors/",
@@ -856,14 +829,6 @@ export const solutionPages: SeoLandingPage[] = [
       { label: "Plumbers", href: "/solutions/ai-receptionist-for-plumbers/" },
       { label: "HVAC", href: "/solutions/ai-receptionist-for-hvac/" },
       {
-        label: "Compare HVAC answering services",
-        href: "/blog/best-hvac-answering-services/",
-      },
-      {
-        label: "Compare answering services for contractors",
-        href: "/blog/best-answering-services-for-contractors/",
-      },
-      {
         label: "AI receptionist for renovation contractors",
         href: "/solutions/ai-receptionist-for-renovation-contractors/",
       },
@@ -912,10 +877,6 @@ export const solutionPages: SeoLandingPage[] = [
     faqs: propertyManagementFaqs,
     faqHeading: "Questions about property management answering services",
     relatedLinks: [
-      {
-        label: "Compare property management answering services",
-        href: "/blog/best-property-management-answering-services/",
-      },
       {
         label: "After-hours answering",
         href: "/solutions/after-hours-answering-service/",
@@ -982,83 +943,6 @@ export const solutionPages: SeoLandingPage[] = [
       "Write your leak rule and insurance answers on the Free plan, test an inspection call, then forward your overflow line.",
     ctaPrimaryLabel: "Try for free",
     ctaSecondaryLabel: "View pricing",
-  },
-
-  {
-    group: "solution",
-    slug: "open-source-ai-receptionist",
-    path: "/solutions/open-source-ai-receptionist/",
-    title: "Open-Source AI Receptionist, MIT Licensed | RINGTOZ",
-    description:
-      "RINGTOZ is an open-source AI receptionist under the MIT License. Read how it handles a call, change it, and host it yourself or on RINGTOZ Cloud.",
-    eyebrow: "Open source",
-    h1: "An open-source AI receptionist you can audit, change and host yourself",
-    intro:
-      "Before an AI answers your phone, you'll want to know what it tells callers and where their recordings go. RINGTOZ answers calls, books appointments and transfers callers to your team, and its full code is on GitHub under the MIT License for you to check.",
-    image: "/illustrations/trust-controls.webp",
-    imageAlt:
-      "The RINGTOZ repository on GitHub under the MIT License",
-    proofPoints: [
-      "Full TypeScript source on GitHub",
-      "Host it yourself or on RINGTOZ Cloud",
-      "Self-hosted calls use your Twilio and OpenAI accounts",
-    ],
-    sections: [
-      {
-        title: "Read how it handles a call",
-        body: "The receptionist's instructions and tools sit in packages/agent-core. Open them on GitHub to see how it finds openings, books an appointment, takes a message and decides to transfer a caller.",
-        points: [
-          "Which caller details it saves",
-          "Where recordings and transcripts are stored",
-          "Every change, in the public Git history",
-        ],
-      },
-      {
-        title: "Change the prompts and rules",
-        body: "Fork the repository and edit the greeting, the intake questions or the transfer rules. The MIT License lets you keep your changes private or share them.",
-        points: [
-          "Add a tool that reaches your own software",
-          "Deploy your fork once it passes your tests",
-        ],
-      },
-      {
-        title: "Run it on your own server",
-        body: "The Docker Compose setup runs the dashboard, the worker, PostgreSQL and Redis on one machine. Calls go through your own Twilio and OpenAI accounts, and recordings, transcripts and contacts stay on your server.",
-        points: [
-          "Docker Compose on one server, or the Railway template",
-          "Starts at 2 vCPU and 4 GB of RAM",
-          "You choose when to upgrade",
-        ],
-      },
-      {
-        title: "Or let RINGTOZ host it",
-        body: "RINGTOZ Cloud runs the same open-source code for you, with voice minutes in each plan. Start on the free plan and test the receptionist in your browser before you forward a number.",
-        points: [
-          "Free plan with 30 voice minutes a month and a 14-day trial number",
-          "Hosting, updates and backups handled for you",
-          "Starter at $30 a month with 150 minutes",
-        ],
-      },
-    ],
-    faqs: openSourceReceptionistFaqs,
-    faqHeading: "Questions about open-source AI receptionists",
-    relatedLinks: [
-      {
-        label: "Self-hosted AI receptionist",
-        href: "/solutions/self-hosted-ai-receptionist/",
-      },
-      { label: "How the open-source stack fits together", href: "/blog/open-source-ai-receptionist-stack/" },
-      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
-      { label: "Pricing", href: "/pricing/" },
-      { label: "White Label", href: "/white-label/" },
-    ],
-    ctaHeading: "Read the code, then pick where it runs",
-    ctaBody:
-      "Start with the repository on GitHub. Host RINGTOZ on your own server, or try it free on RINGTOZ Cloud.",
-    ctaPrimaryLabel: "View the code on GitHub",
-    ctaPrimaryHref: "https://github.com/haseeb099/RingDong",
-    ctaSecondaryLabel: "Read the self-hosting guide",
-    ctaSecondaryHref: "https://docs.ringtoz.com/self-hosting/overview",
   },
 
   // ── Quebec and renovation contractor pages (written French-first) ──
@@ -1157,8 +1041,6 @@ export const solutionPages: SeoLandingPage[] = [
     relatedLinks: [
       { label: "AI phone answering", href: "/solutions/ai-phone-answering/" },
       { label: "Renovation contractors", href: "/solutions/ai-receptionist-for-renovation-contractors/" },
-      { label: "Phone answering services in Quebec", href: "/blog/phone-answering-service-quebec/" },
-      { label: "How to forward your business calls", href: "/blog/how-to-forward-business-calls/" },
       { label: "Pricing", href: "/pricing/" },
     ],
     ctaHeading: "Hear it answer in French before your customers do",
@@ -1257,7 +1139,6 @@ export const solutionPages: SeoLandingPage[] = [
         label: "After-hours answering for contractors",
         href: "/solutions/after-hours-answering-service-for-contractors/",
       },
-      { label: "Compare answering services for contractors", href: "/blog/best-answering-services-for-contractors/" },
       { label: "AI receptionist in Quebec", href: "/solutions/ai-receptionist-quebec/" },
       { label: "Missed call revenue calculator", href: "/missed-call-revenue-calculator/" },
       { label: "Pricing", href: "/pricing/" },

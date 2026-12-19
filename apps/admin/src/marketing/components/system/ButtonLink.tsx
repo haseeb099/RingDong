@@ -6,14 +6,14 @@ import { cn } from "@/marketing/lib/utils"
 
 type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string
-  variant?: "default" | "secondary" | "outline"
-  size?: "default" | "sm"
+  variant?: "default" | "secondary" | "outline" | "ghost"
+  size?: "default" | "lg" | "sm"
   /** The arrow that slides on hover. Primary links show it unless told not to. */
   arrow?: boolean
   children: ReactNode
 }
 
-/** A link that looks like the site's pill button. */
+/** A link styled as the marketing design system's pill CTA button. */
 export function ButtonLink({
   href,
   variant = "default",

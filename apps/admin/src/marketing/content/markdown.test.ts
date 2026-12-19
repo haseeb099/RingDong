@@ -29,7 +29,6 @@ describe("renderMarkdown", () => {
 
 describe("content collections", () => {
   it("loads every post and changelog entry with valid frontmatter", () => {
-    expect(blogCollection().filter((entry) => entry.data.locale === "en").length).toBeGreaterThan(0)
     for (const entry of [...blogCollection(), ...changelogCollection()]) {
       expect(entry.id.startsWith(entry.data.locale === "en" ? "" : `${entry.data.locale}/`), entry.id).toBe(true)
     }

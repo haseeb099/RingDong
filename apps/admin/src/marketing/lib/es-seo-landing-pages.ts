@@ -157,13 +157,11 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { label: "Funciones", href: "/features/" },
       { label: "Documentación pública", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
+      { label: "Precios", href: "/pricing/" },
     ],
     ctaHeading: "Pruebe RINGTOZ con sus propias llamadas",
     ctaBody:
       "Empiece con el plan gratuito y sus 30 minutos de voz al mes, sin tarjeta, o lea primero el código en GitHub.",
-    ctaSecondaryLabel: "Leer el código en GitHub",
-    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   }),
 
   "/solutions/after-hours-answering-service/": spanishPage(
@@ -278,10 +276,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Atención fuera de horario para contratistas",
           href: "/solutions/after-hours-answering-service-for-contractors/",
-        },
-        {
-          label: "Cuánto cuesta un servicio de atención telefónica",
-          href: "/blog/how-much-does-an-answering-service-cost/",
         },
         {
           label: "Calculadora de llamadas perdidas",
@@ -440,14 +434,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Recepcionista con IA autoalojada",
           href: "/solutions/self-hosted-ai-receptionist/",
-        },
-        {
-          label: "Cuánto cuesta un servicio de atención telefónica",
-          href: "/blog/how-much-does-an-answering-service-cost/",
-        },
-        {
-          label: "Recepcionista con IA o recepcionista virtual",
-          href: "/blog/ai-receptionist-vs-virtual-receptionist/",
         },
         pricingLink,
       ],
@@ -689,14 +675,9 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
       faqHeading: "Preguntas sobre recepcionistas con IA autoalojadas",
       relatedLinks: [
         {
-          label: "Recepcionista con IA de código abierto",
-          href: "/solutions/open-source-ai-receptionist/",
-        },
-        {
           label: "Guía de autoalojamiento",
           href: "https://docs.ringtoz.com/self-hosting/overview",
         },
-        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
         pricingLink,
         { label: "Precios del autoalojamiento", href: "/pricing/self-hosted/" },
         whiteLabelLink,
@@ -706,8 +687,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         "La guía de autoalojamiento enumera los servicios, las cuentas de proveedores y las copias de seguridad que tendrá a su cargo. La guía de Docker Compose lo acompaña en una instalación en un solo servidor.",
       ctaPrimaryLabel: "Leer la guía de autoalojamiento",
       ctaPrimaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-      ctaSecondaryLabel: "Ver en GitHub",
-      ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
     }
   ),
 
@@ -796,10 +775,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
       ],
       faqHeading: "Preguntas sobre la atención telefónica para plomeros",
       relatedLinks: [
-        {
-          label: "Compare servicios de atención telefónica para plomeros",
-          href: "/blog/best-plumbing-answering-services/",
-        },
         {
           label: "Atención fuera de horario para contratistas",
           href: "/solutions/after-hours-answering-service-for-contractors/",
@@ -931,10 +906,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
       faqHeading:
         "Preguntas sobre la recepcionista virtual para aire acondicionado y calefacción",
       relatedLinks: [
-        {
-          label: "Compare servicios de atención telefónica para climatización",
-          href: "/blog/best-hvac-answering-services/",
-        },
         {
           label: "Atención fuera de horario para contratistas",
           href: "/solutions/after-hours-answering-service-for-contractors/",
@@ -1453,14 +1424,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
           label: "Climatización",
           href: "/solutions/ai-receptionist-for-hvac/",
         },
-        {
-          label: "Compare servicios de atención telefónica para climatización",
-          href: "/blog/best-hvac-answering-services/",
-        },
-        {
-          label: "Compare servicios de atención telefónica para contratistas",
-          href: "/blog/best-answering-services-for-contractors/",
-        },
         pricingLink,
       ],
       ctaHeading: "Cubra su línea fuera de horario este fin de semana",
@@ -1554,11 +1517,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
       faqHeading:
         "Preguntas sobre la atención telefónica para administradores de propiedades",
       relatedLinks: [
-        {
-          label:
-            "Compare servicios de atención telefónica para administradores de propiedades",
-          href: "/blog/best-property-management-answering-services/",
-        },
         {
           label: "Atención fuera de horario",
           href: "/solutions/after-hours-answering-service/",
@@ -1673,125 +1631,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
     }
   ),
 
-  "/solutions/open-source-ai-receptionist/": spanishPage(
-    "/solutions/open-source-ai-receptionist/",
-    {
-      title: "Recepcionista con IA de código abierto, licencia MIT | RINGTOZ",
-      description:
-        "RINGTOZ es una recepcionista con IA de código abierto con licencia MIT. Lea su código, modifíquela y alójela en su servidor o en RINGTOZ Cloud.",
-      eyebrow: "Código abierto",
-      h1: "Una recepcionista con IA de código abierto que puede auditar, modificar y alojar usted mismo",
-      intro:
-        "Antes de que una IA conteste su teléfono, querrá saber qué les dice a sus clientes y adónde van sus grabaciones. RINGTOZ contesta llamadas, reserva citas y transfiere a quien llama con su equipo, y todo su código está en GitHub con licencia MIT para que usted lo revise.",
-      imageAlt:
-        "El repositorio de RINGTOZ en GitHub con licencia MIT",
-      proofPoints: [
-        "Todo el código TypeScript en GitHub",
-        "Alójela usted mismo o en RINGTOZ Cloud",
-        "Las llamadas autoalojadas usan sus cuentas de Twilio y OpenAI",
-      ],
-      sections: [
-        {
-          title: "Lea cómo atiende una llamada",
-          body: "Las instrucciones y las herramientas de la recepcionista están en packages/agent-core. Ábralas en GitHub para ver cómo busca horarios libres, reserva una cita, toma un mensaje y decide transferir a quien llama.",
-          points: [
-            "Qué datos guarda de cada persona que llama",
-            "Dónde se almacenan las grabaciones y las transcripciones",
-            "Cada cambio, en el historial público de Git",
-          ],
-        },
-        {
-          title: "Cambie los prompts y las reglas",
-          body: "Haga un fork del repositorio y edite el saludo, las preguntas iniciales o las reglas de transferencia. La licencia MIT le permite mantener sus cambios en privado o compartirlos.",
-          points: [
-            "Agregue una herramienta que consulte su propio software",
-            "Despliegue su fork cuando pase sus pruebas",
-          ],
-        },
-        {
-          title: "Ejecútela en su propio servidor",
-          body: "La instalación con Docker Compose ejecuta el panel, el worker, PostgreSQL y Redis en una sola máquina. Las llamadas pasan por sus propias cuentas de Twilio y OpenAI, y las grabaciones, las transcripciones y los contactos se quedan en su servidor.",
-          points: [
-            "Docker Compose en un servidor, o la plantilla de Railway",
-            "Desde 2 vCPU y 4 GB de RAM",
-            "Usted decide cuándo actualizar",
-          ],
-        },
-        {
-          title: "O deje que RINGTOZ la aloje",
-          body: "RINGTOZ Cloud ejecuta el mismo código abierto por usted, con minutos de voz en cada plan. Empiece con el plan gratuito y pruebe la recepcionista en su navegador antes de desviar un número.",
-          points: [
-            "Plan gratuito con 30 minutos de voz al mes y un número de prueba por 14 días",
-            "Alojamiento, actualizaciones y copias de seguridad a cargo de RINGTOZ",
-            "Starter a USD 30 al mes con 150 minutos",
-          ],
-        },
-      ],
-      faqs: [
-        {
-          question: "¿Qué es una recepcionista con IA de código abierto?",
-          answer:
-            "Una recepcionista con IA de código abierto contesta las llamadas de su negocio y publica su código, así que cualquiera puede leerlo, modificarlo y ejecutarlo en su propio servidor. RINGTOZ es una de ellas, con licencia MIT. Responde preguntas, reserva citas, toma mensajes y transfiere a quien llama con una persona.",
-        },
-        {
-          question: "¿Por qué importa el código abierto en una recepcionista con IA?",
-          answer:
-            "Su recepcionista habla con sus clientes y guarda sus nombres, sus números y las grabaciones. Con el código público, usted o su desarrollador pueden revisar qué dice, qué guarda y adónde van los datos antes de enviarle llamadas reales. Esa revisión importa más si trabaja con normas de privacidad o atiende llamadas para clientes.",
-        },
-        {
-          question: "¿Puedo autoalojar RINGTOZ?",
-          answer:
-            "Sí. La guía de Docker Compose la instala en un servidor con 2 vCPU y 4 GB de RAM, y la plantilla de Railway configura los servicios y las bases de datos por usted. Usted usa sus propias cuentas de Twilio y OpenAI. La página de la recepcionista con IA autoalojada explica la instalación.",
-        },
-        {
-          question: "¿Puedo cambiar los prompts y los flujos de llamada?",
-          answer:
-            "Sí. Las instrucciones y las herramientas están en el espacio de trabajo packages/agent-core. Edite el saludo, las preguntas iniciales, los pasos de reserva o las reglas de transferencia en su fork y luego despliéguelo. En RINGTOZ Cloud usted cambia el mismo comportamiento desde la configuración de IA y las reglas del panel.",
-        },
-        {
-          question: "¿Código abierto significa menos soporte?",
-          answer:
-            "No. En RINGTOZ Cloud, el plan Starter incluye soporte por correo y Pro tiene correo prioritario. Si la aloja usted mismo, tiene las guías de docs.ringtoz.com y el registro de incidencias en GitHub. Si quiere ayuda de nuestro equipo, contrate un plan Soporte Premium o Soporte Enterprise.",
-        },
-        {
-          question: "¿Mis datos de llamadas están seguros en un proyecto de código abierto?",
-          answer:
-            "Sus datos de llamadas se quedan donde usted ejecute RINGTOZ. Si la autoaloja, las grabaciones, las transcripciones y los contactos se quedan en su propia base de datos PostgreSQL y su almacenamiento, y usted define las copias de seguridad y la retención. Twilio y OpenAI siguen procesando el audio de las llamadas en vivo con sus cuentas. En RINGTOZ Cloud, RINGTOZ guarda esos datos por usted. En ambos casos puede leer el código para ver qué guarda.",
-        },
-        {
-          question: "¿En qué se diferencia de una recepcionista con IA de código cerrado?",
-          answer:
-            "Un proveedor de código cerrado mantiene en privado sus prompts, su enrutamiento y su manejo de datos, así que solo puede cambiar lo que permite su página de configuración. Con RINGTOZ puede leer todo el sistema, hacer un fork y modificar cualquier parte.",
-        },
-        {
-          question: "¿Dónde encuentro el código fuente?",
-          answer:
-            "En GitHub, en github.com/haseeb099/RingDong. Puede leerlo, abrir incidencias y enviar pull requests. El archivo CONTRIBUTING.md del repositorio explica cómo enviar un cambio.",
-        },
-      ],
-      faqHeading: "Preguntas sobre recepcionistas con IA de código abierto",
-      relatedLinks: [
-        {
-          label: "Recepcionista con IA autoalojada",
-          href: "/solutions/self-hosted-ai-receptionist/",
-        },
-        {
-          label: "Cómo se arma el stack de código abierto",
-          href: "/blog/open-source-ai-receptionist-stack/",
-        },
-        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
-        pricingLink,
-        whiteLabelLink,
-      ],
-      ctaHeading: "Lea el código y luego elija dónde se ejecuta",
-      ctaBody:
-        "Empiece por el repositorio en GitHub. Aloje RINGTOZ en su propio servidor o pruébela gratis en RINGTOZ Cloud.",
-      ctaPrimaryLabel: "Ver el código en GitHub",
-      ctaPrimaryHref: "https://github.com/haseeb099/RingDong",
-      ctaSecondaryLabel: "Leer la guía de autoalojamiento",
-      ctaSecondaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-    }
-  ),
 
   "/solutions/ai-receptionist-quebec/": spanishPage(
     "/solutions/ai-receptionist-quebec/",
@@ -1889,11 +1728,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
           label: "Contratistas de remodelación",
           href: "/solutions/ai-receptionist-for-renovation-contractors/",
         },
-        {
-          label: "Servicios de atención telefónica en Quebec",
-          href: "/blog/phone-answering-service-quebec/",
-        },
-        { label: "Desviar las llamadas de su negocio", href: "/blog/how-to-forward-business-calls/" },
         pricingLink,
       ],
       ctaHeading: "Escúchela contestar en francés antes que sus clientes",
@@ -1987,10 +1821,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Atención fuera de horario para contratistas",
           href: "/solutions/after-hours-answering-service-for-contractors/",
-        },
-        {
-          label: "Compare servicios de atención para contratistas",
-          href: "/blog/best-answering-services-for-contractors/",
         },
         { label: "Recepcionista con IA en Quebec", href: "/solutions/ai-receptionist-quebec/" },
         {

@@ -5,9 +5,6 @@ import { signupLink } from "@/marketing/components/solution-layouts/self-hosting
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 
-// Laid out like the pricing page's plan table: a beige header row, mono group
-// labels and the highlighted column on a darker beige.
-
 function monthly(cents: number) {
   return new Intl.NumberFormat(intlLocale("en"), {
     style: "currency",
@@ -40,13 +37,12 @@ const groups: Array<{ label: string; rows: Array<{ topic: string; self: string; 
   {
     label: "Your data and code",
     rows: [
-      { topic: "Where call records live", self: "Your PostgreSQL database and storage", cloud: "RINGTOZ's servers" },
+      { topic: "Where call records live", self: "Your PostgreSQL database and storage", cloud: "RINGTOZ Cloud servers" },
       { topic: "Code", self: "The same open-source code, which you can change", cloud: "The open-source code on GitHub" },
     ],
   },
 ]
 
-/** RINGTOZ Cloud against self-hosting, for the English self-hosted page. */
 export function CloudVsSelfHosted() {
   const signup = appSignupUrl("en")
   return (
@@ -62,7 +58,7 @@ export function CloudVsSelfHosted() {
         </SectionTitle>
 
         <div
-          className="relative mt-12 overflow-x-auto rounded-2xl border border-border/60"
+          className="glass-panel relative mt-12 overflow-x-auto"
           role="region"
           aria-label="RINGTOZ Cloud compared with self-hosting"
           tabIndex={0}
@@ -70,14 +66,14 @@ export function CloudVsSelfHosted() {
           <table className="w-full min-w-[600px] text-sm">
             <caption className="sr-only">What changes between RINGTOZ Cloud and a self-hosted install</caption>
             <thead>
-              <tr className="bg-beige">
-                <th scope="col" className="w-[26%] py-4 pr-8 pl-6 text-left text-xs font-medium text-muted-foreground">
+              <tr className="border-b border-slate-900/[0.07] bg-white/70">
+                <th scope="col" className="w-[26%] py-4 pr-8 pl-6 text-left font-mono text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
                   Topic
                 </th>
-                <th scope="col" className="w-[37%] bg-beige-strong/60 px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em]">
+                <th scope="col" className="w-[37%] bg-primary/[0.06] px-6 py-4 text-left font-heading text-base font-semibold tracking-[-0.02em] text-primary">
                   Self-hosted
                 </th>
-                <th scope="col" className="px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em]">
+                <th scope="col" className="px-6 py-4 text-left font-heading text-base font-semibold tracking-[-0.02em]">
                   RINGTOZ Cloud
                 </th>
               </tr>
@@ -86,16 +82,16 @@ export function CloudVsSelfHosted() {
               {groups.map((group) => (
                 <Fragment key={group.label}>
                   <tr>
-                    <td colSpan={3} className="pt-8 pb-3 pl-6 font-mono text-xs font-semibold tracking-[-0.02em] text-beige-foreground uppercase">
+                    <td colSpan={3} className="pt-8 pb-3 pl-6 font-mono text-xs font-semibold tracking-[0.06em] text-primary uppercase">
                       {group.label}
                     </td>
                   </tr>
                   {group.rows.map((row) => (
-                    <tr key={row.topic} className="border-t border-border/50">
+                    <tr key={row.topic} className="border-t border-slate-900/[0.06]">
                       <th scope="row" className="py-3.5 pr-8 pl-6 text-left align-top font-medium text-foreground">
                         {row.topic}
                       </th>
-                      <td className="bg-beige/70 px-6 py-3.5 align-top leading-relaxed text-foreground">{row.self}</td>
+                      <td className="bg-primary/[0.03] px-6 py-3.5 align-top leading-relaxed text-foreground">{row.self}</td>
                       <td className="px-6 py-3.5 align-top leading-relaxed text-muted-foreground">{row.cloud}</td>
                     </tr>
                   ))}
@@ -109,7 +105,7 @@ export function CloudVsSelfHosted() {
           <a
             href={signup}
             {...signupLink(signup, "self_hosted_compare")}
-            className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+            className="font-medium text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
           >
             Start on RINGTOZ Cloud for free
           </a>

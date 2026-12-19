@@ -12,11 +12,6 @@ export type TranscriptLine = {
 
 const lineHeight = 92
 
-/**
- * A call drawn as a chain of tiles stepping down the plane, like GitBook's
- * change-request card: the caller's opening line, then each step RINGTOZ
- * took. Pass three or four lines; long calls belong in TranscriptText.
- */
 export function TranscriptScene({ lines, tilt = "right", width = 560 }: { lines: TranscriptLine[]; tilt?: Tilt; width?: number }) {
   const shown = lines.slice(0, 4)
   return (
@@ -38,7 +33,7 @@ export function TranscriptScene({ lines, tilt = "right", width = 560 }: { lines:
                 <Tile accent={index === shown.length - 1} className="w-[22rem] rounded-[1.4rem] p-1.5" innerClassName="rounded-[1rem] px-3.5 py-2.5">
                   <span className="flex items-start gap-2.5">
                     {isCaller ? (
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-beige-strong text-[0.625rem] font-semibold text-foreground/70">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-[0.625rem] font-semibold text-primary">
                         {line.at}
                       </span>
                     ) : (
@@ -63,10 +58,6 @@ export function TranscriptScene({ lines, tilt = "right", width = 560 }: { lines:
   )
 }
 
-/**
- * The full call as text, folded under a summary line so the scene stays the
- * picture while every word stays on the page for readers and search engines.
- */
 export function TranscriptText({
   summary,
   lines,
@@ -83,25 +74,25 @@ export function TranscriptText({
   className?: string
 }) {
   return (
-    <details className={`group rounded-2xl border border-border/60 bg-background ${className ?? ""}`}>
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-medium text-foreground transition-colors hover:bg-beige focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+    <details className={`glass-card group overflow-hidden ${className ?? ""}`}>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-base font-medium text-foreground transition-colors hover:bg-white/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
         {summary}
         <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <ol className="space-y-4 border-t border-border/60 px-5 py-5">
+      <ol className="space-y-4 border-t border-slate-900/[0.06] px-5 py-5">
         {lines.map((line, index) => (
           <li key={`${line.at}-${index}`} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3">
-            <span className="pt-0.5 text-xs text-muted-foreground tabular-nums">{line.at}</span>
+            <span className="pt-0.5 font-mono text-xs text-muted-foreground tabular-nums">{line.at}</span>
             <div>
-              <p className="text-xs font-medium text-foreground">{speakerLabels[line.speaker]}</p>
+              <p className="text-xs font-semibold text-foreground">{speakerLabels[line.speaker]}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{line.text}</p>
-              {line.note && <p className="mt-1.5 text-xs font-medium text-beige-foreground">{line.note}</p>}
+              {line.note && <p className="mt-1.5 text-xs font-medium text-primary">{line.note}</p>}
             </div>
           </li>
         ))}
       </ol>
       {(outcome || footnote) && (
-        <div className="border-t border-border/60 bg-beige px-5 py-4 text-sm text-foreground">
+        <div className="border-t border-slate-900/[0.06] bg-white/75 px-5 py-4 text-sm text-foreground">
           {outcome}
           {footnote && <span className="mt-1 block text-xs text-muted-foreground">{footnote}</span>}
         </div>

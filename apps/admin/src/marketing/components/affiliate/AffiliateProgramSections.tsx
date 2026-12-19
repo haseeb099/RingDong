@@ -1,15 +1,3 @@
-import { eyebrow } from "@/marketing/lib/eyebrows"
-import { buttonVariants } from "@/marketing/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/marketing/components/ui/card"
-import { localizeHref, type Locale } from "@/marketing/i18n"
-import { appAffiliateSignupUrl } from "@/marketing/lib/app-links"
-import { cn } from "@/marketing/lib/utils"
 import {
   ArrowRight,
   Check,
@@ -18,6 +6,14 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react"
+
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
+import { IconTile } from "@/marketing/components/system/IconCards"
+import { buttonVariants } from "@/marketing/components/ui/button"
+import { localizeHref, type Locale } from "@/marketing/i18n"
+import { appAffiliateSignupUrl } from "@/marketing/lib/app-links"
+import { eyebrow } from "@/marketing/lib/eyebrows"
+import { cn } from "@/marketing/lib/utils"
 
 const AFFILIATE_DOCS_URL =
   "https://docs.ringtoz.com/billing/affiliate-program"
@@ -33,7 +29,7 @@ const copy = {
       cta: "Join the program",
     },
     benefits: {
-      heading: "What you'll get",
+      heading: "What you earn",
       items: [
         {
           title: "20% for 12 months",
@@ -68,7 +64,7 @@ const copy = {
             payouts.
           </>,
           "Share your referral link in newsletters, websites, videos, and direct recommendations.",
-          "Watch clicks, referrals, pending commissions, and payouts in your dashboard.",
+          "Track clicks, referrals, pending commissions, and payouts in your dashboard.",
         ],
       },
       whoShouldApply: {
@@ -99,12 +95,12 @@ const copy = {
       },
     },
     guidelines: {
-      heading: "Guidelines",
+      heading: "Program guidelines",
       items: [
         {
-          title: "Keep it honest",
+          title: "Keep it accurate",
           description:
-            "Describe RINGTOZ accurately. Recommend it for missed calls, after-hours coverage, booking, and routing problems you have actually seen.",
+            "Describe RINGTOZ accurately. Recommend it for missed calls, after-hours coverage, booking, and routing problems you have seen firsthand.",
         },
         {
           title: "Disclose compensation",
@@ -112,20 +108,20 @@ const copy = {
             "Tell your audience when you earn commission from a referral.",
         },
         {
-          title: "No paid search on our trademarks",
+          title: "Paid search rules",
           description:
             "Do not bid on RINGTOZ trademarks or confusingly similar terms in paid search ads.",
         },
         {
-          title: "No spam or abuse",
+          title: "Fair promotion",
           description:
-            "No fake reviews, misleading claims, self-referrals, coupon abuse, fake traffic, or pretending to be RINGTOZ.",
+            "Avoid fake reviews, misleading claims, self-referrals, coupon abuse, artificial traffic, or impersonating RINGTOZ.",
         },
         {
-          title: "Termination rights",
+          title: "Program terms",
           descriptionPrefix: "Attribution, holds, refunds, and payout rules are in our",
           termsLabel: "Terms of Service",
-          descriptionSuffix: "RINGTOZ can change or pause the program at any time.",
+          descriptionSuffix: "RINGTOZ may update or pause the program as needed.",
         },
       ],
       footerPrefix: "Questions? Email",
@@ -213,9 +209,9 @@ const copy = {
       heading: "Directives",
       items: [
         {
-          title: "Restez honnête",
+          title: "Restez précis",
           description:
-            "Décrivez RINGTOZ avec précision. Recommandez-le pour les appels manqués, la couverture hors horaires, la réservation et le routage que vous avez vus sur le terrain.",
+            "Décrivez RINGTOZ avec précision. Recommandez-le pour les appels manqués, la couverture hors horaires, la réservation et le routage.",
         },
         {
           title: "Divulguez votre rémunération",
@@ -223,17 +219,17 @@ const copy = {
             "Dites à votre audience quand vous touchez une commission sur un parrainage.",
         },
         {
-          title: "Pas de recherche payante sur nos marques",
+          title: "Annonces de recherche",
           description:
-            "N'enchérissez pas sur les marques RINGTOZ ou des termes similaires pouvant prêter à confusion dans les annonces de recherche payante.",
+            "N'enchérissez pas sur les marques RINGTOZ ou des termes similaires pouvant prêter à confusion dans les annonces payantes.",
         },
         {
-          title: "Pas de spam ni d'abus",
+          title: "Promotion loyale",
           description:
-            "Pas de faux avis, d'allégations trompeuses, d'auto-parrainage, d'abus de coupons, de trafic artificiel ni d'usurpation de RINGTOZ.",
+            "Évitez les faux avis, l'auto-parrainage, l'abus de coupons, le trafic artificiel ou l'usurpation de RINGTOZ.",
         },
         {
-          title: "Droit de résiliation",
+          title: "Conditions du programme",
           descriptionPrefix: "L'attribution, les retenues, les remboursements et les règles de paiement sont dans nos",
           termsLabel: "Conditions d'utilisation",
           descriptionSuffix: "RINGTOZ peut modifier ou suspendre le programme à tout moment.",
@@ -324,9 +320,9 @@ const copy = {
       heading: "Normas",
       items: [
         {
-          title: "Sea honesto",
+          title: "Sea preciso",
           description:
-            "Describa RINGTOZ con precisión. Recomiéndelo para problemas de llamadas perdidas, atención fuera de horario, reservas y enrutamiento que haya visto de verdad.",
+            "Describa RINGTOZ con precisión. Recomiéndelo para llamadas perdidas, atención fuera de horario, reservas y enrutamiento.",
         },
         {
           title: "Declare su comisión",
@@ -334,17 +330,17 @@ const copy = {
             "Diga a su audiencia cuando gane una comisión por un referido.",
         },
         {
-          title: "Sin anuncios de búsqueda con nuestras marcas",
+          title: "Anuncios de búsqueda",
           description:
-            "No puje por las marcas de RINGTOZ ni por términos parecidos que generen confusión en anuncios de búsqueda de pago.",
+            "No puje por las marcas de RINGTOZ ni por términos parecidos en anuncios de búsqueda de pago.",
         },
         {
-          title: "Sin spam ni abusos",
+          title: "Promoción leal",
           description:
-            "Nada de reseñas falsas, afirmaciones engañosas, autorreferidos, abuso de cupones, tráfico falso ni hacerse pasar por RINGTOZ.",
+            "Evite reseñas falsas, autorreferidos, abuso de cupones, tráfico artificial o hacerse pasar por RINGTOZ.",
         },
         {
-          title: "Derecho de terminación",
+          title: "Condiciones del programa",
           descriptionPrefix:
             "Las reglas de atribución, retenciones, reembolsos y pagos están en nuestros",
           termsLabel: "Términos del servicio",
@@ -436,9 +432,9 @@ const copy = {
       heading: "Pravila",
       items: [
         {
-          title: "Budite iskreni",
+          title: "Budite tačni",
           description:
-            "Opišite RINGTOZ tačno. Preporučite ga za propuštene pozive, pokrivanje van radnog vremena, zakazivanje i usmeravanje poziva tamo gde ste te probleme zaista videli.",
+            "Opišite RINGTOZ tačno. Preporučite ga za propuštene pozive, pokrivanje van radnog vremena, zakazivanje i usmeravanje poziva.",
         },
         {
           title: "Navedite da dobijate proviziju",
@@ -446,17 +442,17 @@ const copy = {
             "Recite publici kada zarađujete proviziju od preporuke.",
         },
         {
-          title: "Bez plaćenih oglasa na naše žigove",
+          title: "Pravila plaćenog oglašavanja",
           description:
-            "Ne licitirajte za RINGTOZ žigove ni za slične izraze koji mogu da zbune u plaćenim oglasima na pretraživačima.",
+            "Ne licitirajte za RINGTOZ žigove ni za slične izraze u plaćenim oglasima na pretraživačima.",
         },
         {
-          title: "Bez spama i zloupotreba",
+          title: "Poštena promocija",
           description:
-            "Bez lažnih recenzija, obmanjujućih tvrdnji, samopreporuka, zloupotrebe kupona, lažnog saobraćaja i lažnog predstavljanja kao RINGTOZ.",
+            "Izbegavajte lažne recenzije, samopreporuke, zloupotrebu kupona, veštački saobraćaj i predstavljanje u ime brenda RINGTOZ.",
         },
         {
-          title: "Pravo na raskid",
+          title: "Uslovi programa",
           descriptionPrefix:
             "Pravila o pripisivanju, zadržavanju, povraćaju novca i isplatama nalaze se u našim",
           termsLabel: "Uslovima korišćenja",
@@ -522,7 +518,9 @@ const copy = {
 function CheckListItem({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3">
-      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+      <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+        <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+      </span>
       <span className="body-copy text-foreground">{children}</span>
     </li>
   )
@@ -539,7 +537,8 @@ export function AffiliateProgramHero({
 
   return (
     <section className="relative overflow-hidden" id="hero">
-      <div className="mx-auto max-w-site px-6 pt-10 pb-8 md:pt-11 md:pb-10">
+      <AtmosphericBackdrop variant="hero" />
+      <div className="relative mx-auto max-w-site px-6 pt-12 pb-10 md:pt-16 md:pb-12">
         <div className="mx-auto max-w-4xl text-center">
           <p className="eyebrow">{eyebrow(locale, "affiliate.hero")}</p>
           <h1 className="display-heading mt-4">
@@ -555,9 +554,7 @@ export function AffiliateProgramHero({
           <div className="mt-8">
             <a
               href={appAffiliateSignupUrl(locale)}
-              className={cn(
-                buttonVariants()
-              )}
+              className={cn(buttonVariants({ size: "lg" }))}
             >
               {t.cta}
               <ArrowRight className="ml-1 size-4" />
@@ -582,30 +579,16 @@ export function AffiliateProgramBenefits({
           <h2 className="section-heading mt-4">{t.heading}</h2>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {t.items.map((item) => {
-            const Icon = item.icon
-            return (
-              <Card
-                key={item.title}
-                className="rounded-2xl border-border/70 py-0"
-              >
-                <CardHeader className="gap-4 px-8 pt-8">
-                  <div className="inline-flex size-11 items-center justify-center rounded-lg border border-border/80 bg-background shadow-[0_1px_2px_oklch(0_0_0/6%)]">
-                    <Icon className="size-6 text-foreground" />
-                  </div>
-                  <CardTitle className="font-heading text-xl font-medium tracking-[-0.03em]">
-                    {item.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="px-8 pb-8">
-                  <CardDescription className="body-copy text-base text-muted-foreground">
-                    {item.description}
-                  </CardDescription>
-                </CardContent>
-              </Card>
-            )
-          })}
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {t.items.map((item) => (
+            <div key={item.title} className="glass-card p-7 md:p-8">
+              <IconTile icon={item.icon} />
+              <h3 className="card-heading mt-5">{item.title}</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -620,29 +603,29 @@ export function AffiliateProgramDetails({
   return (
     <section className="section-spacing" id="details">
       <div className="mx-auto max-w-site px-6">
-        <div className="grid gap-16 lg:grid-cols-2">
-          <div>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="glass-card p-7 md:p-9">
             <p className="eyebrow">{eyebrow(locale, "affiliate.details")}</p>
-          <h2 className="section-heading mt-4">{t.howItWorks.heading}</h2>
-            <ul className="mt-8 flex flex-col gap-4">
+            <h2 className="feature-heading mt-4">{t.howItWorks.heading}</h2>
+            <ul className="mt-6 flex flex-col gap-4">
               {t.howItWorks.steps.map((step, index) => (
                 <CheckListItem key={index}>{step}</CheckListItem>
               ))}
             </ul>
           </div>
 
-          <div>
-            <h2 className="section-heading">{t.whoShouldApply.heading}</h2>
-            <ul className="mt-8 flex flex-col gap-4">
+          <div className="glass-card p-7 md:p-9">
+            <h2 className="feature-heading">{t.whoShouldApply.heading}</h2>
+            <ul className="mt-6 flex flex-col gap-4">
               {t.whoShouldApply.items.map((item, index) => (
                 <CheckListItem key={index}>{item}</CheckListItem>
               ))}
             </ul>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
               {t.whoShouldApply.whiteLabel.prefix}
               <a
                 href={localizeHref(locale, "/white-label/")}
-                className="font-medium text-foreground underline underline-offset-4"
+                className="font-medium text-primary underline underline-offset-4"
               >
                 {t.whoShouldApply.whiteLabel.link}
               </a>
@@ -669,11 +652,11 @@ export function AffiliateProgramGuidelines({
           <h2 className="section-heading mt-4">{t.heading}</h2>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {t.items.map((item) => (
-            <div key={item.title}>
-              <h3 className="font-heading text-base font-medium">{item.title}</h3>
-              <p className="body-copy mt-2 text-muted-foreground">
+            <div key={item.title} className="glass-card p-6">
+              <h3 className="font-heading text-base font-semibold text-foreground">{item.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                 {"description" in item ? (
                   item.description
                 ) : (
@@ -681,7 +664,7 @@ export function AffiliateProgramGuidelines({
                     {item.descriptionPrefix}{" "}
                     <a
                       href={termsHref}
-                      className="text-foreground underline underline-offset-4 hover:text-primary"
+                      className="font-medium text-primary underline underline-offset-4"
                     >
                       {item.termsLabel}
                     </a>
@@ -693,18 +676,18 @@ export function AffiliateProgramGuidelines({
           ))}
         </div>
 
-        <p className="body-copy mt-16 text-center text-muted-foreground">
+        <p className="body-copy mt-12 text-center text-muted-foreground">
           {t.footerPrefix}{" "}
           <a
             href="mailto:hello@ringtoz.com"
-            className="text-foreground underline underline-offset-4 hover:text-primary"
+            className="font-medium text-primary underline underline-offset-4"
           >
             hello@ringtoz.com
           </a>{" "}
           {t.footerMiddle}{" "}
           <a
             href={AFFILIATE_DOCS_URL}
-            className="text-foreground underline underline-offset-4 hover:text-primary"
+            className="font-medium text-primary underline underline-offset-4"
           >
             {t.footerDocsLabel}
           </a>

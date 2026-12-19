@@ -32,7 +32,7 @@ export type WhiteLabelCopy = {
   selfHost: { eyebrow: string; title: string; body: string; cta: string }
   pool: { title: string; body: string }
   receptionist: { eyebrow: string; title: string; body: string; cta: string }
-  related: { features: string; pricing: string; affiliate: string; selfHosted: string; mitPost: string }
+  related: { features: string; pricing: string; affiliate: string; selfHosted: string }
   seo: { serviceName: string; serviceType: string; serviceDescription: string; audience: string }
   heroArt: { brand: string; clients: string; prices: string }
   shots: {
@@ -142,7 +142,6 @@ const en: WhiteLabelCopy = {
     pricing: "Business plans",
     affiliate: "Affiliate program",
     selfHosted: "Self-hosted deployment",
-    mitPost: "MIT license for resellers",
   },
   seo: {
     serviceName: "RINGTOZ white-label partner program",
@@ -295,7 +294,6 @@ const fr: WhiteLabelCopy = {
     pricing: "Forfaits pour entreprises",
     affiliate: "Programme d'affiliation",
     selfHosted: "Déploiement auto-hébergé",
-    mitPost: "La licence MIT pour les revendeurs",
   },
   seo: {
     serviceName: "Programme partenaire RINGTOZ en marque blanche",
@@ -448,7 +446,6 @@ const es: WhiteLabelCopy = {
     pricing: "Planes para negocios",
     affiliate: "Programa de afiliados",
     selfHosted: "Despliegue autoalojado",
-    mitPost: "La licencia MIT para revendedores",
   },
   seo: {
     serviceName: "Programa de socios de marca blanca de RINGTOZ",
@@ -601,7 +598,6 @@ const sr: WhiteLabelCopy = {
     pricing: "Paketi za firme",
     affiliate: "Program preporuka",
     selfHosted: "Samostalno hostovanje",
-    mitPost: "MIT licenca za preprodavce",
   },
   seo: {
     serviceName: "RINGTOZ white-label partnerski program",

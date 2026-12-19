@@ -46,7 +46,6 @@ const bookingCall: TranscriptLine[] = [
   },
 ]
 
-// The scene shows the caller's ask and the two steps RINGTOZ took.
 const sceneLines: TranscriptLine[] = [
   bookingCall[0]!,
   { ...bookingCall[1]!, note: "Offered Tuesday or Wednesday" },
@@ -78,7 +77,7 @@ export function SchedulerSections() {
       <MediaPair
         id="how-it-books"
         title="How the AI appointment setter books a call"
-        intro="The example below is a made-up plumbing company. Your receptionist uses your services, your calendar and your opening hours."
+        intro="The example below is a sample plumbing company. Your receptionist uses your services, your calendar and your opening hours."
         cards={[
           {
             eyebrow: "On the call",
@@ -106,7 +105,7 @@ export function SchedulerSections() {
             lines={bookingCall}
             speakerLabels={{ caller: "Caller", ringdong: "RINGTOZ" }}
             outcome="Drain cleaning booked for Tuesday at 3:00 PM, with a confirmation text sent."
-            footnote="Harbor Plumbing is a made-up business."
+            footnote="Harbor Plumbing is a sample business."
           />
         </div>
       </section>
@@ -179,12 +178,12 @@ export function SchedulerSections() {
           {
             icon: Globe,
             title: "Callers in other languages",
-            body: "RINGTOZ speaks 70+ languages and switches when the caller speaks another one or asks to.",
+            body: "RINGTOZ opens in your default language and switches naturally when the caller speaks another supported language.",
           },
           {
             icon: PhoneOutgoing,
-            title: "Not for outbound lead lists",
-            body: "It doesn't dial lead lists or follow up on cold leads. The only outgoing calls it places are transfers.",
+            title: "Inbound calls only",
+            body: "RINGTOZ answers inbound calls and places transfers to your team; it does not dial cold outbound lists.",
           },
         ]}
       />

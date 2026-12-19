@@ -3,13 +3,11 @@ import { ButtonLink } from "@/marketing/components/system/ButtonLink"
 import { FactStrip } from "@/marketing/components/system/FactStrip"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 
-// Steps and requirements match mintlify/self-hosting/docker-compose.mdx.
 const steps: Array<{ title: string; body: string; code: string }> = [
   {
     title: "Clone the repository",
     body: "Get the code from GitHub and open its folder.",
-    // Joined at render time, so link checkers don't read the newline as part of the URL.
-    code: ["git clone https://github.com/haseeb099/RingDong.git", "cd ringdong"].join("\n"),
+    code: ["git clone https://github.com/haseeb099/RingDong.git", "cd RINGTOZ"].join("\n"),
   },
   {
     title: "Generate the secrets",
@@ -37,7 +35,6 @@ const requirements = [
 
 const guideUrl = "https://docs.ringtoz.com/self-hosting/docker-compose"
 
-/** The Docker Compose install, step by step, with commands you can copy. */
 export function WhatYouRun() {
   return (
     <section className="pt-20 md:pt-30" id="install">
@@ -51,12 +48,14 @@ export function WhatYouRun() {
           Install with Docker Compose
         </SectionTitle>
         <FactStrip className="mt-12" facts={requirements} />
-        <ol className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-2">
+        <ol className="mt-6 grid gap-5 md:grid-cols-2">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex min-w-0 flex-col bg-background p-6">
-              <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="card-heading mt-6">{step.title}</h3>
-              <p className="mt-3 mb-5 text-base leading-6 text-pretty text-muted-foreground">{step.body}</p>
+            <li key={step.title} className="glass-card flex min-w-0 flex-col p-6 md:p-7">
+              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 font-mono text-xs font-semibold text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="card-heading mt-5">{step.title}</h3>
+              <p className="mt-2.5 mb-5 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">{step.body}</p>
               <CodeBlock className="mt-auto" code={step.code} copyLabel={`Copy step ${index + 1}`} />
             </li>
           ))}

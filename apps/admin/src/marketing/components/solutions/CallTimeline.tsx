@@ -13,14 +13,13 @@ type CallTimelineProps = {
   className?: string
 }
 
-// Neighbouring cards lean different ways, so the row doesn't read as one picture repeated.
 const tilts: Tilt[] = ["right", "flat", "left"]
 
 const arrowButton =
-  "flex size-10 cursor-pointer items-center justify-center rounded-full bg-beige-strong text-foreground transition-colors hover:bg-beige-strong/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-default disabled:opacity-40"
+  "glass-subtle flex size-10 cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-default disabled:opacity-40"
 
 /**
- * A run of calls in time order, as a sideways row of picture cards: the time,
+ * A run of calls in time order, as a sideways row of glass picture cards: the time,
  * the caller's reason, a scene of what RINGTOZ did and the same in words.
  */
 export function CallTimeline({ title, intro, calls, className }: CallTimelineProps) {
@@ -36,7 +35,7 @@ export function CallTimeline({ title, intro, calls, className }: CallTimelinePro
       </figcaption>
 
       <ol
-        className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label={`${title}, in order`}
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the track scrolls sideways, so keyboard users need to focus it
         tabIndex={0}
@@ -44,19 +43,19 @@ export function CallTimeline({ title, intro, calls, className }: CallTimelinePro
       >
         {calls.map((call, index) => (
           <li key={call.at} className="flex w-[min(82vw,21rem)] shrink-0 snap-start">
-            <article className="flex w-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-beige">
-              <div className="relative h-52 bg-beige-strong/60">
+            <article className="glass-card flex w-full flex-col overflow-hidden">
+              <div className="relative h-52 border-b border-slate-900/[0.06] bg-gradient-to-br from-[#F5F7FC] via-white to-indigo-50/55">
                 <CallOutcomeArt outcome={call.outcome} tilt={tilts[index % tilts.length] ?? "right"} />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <p className="flex items-center justify-between gap-3">
                   <span className="eyebrow tabular-nums">{call.at}</span>
-                  <Chip strong={call.action === "Transfers"} className={cn(call.action !== "Transfers" && "bg-background")}>
+                  <Chip strong={call.action === "Transfers"} className={cn(call.action !== "Transfers" && "bg-white")}>
                     {call.action}
                   </Chip>
                 </p>
                 <h3 className="card-heading mt-3">{call.reason}</h3>
-                <p className="mt-3 text-base leading-6 text-pretty text-muted-foreground">{call.summary}</p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">{call.summary}</p>
               </div>
             </article>
           </li>

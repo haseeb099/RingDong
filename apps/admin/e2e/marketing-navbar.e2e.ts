@@ -138,13 +138,6 @@ test("a signed-in visitor gets one Dashboard link in their language", async ({ p
     await expect(dashboard).toHaveAttribute("href", `${app}/?lng=fr`);
     await expect(header.getByRole("link", { name: "Connexion" })).toHaveCount(0);
     await expect(header.getByRole("link", { name: "Essayer gratuitement" })).toHaveCount(0);
-    // The GitHub link sits right beside the Dashboard button, with no room
-    // left over for the signed-out links.
-    const github = await header.getByRole("link", { name: "RINGTOZ sur GitHub" }).first().boundingBox();
-    const dashboardBox = await dashboard.boundingBox();
-    const gap = dashboardBox!.x - (github!.x + github!.width);
-    expect(gap).toBeGreaterThanOrEqual(0);
-    expect(gap).toBeLessThan(12);
     const signedInNav = await navBox();
 
     // The phone menu offers the same single link.

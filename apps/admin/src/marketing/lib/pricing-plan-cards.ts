@@ -1,4 +1,4 @@
-import { planCards } from "@lobbystack/shared/plan-cards"
+import { planCards, planCurrencies, type PlanCurrency } from "@lobbystack/shared/plan-cards"
 
 import type { PlanCard } from "@/marketing/components/system/PlanCards"
 import type { Locale } from "@/marketing/i18n"
@@ -11,8 +11,8 @@ const enterpriseContactHref = "mailto:hello@ringtoz.com?subject=RINGTOZ%20enterp
  * preview. Words and numbers come from the shared plan cards, which the
  * dashboard uses too. `section` names the analytics section of each button.
  */
-export function pricingPlanCards(locale: Locale, section: string): PlanCard[] {
-  return planCards(locale).map((card) => {
+export function pricingPlanCards(locale: Locale, section: string, currency: PlanCurrency = "USD"): PlanCard[] {
+  return planCards(locale, currency).map((card) => {
     const plan = card.slug === "starter" || card.slug === "pro" ? card.slug : undefined
     const href = card.slug === "enterprise" ? enterpriseContactHref : appSignupUrl(locale, plan ? { plan } : undefined)
     const paid = card.slug === "starter" || card.slug === "pro"
@@ -40,4 +40,9 @@ export function pricingPlanCards(locale: Locale, section: string): PlanCard[] {
       features: card.lines.map((line) => (line.sublabel ? { label: line.label, sublabel: line.sublabel } : line.label)),
     }
   })
+}
+
+/** The direct plans' cards in every currency, so the page can show the visitor's. */
+export function pricingPlanCardsByCurrency(locale: Locale, section: string): Record<PlanCurrency, PlanCard[]> {
+  return Object.fromEntries(planCurrencies.map((currency) => [currency, pricingPlanCards(locale, section, currency)])) as Record<PlanCurrency, PlanCard[]>
 }

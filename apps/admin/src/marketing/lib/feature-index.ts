@@ -21,7 +21,6 @@ export type FeatureId =
   | "api"
   | "selfHosting"
   | "whiteLabel"
-  | "source"
 
 export type FeatureGroupId = "receptionist" | "training" | "afterCall" | "platform" | "openSource"
 
@@ -41,7 +40,6 @@ const targets: Record<FeatureId, FeatureTarget> = {
   api: { page: "/docs/api/" },
   selfHosting: { page: "/solutions/self-hosted-ai-receptionist/" },
   whiteLabel: { page: "/white-label/" },
-  source: { url: "https://github.com/haseeb099/RingDong" },
 }
 
 export const featureGroups: { id: FeatureGroupId; features: FeatureId[] }[] = [
@@ -49,7 +47,7 @@ export const featureGroups: { id: FeatureGroupId; features: FeatureId[] }[] = [
   { id: "training", features: ["knowledge", "rules", "voices"] },
   { id: "afterCall", features: ["inbox", "notifications", "analytics"] },
   { id: "platform", features: ["integrations", "mcp", "api"] },
-  { id: "openSource", features: ["selfHosting", "whiteLabel", "source"] },
+  { id: "openSource", features: ["selfHosting", "whiteLabel"] },
 ]
 
 /** The address a feature's card opens, and whether it leaves the site. */
@@ -154,11 +152,6 @@ export const featureIndexCopy = {
         tagline: "Sell it under your brand",
         body: "Offer the receptionist to your clients under your own brand.",
       },
-      source: {
-        title: "Source code",
-        tagline: "Read the code on GitHub",
-        body: "Read the code, report an issue or send a pull request on GitHub.",
-      },
     },
   },
   fr: {
@@ -245,11 +238,6 @@ export const featureIndexCopy = {
         title: "Marque blanche",
         tagline: "Vendez-le sous votre marque",
         body: "Proposez le réceptionniste à vos clients sous votre propre marque.",
-      },
-      source: {
-        title: "Code source",
-        tagline: "Lisez le code sur GitHub",
-        body: "Lisez le code, signalez un problème ou proposez une modification sur GitHub.",
       },
     },
   },
@@ -338,11 +326,6 @@ export const featureIndexCopy = {
         tagline: "Véndala con su marca",
         body: "Ofrezca la recepcionista a sus clientes con su propia marca.",
       },
-      source: {
-        title: "Código fuente",
-        tagline: "Lea el código en GitHub",
-        body: "Lea el código, informe de un problema o envíe un pull request en GitHub.",
-      },
     },
   },
   sr: {
@@ -429,11 +412,6 @@ export const featureIndexCopy = {
         title: "White-label",
         tagline: "Prodajte pod svojim brendom",
         body: "Ponudite recepcionera svojim klijentima pod sopstvenim brendom.",
-      },
-      source: {
-        title: "Izvorni kod",
-        tagline: "Čitajte kod na GitHub-u",
-        body: "Čitajte kod, prijavite problem ili pošaljite pull request na GitHub-u.",
       },
     },
   },

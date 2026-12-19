@@ -1,3 +1,4 @@
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { absoluteUrl, breadcrumbJsonLd, organizationJsonLd } from "@/marketing/lib/seo"
 import type { MarketingPageSeo } from "@/marketing/seo/page-seo"
@@ -89,19 +90,18 @@ export function cookiePolicySeoFr(): MarketingPageSeo {
 
 export function CookiePolicyMainFr() {
   return (
-    <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
-      <section>
-        <div className="mx-auto max-w-6xl px-6 pt-10 pb-4 md:pt-11 md:pb-6">
+    <main id="main-content" tabIndex={-1} className="relative overflow-hidden bg-background text-foreground">
+      <AtmosphericBackdrop variant="hero" className="max-h-[28rem]" />
+      <section className="relative">
+        <div className="mx-auto max-w-6xl px-6 pt-12 pb-6 md:pt-16 md:pb-8">
           <p className="eyebrow">{eyebrow("fr", "legal.hero")}</p>
           <h1 className="display-heading mt-4">
             Politique relative aux cookies
           </h1>
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-4 text-sm font-medium text-muted-foreground">
             Dernière mise à jour : {updatedAt}
           </p>
-          <p
-            className="mt-6 max-w-3xl text-lg leading-[1.6] text-muted-foreground"
-          >
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
             Cette Politique explique comment [COMPANY LEGAL NAME] ("RINGTOZ",
             "nous", "notre" ou "nos") utilise les cookies et technologies
             similaires lorsque vous visitez notre site ou interagissez avec les
@@ -109,30 +109,28 @@ export function CookiePolicyMainFr() {
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
             Cette page est fournie à des fins de transparence et doit être lue
-            avec notre
-            <a className="underline" href="/fr/privacy/">Politique de confidentialité</a>.
+            avec notre{" "}
+            <a className="font-medium text-primary underline underline-offset-4" href="/fr/privacy/">Politique de confidentialité</a>.
           </p>
         </div>
       </section>
 
-      <section
-        className="mx-auto grid max-w-6xl gap-10 px-6 pt-8 pb-20 md:grid-cols-[220px_1fr] md:pt-12 md:pb-30"
-      >
+      <section className="relative mx-auto grid max-w-6xl gap-8 px-6 pt-6 pb-20 md:grid-cols-[240px_1fr] md:pt-10 md:pb-30">
         <aside className="hidden md:block">
-          <nav className="sticky top-24 space-y-2 text-sm text-muted-foreground">
-            <a className="block hover:text-foreground" href="#overview">Aperçu</a>
-            <a className="block hover:text-foreground" href="#types">Types</a>
-            <a className="block hover:text-foreground" href="#cookies">Cookies</a>
-            <a className="block hover:text-foreground" href="#necessary">Nécessaires</a>
-            <a className="block hover:text-foreground" href="#analytics">Analytique</a>
-            <a className="block hover:text-foreground" href="#dashboard">Tableau de bord et widget</a>
-            <a className="block hover:text-foreground" href="#manage">Gérer</a>
-            <a className="block hover:text-foreground" href="#changes">Modifications</a>
-            <a className="block hover:text-foreground" href="#contact">Contact</a>
+          <nav className="glass-subtle sticky top-24 space-y-1.5 rounded-2xl p-4 text-sm text-muted-foreground">
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#overview">Aperçu</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#types">Types</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#cookies">Cookies</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#necessary">Nécessaires</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#analytics">Analytique</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#dashboard">Tableau de bord et widget</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#manage">Gérer</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#changes">Modifications</a>
+            <a className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground" href="#contact">Contact</a>
           </nav>
         </aside>
 
-        <article className="legal-copy min-w-0 max-w-none">
+        <article className="legal-copy min-w-0 max-w-none rounded-3xl border border-slate-900/[0.06] bg-white p-7 shadow-xs md:p-11">
           <section id="overview">
             <h2>1. Aperçu</h2>
             <p>
@@ -189,18 +187,16 @@ export function CookiePolicyMainFr() {
                   </tr>
                 </thead>
                 <tbody>
-                  {
-                    cookieRows.map((row) => (
-                      <tr key={row.name}>
-                        <td>{row.category}</td>
-                        <td>{row.source}</td>
-                        <td>{row.name}</td>
-                        <td>{row.duration}</td>
-                        <td>{row.purpose}</td>
-                        <td>{row.storage}</td>
-                      </tr>
-                    ))
-                  }
+                  {cookieRows.map((row) => (
+                    <tr key={row.name}>
+                      <td>{row.category}</td>
+                      <td>{row.source}</td>
+                      <td>{row.name}</td>
+                      <td>{row.duration}</td>
+                      <td>{row.purpose}</td>
+                      <td>{row.storage}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -266,9 +262,9 @@ export function CookiePolicyMainFr() {
           <section id="manage">
             <h2>7. Gérer les cookies</h2>
             <p>
-              Vous pouvez choisir <strong>Tout accepter</strong> ou
+              Vous pouvez choisir <strong>Tout accepter</strong> ou{" "}
               <strong>Refuser le non essentiel</strong> dans la bannière cookies.
-              Vous pouvez rouvrir la bannière plus tard avec le contrôle
+              Vous pouvez rouvrir la bannière plus tard avec le contrôle{" "}
               <strong>Préférences cookies</strong> dans le pied de page.
             </p>
             <p>
@@ -294,7 +290,7 @@ export function CookiePolicyMainFr() {
             <h2>9. Nous contacter</h2>
             <p>
               Envoyez vos questions sur cette Politique ou nos pratiques de
-              confidentialité à [COMPANY LEGAL NAME], à
+              confidentialité à [COMPANY LEGAL NAME], à{" "}
               <a href="mailto:hello@ringtoz.com">hello@ringtoz.com</a>.
             </p>
           </section>

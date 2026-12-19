@@ -22,7 +22,7 @@ import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { getCopy, localizeHref } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 import { billingSwitchLabels } from "@/marketing/lib/pricing-copy"
-import { pricingPlanCards } from "@/marketing/lib/pricing-plan-cards"
+import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
 import type { SeoLandingPage } from "@/marketing/lib/seo-landing-pages"
 import {
   afterHoursIndustries,
@@ -35,12 +35,6 @@ import {
 } from "@/marketing/lib/solution-details"
 import type { CallAction, TradeDetails } from "@/marketing/lib/trade-details"
 
-// The English after-hours and dental pages: GitBook's solution-page rhythm,
-// with a day or a night of example calls as its centerpiece. The page's
-// sections come from the shared page data, so the French, Spanish and
-// Serbian pages carry the same copy through GeneralLayout.
-
-/** How one of the page's sections renders: a split card with a scene, the plans, or a grid of its points. */
 type SectionView = { scene: AnyScene } | { plans: true } | { cards: LucideIcon[] }
 
 type TimelinePage = {
@@ -55,7 +49,7 @@ const pages: Record<string, TimelinePage> = {
     hero: { solution: "coverage" },
     timeline: {
       title: "One night of calls to Harbor Plumbing & Heating",
-      intro: "Harbor Plumbing & Heating is a made-up company. These six calls came in between closing and opening, and each card says what RINGTOZ did.",
+      intro: "Harbor Plumbing & Heating is a sample company. These six calls came in between closing and opening, and each card shows what RINGTOZ did.",
       calls: nightCalls,
     },
     sections: [
@@ -74,7 +68,7 @@ const pages: Record<string, TimelinePage> = {
     hero: { solution: "dentalBooked" },
     timeline: {
       title: "A day of calls to Maple Street Dental",
-      intro: "Maple Street Dental is a made-up practice. These six calls came in on one weekday, and each card says what RINGTOZ did.",
+      intro: "Maple Street Dental is a sample practice. These six calls came in on one weekday, and each card shows what RINGTOZ did.",
       calls: dentalCalls,
     },
     sections: [
@@ -113,7 +107,6 @@ export function TimelineLayout({ page, locale }: SeoLandingPageProps) {
   const isAfterHours = page.slug === "after-hours-answering-service"
   if (!config) return null
 
-  // Split cards alternate sides, counting only the sections drawn as splits.
   let splitIndex = 0
 
   return (
@@ -229,13 +222,14 @@ export function TimelineLayout({ page, locale }: SeoLandingPageProps) {
 }
 
 function PlansSection({ section, locale }: { section: SeoLandingPage["sections"][number]; locale: SeoLandingPageProps["locale"] }) {
+  const planCardsByCurrency = pricingPlanCardsByCurrency(locale, "solution_cost")
   return (
     <section className={sectionSpacing} id="cost">
       <div className={container}>
         <SectionTitle centered intro={section.body} className="max-w-3xl">
           {section.title}
         </SectionTitle>
-        <PlanCards className="mt-10" cards={pricingPlanCards(locale, "solution_cost")} labels={billingSwitchLabels(locale)} />
+        <PlanCards className="mt-10" cards={planCardsByCurrency.USD} cardsByCurrency={planCardsByCurrency} labels={billingSwitchLabels(locale)} />
       </div>
     </section>
   )

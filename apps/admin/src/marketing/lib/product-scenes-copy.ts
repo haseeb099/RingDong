@@ -1,7 +1,6 @@
 import type { Locale } from "@/marketing/i18n"
 
-// The words inside the product scenes that replace the old raster
-// illustrations, so each scene reads in the page's language.
+// The words inside the product scenes, localized for every supported page language.
 
 export type ProductScenesCopy = {
   incomingCall: string

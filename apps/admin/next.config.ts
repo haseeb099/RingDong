@@ -130,6 +130,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [...MOVED_DASHBOARD_ROUTES,
       // The partner console's Stripe page is Payments now; Stripe's onboarding links may still return to the old address.
+      // The open-source page is gone; its old address goes to the self-hosting page.
+      { source: "/solutions/open-source-ai-receptionist", destination: "/solutions/self-hosted-ai-receptionist/", permanent: true },
+      { source: "/solutions/open-source-ai-receptionist/", destination: "/solutions/self-hosted-ai-receptionist/", permanent: true },
+      { source: "/:lang(fr|es|sr)/solutions/open-source-ai-receptionist", destination: "/:lang/solutions/self-hosted-ai-receptionist/", permanent: true },
+      { source: "/:lang(fr|es|sr)/solutions/open-source-ai-receptionist/", destination: "/:lang/solutions/self-hosted-ai-receptionist/", permanent: true },
       { source: "/partner/:partnerId/stripe", destination: "/partner/:partnerId/payments", permanent: true },
     ];
   },

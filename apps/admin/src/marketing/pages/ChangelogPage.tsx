@@ -1,5 +1,6 @@
 import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import {
   changelogAnchorId,
@@ -142,20 +143,21 @@ export async function ChangelogPage({ locale }: { locale: Locale }) {
       <Navbar locale={locale} />
 
       <main id="main-content" className="min-h-screen bg-background text-foreground">
-        <header className="px-6 pt-10 pb-12 md:pt-11 md:pb-15">
+        <header className="relative overflow-hidden px-6 pt-12 pb-12 md:pt-16 md:pb-16">
+          <AtmosphericBackdrop variant="hero" />
           <SectionTitle
             as="h1"
             centered
             eyebrow={eyebrow(locale, "changelog.hero")}
             intro={pageCopy[locale].intro}
-            className="max-w-[44rem]"
+            className="relative max-w-[46rem]"
           >
             {pageCopy[locale].h1}
           </SectionTitle>
         </header>
 
-        <section className="mx-auto max-w-site px-6 pt-10 pb-24 md:pt-15 md:pb-32">
-          <div className="space-y-20 md:space-y-24">
+        <section className="mx-auto max-w-site px-6 pt-8 pb-24 md:pt-12 md:pb-32">
+          <div className="space-y-12 md:space-y-16">
             {renderedEntries.map(({ entry, content }, index) => {
               const anchorId = changelogAnchorId(entry)
               const isLast = index === renderedEntries.length - 1
@@ -173,12 +175,12 @@ export async function ChangelogPage({ locale }: { locale: Locale }) {
                 <article
                   key={anchorId}
                   id={anchorId}
-                  className="grid scroll-mt-24 gap-6 md:grid-cols-[12rem_4rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[14rem_4rem_minmax(0,1fr)]"
+                  className="grid scroll-mt-24 gap-5 md:grid-cols-[12rem_3rem_minmax(0,1fr)] md:gap-6 lg:grid-cols-[14rem_3.5rem_minmax(0,1fr)]"
                 >
-                  <div className="md:pt-1 md:text-right">
+                  <div className="md:pt-2 md:text-right">
                     <a
                       href={`#${anchorId}`}
-                      className="inline-flex rounded-full bg-beige px-3.5 py-1.5 font-mono text-xs font-medium text-beige-foreground transition-colors hover:bg-beige-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      className="glass-subtle inline-flex rounded-full px-3.5 py-1.5 font-mono text-xs font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <time dateTime={entry.data.pubDate.toISOString()}>
                         {formattedDate}
@@ -191,22 +193,21 @@ export async function ChangelogPage({ locale }: { locale: Locale }) {
                     aria-hidden="true"
                   >
                     <div
-                      className={`absolute top-0 bottom-0 w-px bg-border/70 ${isLast ? "h-8" : ""}`}
+                      className={`absolute top-0 bottom-0 w-px bg-gradient-to-b from-primary/35 via-border to-transparent ${isLast ? "h-12" : ""}`}
                     />
-                    <div className="relative z-10 flex size-8 items-center justify-center rounded-full border border-border/60 bg-beige">
-                      <div className="size-2 rounded-full bg-beige-foreground/70" />
+                    <div className="relative z-10 mt-1 flex size-8 items-center justify-center rounded-full border border-primary/25 bg-white shadow-2xs">
+                      <div className="size-2 rounded-full bg-primary" />
                     </div>
                   </div>
 
-                  <div className="min-w-0 pb-2 md:pb-16">
-                    {entry.data.category && <p className="eyebrow mb-4">{entry.data.category}</p>}
+                  <div className="glass-card min-w-0 p-5 sm:p-7 md:p-9">
+                    {entry.data.category && <p className="eyebrow mb-3">{entry.data.category}</p>}
                     <h2 className="feature-heading">{entry.data.title}</h2>
-                    <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
+                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
                       {entry.data.description}
                     </p>
                     <div
-                      className="changelog-copy mt-8 max-w-none"
-                      // Our own Markdown from content/changelog, rendered at build time.
+                      className="changelog-copy mt-7 max-w-none border-t border-slate-900/[0.06] pt-6"
                       dangerouslySetInnerHTML={{ __html: content }}
                     />
                   </div>

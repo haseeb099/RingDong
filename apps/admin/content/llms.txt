@@ -149,7 +149,6 @@ This file is provided to make RINGTOZ's public product information easier to und
 
 ## Product Resources
 
-- [GitHub Repository](https://github.com/haseeb099/RingDong): Open-source RINGTOZ codebase for auditing, extension, contribution, and self-hosted deployment planning.
 - [Features Markdown](https://ringtoz.com/features.md): Compact markdown feature summary for agents and answer engines.
 - [Pricing Markdown](https://ringtoz.com/pricing.md): Compact markdown pricing summary for agents and answer engines.
 

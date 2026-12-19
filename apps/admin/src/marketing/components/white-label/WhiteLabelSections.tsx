@@ -6,6 +6,7 @@ import { SupportPlans } from "@/marketing/components/pricing/SupportPlans"
 import { AppFrame, Screenshot, type ScreenshotSource } from "@/marketing/components/system/AppFrame"
 import { TileFieldArt } from "@/marketing/components/system/art"
 import { ClosingCta } from "@/marketing/components/system/ClosingCta"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { IconCards } from "@/marketing/components/system/IconCards"
 import { MediaCard } from "@/marketing/components/system/MediaCard"
 import { PlanCards, type PlanCard } from "@/marketing/components/system/PlanCards"
@@ -27,16 +28,13 @@ type SectionProps = { locale: Locale }
 
 const container = "mx-auto w-full max-w-site px-6"
 
-/** Tiers whose card stands out, as the recommended choice. */
 const highlightedTier: PartnerTierSlug = "growth"
 
-/** The product shots in public/screenshots, at their pixel sizes. */
 const dashboardShot = { src: "/screenshots/partner-business-dashboard.webp", width: 2880, height: 1880 }
 const consoleShot: ScreenshotSource = {
   src: "/screenshots/partner-console.webp",
   width: 3200,
   height: 1972,
-  // Smaller copies so phones don't download the full shot for the hero.
   srcSet: [800, 1200, 1600, 2400]
     .map((width) => `/screenshots/partner-console-${width}.webp ${width}w`)
     .concat("/screenshots/partner-console.webp 3200w")
@@ -52,11 +50,12 @@ export function WhiteLabelHero({ locale }: SectionProps) {
   const signup = appPartnerSignupUrl(locale)
   return (
     <section className="relative overflow-x-clip" id="hero">
-      <div className={cn(container, "relative pt-10 pb-4 md:pt-11 lg:min-h-[26rem]")}>
+      <AtmosphericBackdrop variant="hero" />
+      <div className={cn(container, "relative pt-10 pb-4 md:pt-14 lg:min-h-[26rem]")}>
         <div className="relative z-10 max-w-[38rem]">
           <SectionTitle as="h1" eyebrow={t.eyebrow} lines={t.titleLines} />
-          <p className="mt-4 max-w-[34.5rem] text-lg leading-[1.6] text-muted-foreground">{t.subhead}</p>
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <p className="mt-5 max-w-[34.5rem] text-lg leading-[1.65] text-muted-foreground">{t.subhead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <PillLink href={signup} variant="primary" section="white_label_hero">
               {t.primaryCta}
             </PillLink>
@@ -72,7 +71,7 @@ export function WhiteLabelHero({ locale }: SectionProps) {
           />
         </div>
       </div>
-      <div className={cn(container, "mt-2 md:mt-12 lg:mt-6")}>
+      <div className={cn(container, "relative mt-2 md:mt-12 lg:mt-6")}>
         <AppFrame>
           <Screenshot shot={consoleShot} alt={copy.shots.consoleAlt} priority />
         </AppFrame>
@@ -227,7 +226,6 @@ export function WhiteLabelTiers({ locale }: SectionProps) {
     }
   })
 
-  // The section switches between the partner tiers and the self-hosted support plans.
   const support = getSelfHostedSupportCopy(locale)
   const header = (eyebrow: string, title: string, intro: string) => (
     <SectionTitle centered eyebrow={eyebrow} lines={[title]} intro={intro} className="max-w-[44rem]" />

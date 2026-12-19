@@ -86,8 +86,8 @@ describe("landing i18n route helpers", () => {
       alternates("/cookie-policy/")
     )
     expect(
-      alternateLocaleLinks("/es/blog/best-open-source-ai-phone-answering-services/")
-    ).toEqual(alternates("/blog/best-open-source-ai-phone-answering-services/"))
+      alternateLocaleLinks("/es/blog/")
+    ).toEqual(alternates("/blog/"))
   })
 
   it("tags Serbian pages as Latin script", () => {

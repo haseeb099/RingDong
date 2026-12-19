@@ -16,7 +16,6 @@ import {
 } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { GithubIcon } from "@/marketing/components/GithubIcon"
 import { Badge, Chip, Connector, Place, Scene, Tile } from "@/marketing/components/system/art"
 import type { Locale } from "@/marketing/i18n"
 import { getSelfHostingScenesCopy } from "@/marketing/components/solution-layouts/self-hosting/scenes-copy"
@@ -100,9 +99,6 @@ export function RepoScene({ locale }: SceneProps) {
               <span className="block text-sm text-muted-foreground">{t.licenseDetail}</span>
             </span>
           </Tile>
-          <Badge className="absolute -top-4 -right-4 size-10">
-            <GithubIcon className="size-[1.125rem]" />
-          </Badge>
         </div>
       </Place>
     </Scene>

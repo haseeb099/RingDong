@@ -14,7 +14,6 @@ This document records the intent behind the July 2026 landing-site remediation. 
 | AI receptionist for electricians | `/solutions/ai-receptionist-for-electricians/` |
 | AI receptionist for salons and spas | `/solutions/ai-receptionist-for-salons-and-spas/` |
 | AI vs virtual receptionist | `/blog/ai-receptionist-vs-virtual-receptionist/` |
-| Open-source AI receptionist product | `/solutions/open-source-ai-receptionist/` |
 | Open-source receptionist architecture | `/blog/open-source-ai-receptionist-stack/` |
 | Best open-source phone-answering services | `/blog/best-open-source-ai-phone-answering-services/` |
 

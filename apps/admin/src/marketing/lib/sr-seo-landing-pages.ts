@@ -583,13 +583,11 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { label: "Funkcije", href: "/features/" },
       { label: "Javna dokumentacija", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
+      { label: "Cene", href: "/pricing/" },
     ],
     ctaHeading: "Isprobajte RINGTOZ na svojim pozivima",
     ctaBody:
       "Počnite sa besplatnim paketom i 30 minuta razgovora mesečno, bez kartice, ili prvo pročitajte kod na GitHub-u.",
-    ctaSecondaryLabel: "Pročitajte kod na GitHub-u",
-    ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
   }),
 
   "/solutions/after-hours-answering-service/": serbianPage(
@@ -702,10 +700,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Javljanje van radnog vremena za izvođače",
           href: "/solutions/after-hours-answering-service-for-contractors/",
-        },
-        {
-          label: "Koliko košta usluga odgovaranja na pozive",
-          href: "/blog/how-much-does-an-answering-service-cost/",
         },
         {
           label: "Kalkulator propuštenih poziva",
@@ -861,14 +855,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Samostalno hostovan AI recepcioner",
           href: "/solutions/self-hosted-ai-receptionist/",
-        },
-        {
-          label: "Koliko košta usluga odgovaranja na pozive",
-          href: "/blog/how-much-does-an-answering-service-cost/",
-        },
-        {
-          label: "AI recepcioner ili virtuelni recepcioner",
-          href: "/blog/ai-receptionist-vs-virtual-receptionist/",
         },
         pricingLink,
       ],
@@ -1108,14 +1094,9 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       faqHeading: "Pitanja o samostalno hostovanim AI recepcionerima",
       relatedLinks: [
         {
-          label: "AI recepcioner otvorenog koda",
-          href: "/solutions/open-source-ai-receptionist/",
-        },
-        {
           label: "Vodič za samostalno hostovanje",
           href: "https://docs.ringtoz.com/self-hosting/overview",
         },
-        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
         pricingLink,
         { label: "Cene za samostalno hostovanje", href: "/pricing/self-hosted/" },
         whiteLabelLink,
@@ -1125,8 +1106,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         "Vodič za samostalno hostovanje navodi servise, naloge kod provajdera i rezervne kopije o kojima ćete brinuti. Vodič za Docker Compose Vas vodi kroz instalaciju na jednom serveru.",
       ctaPrimaryLabel: "Pročitajte vodič za hostovanje",
       ctaPrimaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-      ctaSecondaryLabel: "Pogledajte na GitHub-u",
-      ctaSecondaryHref: "https://github.com/haseeb099/RingDong",
     }
   ),
 
@@ -1220,10 +1199,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       ],
       faqHeading: "Pitanja o telefonskoj službi za vodoinstalatere",
       relatedLinks: [
-        {
-          label: "Uporedite usluge odgovaranja na pozive za vodoinstalatere",
-          href: "/blog/best-plumbing-answering-services/",
-        },
         {
           label: "Javljanje van radnog vremena za izvođače",
           href: "/solutions/after-hours-answering-service-for-contractors/",
@@ -1356,11 +1331,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       ],
       faqHeading: "Pitanja o AI recepcionerima za grejanje i klimatizaciju",
       relatedLinks: [
-        {
-          label:
-            "Uporedite usluge odgovaranja na pozive za grejanje i klimatizaciju",
-          href: "/blog/best-hvac-answering-services/",
-        },
         {
           label: "Javljanje van radnog vremena za izvođače",
           href: "/solutions/after-hours-answering-service-for-contractors/",
@@ -1901,15 +1871,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           label: "Grejanje i klimatizacija",
           href: "/solutions/ai-receptionist-for-hvac/",
         },
-        {
-          label:
-            "Uporedite usluge odgovaranja na pozive za grejanje i klimatizaciju",
-          href: "/blog/best-hvac-answering-services/",
-        },
-        {
-          label: "Uporedite usluge odgovaranja na pozive za izvođače radova",
-          href: "/blog/best-answering-services-for-contractors/",
-        },
         pricingLink,
       ],
       ctaHeading: "Pokrijte liniju van radnog vremena već ovog vikenda",
@@ -2002,11 +1963,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       ],
       faqHeading: "Pitanja o telefonskoj službi za upravljanje nekretninama",
       relatedLinks: [
-        {
-          label:
-            "Uporedite usluge odgovaranja na pozive za upravljanje nekretninama",
-          href: "/blog/best-property-management-answering-services/",
-        },
         {
           label: "Javljanje van radnog vremena",
           href: "/solutions/after-hours-answering-service/",
@@ -2124,126 +2080,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     }
   ),
 
-  "/solutions/open-source-ai-receptionist/": serbianPage(
-    "/solutions/open-source-ai-receptionist/",
-    {
-      title: "AI recepcioner otvorenog koda pod MIT licencom | RINGTOZ",
-      description:
-        "RINGTOZ je AI recepcioner otvorenog koda pod MIT licencom. Pročitajte njegov kod, izmenite ga i hostujte na svom serveru ili na RINGTOZ Cloud-u.",
-      eyebrow: "Otvoren kod",
-      h1: "AI recepcioner otvorenog koda koji možete proveriti, menjati i sami hostovati",
-      intro:
-        "Pre nego što AI počne da se javlja na Vaš telefon, želećete da znate šta govori pozivaocima i gde završavaju njihovi snimci. RINGTOZ odgovara na pozive, zakazuje termine i prosleđuje pozivaoce Vašem timu, a ceo njegov kod je na GitHub-u pod MIT licencom da biste ga proverili.",
-      imageAlt:
-        "RINGTOZ repozitorijum na GitHub-u pod MIT licencom",
-      proofPoints: [
-        "Ceo TypeScript kod na GitHub-u",
-        "Hostujte ga sami ili na RINGTOZ Cloud-u",
-        "Samostalno hostovani pozivi idu preko Vaših Twilio i OpenAI naloga",
-      ],
-      sections: [
-        {
-          title: "Pročitajte kako obrađuje poziv",
-          body: "Uputstva i alati recepcionera nalaze se u packages/agent-core. Otvorite ih na GitHub-u i videćete kako pronalazi slobodne termine, zakazuje, prima poruku i odlučuje da prosledi pozivaoca.",
-          points: [
-            "Koje podatke čuva o svakom pozivaocu",
-            "Gde se čuvaju snimci i transkripti",
-            "Svaka izmena, u javnoj Git istoriji",
-          ],
-        },
-        {
-          title: "Menjajte promptove i pravila",
-          body: "Forkujte repozitorijum i izmenite pozdrav, uvodna pitanja ili pravila prosleđivanja. MIT licenca Vam dozvoljava da izmene zadržite za sebe ili ih podelite.",
-          points: [
-            "Dodajte alat koji pristupa Vašem softveru",
-            "Postavite svoj fork kada prođe Vaše testove",
-          ],
-        },
-        {
-          title: "Pokrenite ga na svom serveru",
-          body: "Docker Compose instalacija pokreće kontrolnu tablu, worker, PostgreSQL i Redis na jednoj mašini. Pozivi idu preko Vaših Twilio i OpenAI naloga, a snimci, transkripti i kontakti ostaju na Vašem serveru.",
-          points: [
-            "Docker Compose na jednom serveru ili Railway šablon",
-            "Od 2 vCPU i 4 GB RAM-a",
-            "Vi birate kada ćete nadograditi",
-          ],
-        },
-        {
-          title: "Ili neka ga RINGTOZ hostuje",
-          body: "RINGTOZ Cloud pokreće isti otvoreni kod umesto Vas, sa minutima razgovora u svakom paketu. Počnite sa besplatnim paketom i isprobajte recepcionera u pregledaču pre nego što preusmerite broj.",
-          points: [
-            "Besplatan paket sa 30 minuta razgovora mesečno i probnim brojem na 14 dana",
-            "Hosting, ažuriranja i rezervne kopije preuzima RINGTOZ",
-            "Starter za 30 USD mesečno sa 150 minuta",
-          ],
-        },
-      ],
-      faqs: [
-        {
-          question: "Šta je AI recepcioner otvorenog koda?",
-          answer:
-            "AI recepcioner otvorenog koda odgovara na pozive Vaše firme i objavljuje svoj kod, pa svako može da ga čita, menja i pokrene na svom serveru. RINGTOZ je jedan od njih, pod MIT licencom. Odgovara na pitanja, zakazuje termine, prima poruke i prosleđuje pozivaoce osobi.",
-        },
-        {
-          question: "Zašto je otvoren kod važan za AI recepcionera?",
-          answer:
-            "Vaš recepcioner razgovara sa Vašim klijentima i čuva njihova imena, brojeve i snimke. Kada je kod javan, Vi ili Vaš programer možete da proverite šta govori, šta čuva i gde idu podaci pre nego što mu pošaljete prave pozive. Ta provera je najvažnija ako radite po pravilima o privatnosti ili odgovarate na pozive za klijente.",
-        },
-        {
-          question: "Mogu li sam da hostujem RINGTOZ?",
-          answer:
-            "Da. Vodič za Docker Compose ga instalira na server sa 2 vCPU i 4 GB RAM-a, a Railway šablon umesto Vas postavlja servise i baze podataka. Koristite svoje Twilio i OpenAI naloge. Stranica o samostalno hostovanom AI recepcioneru opisuje instalaciju.",
-        },
-        {
-          question: "Mogu li da menjam AI promptove i tokove poziva?",
-          answer:
-            "Da. Uputstva i alati su u workspace-u packages/agent-core. Izmenite pozdrav, uvodna pitanja, korake zakazivanja ili pravila prosleđivanja u svom forku, pa ga postavite. Na RINGTOZ Cloud-u isto ponašanje menjate u AI podešavanjima i pravilima na kontrolnoj tabli.",
-        },
-        {
-          question: "Da li otvoren kod znači manje podrške?",
-          answer:
-            "Ne. Na RINGTOZ Cloud-u paket Starter uključuje podršku e-poštom, a Pro prioritetnu e-poštu. Ako sami hostujete, imate vodiče na docs.ringtoz.com i issue tracker na GitHub-u. Za pomoć našeg tima kupite paket Premium podrška ili Enterprise podrška.",
-        },
-        {
-          question:
-            "Da li su moji podaci o pozivima bezbedni u projektu otvorenog koda?",
-          answer:
-            "Vaši podaci o pozivima ostaju tamo gde pokrećete RINGTOZ. Kada sami hostujete, snimci, transkripti i kontakti ostaju u Vašoj PostgreSQL bazi i skladištu, a Vi određujete rezervne kopije i rokove čuvanja. Twilio i OpenAI i dalje obrađuju zvuk poziva uživo preko Vaših naloga. Na RINGTOZ Cloud-u te podatke čuva RINGTOZ. U oba slučaja možete čitati kod i videti šta se čuva.",
-        },
-        {
-          question: "Po čemu se razlikuje od AI recepcionera zatvorenog koda?",
-          answer:
-            "Dobavljač zatvorenog koda drži svoje promptove, usmeravanje i obradu podataka privatnim, pa možete menjati samo ono što njegova stranica sa podešavanjima dozvoljava. Uz RINGTOZ možete da čitate ceo sistem, forkujete ga i menjate bilo koji njegov deo.",
-        },
-        {
-          question: "Gde mogu da nađem izvorni kod?",
-          answer:
-            "Na GitHub-u, na adresi github.com/haseeb099/RingDong. Možete ga čitati, otvarati issue-e i slati pull requestove. Fajl CONTRIBUTING.md u repozitorijumu objašnjava kako da pošaljete izmenu.",
-        },
-      ],
-      faqHeading: "Pitanja o AI recepcionerima otvorenog koda",
-      relatedLinks: [
-        {
-          label: "Samostalno hostovan AI recepcioner",
-          href: "/solutions/self-hosted-ai-receptionist/",
-        },
-        {
-          label: "Kako je složen open-source sistem",
-          href: "/blog/open-source-ai-receptionist-stack/",
-        },
-        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
-        pricingLink,
-        whiteLabelLink,
-      ],
-      ctaHeading: "Pročitajte kod, pa izaberite gde će raditi",
-      ctaBody:
-        "Počnite od repozitorijuma na GitHub-u. Hostujte RINGTOZ na svom serveru ili ga besplatno isprobajte na RINGTOZ Cloud-u.",
-      ctaPrimaryLabel: "Pogledajte kod na GitHub-u",
-      ctaPrimaryHref: "https://github.com/haseeb099/RingDong",
-      ctaSecondaryLabel: "Pročitajte vodič za hostovanje",
-      ctaSecondaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-    }
-  ),
 
   "/solutions/ai-receptionist-quebec/": serbianPage(
     "/solutions/ai-receptionist-quebec/",
@@ -2340,14 +2176,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Izvođači renoviranja",
           href: "/solutions/ai-receptionist-for-renovation-contractors/",
-        },
-        {
-          label: "Usluge odgovaranja na pozive u Kvebeku",
-          href: "/blog/phone-answering-service-quebec/",
-        },
-        {
-          label: "Kako da preusmerite poslovne pozive",
-          href: "/blog/how-to-forward-business-calls/",
         },
         pricingLink,
       ],
@@ -2446,10 +2274,6 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Javljanje van radnog vremena za izvođače",
           href: "/solutions/after-hours-answering-service-for-contractors/",
-        },
-        {
-          label: "Uporedite usluge odgovaranja na pozive za izvođače radova",
-          href: "/blog/best-answering-services-for-contractors/",
         },
         {
           label: "AI recepcioner u Kvebeku",

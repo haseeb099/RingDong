@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 36" role="img" aria-label="RINGTOZ">
+  <defs>
+    <linearGradient id="rd-wm-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="58%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="32" height="32" rx="9.5" fill="url(#rd-wm-grad)"/>
+  <circle cx="18" cy="18" r="10.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.6"/>
+  <rect x="12.5" y="14.5" width="2.2" height="7" rx="1.1" fill="#FFFFFF"/>
+  <rect x="16.9" y="10.8" width="2.2" height="14.4" rx="1.1" fill="#FFFFFF"/>
+  <rect x="21.3" y="13.4" width="2.2" height="9.2" rx="1.1" fill="#FFFFFF"/>
+  <text x="44" y="25" font-family="Geist, Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="650" letter-spacing="-0.6" fill="#101828">RINGTOZ</text>
+</svg>

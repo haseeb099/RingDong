@@ -13,17 +13,13 @@ type BillingIntervalSwitchProps = {
   labels: { monthly: string; annual: string; save: string; billingLabel: string }
 }
 
-/** The Monthly / Annual tabs above plan cards, with a thumb that slides between them. */
+/** The Monthly / Annual tabs above plan cards, with a glass thumb that slides between them. */
 export function BillingIntervalSwitch({ value, onChange, labels }: BillingIntervalSwitchProps) {
   const tabRefs = useRef<Record<BillingInterval, HTMLButtonElement | null>>({
     monthly: null,
     annual: null,
   })
-  // Measured position of the selected tab. Until hydration measures it, the
-  // selected tab paints its own background so the server HTML still shows state.
-  const [thumb, setThumb] = useState<{ x: number; width: number } | null>(
-    null
-  )
+  const [thumb, setThumb] = useState<{ x: number; width: number } | null>(null)
 
   useLayoutEffect(() => {
     const tab = tabRefs.current[value]
@@ -33,8 +29,6 @@ export function BillingIntervalSwitch({ value, onChange, labels }: BillingInterv
       setThumb({ x: tab.offsetLeft, width: tab.offsetWidth })
     measure()
 
-    // Watch every tab: a late font swap can resize the one before this tab
-    // and shift it without changing its own size.
     const observer = new ResizeObserver(measure)
     Object.values(tabRefs.current).forEach((node) => node && observer.observe(node))
     return () => observer.disconnect()
@@ -43,13 +37,13 @@ export function BillingIntervalSwitch({ value, onChange, labels }: BillingInterv
   return (
     <div
       aria-label={labels.billingLabel}
-      className="relative inline-flex rounded-full border border-border bg-input/30 p-1"
+      className="glass-subtle relative inline-flex rounded-full p-1"
       role="tablist"
     >
       {thumb && (
         <span
           aria-hidden="true"
-          className="absolute top-1 bottom-1 left-0 rounded-full bg-background shadow-sm transition-[translate,width] duration-250 ease-(--ease-out) motion-reduce:transition-none"
+          className="absolute top-1 bottom-1 left-0 rounded-full border border-slate-900/[0.06] bg-white shadow-xs transition-[translate,width] duration-250 ease-(--ease-out) motion-reduce:transition-none"
           style={{ translate: `${thumb.x}px 0`, width: thumb.width }}
         />
       )}
@@ -57,11 +51,11 @@ export function BillingIntervalSwitch({ value, onChange, labels }: BillingInterv
         <Button
           aria-selected={value === interval}
           className={cn(
-            "relative h-9 rounded-full border-transparent bg-transparent px-4 hover:bg-transparent",
+            "relative h-9 rounded-full border-transparent bg-transparent px-4 shadow-none hover:border-transparent hover:bg-transparent",
             value === interval
               ? cn(
                   "text-foreground",
-                  !thumb && "bg-background shadow-sm hover:bg-background"
+                  !thumb && "bg-white shadow-xs hover:bg-white"
                 )
               : "text-muted-foreground hover:text-foreground"
           )}
@@ -77,7 +71,7 @@ export function BillingIntervalSwitch({ value, onChange, labels }: BillingInterv
         >
           {interval === "monthly" ? labels.monthly : labels.annual}
           {interval === "annual" ? (
-            <span className="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">
+            <span className="ml-1 rounded-full bg-[#16A34A]/12 px-2 py-0.5 text-xs font-semibold text-[#15803D]">
               {labels.save}
             </span>
           ) : null}

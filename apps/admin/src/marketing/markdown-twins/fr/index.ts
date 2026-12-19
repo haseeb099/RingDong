@@ -28,7 +28,6 @@ RINGTOZ est un réceptionniste IA open source pour les petites entreprises qui d
 - Solutions : ${absoluteUrl("/fr/solutions/")}
 - Calculateur : ${absoluteUrl("/fr/missed-call-revenue-calculator/")}
 - Blog : ${absoluteUrl("/fr/blog/")}
-- GitHub : https://github.com/haseeb099/RingDong
 `
 
 export const GET = () =>

@@ -4,6 +4,7 @@
 // so it skips them all.
 import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
+import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const adminRoot = fileURLToPath(new URL("../../", import.meta.url))
@@ -20,5 +21,5 @@ if (!existsSync(new URL("../../.next/server/app/site", import.meta.url))) {
 
 run(process.execPath, ["scripts/marketing/snapshot.mjs"])
 run(process.execPath, ["scripts/marketing/sitemap.mjs"])
-run("pnpm", ["exec", "pagefind", "--site", ".marketing-dist", "--output-path", "public/pagefind"])
+run(process.execPath, [join(adminRoot, "node_modules/pagefind/lib/runner/bin.cjs"), "--site", ".marketing-dist", "--output-path", "public/pagefind"])
 run(process.execPath, ["scripts/marketing/indexnow.mjs"])

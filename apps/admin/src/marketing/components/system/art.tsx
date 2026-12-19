@@ -3,22 +3,10 @@ import type { CSSProperties, ReactNode } from "react"
 
 import { cn } from "@/marketing/lib/utils"
 
-// The site's illustration kit: white tiles laid on one tilted plane, each in a
-// pale halo, over dashed guide lines. Scenes built from it stay sharp at any
-// zoom and carry translated text.
-
 /**
- * The outermost element of every illustration. Its text is made-up example
- * data (a client's packages, a caller, a booking), so it stays out of what
- * people and programs read as the page:
- * - `aria-hidden`: screen readers skip it; the card's own heading and text
- *   say what the picture shows.
- * - `fc-decoration`: Firecrawl drops elements with this class when it reads
- *   a page with `onlyMainContent`, as RINGTOZ's website import does
- *   (`EXCLUDE_NON_MAIN_TAGS` in Firecrawl's html transformer). Without it, a
- *   receptionist reading ringtoz.com would quote the drawn prices.
- * - `data-nosnippet`: Google leaves the text out of search snippets and
- *   AI Overviews.
+ * The outermost element of every illustrative UI scene.
+ * Preserves aria-hidden, fc-decoration and data-nosnippet so illustrative
+ * examples stay clearly separated from indexable product facts.
  */
 export function Illustration({
   className,
@@ -36,11 +24,6 @@ export function Illustration({
   )
 }
 
-/**
- * The plane a scene lies on. Tilted scenes share one angle, leaning right or
- * mirrored to the left, so the set reads as one; flat scenes face the reader.
- * Neighbouring scenes should use different tilts.
- */
 export type Tilt = "right" | "left" | "flat"
 
 export const planes: Record<Tilt, CSSProperties> = {
@@ -49,13 +32,12 @@ export const planes: Record<Tilt, CSSProperties> = {
   flat: {},
 }
 
-/** The right-leaning plane, the default. */
 export const plane = planes.right
 
 export const tileShadow =
-  "shadow-[0_1px_1px_oklch(0_0_0/4%),0_10px_20px_-6px_oklch(0.3_0.02_60/14%),0_30px_60px_-20px_oklch(0.3_0.02_60/22%)]"
+  "shadow-[0_1px_2px_rgba(15,23,42,0.05),0_12px_24px_-6px_rgba(15,23,42,0.10),0_32px_64px_-20px_rgba(79,70,229,0.16)]"
 
-/** A white tile inside a pale halo. `accent` gives the beige highlight. */
+/** A frosted glass tile inside a soft halo. `accent` adds an indigo-violet highlight. */
 export function Tile({
   className,
   innerClassName,
@@ -70,7 +52,7 @@ export function Tile({
   return (
     <div
       className={cn(
-        "rounded-[1.75rem] bg-white/60 p-2 ring-1 ring-black/[0.04] backdrop-blur-[2px]",
+        "rounded-[1.75rem] bg-white/70 p-2 ring-1 ring-slate-900/[0.06] backdrop-blur-[4px]",
         tileShadow,
         className
       )}
@@ -79,8 +61,8 @@ export function Tile({
         className={cn(
           "rounded-[1.25rem] border",
           accent
-            ? "border-[oklch(0.8_0.04_65)] bg-[linear-gradient(135deg,oklch(0.99_0.008_75),oklch(0.9_0.03_65))] shadow-[inset_0_1px_0_white,0_0_0_5px_oklch(0.9_0.03_65/40%),0_12px_32px_-8px_oklch(0.75_0.06_60/45%)]"
-            : "border-black/[0.06] bg-[linear-gradient(180deg,white,oklch(0.985_0.002_70))] shadow-[inset_0_1px_0_white]",
+            ? "border-indigo-300/80 bg-[linear-gradient(135deg,#FFFFFF,#EEF2FF)] shadow-[inset_0_1px_0_white,0_0_0_5px_rgba(79,70,229,0.10),0_12px_32px_-8px_rgba(79,70,229,0.28)]"
+            : "border-slate-900/[0.07] bg-[linear-gradient(180deg,#FFFFFF,#F8FAFF)] shadow-[inset_0_1px_0_white]",
           innerClassName
         )}
       >
@@ -90,14 +72,14 @@ export function Tile({
   )
 }
 
-/** Parallel dashed lines running along the plane. */
+/** Parallel dashed guide lines running along the plane. */
 export function GuideLines({ count, gap, className }: { count: number; gap: number; className?: string }) {
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", className)}>
       {Array.from({ length: count }, (_, index) => (
         <span
           key={index}
-          className="absolute left-[-20%] block h-0 w-[140%] border-t border-dashed border-beige-line/80"
+          className="absolute left-[-20%] block h-0 w-[140%] border-t border-dashed border-indigo-300/45"
           style={{ top: `${index * gap}px` }}
         />
       ))}
@@ -105,17 +87,22 @@ export function GuideLines({ count, gap, className }: { count: number; gap: numb
   )
 }
 
-/** A dashed outline under a tile, a sheet's footprint on the plane. */
+/** A dashed outline under a tile. */
 export function Footprint({ className }: { className?: string }) {
-  return <span aria-hidden="true" className={cn("absolute rounded-[2rem] border border-dashed border-beige-line", className)} />
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("absolute rounded-[2rem] border border-dashed border-indigo-300/60", className)}
+    />
+  )
 }
 
-/** A round near-black badge holding an icon, set on a tile's corner. */
+/** A round indigo badge holding an icon on a tile's corner. */
 export function Badge({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span
       className={cn(
-        "flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground ring-[6px] ring-white/70",
+        "flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground ring-[6px] ring-white/80",
         tileShadow,
         className
       )}
@@ -125,7 +112,7 @@ export function Badge({ children, className }: { children: ReactNode; className?
   )
 }
 
-/** A person's initials on beige, where an illustration needs someone. */
+/** A person's initials on a cool indigo tint. */
 export function Initials({ name, className }: { name: string; className?: string }) {
   const initials = name
     .split(/\s+/)
@@ -136,7 +123,7 @@ export function Initials({ name, className }: { name: string; className?: string
   return (
     <span
       className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-full bg-beige-strong text-xs font-semibold text-foreground/80 ring-2 ring-white",
+        "flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-primary ring-2 ring-white",
         className
       )}
     >
@@ -145,13 +132,13 @@ export function Initials({ name, className }: { name: string; className?: string
   )
 }
 
-/** A small rounded label inside a tile: a status, a time, a tag. */
+/** A small rounded status/time pill inside a tile. */
 export function Chip({ children, strong, className }: { children: ReactNode; strong?: boolean; className?: string }) {
   return (
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
-        strong ? "bg-primary text-primary-foreground" : "bg-beige-strong text-foreground/80",
+        strong ? "bg-primary text-primary-foreground" : "bg-indigo-50 text-indigo-950/80",
         className
       )}
     >
@@ -160,7 +147,7 @@ export function Chip({ children, strong, className }: { children: ReactNode; str
   )
 }
 
-/** The dashed plane on its own, faint behind a closing call to action. */
+/** Faint perspective guide grid behind closing sections. */
 export function PlaneGrid({ className }: { className?: string }) {
   return (
     <Illustration className={cn("pointer-events-none absolute inset-0 [perspective:1800px]", className)}>
@@ -173,12 +160,8 @@ export function PlaneGrid({ className }: { className?: string }) {
   )
 }
 
-/**
- * A field of blank tiles on the plane, with one raised tile carrying an icon,
- * the way one machine in a rack is yours.
- */
+/** Field of glass tiles on a perspective plane with one highlighted center node. */
 export function TileFieldArt({ icon: Icon = Server, className }: { icon?: LucideIcon; className?: string }) {
-  // An odd grid, so the raised tile sits in the middle cell at every width.
   const size = 5
   const middle = Math.floor((size * size) / 2)
   return (
@@ -188,14 +171,18 @@ export function TileFieldArt({ icon: Icon = Server, className }: { icon?: Lucide
           {Array.from({ length: size * size }, (_, index) =>
             index === middle ? (
               <div key={index} className="flex h-44 items-center justify-center">
-                <Tile className="rounded-[2.25rem] p-3.5" innerClassName="flex size-32 items-center justify-center rounded-[1.6rem]">
-                  <Icon className="size-12 text-foreground/85" strokeWidth={1.5} />
+                <Tile
+                  accent
+                  className="rounded-[2.25rem] p-3.5"
+                  innerClassName="flex size-32 items-center justify-center rounded-[1.6rem]"
+                >
+                  <Icon className="size-12 text-primary" strokeWidth={1.6} />
                 </Tile>
               </div>
             ) : (
               <span
                 key={index}
-                className="block h-44 rounded-[2rem] border border-white/70 bg-[linear-gradient(180deg,oklch(0.985_0.002_70),oklch(0.955_0.004_70))] shadow-[inset_0_1px_0_white,0_10px_24px_-12px_oklch(0.3_0.02_60/16%)]"
+                className="block h-44 rounded-[2rem] border border-white/85 bg-[linear-gradient(180deg,#FFFFFF,#EEF2FA)] shadow-[inset_0_1px_0_white,0_10px_24px_-12px_rgba(15,23,42,0.12)]"
               />
             )
           )}
@@ -205,11 +192,7 @@ export function TileFieldArt({ icon: Icon = Server, className }: { icon?: Lucide
   )
 }
 
-/**
- * A scene: a beige panel with the tilted plane in its middle. Children are
- * placed on the plane in its own coordinates, `width` by `height` pixels. The
- * panel scales the plane to fit through the `--scene-scale` variable.
- */
+/** Perspective scene stage scaling children via --scene-scale. */
 export function Scene({
   width,
   height,
@@ -244,7 +227,6 @@ export function Scene({
   )
 }
 
-/** A tile placed at x, y on a scene's plane. */
 export function Place({ x, y, children, className }: { x: number; y: number; children: ReactNode; className?: string }) {
   return (
     <div className={cn("absolute", className)} style={{ left: x, top: y }}>
@@ -253,7 +235,6 @@ export function Place({ x, y, children, className }: { x: number; y: number; chi
   )
 }
 
-/** A dashed connector on a scene's plane, horizontal or vertical. */
 export function Connector({
   x,
   y,
@@ -268,7 +249,7 @@ export function Connector({
   return (
     <span
       aria-hidden="true"
-      className={cn("absolute block border-dashed border-beige-line", vertical ? "border-l" : "border-t")}
+      className={cn("absolute block border-dashed border-indigo-300/75", vertical ? "border-l" : "border-t")}
       style={vertical ? { left: x, top: y, height: length } : { left: x, top: y, width: length }}
     />
   )
