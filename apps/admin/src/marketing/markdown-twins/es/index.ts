@@ -12,14 +12,14 @@ url: ${absoluteUrl("/es/")}
 
 # RINGTOZ
 
-RINGTOZ es una recepcionista con IA de código abierto para pequeñas empresas que dependen de las llamadas, las citas y una respuesta rápida.
+RINGTOZ es una recepcionista con IA para pequeñas empresas que dependen de las llamadas, las citas y una respuesta rápida.
 
 ## Qué hace RINGTOZ
 
 - Contesta las llamadas entrantes las 24 horas.
 - Usa el conocimiento de su negocio para responder preguntas frecuentes.
 - Califica clientes potenciales, reserva citas y transfiere las solicitudes urgentes.
-- Ofrece a las pequeñas empresas un stack de recepción auditable y de código abierto.
+- Ofrece a las pequeñas empresas una recepción alojada y actualizada por nosotros.
 
 ## Recursos públicos
 

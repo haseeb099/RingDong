@@ -7,7 +7,7 @@ export const GET = async () => {
 
   const markdown = `# AI Receptionist Blog and Product Updates
 
-Product updates and practical notes on AI phone answering, missed calls, appointment scheduling, call routing, lead follow-up, and open-source receptionist infrastructure.
+Product updates and practical notes on AI phone answering, missed calls, appointment scheduling, call routing, lead follow-up, and running a business phone line with AI.
 
 ## Posts
 

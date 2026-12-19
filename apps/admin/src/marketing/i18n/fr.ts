@@ -33,9 +33,9 @@ export const fr = {
   routes: {
     ...featurePageRoutes("fr"),
     "/": {
-      title: "RINGTOZ | Réceptionniste IA open source",
+      title: "RINGTOZ | Réceptionniste IA pour petites entreprises",
       description:
-        "RINGTOZ est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.",
+        "RINGTOZ est le réceptionniste IA qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.",
     },
     "/features/": {
       title: "Fonctionnalités de réceptionniste IA",
@@ -46,11 +46,6 @@ export const fr = {
       title: "Tarifs de réceptionniste IA pour petites entreprises",
       description:
         "Comparez les forfaits Free, Starter, Pro et Enterprise de RINGTOZ, avec minutes vocales, facturation annuelle, notifications SMS et tarifs de dépassement.",
-    },
-    "/pricing/self-hosted/": {
-      title: "Tarifs de la réceptionniste IA auto-hébergée | RINGTOZ",
-      description:
-        "Auto-hébergez gratuitement la réceptionniste IA de RINGTOZ avec toutes ses fonctions, ou ajoutez le Support Premium ou Enterprise par courriel ou Slack.",
     },
     "/solutions/": {
       title: "Solutions de réceptionniste IA | RINGTOZ",
@@ -118,7 +113,7 @@ export const fr = {
         "Connectez Claude, ChatGPT, Cursor ou VS Code au serveur MCP de réceptionniste IA de RINGTOZ. Consultez vos appels, réservez et modifiez contacts et heures.",
     },
     "/white-label/": {
-      title: "Réceptionniste IA open source en marque blanche | RINGTOZ",
+      title: "Plateforme de réceptionniste IA en marque blanche | RINGTOZ",
       description:
         "Revendez une réceptionniste IA en marque blanche sous le nom et le domaine de votre agence. Facturez vos clients sur votre Stripe et commencez gratuitement.",
     },

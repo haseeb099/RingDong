@@ -13,7 +13,7 @@ url: ${absoluteUrl("/es/features/")}
 
 # Funciones de RINGTOZ
 
-RINGTOZ es una recepcionista con IA de código abierto para pequeñas empresas que reciben muchas llamadas. Contesta llamadas, reserva citas, recopila los datos de quien llama y transfiere la llamada a una persona cuando hace falta.
+RINGTOZ es una recepcionista con IA para pequeñas empresas que reciben muchas llamadas. Contesta llamadas, reserva citas, recopila los datos de quien llama y transfiere la llamada a una persona cuando hace falta.
 
 ## Funciones principales
 

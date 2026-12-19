@@ -5,14 +5,15 @@ import {
   CalendarCheck,
   CalendarDays,
   Clock,
+  Database,
   FileText,
   Globe,
   History,
+  Lock,
   MessageSquareText,
   Paperclip,
   PhoneCall,
   PhoneIncoming,
-  Server,
   ShieldCheck,
   Tag,
   Webhook,
@@ -404,7 +405,7 @@ function GuardrailsScene({ locale, neutral }: SceneProps) {
             ))}
           </Tile>
           <Badge className="absolute -top-4 -right-4 size-9">
-            <Server className="size-4" strokeWidth={1.75} />
+            <Lock className="size-4" strokeWidth={1.75} />
           </Badge>
         </div>
       </Place>
@@ -412,8 +413,8 @@ function GuardrailsScene({ locale, neutral }: SceneProps) {
       <Connector x={140} y={260} length={160} />
       <Place x={20} y={262}>
         <Chip>
-          <Server className="size-3" />
-          {t.yourServer}
+          <Database className="size-3" />
+          {t.yourData}
         </Chip>
       </Place>
     </Scene>

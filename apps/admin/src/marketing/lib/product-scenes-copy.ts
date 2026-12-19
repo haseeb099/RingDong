@@ -31,7 +31,7 @@ export type ProductScenesCopy = {
   guardrails: string
   guardrailRules: string[]
   on: string
-  yourServer: string
+  yourData: string
 }
 
 const en: ProductScenesCopy = {
@@ -67,7 +67,7 @@ const en: ProductScenesCopy = {
   guardrails: "AI guardrails",
   guardrailRules: ["Hand urgent calls to a person", "Never quote unlisted prices"],
   on: "On",
-  yourServer: "Your server",
+  yourData: "Your call data",
 }
 
 const fr: ProductScenesCopy = {
@@ -103,7 +103,7 @@ const fr: ProductScenesCopy = {
   guardrails: "Garde-fous de l'IA",
   guardrailRules: ["Transmettre les urgences à une personne", "Ne jamais donner un prix non listé"],
   on: "Activé",
-  yourServer: "Votre serveur",
+  yourData: "Vos données d'appel",
 }
 
 const es: ProductScenesCopy = {
@@ -139,7 +139,7 @@ const es: ProductScenesCopy = {
   guardrails: "Límites de la IA",
   guardrailRules: ["Pasar las urgencias a una persona", "No dar precios que no estén en la lista"],
   on: "Activado",
-  yourServer: "Su servidor",
+  yourData: "Sus datos de llamadas",
 }
 
 const sr: ProductScenesCopy = {
@@ -175,7 +175,7 @@ const sr: ProductScenesCopy = {
   guardrails: "Ograničenja AI",
   guardrailRules: ["Hitne pozive prebaci osobi", "Ne navodi cene kojih nema u listi"],
   on: "Uključeno",
-  yourServer: "Vaš server",
+  yourData: "Vaši podaci o pozivima",
 }
 
 const COPY_BY_LOCALE = { en, fr, es, sr } satisfies Record<Locale, ProductScenesCopy>

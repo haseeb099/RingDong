@@ -2,7 +2,6 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 import { afterHoursFaqs } from "@/marketing/lib/after-hours-faqs"
 import { dentalOfficesFaqs } from "@/marketing/lib/dental-offices-faqs"
 import { salonsSpasFaqs } from "@/marketing/lib/salons-spas-faqs"
-import { selfHostedFaqs } from "@/marketing/lib/self-hosted-faqs"
 import {
   plumberFaqs,
   hvacFaqs,
@@ -59,18 +58,18 @@ export const companyPages: SeoLandingPage[] = [
     group: "company",
     slug: "about",
     path: "/about/",
-    title: "About RINGTOZ | Open-Source AI Receptionist",
+    title: "About RINGTOZ | AI Receptionist for Small Businesses",
     description:
-      "An open-source AI receptionist for small businesses. RINGTOZ answers your calls, books appointments and transfers callers, on our cloud or your server.",
+      "RINGTOZ is an AI receptionist for small businesses. It answers your calls around the clock, books appointments, captures leads and transfers callers.",
     eyebrow: "About",
-    h1: "RINGTOZ is an open-source AI receptionist for small businesses",
+    h1: "RINGTOZ is an AI receptionist for small businesses",
     intro:
-      "We built RINGTOZ for owners who miss calls while they're with a customer. It answers your phone, books appointments into Google Calendar, Cal.com or Calendly and passes callers to your team when they need a person. The code is public under the MIT License, so you can use our cloud or run it on your own server.",
+      "We built RINGTOZ for owners who miss calls while they're with a customer. It answers your phone day and night, books appointments into Google Calendar, Cal.com or Calendly and passes callers to your team when they need a person. You manage calls, leads and conversations from one dashboard.",
     image: "/illustrations/value-network.webp",
-    imageAlt: "The RINGTOZ code on GitHub, running on RINGTOZ Cloud or on your own server",
+    imageAlt: "RINGTOZ answering calls, booking appointments and sending summaries to a business owner",
     proofPoints: [
-      "MIT-licensed code on GitHub",
-      "Runs on RINGTOZ Cloud or your own server",
+      "Answers calls 24/7 on your business number",
+      "Hosted and updated by our team",
       "Calls, bookings, transfers and summaries in one dashboard",
     ],
     sections: [
@@ -84,12 +83,12 @@ export const companyPages: SeoLandingPage[] = [
         ],
       },
       {
-        title: "You can read how it decides what to do on a call",
-        body: "Your receptionist talks to your customers, reads your calendar and decides when to wake you up. You should be able to check how it makes those choices. All of RINGTOZ is on GitHub under the MIT License, for anyone to read, run or change.",
+        title: "You can see what it did on every call",
+        body: "Your receptionist talks to your customers, reads your calendar and decides when to wake you up. You should be able to check those choices. Each call in your dashboard has a summary, a transcript, a recording and the outcome.",
         points: [
-          "Read the prompts, tools and call handling yourself",
-          "Start on RINGTOZ Cloud and move to your own server later",
-          "Fork it and change it to fit how your business works",
+          "Read why a call was transferred or turned into a message",
+          "Change the rules in plain words and test them with a browser call",
+          "Connect your other tools through webhooks, Zapier, the API or MCP",
         ],
       },
       {
@@ -103,7 +102,7 @@ export const companyPages: SeoLandingPage[] = [
       },
       {
         title: "You decide what it says, books and transfers",
-        body: "You write the rules in plain words: what the receptionist can tell callers, what it can book and when it puts a call through to you. On RINGTOZ Cloud, we run the hosting, monitoring and updates. On your own server, you run the same code.",
+        body: "You write the rules in plain words: what the receptionist can tell callers, what it can book and when it puts a call through to you. We run the hosting, monitoring and updates, so you spend your time on the business.",
         points: [
           "Add your website, documents, services and hours as its knowledge",
           "Review each call's summary, transcript and outcome in the dashboard",
@@ -118,7 +117,7 @@ export const companyPages: SeoLandingPage[] = [
       { label: "Pricing", href: "/pricing/" },
     ],
     ctaHeading: "Try RINGTOZ on your own calls",
-    ctaBody: "Start on the free plan with 30 voice minutes a month and no card, or read the code on GitHub first.",
+    ctaBody: "Start on the free plan with 30 voice minutes a month and no card.",
   },
 ]
 
@@ -227,7 +226,7 @@ export const solutionPages: SeoLandingPage[] = [
       },
       {
         title: "New patients book on the first call",
-        body: "RINGTOZ collects the patient's insurance carrier and reason for the visit, offers open times inside your opening hours and books the exam in Google Calendar, Cal.com or Calendly. If you'd rather confirm each visit yourself, set it to save the preferred time as a request for your team. Patients who agree get a confirmation text and a reminder the day before. On RINGTOZ Cloud, texts go to US and Canadian numbers.",
+        body: "RINGTOZ collects the patient's insurance carrier and reason for the visit, offers open times inside your opening hours and books the exam in Google Calendar, Cal.com or Calendly. If you'd rather confirm each visit yourself, set it to save the preferred time as a request for your team. Patients who agree get a confirmation text and a reminder the day before. Texts go to US and Canadian numbers.",
         points: [
           "Books for the practice, or for each dentist and hygienist",
           "Patients can move or cancel from the number they booked with, if you turn on appointment changes",
@@ -280,8 +279,8 @@ export const solutionPages: SeoLandingPage[] = [
         href: "/solutions/ai-appointment-scheduler/",
       },
       {
-        label: "Self-hosted AI receptionist",
-        href: "/solutions/self-hosted-ai-receptionist/",
+        label: "AI phone answering service",
+        href: "/solutions/ai-phone-answering/",
       },
       { label: "Pricing", href: "/pricing/" },
     ],
@@ -360,67 +359,6 @@ export const solutionPages: SeoLandingPage[] = [
       "Start free with 30 voice minutes a month. Add your services, stylists and hours, then book yourself a test appointment from your browser.",
     ctaPrimaryLabel: "Try for free",
     ctaSecondaryLabel: "View pricing",
-  },
-  {
-    group: "solution",
-    slug: "self-hosted-ai-receptionist",
-    path: "/solutions/self-hosted-ai-receptionist/",
-    title: "Self-Hosted AI Receptionist, Open Source | RINGTOZ",
-    description:
-      "Run RINGTOZ, an open-source self-hosted AI receptionist, on your server with Docker Compose or Railway. Call recordings and transcripts stay with you.",
-    eyebrow: "Self-hosted",
-    h1: "A self-hosted AI receptionist that keeps call records on your server",
-    intro:
-      "A hosted AI receptionist keeps your callers' recordings on someone else's servers. RINGTOZ answers your calls, books appointments and takes messages from a server you run, and saves every recording, transcript and contact there.",
-    image: "/illustrations/trust-controls.webp",
-    imageAlt:
-      "RINGTOZ running as a self-hosted AI receptionist on your own server",
-    proofPoints: [
-      "Runs on one server with 2 vCPU and 4 GB of RAM",
-      "Docker Compose or the Railway template",
-      "Your own Twilio and OpenAI accounts",
-    ],
-    sections: [
-      {
-        title: "Docker Compose on one server",
-        body: "One docker-compose.yml runs the dashboard, the worker, PostgreSQL, Redis and Caddy on a single machine. A script fills in every password and secret, so you add only your domain, OpenAI key and Twilio credentials.",
-        points: [],
-      },
-      {
-        title: "The Railway template",
-        body: "Railway creates the services, the databases and a storage bucket, and generates every secret. You paste in your OpenAI key and Twilio credentials. Browser test calls work as soon as the deploy finishes.",
-        points: [],
-      },
-      {
-        title: "Your call records stay on your server",
-        body: "Recordings, transcripts, contacts and settings sit in the PostgreSQL database and storage you run, and you choose how to back them up. Twilio and OpenAI still process the live call audio under your accounts, so check their terms for your use.",
-        points: [
-          "Separate database roles and row-level security for each service",
-          "Recordings on a local volume or any S3-compatible bucket",
-          "Traces, metrics and logs sent to any OTLP-compatible backend",
-        ],
-      },
-      {
-        title: "Change the code to fit your calls",
-        body: "You get the same TypeScript monorepo that runs RINGTOZ Cloud. Edit the receptionist's instructions in packages/agent-core, or add a tool that connects it to software your team already uses.",
-        points: [
-          "Point chat and embeddings at any OpenAI-compatible endpoint",
-          "Voice calls run on OpenAI GPT-Live with your key",
-        ],
-      },
-    ],
-    faqs: selfHostedFaqs,
-    faqHeading: "Questions about self-hosted AI receptionists",
-    relatedLinks: [
-      { label: "Self-hosting guide", href: "https://docs.ringtoz.com/self-hosting/overview" },
-      { label: "Self-hosted pricing", href: "/pricing/self-hosted/" },
-      { label: "White Label", href: "/white-label/" },
-    ],
-    ctaHeading: "Run RINGTOZ on your own server",
-    ctaBody:
-      "The self-hosting guide lists the services, provider accounts and backups you'll look after. The Docker Compose guide takes you through a one-server install.",
-    ctaPrimaryLabel: "Read the self-hosting guide",
-    ctaPrimaryHref: "https://docs.ringtoz.com/self-hosting/overview",
   },
 
   // ── Trade-specific solution pages ──────────────────────────────
@@ -841,8 +779,6 @@ export const solutionPages: SeoLandingPage[] = [
     ctaSecondaryLabel: "View pricing",
   },
 
-  // ── Open-source AI receptionist page ────────────────────────────
-
   {
     group: "solution",
     slug: "property-management-answering-service",
@@ -1024,7 +960,7 @@ export const solutionPages: SeoLandingPage[] = [
       {
         question: "Where is call data processed?",
         answer:
-          "RINGTOZ is a Canadian company. It processes call data in Canada, the United States and other countries where its providers, such as OpenAI and Twilio, operate, as its privacy policy explains. If the data must stay on servers you control, you can self-host RINGTOZ.",
+          "RINGTOZ is a Canadian company. It processes call data in Canada, the United States and other countries where its providers, such as OpenAI and Twilio, operate, as its privacy policy explains.",
       },
       {
         question: "Does it work with my scheduling software?",

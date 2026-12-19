@@ -21,7 +21,7 @@ RINGTOZ nudi pakete Free, Starter, Pro i Enterprise. Paketi rastu sa potrošnjom
 | Free | $0 mesečno | 30 minuta razgovora mesečno, broj telefona besplatno na 14 dana, baza znanja od 1 MB, 5 poziva istovremeno |
 | Starter | $30 mesečno ili $288 godišnje | 150 minuta razgovora, 20 pokušaja preusmeravanja, 50 SMS segmenata za obaveštenja, baza znanja od 5 MB, 10 poziva istovremeno |
 | Pro | $100 mesečno ili $960 godišnje | 500 minuta razgovora, 100 pokušaja preusmeravanja, 200 SMS segmenata za obaveštenja, baza znanja od 20 MB, istovremeni pozivi bez ograničenja |
-| Enterprise | Po dogovoru | Prilagođen obim, više brojeva i podrška pri uvođenju samostalnog hostovanja, istovremeni pozivi bez ograničenja |
+| Enterprise | Po dogovoru | Prilagođen obim, više brojeva i podrška pri uvođenju, istovremeni pozivi bez ograničenja |
 
 ## Cene prekoračenja
 

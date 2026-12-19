@@ -17,8 +17,6 @@ export const pricingSectionCopy = {
     tableLabel: "Plan comparison table",
     caption:
       "Feature comparison across Free, Starter, Pro, and Enterprise plans.",
-    selfHostedPrompt: "Looking for self-hosted plans?",
-    selfHostedLink: "See self-hosted pricing",
     feature: "Feature",
     included: "Included",
     notIncluded: "Not included",
@@ -38,8 +36,6 @@ export const pricingSectionCopy = {
     tableLabel: "Tableau de comparaison des forfaits",
     caption:
       "Comparaison des fonctionnalités entre les forfaits Free, Starter, Pro et Enterprise.",
-    selfHostedPrompt: "Vous cherchez les forfaits auto-hébergés ?",
-    selfHostedLink: "Voir les tarifs auto-hébergés",
     feature: "Fonctionnalité",
     included: "Inclus",
     notIncluded: "Non inclus",
@@ -59,8 +55,6 @@ export const pricingSectionCopy = {
     tableLabel: "Tabla comparativa de planes",
     caption:
       "Comparación de funciones entre los planes Free, Starter, Pro y Enterprise.",
-    selfHostedPrompt: "¿Busca planes autoalojados?",
-    selfHostedLink: "Ver precios autoalojados",
     feature: "Función",
     included: "Incluido",
     notIncluded: "No incluido",
@@ -79,8 +73,6 @@ export const pricingSectionCopy = {
     currencyLabel: "Valuta",
     tableLabel: "Tabela poređenja paketa",
     caption: "Poređenje funkcija paketa Free, Starter, Pro i Enterprise.",
-    selfHostedPrompt: "Tražite pakete za samostalno hostovanje?",
-    selfHostedLink: "Pogledajte cene za samostalno hostovanje",
     feature: "Funkcija",
     included: "Uključeno",
     notIncluded: "Nije uključeno",

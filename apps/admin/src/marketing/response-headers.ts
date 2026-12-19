@@ -68,8 +68,27 @@ export function marketingResponseHeaders(pathname: string, rest: string): Record
   }
 }
 
+const LOCALE_PREFIXES = ["", "/fr", "/es", "/sr"]
+
+/** Retired pages and where they went, in every language, with their Markdown twins. */
+export const RETIRED_PAGES: Record<string, { page: string; markdown: string }> = {
+  "/pricing/self-hosted/": { page: "/pricing/", markdown: "/pricing.md" },
+  "/solutions/self-hosted-ai-receptionist/": { page: "/solutions/", markdown: "/solutions/" },
+  "/solutions/open-source-ai-receptionist/": { page: "/solutions/", markdown: "/solutions/" },
+}
+
+const retiredPageRedirects = Object.fromEntries(
+  LOCALE_PREFIXES.flatMap((prefix) =>
+    Object.entries(RETIRED_PAGES).flatMap(([path, { page, markdown }]) => [
+      [`${prefix}${path}`, `${prefix}${page}`],
+      [`${prefix}${path.slice(0, -1)}.md`, `${prefix}${markdown}`],
+    ])
+  )
+)
+
 /** Retired URLs and where they went, keyed by path with its trailing slash. */
 export const MARKETING_REDIRECTS: Record<string, string> = {
+  ...retiredPageRedirects,
   // Browsers and crawlers ask for it whether or not a page links it.
   "/favicon.ico": "/favicon.svg",
   "/comparison/": "/blog/",

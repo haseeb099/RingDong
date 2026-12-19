@@ -25,7 +25,6 @@ const ctaLabels = {
 }
 
 const pricingLink = { label: "Precios", href: "/pricing/" }
-const whiteLabelLink = { label: "Marca blanca", href: "/white-label/" }
 
 // The trade pages' own answers to the questions every trade asks.
 const tradeNumberFaq: FaqItem = {
@@ -101,18 +100,18 @@ const tradePage = ({
 
 export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
   "/about/": spanishPage("/about/", {
-    title: "Acerca de RINGTOZ | Recepcionista con IA de código abierto",
+    title: "Acerca de RINGTOZ | Recepcionista con IA para pequeños negocios",
     description:
-      "RINGTOZ es una recepcionista con IA de código abierto para pequeños negocios. Contesta llamadas, reserva citas y pasa las llamadas a su equipo.",
+      "RINGTOZ es una recepcionista con IA para pequeños negocios. Contesta llamadas a toda hora, reserva citas, capta clientes potenciales y pasa las llamadas a su equipo.",
     eyebrow: "Acerca de",
-    h1: "RINGTOZ es una recepcionista con IA de código abierto para pequeños negocios",
+    h1: "RINGTOZ es una recepcionista con IA para pequeños negocios",
     intro:
-      "Creamos RINGTOZ para los dueños que pierden llamadas mientras atienden a un cliente. Contesta su teléfono, reserva citas en Google Calendar, Cal.com o Calendly y pasa la llamada a su equipo cuando el cliente necesita a una persona. El código es público con licencia MIT: use RINGTOZ Cloud o instálelo en su propio servidor.",
+      "Creamos RINGTOZ para los dueños que pierden llamadas mientras atienden a un cliente. Contesta su teléfono de día y de noche, reserva citas en Google Calendar, Cal.com o Calendly y pasa la llamada a su equipo cuando el cliente necesita a una persona. Usted gestiona las llamadas, los clientes potenciales y las conversaciones desde un solo panel.",
     imageAlt:
-      "El código de RINGTOZ en GitHub, que funciona en RINGTOZ Cloud o en su propio servidor",
+      "RINGTOZ contestando llamadas, reservando citas y enviando resúmenes al dueño del negocio",
     proofPoints: [
-      "Código con licencia MIT en GitHub",
-      "Funciona en RINGTOZ Cloud o en su propio servidor",
+      "Contesta llamadas las 24 horas en su número",
+      "Alojada y actualizada por nuestro equipo",
       "Llamadas, citas, transferencias y resúmenes en un solo panel",
     ],
     sections: [
@@ -126,12 +125,12 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         ],
       },
       {
-        title: "Usted puede leer cómo decide qué hacer en una llamada",
-        body: "Su recepcionista habla con sus clientes, lee su calendario y decide cuándo despertarlo. Usted debería poder revisar cómo toma esas decisiones. Todo RINGTOZ está en GitHub con licencia MIT, y cualquiera puede leerlo, ejecutarlo o modificarlo.",
+        title: "Usted ve lo que hizo en cada llamada",
+        body: "Su recepcionista habla con sus clientes, lee su calendario y decide cuándo despertarlo. Usted debería poder revisar esas decisiones. Cada llamada de su panel tiene un resumen, una transcripción, una grabación y el resultado.",
         points: [
-          "Lea usted mismo las instrucciones, las herramientas y el manejo de las llamadas",
-          "Empiece en RINGTOZ Cloud y pase a su propio servidor más adelante",
-          "Haga una copia del proyecto y adáptela a su forma de trabajar",
+          "Vea por qué una llamada se transfirió o se convirtió en mensaje",
+          "Cambie las reglas en lenguaje sencillo y pruébelas con una llamada desde el navegador",
+          "Conecte sus otras herramientas con webhooks, Zapier, la API o MCP",
         ],
       },
       {
@@ -145,7 +144,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Usted decide qué dice, qué reserva y qué transfiere",
-        body: "Usted escribe las reglas en lenguaje sencillo: qué puede decir la recepcionista, qué puede reservar y cuándo le pasa la llamada. En RINGTOZ Cloud, nosotros nos encargamos del alojamiento, la supervisión y las actualizaciones. En su propio servidor, usted ejecuta el mismo código.",
+        body: "Usted escribe las reglas en lenguaje sencillo: qué puede decir la recepcionista, qué puede reservar y cuándo le pasa la llamada. Nosotros nos encargamos del alojamiento, la supervisión y las actualizaciones, y usted dedica su tiempo al negocio.",
         points: [
           "Agregue su sitio web, documentos, servicios y horario como conocimiento",
           "Revise el resumen, la transcripción y el resultado de cada llamada en el panel",
@@ -161,7 +160,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
     ],
     ctaHeading: "Pruebe RINGTOZ con sus propias llamadas",
     ctaBody:
-      "Empiece con el plan gratuito y sus 30 minutos de voz al mes, sin tarjeta, o lea primero el código en GitHub.",
+      "Empiece con el plan gratuito y sus 30 minutos de voz al mes, sin tarjeta.",
   }),
 
   "/solutions/after-hours-answering-service/": spanishPage(
@@ -319,7 +318,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Los pacientes nuevos reservan en la primera llamada",
-          body: "RINGTOZ registra la aseguradora del paciente y el motivo de la visita, ofrece horarios libres dentro de su horario de atención y reserva la consulta en Google Calendar, Cal.com o Calendly. Si prefiere confirmar cada visita usted mismo, configúrelo para que guarde el horario preferido como una solicitud para su equipo. Los pacientes que aceptan reciben un SMS de confirmación y un recordatorio el día anterior. En RINGTOZ Cloud, los SMS llegan a números de Estados Unidos y Canadá.",
+          body: "RINGTOZ registra la aseguradora del paciente y el motivo de la visita, ofrece horarios libres dentro de su horario de atención y reserva la consulta en Google Calendar, Cal.com o Calendly. Si prefiere confirmar cada visita usted mismo, configúrelo para que guarde el horario preferido como una solicitud para su equipo. Los pacientes que aceptan reciben un SMS de confirmación y un recordatorio el día anterior. Los SMS llegan a números de Estados Unidos y Canadá.",
           points: [
             "Reserva para la clínica o para cada dentista e higienista",
             "Si activa los cambios de citas, los pacientes pueden mover o cancelar desde el número con el que reservaron",
@@ -375,7 +374,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "¿RINGTOZ cumple con HIPAA?",
           answer:
-            "RINGTOZ no afirma cumplir con HIPAA. En cada llamada guarda la grabación, una transcripción, un resumen de una línea, el número de quien llama y el nombre que da, y la cita que haya reservado. Los planes de pago conservan las grabaciones y transcripciones 90 días y los mensajes 365 días. El plan Free los conserva 30 días. Si autoaloja RINGTOZ, la copia de esos datos que guarda RINGTOZ queda en sus propios servidores, pero Twilio y OpenAI siguen procesando el audio de la llamada. Consulte con su responsable de cumplimiento antes de que llamen los pacientes.",
+            "RINGTOZ no afirma cumplir con HIPAA. En cada llamada guarda la grabación, una transcripción, un resumen de una línea, el número de quien llama y el nombre que da, y la cita que haya reservado. Los planes de pago conservan las grabaciones y transcripciones 90 días y los mensajes 365 días. El plan Free los conserva 30 días. Twilio y OpenAI procesan el audio de la llamada. Consulte con su responsable de cumplimiento antes de que llamen los pacientes.",
         },
         {
           question: "¿Puede reservar directamente en Dentrix u Open Dental?",
@@ -395,7 +394,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "¿Puede reservar citas de pacientes nuevos?",
           answer:
-            "Sí. Registra el nombre del paciente nuevo, su número de teléfono, su aseguradora, el motivo de la visita y el horario que prefiere, y luego reserva un horario libre en Google Calendar, Cal.com o Calendly dentro de su horario de atención. También puede configurarlo para que guarde el horario preferido como una solicitud que su equipo confirma. Si el paciente acepta, le envía por SMS una confirmación y un recordatorio 24 horas antes. En RINGTOZ Cloud, los SMS llegan a números de Estados Unidos y Canadá.",
+            "Sí. Registra el nombre del paciente nuevo, su número de teléfono, su aseguradora, el motivo de la visita y el horario que prefiere, y luego reserva un horario libre en Google Calendar, Cal.com o Calendly dentro de su horario de atención. También puede configurarlo para que guarde el horario preferido como una solicitud que su equipo confirma. Si el paciente acepta, le envía por SMS una confirmación y un recordatorio 24 horas antes. Los SMS llegan a números de Estados Unidos y Canadá.",
         },
         {
           question: "¿En qué idiomas pueden hablar los pacientes?",
@@ -430,10 +429,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Agendador de citas con IA",
           href: "/solutions/ai-appointment-scheduler/",
-        },
-        {
-          label: "Recepcionista con IA autoalojada",
-          href: "/solutions/self-hosted-ai-receptionist/",
         },
         pricingLink,
       ],
@@ -521,7 +516,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "¿Envía recordatorios de citas?",
           answer:
-            "Sí. Los clientes que aceptan los SMS durante la llamada reciben una confirmación de la reserva, un recordatorio 24 horas antes de la cita y una confirmación si cancelan. En RINGTOZ Cloud, estos mensajes solo llegan a números de Estados Unidos y Canadá, y usted no puede cambiar el momento ni el texto.",
+            "Sí. Los clientes que aceptan los SMS durante la llamada reciben una confirmación de la reserva, un recordatorio 24 horas antes de la cita y una confirmación si cancelan. Estos mensajes solo llegan a números de Estados Unidos y Canadá, y usted no puede cambiar el momento ni el texto.",
         },
         {
           question: "¿Puede responder preguntas sobre precios y servicios?",
@@ -568,127 +563,6 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
     }
   ),
 
-  "/solutions/self-hosted-ai-receptionist/": spanishPage(
-    "/solutions/self-hosted-ai-receptionist/",
-    {
-      title:
-        "Recepcionista con IA autoalojada y de código abierto | RINGTOZ",
-      description:
-        "RINGTOZ, recepcionista con IA autoalojada y de código abierto, corre en su servidor con Docker Compose o Railway. Sus grabaciones se quedan con usted.",
-      eyebrow: "Autoalojamiento",
-      h1: "Una recepcionista con IA autoalojada que guarda los registros de llamadas en su servidor",
-      intro:
-        "Una recepcionista con IA alojada por un proveedor guarda las grabaciones de sus clientes en servidores ajenos. RINGTOZ contesta sus llamadas, reserva citas y toma mensajes desde un servidor que usted administra, y ahí guarda cada grabación, transcripción y contacto.",
-      heroFootnote:
-        "Autoalojarla es gratis con la licencia MIT. Usted le paga directamente a su proveedor de hosting, a Twilio y a OpenAI.",
-      imageAlt:
-        "RINGTOZ funcionando como recepcionista con IA autoalojada en su propio servidor",
-      proofPoints: [
-        "Un solo servidor con 2 vCPU y 4 GB de RAM",
-        "Docker Compose o la plantilla de Railway",
-        "Sus propias cuentas de Twilio y OpenAI",
-      ],
-      sections: [
-        {
-          title: "Docker Compose en un solo servidor",
-          body: "Un solo archivo docker-compose.yml ejecuta el panel, el worker, PostgreSQL, Redis y Caddy en una máquina. Un script completa cada contraseña y cada secreto. Usted solo agrega su dominio, su clave de OpenAI y sus credenciales de Twilio.",
-          points: [
-            "Docker Engine 24 o posterior, con Compose v2",
-            "Node.js 22 o posterior para generar los secretos",
-            "Un dominio con HTTPS para el panel",
-          ],
-        },
-        {
-          title: "La plantilla de Railway",
-          body: "Railway crea los servicios, las bases de datos y un bucket de almacenamiento, y genera cada secreto. Usted pega su clave de OpenAI y sus credenciales de Twilio. Las llamadas de prueba en el navegador funcionan apenas termina el despliegue.",
-          points: [
-            "Contraseñas y secretos generados por Railway",
-            "Su cuenta, creada en su nuevo panel",
-            "Correo, llamadas telefónicas y Google Calendar se configuran después",
-          ],
-        },
-        {
-          title: "Los registros de sus llamadas se quedan en su servidor",
-          body: "Las grabaciones, las transcripciones, los contactos y la configuración se guardan en la base de datos PostgreSQL y el almacenamiento que usted administra, y usted decide cómo respaldarlos. Twilio y OpenAI siguen procesando el audio de las llamadas en vivo con sus cuentas, así que revise sus condiciones para su caso.",
-          points: [
-            "Roles de base de datos separados y seguridad a nivel de fila para cada servicio",
-            "Grabaciones en un volumen local o en cualquier bucket compatible con S3",
-            "Trazas, métricas y registros enviados a cualquier servicio compatible con OTLP",
-          ],
-        },
-        {
-          title: "Adapte el código a sus llamadas",
-          body: "Recibe el mismo monorepo de TypeScript que ejecuta RINGTOZ Cloud. Edite las instrucciones de la recepcionista en packages/agent-core, o agregue una herramienta que la conecte con el software que su equipo ya usa.",
-          points: [
-            "Chat y embeddings hacia cualquier endpoint compatible con OpenAI",
-            "Llamadas de voz con OpenAI GPT-Live y su clave",
-          ],
-        },
-      ],
-      faqs: [
-        {
-          question: "¿Qué es una recepcionista con IA autoalojada?",
-          answer:
-            "Una recepcionista con IA autoalojada funciona en un servidor que usted controla y no en el del proveedor. Sigue contestando sus llamadas, reservando citas y tomando mensajes, pero el panel, la base de datos y las grabaciones viven en su máquina. RINGTOZ es de código abierto con licencia MIT, así que puede instalarla usted mismo.",
-        },
-        {
-          question: "¿RINGTOZ es de código abierto?",
-          answer:
-            "Sí. RINGTOZ usa la licencia MIT. Puede leer, bifurcar, modificar, compartir y desplegar el código. Conserve el aviso de copyright y de permiso en las copias o en las partes sustanciales del software.",
-        },
-        {
-          question: "¿Qué necesito para autoalojarla?",
-          answer:
-            "La guía de Docker Compose pide Docker Engine 24 o posterior con Compose v2, Node.js 22 o posterior para generar los secretos, y un servidor con al menos 2 vCPU, 4 GB de RAM y disco persistente. Las llamadas reales también necesitan un dominio con HTTPS para el panel y sus propias cuentas de Twilio y OpenAI. Las llamadas telefónicas suman un trunk SIP Elastic de Twilio. La plantilla de Railway configura los servicios y las bases de datos por usted.",
-        },
-        {
-          question: "¿Puedo usar mi propio LLM o mi propia clave de API?",
-          answer:
-            "Sí. Una instalación autoalojada funciona con sus propias claves. El chat del sitio web y los embeddings del conocimiento aceptan cualquier endpoint compatible con OpenAI, así que puede dirigirlos a otro proveedor o a un modelo que usted aloje, siempre que admita llamadas a herramientas y que el modelo de embeddings devuelva 1536 dimensiones. Las llamadas de voz funcionan con OpenAI GPT-Live en su propia cuenta de OpenAI.",
-        },
-        {
-          question: "¿Cuánto cuesta el autoalojamiento?",
-          answer:
-            "RINGTOZ no cobra licencia por el autoalojamiento. Usted le paga a su proveedor de alojamiento, a Twilio por los números y los minutos de llamada, y a OpenAI por las llamadas, cada uno en su propia cuenta. Calcule las horas que su equipo dedicará a actualizaciones, copias de seguridad y supervisión antes de compararlo con un plan de Cloud.",
-        },
-        {
-          question: "¿Cómo funcionan las actualizaciones?",
-          answer:
-            "Respalde PostgreSQL y su almacenamiento, descargue la nueva versión de GitHub, revise sus migraciones y sus nuevas variables, y luego reconstruya y reinicie. El migrador aplica los cambios de la base de datos antes de que arranquen el panel y el worker. Fije la versión que ya probó en lugar de desplegar cada cambio del proyecto original.",
-        },
-        {
-          question: "¿Qué pasa con la privacidad de los datos y el cumplimiento?",
-          answer:
-            "El autoalojamiento pone la aplicación y los datos del negocio que guarda en una infraestructura que usted controla. Twilio, OpenAI, su proveedor de alojamiento y cada integración que conecte siguen procesando partes de cada llamada. Revise cómo maneja los datos cada uno y haga su propia evaluación de privacidad y cumplimiento.",
-        },
-        {
-          question: "¿Una agencia puede autoalojar RINGTOZ para sus clientes?",
-          answer:
-            "Sí. La licencia MIT permite que las agencias modifiquen y distribuyan RINGTOZ para trabajos con clientes, y las funciones de socio de marca blanca funcionan en una instalación autoalojada. El nombre, los logotipos y la marca RINGTOZ siguen sujetos a derechos de marca independientes.",
-        },
-        {
-          question: "¿Ofrecen soporte para instalaciones autoalojadas?",
-          answer:
-            "Sí. La comunidad ayuda gratis en Discord y en las incidencias de GitHub. Si quiere ayuda de nuestro equipo, contrate un plan Soporte Premium o Soporte Enterprise. Ambos añaden soporte por correo electrónico con tiempos de respuesta objetivo, además de ayuda para instalar y actualizar su despliegue. Enterprise también le da un canal privado de Slack y un ingeniero asignado. La página de precios del autoalojamiento indica los precios y lo que incluye cada plan.",
-        },
-      ],
-      faqHeading: "Preguntas sobre recepcionistas con IA autoalojadas",
-      relatedLinks: [
-        {
-          label: "Guía de autoalojamiento",
-          href: "https://docs.ringtoz.com/self-hosting/overview",
-        },
-        pricingLink,
-        { label: "Precios del autoalojamiento", href: "/pricing/self-hosted/" },
-        whiteLabelLink,
-      ],
-      ctaHeading: "Ejecute RINGTOZ en su propio servidor",
-      ctaBody:
-        "La guía de autoalojamiento enumera los servicios, las cuentas de proveedores y las copias de seguridad que tendrá a su cargo. La guía de Docker Compose lo acompaña en una instalación en un solo servidor.",
-      ctaPrimaryLabel: "Leer la guía de autoalojamiento",
-      ctaPrimaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-    }
-  ),
 
   "/solutions/ai-receptionist-for-plumbers/": spanishPage(
     "/solutions/ai-receptionist-for-plumbers/",
@@ -1708,7 +1582,7 @@ export const restoredSpanishSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "¿Dónde se procesan los datos de las llamadas?",
           answer:
-            "RINGTOZ es una empresa canadiense. Procesa los datos de llamadas en Canadá, en Estados Unidos y en los demás países donde operan sus proveedores, como OpenAI y Twilio, según explica su política de privacidad. Si los datos deben quedarse en servidores que usted controla, puede autoalojar RINGTOZ.",
+            "RINGTOZ es una empresa canadiense. Procesa los datos de llamadas en Canadá, en Estados Unidos y en los demás países donde operan sus proveedores, como OpenAI y Twilio, según explica su política de privacidad.",
         },
         {
           question: "¿Funciona con mi software de reservas?",
@@ -1896,8 +1770,8 @@ const bespokeSolutionPagesEs: Record<string, SeoLandingPage> = {
         ],
       },
       {
-        title: "Lea el código que contesta su teléfono",
-        body: "RINGTOZ es de código abierto con licencia MIT. Use RINGTOZ Cloud o ejecútelo en su propio servidor con sus propias cuentas de Twilio y OpenAI.",
+        title: "Una recepcionista disponible a toda hora",
+        body: "RINGTOZ contesta llamadas, capta clientes potenciales, agenda citas y gestiona las conversaciones con sus clientes desde una sola plataforma. Nosotros nos encargamos del alojamiento y las actualizaciones.",
         points: [
           "Starter y Pro incluyen un número en Estados Unidos, Canadá, Reino Unido, Australia o Nueva Zelanda",
           "Una llamada a las 2 a. m. cuesta lo mismo que una al mediodía",
@@ -1934,7 +1808,7 @@ const bespokeSolutionPagesEs: Record<string, SeoLandingPage> = {
       {
         question: "¿Puede reservar citas durante la llamada?",
         answer:
-          "Sí. Conecte Google Calendar, Cal.com o Calendly y agregue sus servicios. RINGTOZ ofrece horarios libres dentro de su horario de atención, reserva el que elige quien llama y, si la persona acepta, le envía por SMS una confirmación y un recordatorio 24 horas antes. En RINGTOZ Cloud, los SMS llegan a números de Estados Unidos y Canadá.",
+          "Sí. Conecte Google Calendar, Cal.com o Calendly y agregue sus servicios. RINGTOZ ofrece horarios libres dentro de su horario de atención, reserva el que elige quien llama y, si la persona acepta, le envía por SMS una confirmación y un recordatorio 24 horas antes. Los SMS llegan a números de Estados Unidos y Canadá.",
       },
       {
         question: "¿Qué pasa cuando quien llama necesita hablar con una persona?",
@@ -2014,7 +1888,7 @@ const bespokeSolutionPagesEs: Record<string, SeoLandingPage> = {
         body: "Identifica el servicio que necesita quien llama, busca horarios con el tiempo suficiente para ese trabajo y le da a elegir. La persona elige uno y la cita aparece en su Google Calendar, Cal.com o Calendly.",
         points: [
           "Si la persona acepta, le envía por SMS una confirmación en el momento y un recordatorio 24 horas antes",
-          "En RINGTOZ Cloud, los SMS llegan a números de Estados Unidos y Canadá",
+          "Los SMS llegan a números de Estados Unidos y Canadá",
         ],
       },
       {
@@ -2084,7 +1958,7 @@ const bespokeSolutionPagesEs: Record<string, SeoLandingPage> = {
       {
         question: "¿Envía confirmaciones y recordatorios?",
         answer:
-          "Sí, cuando quien llama lo acepta durante la llamada. RINGTOZ envía por SMS una confirmación de la reserva, un recordatorio 24 horas antes de la cita y una confirmación de cancelación. En RINGTOZ Cloud, los SMS llegan a números de Estados Unidos y Canadá.",
+          "Sí, cuando quien llama lo acepta durante la llamada. RINGTOZ envía por SMS una confirmación de la reserva, un recordatorio 24 horas antes de la cita y una confirmación de cancelación. Los SMS llegan a números de Estados Unidos y Canadá.",
       },
       {
         question: "¿Puede reservar citas fuera de horario?",

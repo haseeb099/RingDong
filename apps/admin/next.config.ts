@@ -130,11 +130,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [...MOVED_DASHBOARD_ROUTES,
       // The partner console's Stripe page is Payments now; Stripe's onboarding links may still return to the old address.
-      // The open-source page is gone; its old address goes to the self-hosting page.
-      { source: "/solutions/open-source-ai-receptionist", destination: "/solutions/self-hosted-ai-receptionist/", permanent: true },
-      { source: "/solutions/open-source-ai-receptionist/", destination: "/solutions/self-hosted-ai-receptionist/", permanent: true },
-      { source: "/:lang(fr|es|sr)/solutions/open-source-ai-receptionist", destination: "/:lang/solutions/self-hosted-ai-receptionist/", permanent: true },
-      { source: "/:lang(fr|es|sr)/solutions/open-source-ai-receptionist/", destination: "/:lang/solutions/self-hosted-ai-receptionist/", permanent: true },
+      // Retired solution pages go to the solutions index.
+      { source: "/solutions/:page(open-source-ai-receptionist|self-hosted-ai-receptionist)", destination: "/solutions/", permanent: true },
+      { source: "/solutions/:page(open-source-ai-receptionist|self-hosted-ai-receptionist)/", destination: "/solutions/", permanent: true },
+      { source: "/:lang(fr|es|sr)/solutions/:page(open-source-ai-receptionist|self-hosted-ai-receptionist)", destination: "/:lang/solutions/", permanent: true },
+      { source: "/:lang(fr|es|sr)/solutions/:page(open-source-ai-receptionist|self-hosted-ai-receptionist)/", destination: "/:lang/solutions/", permanent: true },
+      { source: "/pricing/self-hosted", destination: "/pricing/", permanent: true },
+      { source: "/pricing/self-hosted/", destination: "/pricing/", permanent: true },
+      { source: "/:lang(fr|es|sr)/pricing/self-hosted", destination: "/:lang/pricing/", permanent: true },
+      { source: "/:lang(fr|es|sr)/pricing/self-hosted/", destination: "/:lang/pricing/", permanent: true },
       { source: "/partner/:partnerId/stripe", destination: "/partner/:partnerId/payments", permanent: true },
     ];
   },

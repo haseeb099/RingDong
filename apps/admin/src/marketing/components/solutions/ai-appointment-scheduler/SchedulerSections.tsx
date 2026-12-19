@@ -92,7 +92,7 @@ export function SchedulerSections() {
           {
             eyebrow: "After the call",
             title: "A text now, a reminder the day before",
-            body: "If the caller agrees, RINGTOZ texts a confirmation right away and a reminder 24 hours before the visit. On RINGTOZ Cloud, texts go to US and Canadian numbers.",
+            body: "If the caller agrees, RINGTOZ texts a confirmation right away and a reminder 24 hours before the visit. Texts go to US and Canadian numbers.",
             media: <SceneArt scene={{ solution: "reminder" }} locale={locale} fit="card" />,
           },
         ]}

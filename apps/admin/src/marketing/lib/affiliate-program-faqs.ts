@@ -32,9 +32,9 @@ const EN_FAQS: AffiliateProgramFaq[] = [
       "Sign in, open Affiliate Program in your dashboard, add your PayPal email, and share your link.",
   },
   {
-    question: "Do self-hosted signups count?",
+    question: "Which payments earn commission?",
     answer:
-      "No. You earn commission on hosted RINGTOZ plan payments only. If someone self-hosts without a paid RINGTOZ subscription, that referral does not pay commission.",
+      "You earn commission on the RINGTOZ plan payments of the businesses you refer.",
   },
 ]
 
@@ -65,9 +65,9 @@ const FR_FAQS: AffiliateProgramFaq[] = [
       "Connectez-vous, ouvrez Programme d'affiliation dans votre tableau de bord, ajoutez votre courriel PayPal et partagez votre lien.",
   },
   {
-    question: "Les inscriptions auto-hébergées comptent-elles ?",
+    question: "Quels paiements donnent droit à une commission ?",
     answer:
-      "Non. Vous touchez une commission uniquement sur les paiements de forfaits hébergés RINGTOZ. Si quelqu'un s'auto-héberge sans abonnement RINGTOZ payant, ce parrainage ne paie pas de commission.",
+      "Vous touchez une commission sur les paiements de forfaits RINGTOZ des entreprises que vous recommandez.",
   },
 ]
 
@@ -98,9 +98,9 @@ const ES_FAQS: AffiliateProgramFaq[] = [
       "Inicie sesión, abra Programa de afiliados en su panel, añada su correo de PayPal y comparta su enlace.",
   },
   {
-    question: "¿Cuentan los registros autoalojados?",
+    question: "¿Qué pagos generan comisión?",
     answer:
-      "No. Solo gana comisión por los pagos de planes alojados de RINGTOZ. Si alguien usa el autoalojamiento sin una suscripción de pago a RINGTOZ, ese referido no genera comisión.",
+      "Gana comisión por los pagos de planes de RINGTOZ de las empresas que recomienda.",
   },
 ]
 
@@ -131,9 +131,9 @@ const SR_FAQS: AffiliateProgramFaq[] = [
       "Prijavite se, otvorite Program preporuka na kontrolnoj tabli, dodajte svoju PayPal e-adresu i podelite link.",
   },
   {
-    question: "Da li se računaju registracije za samostalno hostovanje?",
+    question: "Koje uplate donose proviziju?",
     answer:
-      "Ne. Proviziju zarađujete samo na uplatama za hostovane RINGTOZ pakete. Ako neko samostalno hostuje bez plaćene RINGTOZ pretplate, ta preporuka ne donosi proviziju.",
+      "Proviziju zarađujete na uplatama za RINGTOZ pakete firmi koje preporučite.",
   },
 ]
 

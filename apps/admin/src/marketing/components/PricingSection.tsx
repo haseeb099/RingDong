@@ -1,14 +1,11 @@
 import { planComparison, type ComparisonValue } from "@lobbystack/shared/plan-comparison"
-import { ArrowRight, Server } from "lucide-react"
 import { Fragment } from "react"
 
 import { ComparisonCell } from "@/marketing/components/pricing/ComparisonCell"
-import { PlanViewPrompt, planViewLinkClass } from "@/marketing/components/pricing/PlanViewPrompt"
 import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { PlanCards } from "@/marketing/components/system/PlanCards"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import type { Locale } from "@/marketing/i18n"
-import { localizePath } from "@/marketing/i18n/routes"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { billingSwitchLabels, pricingSectionCopy } from "@/marketing/lib/pricing-copy"
 import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
@@ -30,14 +27,6 @@ export function PricingSection({ locale = "en" }: { locale?: Locale }) {
           <SectionTitle as="h1" centered eyebrow={eyebrow(locale, "pricing.hero")} intro={copy.intro} className="max-w-[44rem]">
             {copy.heading}
           </SectionTitle>
-          <div className="mt-6 flex justify-center">
-            <PlanViewPrompt icon={Server} prompt={copy.selfHostedPrompt}>
-              <a href={localizePath(locale, "/pricing/self-hosted/")} className={planViewLinkClass}>
-                {copy.selfHostedLink}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </a>
-            </PlanViewPrompt>
-          </div>
           <PlanCards
             className="mt-10"
             headingLevel="h2"

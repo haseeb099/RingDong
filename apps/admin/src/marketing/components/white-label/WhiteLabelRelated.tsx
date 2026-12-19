@@ -7,7 +7,7 @@ export function WhiteLabelRelated({ locale }: { locale: Locale }) {
     { label: t.features, href: "/features/" },
     { label: t.pricing, href: "/pricing/" },
     { label: t.affiliate, href: "/affiliate-program/" },
-    { label: t.selfHosted, href: "/solutions/self-hosted-ai-receptionist/" },
+    { label: t.mcp, href: "/features/mcp/" },
   ]
   return (
     <section className="mx-auto w-full max-w-site px-6 py-12">

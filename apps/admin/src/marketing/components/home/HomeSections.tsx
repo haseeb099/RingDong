@@ -4,7 +4,6 @@ import type { ReactNode } from "react"
 import { homeSectionsCopy } from "@/marketing/components/LandingPageAdditions"
 import { ProductScene } from "@/marketing/components/scenes/ProductScenes"
 import { AppFrame, Screenshot } from "@/marketing/components/system/AppFrame"
-import { TileFieldArt } from "@/marketing/components/system/art"
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
 import { AtmosphericBackdrop, StatusPill } from "@/marketing/components/system/GlassSurface"
 import { IconCards, IconTile } from "@/marketing/components/system/IconCards"
@@ -302,7 +301,7 @@ export function PricingPreviewSection({ locale }: LocalizedProps) {
   )
 }
 
-/** Section 10: Developers & Agencies — secondary dual-card section for white-label, self-hosting, API, CLI & MCP. */
+/** Section 10: Developers & Agencies — secondary dual-card section for white-label, API, CLI & MCP. */
 export function DevelopersAgenciesSection({ locale }: LocalizedProps) {
   const copy = homeSectionsCopy[locale].developers
   return (
@@ -335,24 +334,24 @@ export function DevelopersAgenciesSection({ locale }: LocalizedProps) {
             </div>
           </div>
 
-          {/* Open-Source, Self-Hosted, API, CLI & MCP */}
+          {/* API, CLI & MCP */}
           <div className="glass-card flex flex-col justify-between p-7 md:p-8">
             <div>
               <IconTile icon={Code2} />
-              <h3 className="feature-heading mt-5">{copy.selfHostedTitle}</h3>
+              <h3 className="feature-heading mt-5">{copy.integrationsTitle}</h3>
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                {copy.selfHostedBody}
+                {copy.integrationsBody}
               </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-2.5">
               <ButtonLink
-                href={localizeHref(locale, "/solutions/self-hosted-ai-receptionist/")}
+                href={localizeHref(locale, "/features/mcp/")}
                 variant="secondary"
-                data-ph-capture-attribute-section="open_source"
-                data-ph-capture-attribute-action="view_self_hosted_solution"
-                data-ph-capture-attribute-destination="/solutions/self-hosted-ai-receptionist/"
+                data-ph-capture-attribute-section="developers_agencies"
+                data-ph-capture-attribute-action="view_mcp"
+                data-ph-capture-attribute-destination="/features/mcp/"
               >
-                {copy.selfHostedCta}
+                {copy.integrationsCta}
               </ButtonLink>
               <ButtonLink href={localizeHref(locale, "/docs/api/")} variant="ghost" size="sm">
                 {copy.apiCta}
@@ -366,30 +365,3 @@ export function DevelopersAgenciesSection({ locale }: LocalizedProps) {
   )
 }
 
-export function OpenSourceSection({ locale }: LocalizedProps) {
-  const copy = homeSectionsCopy[locale].openSource
-  return (
-    <section className="section-spacing" id="open-source">
-      <div className={container}>
-        <SplitCard
-          media={<TileFieldArt />}
-          columns="md:grid-cols-[1.35fr_1fr]"
-          eyebrow={eyebrow(locale, "home.openSource")}
-          headingLevel="h2"
-          title={copy.heading}
-          body={copy.body}
-          action={
-            <ButtonLink
-              href={localizeHref(locale, "/solutions/self-hosted-ai-receptionist/")}
-              data-ph-capture-attribute-section="open_source"
-              data-ph-capture-attribute-action="view_self_hosted_solution"
-              data-ph-capture-attribute-destination="/solutions/self-hosted-ai-receptionist/"
-            >
-              {copy.selfHostedCta}
-            </ButtonLink>
-          }
-        />
-      </div>
-    </section>
-  )
-}

@@ -2,8 +2,6 @@ import { intlLocale, partnerTierCatalog, partnerTierSlugs } from "@lobbystack/sh
 
 import { localizePath, type Locale } from "@/marketing/i18n"
 import { appPartnerSignupUrl } from "@/marketing/lib/app-links"
-import { supportPlansTable } from "@/marketing/lib/self-hosted-pricing-markdown"
-import { getSelfHostedSupportCopy } from "@/marketing/lib/self-hosted-support-copy"
 import { absoluteUrl } from "@/marketing/lib/seo"
 import { setupPromptsMarkdown } from "@/marketing/lib/setup-prompts-markdown"
 import { getWhiteLabelCopy } from "@/marketing/lib/white-label-copy"
@@ -28,7 +26,6 @@ const usd = (locale: Locale, cents: number) =>
 /** The white-label page as Markdown, for agents and the /white-label.md twin. */
 export function whiteLabelMarkdown(locale: Locale) {
   const copy = getWhiteLabelCopy(locale)
-  const support = getSelfHostedSupportCopy(locale)
   const number = (value: number) => new Intl.NumberFormat(intlLocale(locale)).format(value)
   const tiers = partnerTierSlugs.map((slug) => {
     const tier = partnerTierCatalog[slug]
@@ -60,12 +57,7 @@ ${copy.hero.subhead}
 - **${copy.brand.card.title}.** ${copy.brand.card.body}
 - **${copy.console.title}.** ${copy.console.body}
 - **${copy.pool.title}.** ${copy.pool.body}
-
-## ${copy.selfHost.title}
-
-${copy.selfHost.body}
-
-- ${copy.selfHost.cta}: ${absoluteUrl(localizePath(locale, "/solutions/self-hosted-ai-receptionist/"))}
+- **${copy.partnerApi.title}.** ${copy.partnerApi.body}
 
 ${setupPromptsMarkdown(locale, ["white-label", "partner"])}
 
@@ -88,12 +80,6 @@ ${copy.tiers.intro}
 ${tiers.join("\n")}
 
 ${copy.tiers.footnote}
-
-## ${support.whiteLabel.title}
-
-${support.whiteLabel.intro}
-
-${supportPlansTable(locale, "white_label")}
 
 ## ${copy.faqTitle}
 

@@ -693,11 +693,11 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Da li moram da registrujem broj za slanje SMS-ova?",
         answer:
-          "Ne. Na RINGTOZ cloud-u poruke odlaze sa besplatnog (toll-free) broja koji RINGTOZ poseduje i koji je verifikovao. Samostalno hostovana instalacija šalje sa sopstvenog Twilio broja.",
+          "Ne. Poruke odlaze sa besplatnog (toll-free) broja koji RINGTOZ poseduje i koji je verifikovao.",
       },
       {
         question: "U koje zemlje RINGTOZ šalje SMS?",
-        answer: "U Sjedinjene Američke Države, Kanadu i Portoriko, na RINGTOZ cloud-u.",
+        answer: "U Sjedinjene Američke Države, Kanadu i Portoriko.",
       },
       {
         question: "Da li klijenti moraju da prihvate SMS poruke da bi zakazali?",

@@ -46,11 +46,6 @@ const EN_FAQS: FaqItem[] = [
       "Yes. If you resell RINGTOZ under your own brand, sign in and pick your agency on the consent page, or use a platform key from the partner console. The assistant then makes demos, sets up client businesses from your templates and packages, and manages your team, with your role on the team. Each client tool takes the business to work on, and it reaches only your own clients.",
   },
   {
-    question: "Does it work with a self-hosted RINGTOZ?",
-    answer:
-      "Yes. A self-hosted install serves the same path on its own domain, such as https://ringtoz.com.com/api/mcp. Claude and ChatGPT connect from the internet, so the install needs a public HTTPS address.",
-  },
-  {
     question: "Is it the same as the WebMCP tools on ringtoz.com?",
     answer:
       "No. The website registers a few read-only WebMCP tools in the browser that describe RINGTOZ's public pages, features and pricing. They never touch a business. The MCP server works on your own business's data after you sign in.",
@@ -101,11 +96,6 @@ const FR_FAQS: FaqItem[] = [
     question: "Une agence peut-elle connecter tous ses clients en même temps?",
     answer:
       "Oui. Si vous revendez RINGTOZ sous votre propre marque, connectez-vous et choisissez votre agence sur la page de consentement, ou utilisez une clé de plateforme de la console partenaire. L'assistant crée alors des démos, configure des entreprises clientes à partir de vos modèles et de vos formules, et gère votre équipe, avec votre rôle dans l'équipe. Chaque outil client prend l'entreprise visée, et il n'atteint que vos propres clients.",
-  },
-  {
-    question: "Fonctionne-t-il avec un RINGTOZ auto-hébergé?",
-    answer:
-      "Oui. Une installation auto-hébergée sert le même chemin sur son propre domaine, par exemple https://ringtoz.com.com/api/mcp. Claude et ChatGPT s'y connectent depuis Internet : l'installation a donc besoin d'une adresse HTTPS publique.",
   },
   {
     question: "Est-ce la même chose que les outils WebMCP de ringtoz.com?",
@@ -160,11 +150,6 @@ const ES_FAQS: FaqItem[] = [
       "Sí. Si revende RINGTOZ con su propia marca, inicie sesión y elija su agencia en la página de consentimiento, o use una clave de plataforma de la consola de socios. El asistente crea demos, configura negocios clientes con sus plantillas y paquetes, y gestiona su equipo, con su rol en el equipo. Cada herramienta de cliente recibe el negocio con el que trabajar y solo llega a sus propios clientes.",
   },
   {
-    question: "¿Funciona con un RINGTOZ autoalojado?",
-    answer:
-      "Sí. Una instalación autoalojada sirve la misma ruta en su propio dominio, por ejemplo https://ringtoz.com.com/api/mcp. Claude y ChatGPT se conectan desde internet, así que la instalación necesita una dirección HTTPS pública.",
-  },
-  {
     question: "¿Es lo mismo que las herramientas WebMCP de ringtoz.com?",
     answer:
       "No. El sitio registra en el navegador unas pocas herramientas WebMCP de solo lectura que describen las páginas públicas, las funciones y los precios de RINGTOZ. Nunca tocan un negocio. El servidor MCP trabaja con los datos de su propio negocio después de que usted inicia sesión.",
@@ -215,11 +200,6 @@ const SR_FAQS: FaqItem[] = [
     question: "Može li agencija da poveže sve svoje klijente odjednom?",
     answer:
       "Da. Ako prodajete RINGTOZ pod svojim brendom, prijavite se i izaberite svoju agenciju na stranici za saglasnost, ili koristite platformski ključ iz partnerske konzole. Asistent onda pravi demo verzije, podešava firme klijenata iz Vaših šablona i paketa i upravlja Vašim timom, sa Vašom ulogom u timu. Svaki alat za klijente prima firmu sa kojom radi i dopire samo do Vaših klijenata.",
-  },
-  {
-    question: "Da li radi sa samostalno hostovanim RINGTOZ-om?",
-    answer:
-      "Da. Samostalna instalacija služi istu putanju na svom domenu, na primer https://ringtoz.com.com/api/mcp. Claude i ChatGPT se povezuju preko interneta, pa instalaciji treba javna HTTPS adresa.",
   },
   {
     question: "Da li je to isto što i WebMCP alati na ringtoz.com?",

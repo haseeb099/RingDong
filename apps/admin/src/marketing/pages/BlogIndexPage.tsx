@@ -20,7 +20,7 @@ const pageCopy = {
   en: {
     h1: "AI receptionist blog and product updates",
     intro:
-      "Product updates and practical guides on AI phone answering, missed calls, appointment scheduling, call routing, lead follow-up, and open-source receptionist infrastructure.",
+      "Product updates and practical guides on AI phone answering, missed calls, appointment scheduling, call routing, and lead follow-up.",
     topicsHeading: "Topics we cover",
     topics: [
       {
@@ -33,7 +33,7 @@ const pageCopy = {
   fr: {
     h1: "Blog et mises à jour produit sur les réceptionnistes IA",
     intro:
-      "Mises à jour produit et guides pratiques sur la réponse téléphonique IA, les appels manqués, la planification, les transferts, le suivi des prospects et l'infrastructure open source.",
+      "Mises à jour produit et guides pratiques sur la réponse téléphonique IA, les appels manqués, la planification, les transferts et le suivi des prospects.",
     topicsHeading: "Sujets que nous couvrons",
     topics: [
       {
@@ -46,7 +46,7 @@ const pageCopy = {
   es: {
     h1: "Blog de recepcionistas con IA y novedades del producto",
     intro:
-      "Novedades del producto y guías prácticas sobre atención telefónica con IA, llamadas perdidas, programación de citas, enrutamiento de llamadas, seguimiento de clientes potenciales e infraestructura de recepción de código abierto.",
+      "Novedades del producto y guías prácticas sobre atención telefónica con IA, llamadas perdidas, programación de citas, enrutamiento de llamadas y seguimiento de clientes potenciales.",
     topicsHeading: "Temas que tratamos",
     topics: [
       {
@@ -59,7 +59,7 @@ const pageCopy = {
   sr: {
     h1: "Blog o AI recepcionerima i novosti o proizvodu",
     intro:
-      "Novosti o proizvodu i praktični vodiči o AI odgovaranju na pozive, propuštenim pozivima, zakazivanju termina, preusmeravanju poziva, praćenju potencijalnih klijenata i infrastrukturi recepcionera otvorenog koda.",
+      "Novosti o proizvodu i praktični vodiči o AI odgovaranju na pozive, propuštenim pozivima, zakazivanju termina, preusmeravanju poziva i praćenju potencijalnih klijenata.",
     topicsHeading: "Teme kojima se bavimo",
     topics: [
       {

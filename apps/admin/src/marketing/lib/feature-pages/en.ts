@@ -694,11 +694,11 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "question": "Do I need to register a number for texting?",
-        "answer": "No. On RINGTOZ cloud, texts go out from a toll-free number that RINGTOZ owns and has verified. A self-hosted deployment sends from its own Twilio number."
+        "answer": "No. Texts go out from a toll-free number that RINGTOZ owns and has verified."
       },
       {
         "question": "Which countries can RINGTOZ text?",
-        "answer": "The United States, Canada and Puerto Rico on RINGTOZ cloud."
+        "answer": "The United States, Canada and Puerto Rico."
       },
       {
         "question": "Do customers have to accept texts to book?",

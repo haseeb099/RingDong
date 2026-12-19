@@ -1,6 +1,4 @@
-import discordIcon from "@iconify-icons/logos/discord-icon"
 import { RingtozLogo } from "@/marketing/components/system/RingtozLogo"
-import { Icon } from "@iconify/react/offline"
 import { Separator } from "@/marketing/components/ui/separator"
 import {
   languageSwitcherLinks,
@@ -26,8 +24,6 @@ const footerCopy = {
     afterHours: "24/7 & after-hours",
     whiteLabel: "White-label platform",
     developers: "Developers",
-    selfHosted: "Self-hosting",
-    selfHostedPricing: "Self-hosted support",
     apiDocs: "API & discovery",
     mcpServer: "MCP server",
     resources: "Resources",
@@ -64,8 +60,6 @@ const footerCopy = {
     afterHours: "Service 24h/24 et hors horaires",
     whiteLabel: "Marque blanche",
     developers: "Développeurs",
-    selfHosted: "Auto-hébergement",
-    selfHostedPricing: "Support auto-hébergé",
     apiDocs: "API publique",
     mcpServer: "Serveur MCP",
     resources: "Ressources",
@@ -102,8 +96,6 @@ const footerCopy = {
     afterHours: "Servicio 24/7 y fuera de horario",
     whiteLabel: "Marca blanca",
     developers: "Desarrolladores",
-    selfHosted: "Autoalojamiento",
-    selfHostedPricing: "Soporte autoalojado",
     apiDocs: "API pública",
     mcpServer: "Servidor MCP",
     resources: "Recursos",
@@ -140,8 +132,6 @@ const footerCopy = {
     afterHours: "Rad 24/7 i van radnog vremena",
     whiteLabel: "White-label platforma",
     developers: "Programeri",
-    selfHosted: "Samostalno hostovanje",
-    selfHostedPricing: "Podrška za hostovanje",
     apiDocs: "Javni API",
     mcpServer: "MCP server",
     resources: "Resursi",
@@ -193,8 +183,6 @@ const footerSections = (locale: Locale) => {
     {
       title: copy.developers,
       links: [
-        { label: copy.selfHosted, href: "/solutions/self-hosted-ai-receptionist/" },
-        { label: copy.selfHostedPricing, href: "/pricing/self-hosted/" },
         { label: copy.apiDocs, href: "/docs/api/" },
         { label: copy.mcpServer, href: "/features/mcp/" },
       ],
@@ -215,7 +203,6 @@ const footerSections = (locale: Locale) => {
       links: [
         { label: copy.about, href: "/about/" },
         { label: copy.contact, href: "mailto:hello@ringtoz.com" },
-        { label: "Discord", href: "https://discord.example/ringtoz" },
         { label: copy.privacy, href: "/privacy/" },
         { label: copy.cookiePolicy, href: "/cookie-policy/" },
         { label: copy.terms, href: "/terms/" },
@@ -256,19 +243,6 @@ export function Footer({ locale = "en", path }: FooterProps) {
             <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {MARKETING_TAGLINE[locale]}
             </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="https://discord.example/ringtoz"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-slate-900/20 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-              aria-label="Discord"
-              data-ph-capture-attribute-section="footer_social"
-              data-ph-capture-attribute-action="join_discord"
-              data-ph-capture-attribute-destination="https://discord.example/ringtoz"
-            >
-              <Icon icon={discordIcon} className="size-4.5" id="footer-discord" ssr />
-            </a>
           </div>
         </div>
 

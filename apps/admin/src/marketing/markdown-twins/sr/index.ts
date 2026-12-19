@@ -12,14 +12,14 @@ url: ${absoluteUrl("/sr/")}
 
 # RINGTOZ
 
-RINGTOZ je AI recepcioner otvorenog koda za male firme koje zavise od poziva, termina i brzog odgovora.
+RINGTOZ je AI recepcioner za male firme koje zavise od poziva, termina i brzog odgovora.
 
 ## Šta RINGTOZ radi
 
 - Odgovara na dolazne pozive 24 sata dnevno.
 - Koristi znanje o Vašoj firmi da odgovori na česta pitanja.
 - Kvalifikuje potencijalne klijente, zakazuje termine i preusmerava hitne zahteve.
-- Malim firmama daje recepciju otvorenog koda koju mogu same da provere.
+- Malim firmama daje recepciju koju mi hostujemo i ažuriramo.
 
 ## Javni resursi
 

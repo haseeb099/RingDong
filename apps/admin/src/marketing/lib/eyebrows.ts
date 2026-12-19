@@ -17,7 +17,6 @@ const eyebrows = {
   "home.control": ["Control", "Contrôle", "Control", "Kontrola"],
   "home.pricing": ["Pricing", "Tarifs", "Precios", "Cene"],
   "home.developers": ["Agencies & developers", "Agences et développeurs", "Agencias y desarrolladores", "Agencije i programeri"],
-  "home.openSource": ["Open source", "Open source", "Código abierto", "Otvoreni kod"],
   "home.byTrade": ["Specialized trades", "Métiers spécialisés", "Oficios especializados", "Specijalizovane delatnosti"],
   "pricing.hero": ["Pricing", "Tarifs", "Precios", "Cene"],
   "pricing.compare": ["Compare plans", "Comparer les forfaits", "Comparar planes", "Uporedite pakete"],
@@ -66,5 +65,4 @@ export const bespokeEyebrows = {
   businessFit: "Who it's for",
   capabilities: "Capabilities",
   revenue: "Revenue",
-  openSource: "Self-hosted",
 } as const

@@ -36,15 +36,8 @@ export const publicPages: PublicPage[] = [
     markdown: "/pricing.md",
   },
   {
-    path: "/pricing/self-hosted/",
-    title: "Self-Hosted AI Receptionist Pricing and Support",
-    description:
-      "Self-host RINGTOZ's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
-    markdown: "/pricing/self-hosted.md",
-  },
-  {
     path: "/white-label/",
-    title: "Open-source white-label AI receptionist",
+    title: "White-label AI receptionist platform for agencies",
     description:
       "Resell a white-label AI receptionist under your agency's brand and domain. Bill clients on your own Stripe, share one pool of minutes, and start free.",
     markdown: "/white-label.md",

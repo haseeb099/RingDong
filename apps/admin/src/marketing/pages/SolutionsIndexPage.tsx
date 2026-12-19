@@ -84,12 +84,6 @@ const copyByLocale = {
           "Book clients, answer service questions, and handle reschedules while providers stay with clients.",
       },
       {
-        title: "Self-hosted AI receptionist",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Run RINGTOZ on infrastructure you control when your team needs deployment and data-control flexibility.",
-      },
-      {
         title: "AI receptionist in Quebec",
         href: "/solutions/ai-receptionist-quebec/",
         description:
@@ -184,12 +178,6 @@ const copyByLocale = {
         href: "/solutions/ai-receptionist-for-salons-and-spas/",
         description:
           "Réservez les clients, répondez aux questions de service et gérez les changements de rendez‑vous pendant que les prestataires restent avec les clients.",
-      },
-      {
-        title: "Réceptionniste IA auto-hébergé",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Exécutez RINGTOZ sur votre propre infrastructure lorsque vous avez besoin de contrôle sur le déploiement et les données.",
       },
       {
         title: "Réceptionniste IA au Québec",
@@ -288,12 +276,6 @@ const copyByLocale = {
           "Reserve citas, responda preguntas sobre servicios y gestione cambios de cita mientras su personal sigue con los clientes.",
       },
       {
-        title: "Recepcionista con IA autoalojada",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Ejecute RINGTOZ en una infraestructura que usted controla cuando su equipo necesita flexibilidad en la implementación y el control de los datos.",
-      },
-      {
         title: "Recepcionista con IA en Quebec",
         href: "/solutions/ai-receptionist-quebec/",
         description:
@@ -388,12 +370,6 @@ const copyByLocale = {
         href: "/solutions/ai-receptionist-for-salons-and-spas/",
         description:
           "Zakazujte termine, odgovarajte na pitanja o uslugama i menjajte termine dok je osoblje sa klijentima.",
-      },
-      {
-        title: "Samostalno hostovan AI recepcioner",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Pokrenite RINGTOZ na infrastrukturi koju kontrolišete kada Vašem timu treba fleksibilnost u primeni i kontroli podataka.",
       },
       {
         title: "AI recepcioner u Kvebeku",

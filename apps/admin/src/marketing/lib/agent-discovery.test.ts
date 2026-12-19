@@ -12,10 +12,10 @@ import {
 describe("markdownAlternatePath", () => {
   it("does not advertise missing Markdown alternates for solution pages", () => {
     expect(
-      markdownAlternatePath("/solutions/self-hosted-ai-receptionist/")
+      markdownAlternatePath("/solutions/ai-receptionist-for-dental-offices/")
     ).toBeUndefined()
     expect(
-      markdownAlternatePath("/fr/solutions/self-hosted-ai-receptionist/")
+      markdownAlternatePath("/fr/solutions/ai-receptionist-for-dental-offices/")
     ).toBeUndefined()
   })
 

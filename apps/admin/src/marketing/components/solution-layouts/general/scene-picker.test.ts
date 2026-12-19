@@ -33,7 +33,7 @@ describe("general layout scenes", () => {
       const salons = getLocalizedSeoLandingPage(locale, "/solutions/ai-receptionist-for-salons-and-spas/")
       const about = getLocalizedSeoLandingPage(locale, "/about/")
       expect(salons && heroSceneFor(salons)).toEqual({ kind: "general", name: "salonDay" })
-      expect(about && heroSceneFor(about)).toEqual({ kind: "general", name: "repo" })
+      expect(about && heroSceneFor(about)).toEqual({ kind: "product", name: "summary" })
       expect(salons && sectionScenesFor(salons).map((scene) => scene.name)).toEqual([
         "stylists",
         "reschedule",

@@ -14,7 +14,7 @@ export const dentalOfficesFaqs: FaqItem[] = [
   {
     question: "Is RINGTOZ HIPAA compliant?",
     answer:
-      "RINGTOZ makes no HIPAA claim. For each call it saves the recording, a transcript, a one-line summary, the caller's number and the name they give, and any appointment it booked. Paid plans keep recordings and transcripts for 90 days and messages for 365 days. Free keeps them for 30 days. Self-hosting keeps RINGTOZ's copy of that data on your own servers, but Twilio and OpenAI still process the call audio. Check with your compliance officer before patients call.",
+      "RINGTOZ makes no HIPAA claim. For each call it saves the recording, a transcript, a one-line summary, the caller's number and the name they give, and any appointment it booked. Paid plans keep recordings and transcripts for 90 days and messages for 365 days. Free keeps them for 30 days. Twilio and OpenAI process the call audio. Check with your compliance officer before patients call.",
   },
   {
     question: "Can it book directly into Dentrix or Open Dental?",
@@ -34,7 +34,7 @@ export const dentalOfficesFaqs: FaqItem[] = [
   {
     question: "Can it book new patient appointments?",
     answer:
-      "Yes. It collects the new patient's name, phone number, insurance carrier, reason for the visit and preferred time, then books an open slot in Google Calendar, Cal.com or Calendly within your opening hours. You can also have it save the preferred time as a request for your team to confirm. If the patient agrees, it texts a confirmation and a reminder 24 hours before. On RINGTOZ Cloud, texts reach US and Canadian numbers.",
+      "Yes. It collects the new patient's name, phone number, insurance carrier, reason for the visit and preferred time, then books an open slot in Google Calendar, Cal.com or Calendly within your opening hours. You can also have it save the preferred time as a request for your team to confirm. If the patient agrees, it texts a confirmation and a reminder 24 hours before. Texts reach US and Canadian numbers.",
   },
   {
     question: "Which languages can patients speak?",

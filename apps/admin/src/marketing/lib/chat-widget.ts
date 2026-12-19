@@ -5,7 +5,7 @@
  *
  * It lives here rather than in a build variable because it belongs to the
  * production site and nothing else: the layout renders the widget only when
- * the build's site URL is https://ringtoz.com, so staging and self-hosted
+ * the build's site URL is https://ringtoz.com, so staging and other
  * builds never load it. Replace the placeholder key with one from the RINGTOZ
  * business's Website chat settings.
  *

@@ -10,7 +10,6 @@ import {
   PhoneCall,
   PhoneForwarded,
   Plug,
-  Server,
   Tag,
   Terminal,
   Webhook,
@@ -34,6 +33,5 @@ export const featureIcons: Record<FeatureId, LucideIcon> = {
   integrations: Webhook,
   mcp: Plug,
   api: Terminal,
-  selfHosting: Server,
   whiteLabel: Tag,
 }

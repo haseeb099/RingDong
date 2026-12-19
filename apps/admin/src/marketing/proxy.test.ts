@@ -30,7 +30,7 @@ describe("host routing", () => {
   });
 
   it.each([
-    ["https://www.ringtoz.com/solutions/self-hosted-ai-receptionist/?utm_source=test", "https://ringtoz.com/solutions/self-hosted-ai-receptionist/?utm_source=test"],
+    ["https://www.ringtoz.com/solutions/ai-phone-answering/?utm_source=test", "https://ringtoz.com/solutions/ai-phone-answering/?utm_source=test"],
     ["https://www.ringtoz.com/pricing", "https://ringtoz.com/pricing/"],
     ["https://www.ringtoz.com/llms.txt", "https://ringtoz.com/llms.txt"],
     ["https://www.ringtoz.com/feed.xml", "https://ringtoz.com/feed.xml"],

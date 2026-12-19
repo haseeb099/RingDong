@@ -80,25 +80,21 @@ const pageCopy = {
 
 const resourceLabels = {
   en: {
-    selfHosted: "Self-hosted deployment",
     calculator: "Missed-call revenue calculator",
     phoneAnswering: "AI phone answering",
     pricing: "Pricing",
   },
   fr: {
-    selfHosted: "Déploiement auto-hébergé",
     calculator: "Calculateur d'appels manqués",
     phoneAnswering: "Réponse téléphonique IA",
     pricing: "Tarifs",
   },
   es: {
-    selfHosted: "Implementación autoalojada",
     calculator: "Calculadora de llamadas perdidas",
     phoneAnswering: "Atención telefónica con IA",
     pricing: "Precios",
   },
   sr: {
-    selfHosted: "Samostalno hostovanje",
     calculator: "Kalkulator propuštenih poziva",
     phoneAnswering: "AI odgovaranje na pozive",
     pricing: "Cene",
@@ -106,7 +102,6 @@ const resourceLabels = {
 } satisfies Record<
   Locale,
   {
-    selfHosted: string
     calculator: string
     phoneAnswering: string
     pricing: string
@@ -230,14 +225,7 @@ export async function BlogPostPage({
   const displayedRelatedPosts = [...relatedPosts, ...fallbackRelatedPosts]
   const slug = blogCanonicalSlug(entry)
   const labels = resourceLabels[locale]
-  const productResources = slug.includes("open-source")
-    ? [
-        {
-          label: labels.selfHosted,
-          href: "/solutions/self-hosted-ai-receptionist/",
-        },
-      ]
-    : slug.includes("savings")
+  const productResources = slug.includes("savings")
       ? [
           {
             label: labels.calculator,

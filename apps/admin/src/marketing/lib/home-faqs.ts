@@ -33,9 +33,9 @@ export const homeFaqs: FaqItem[] = [
       "RINGTOZ handles routine questions, appointment bookings, caller intake, and after-hours coverage. Transfer urgent emergencies, sensitive conversations, and complex negotiations directly to your team.",
   },
   {
-    question: "Is RINGTOZ open source?",
+    question: "Do I need to install or host anything?",
     answer:
-      "Yes. RINGTOZ is open source under the MIT license. Use RINGTOZ Cloud for a managed setup or self-host the platform when you want full control over your infrastructure and customer data.",
+      "No. We host, monitor and update RINGTOZ for you. You sign up, connect a phone number and your calendar, and it starts answering.",
   },
   {
     question: "How much does RINGTOZ cost?",
@@ -83,9 +83,9 @@ export const homeFaqsFr: FaqItem[] = [
       "RINGTOZ convient aux questions courantes, prises de rendez-vous, collectes d'information et appels hors horaires. Transférez à votre équipe les cas urgents, les situations sensibles et les demandes complexes.",
   },
   {
-    question: "RINGTOZ est-il open source ?",
+    question: "Dois-je installer ou héberger quelque chose ?",
     answer:
-      "Oui. RINGTOZ est publié sous licence MIT. Utilisez RINGTOZ Cloud pour une solution gérée ou auto-hébergez la plateforme sur votre propre infrastructure.",
+      "Non. Nous hébergeons, surveillons et mettons à jour RINGTOZ pour vous. Vous créez un compte, connectez un numéro et votre agenda, et il commence à répondre.",
   },
   {
     question: "Combien coûte RINGTOZ ?",
@@ -134,9 +134,9 @@ export const homeFaqsEs: FaqItem[] = [
       "RINGTOZ resuelve preguntas frecuentes, reservas, toma de datos y atención fuera de horario. Transfiera a su equipo las urgencias, las situaciones delicadas y las negociaciones complejas.",
   },
   {
-    question: "¿RINGTOZ es de código abierto?",
+    question: "¿Tengo que instalar o alojar algo?",
     answer:
-      "Sí. RINGTOZ es de código abierto bajo licencia MIT. Puede usar RINGTOZ Cloud como servicio gestionado o autoalojar el sistema en sus propios servidores.",
+      "No. Nosotros alojamos, supervisamos y actualizamos RINGTOZ por usted. Crea una cuenta, conecta un número y su calendario, y empieza a contestar.",
   },
   {
     question: "¿Cuánto cuesta RINGTOZ?",
@@ -183,9 +183,9 @@ export const homeFaqsSr: FaqItem[] = [
       "RINGTOZ preuzima česta pitanja, zakazivanje termina, prijem podataka i pozive van radnog vremena. Hitne slučajeve, osetljive situacije i složene dogovore preusmerite svom timu.",
   },
   {
-    question: "Da li je RINGTOZ otvorenog koda?",
+    question: "Da li moram nešto da instaliram ili hostujem?",
     answer:
-      "Da. RINGTOZ je dostupan pod MIT licencom. Možete koristiti RINGTOZ Cloud ili sami hostovati ceo sistem na sopstvenim serverima.",
+      "Ne. Mi hostujemo, nadgledamo i ažuriramo RINGTOZ umesto vas. Napravite nalog, povežete broj i kalendar, i on počinje da odgovara.",
   },
   {
     question: "Koliko košta RINGTOZ?",

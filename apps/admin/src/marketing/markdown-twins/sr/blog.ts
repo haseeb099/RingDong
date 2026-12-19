@@ -8,7 +8,7 @@ export const GET = async () => {
 
   const markdown = `# Blog o AI recepcionerima i novosti o proizvodu
 
-Novosti o proizvodu i praktični saveti o AI odgovaranju na pozive, propuštenim pozivima, zakazivanju termina, preusmeravanju poziva, praćenju potencijalnih klijenata i infrastrukturi recepcionera otvorenog koda.
+Novosti o proizvodu i praktični saveti o AI odgovaranju na pozive, propuštenim pozivima, zakazivanju termina, preusmeravanju poziva, praćenju potencijalnih klijenata i vođenju poslovne telefonske linije uz AI.
 
 ## Članci
 

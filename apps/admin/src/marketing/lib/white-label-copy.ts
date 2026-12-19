@@ -29,10 +29,10 @@ export type WhiteLabelCopy = {
     card: WhiteLabelCard & { cta: string }
   }
   console: { title: string; body: string }
-  selfHost: { eyebrow: string; title: string; body: string; cta: string }
+  partnerApi: { eyebrow: string; title: string; body: string; cta: string }
   pool: { title: string; body: string }
   receptionist: { eyebrow: string; title: string; body: string; cta: string }
-  related: { features: string; pricing: string; affiliate: string; selfHosted: string }
+  related: { features: string; pricing: string; affiliate: string; mcp: string }
   seo: { serviceName: string; serviceType: string; serviceDescription: string; audience: string }
   heroArt: { brand: string; clients: string; prices: string }
   shots: {
@@ -118,12 +118,12 @@ const en: WhiteLabelCopy = {
     body:
       "Create a business, start it from one of your templates, and open any client's dashboard when they need help. That business's audit log records each visit.",
   },
-  selfHost: {
-    eyebrow: "Self-hosted",
-    title: "Run the whole program on your own servers",
+  partnerApi: {
+    eyebrow: "Partner API",
+    title: "Set up clients from your own tools",
     body:
-      "RINGTOZ is open source under the MIT license, and every partner feature works when you host it yourself: your brand and domains, the console, packages on your Stripe and the shared pool. Your calls run on your own Twilio and OpenAI accounts, and their records stay in your database. RINGTOZ charges no license fee.",
-    cta: "See how self-hosting works",
+      "Create businesses, apply your templates and packages, and invite clients through the partner API, the CLI or an AI assistant over MCP. We host, monitor and update the platform for every business you add.",
+    cta: "See the API",
   },
   pool: {
     title: "One pool for all your clients",
@@ -141,7 +141,7 @@ const en: WhiteLabelCopy = {
     features: "Receptionist features",
     pricing: "Business plans",
     affiliate: "Affiliate program",
-    selfHosted: "Self-hosted deployment",
+    mcp: "API and MCP",
   },
   seo: {
     serviceName: "RINGTOZ white-label partner program",
@@ -270,12 +270,12 @@ const fr: WhiteLabelCopy = {
     body:
       "Créez une entreprise, partez de l'un de vos modèles et ouvrez le tableau de bord d'un client quand il a besoin d'aide. Le journal d'audit de l'entreprise garde une trace de chaque visite.",
   },
-  selfHost: {
-    eyebrow: "Auto-hébergé",
-    title: "Faites tourner tout le programme sur vos serveurs",
+  partnerApi: {
+    eyebrow: "API partenaire",
+    title: "Installez vos clients depuis vos propres outils",
     body:
-      "RINGTOZ est open source sous licence MIT, et chaque fonction partenaire marche quand vous l'hébergez vous-même : votre marque et vos domaines, la console, les formules sur votre Stripe et la réserve commune. Vos appels passent par vos propres comptes Twilio et OpenAI, et leurs données restent dans votre base. RINGTOZ ne facture aucune licence.",
-    cta: "Voir comment marche l'auto-hébergement",
+      "Créez des entreprises, appliquez vos modèles et vos formules et invitez vos clients avec l'API partenaire, le CLI ou un assistant IA via MCP. Nous hébergeons, surveillons et mettons à jour la plateforme pour chaque entreprise que vous ajoutez.",
+    cta: "Voir l'API",
   },
   pool: {
     title: "Une seule réserve pour tous vos clients",
@@ -293,7 +293,7 @@ const fr: WhiteLabelCopy = {
     features: "Fonctionnalités de la réceptionniste",
     pricing: "Forfaits pour entreprises",
     affiliate: "Programme d'affiliation",
-    selfHosted: "Déploiement auto-hébergé",
+    mcp: "API et MCP",
   },
   seo: {
     serviceName: "Programme partenaire RINGTOZ en marque blanche",
@@ -422,12 +422,12 @@ const es: WhiteLabelCopy = {
     body:
       "Cree un negocio, empiece desde una de sus plantillas y abra el panel de un cliente cuando necesite ayuda. El historial de auditoría del negocio registra cada visita.",
   },
-  selfHost: {
-    eyebrow: "Autoalojado",
-    title: "Ejecute todo el programa en sus propios servidores",
+  partnerApi: {
+    eyebrow: "API de socios",
+    title: "Configure clientes desde sus propias herramientas",
     body:
-      "RINGTOZ es de código abierto con licencia MIT, y cada función de socio funciona cuando lo aloja usted mismo: su marca y sus dominios, la consola, los paquetes en su Stripe y la bolsa compartida. Sus llamadas usan sus propias cuentas de Twilio y OpenAI, y sus registros se quedan en su base de datos. RINGTOZ no cobra ninguna licencia.",
-    cta: "Ver cómo funciona el autoalojamiento",
+      "Cree negocios, aplique sus plantillas y paquetes e invite a sus clientes con la API de socios, el CLI o un asistente de IA mediante MCP. Nosotros alojamos, supervisamos y actualizamos la plataforma para cada negocio que añada.",
+    cta: "Ver la API",
   },
   pool: {
     title: "Una sola bolsa para todos sus clientes",
@@ -445,7 +445,7 @@ const es: WhiteLabelCopy = {
     features: "Funciones de la recepcionista",
     pricing: "Planes para negocios",
     affiliate: "Programa de afiliados",
-    selfHosted: "Despliegue autoalojado",
+    mcp: "API y MCP",
   },
   seo: {
     serviceName: "Programa de socios de marca blanca de RINGTOZ",
@@ -574,12 +574,12 @@ const sr: WhiteLabelCopy = {
     body:
       "Napravite firmu, pokrenite je iz nekog svog šablona i otvorite kontrolnu tablu klijenta kad mu zatreba pomoć. Dnevnik revizije te firme beleži svaku posetu.",
   },
-  selfHost: {
-    eyebrow: "Samostalno hostovanje",
-    title: "Pokrenite ceo program na svojim serverima",
+  partnerApi: {
+    eyebrow: "Partnerski API",
+    title: "Podesite klijente iz svojih alata",
     body:
-      "RINGTOZ je otvorenog koda pod MIT licencom, i svaka partnerska funkcija radi kada ga sami hostujete: vaš brend i domeni, konzola, ponude preko vašeg Stripe-a i zajednički fond. Pozivi idu preko vaših Twilio i OpenAI naloga, a podaci o njima ostaju u vašoj bazi. RINGTOZ ne naplaćuje licencu.",
-    cta: "Pogledajte kako radi samostalno hostovanje",
+      "Pravite firme, primenjujte svoje šablone i ponude i pozivajte klijente preko partnerskog API-ja, CLI-ja ili AI asistenta putem MCP-a. Mi hostujemo, nadziremo i ažuriramo platformu za svaku firmu koju dodate.",
+    cta: "Pogledajte API",
   },
   pool: {
     title: "Jedan fond za sve klijente",
@@ -597,7 +597,7 @@ const sr: WhiteLabelCopy = {
     features: "Funkcije recepcionera",
     pricing: "Paketi za firme",
     affiliate: "Program preporuka",
-    selfHosted: "Samostalno hostovanje",
+    mcp: "API i MCP",
   },
   seo: {
     serviceName: "RINGTOZ white-label partnerski program",

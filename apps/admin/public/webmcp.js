@@ -34,7 +34,7 @@
       execute: async () => ({
         name: "RINGTOZ",
         description:
-          "Open-source AI receptionist for answering calls, qualifying leads, booking appointments, and transferring urgent calls.",
+          "AI receptionist for answering calls, qualifying leads, booking appointments, and transferring urgent calls.",
         urls,
       }),
     },
@@ -161,7 +161,7 @@
             name: "Enterprise",
             priceUsdMonthly: null,
             description:
-              "Custom pricing for higher volume, multiple numbers, and self-hosting implementation support.",
+              "Custom pricing for higher volume, multiple numbers, and onboarding support.",
           },
         ],
       }),

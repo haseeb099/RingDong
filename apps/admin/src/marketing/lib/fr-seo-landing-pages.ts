@@ -57,18 +57,18 @@ const tradeCopy = (
 
 export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
   "/about/": frenchPage("/about/", {
-    title: "À propos de RINGTOZ | Réceptionniste IA open source",
+    title: "À propos de RINGTOZ | Réceptionniste IA pour petites entreprises",
     description:
-      "RINGTOZ, réceptionniste IA open source pour petites entreprises, répond à vos appels, prend les rendez-vous et passe les appels à votre équipe.",
+      "RINGTOZ, réceptionniste IA pour petites entreprises, répond à vos appels jour et nuit, prend les rendez-vous, capte les demandes et passe les appels à votre équipe.",
     eyebrow: "À propos",
-    h1: "RINGTOZ est un réceptionniste IA open source pour les petites entreprises",
+    h1: "RINGTOZ est un réceptionniste IA pour les petites entreprises",
     intro:
-      "Nous avons créé RINGTOZ pour les propriétaires qui manquent des appels pendant qu’ils servent un client. Il répond à votre téléphone, prend les rendez-vous dans Google Calendar, Cal.com ou Calendly et passe l’appel à votre équipe quand un client a besoin d’une personne. Le code est public sous licence MIT : utilisez RINGTOZ Cloud ou installez-le sur votre propre serveur.",
+      "Nous avons créé RINGTOZ pour les propriétaires qui manquent des appels pendant qu’ils servent un client. Il répond à votre téléphone jour et nuit, prend les rendez-vous dans Google Calendar, Cal.com ou Calendly et passe l’appel à votre équipe quand un client a besoin d’une personne. Vous gérez les appels, les demandes et les conversations dans un seul tableau de bord.",
     imageAlt:
-      "Le code de RINGTOZ sur GitHub, qui fonctionne sur RINGTOZ Cloud ou sur votre propre serveur",
+      "RINGTOZ qui répond aux appels, réserve les rendez-vous et envoie des résumés au propriétaire",
     proofPoints: [
-      "Code sous licence MIT sur GitHub",
-      "Fonctionne sur RINGTOZ Cloud ou sur votre serveur",
+      "Répond aux appels 24 h sur 24 sur votre numéro",
+      "Hébergé et mis à jour par notre équipe",
       "Appels, rendez-vous, transferts et résumés dans un seul tableau de bord",
     ],
     sections: [
@@ -82,12 +82,12 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         ],
       },
       {
-        title: "Vous pouvez lire comment il décide quoi faire pendant un appel",
-        body: "Votre réceptionniste parle à vos clients, lit votre agenda et décide quand vous réveiller. Vous devriez pouvoir vérifier comment il fait ces choix. Tout RINGTOZ se trouve sur GitHub sous licence MIT, et chacun peut le lire, l’exécuter ou le modifier.",
+        title: "Vous voyez ce qu’il a fait à chaque appel",
+        body: "Votre réceptionniste parle à vos clients, lit votre agenda et décide quand vous réveiller. Vous devriez pouvoir vérifier ces choix. Chaque appel de votre tableau de bord a un résumé, une transcription, un enregistrement et un résultat.",
         points: [
-          "Lisez vous-même les consignes, les outils et le traitement des appels",
-          "Commencez sur RINGTOZ Cloud et passez à votre propre serveur plus tard",
-          "Copiez le projet et adaptez-le à votre façon de travailler",
+          "Voyez pourquoi un appel a été transféré ou transformé en message",
+          "Modifiez les règles en langage courant et testez-les par un appel dans le navigateur",
+          "Reliez vos autres outils par webhooks, Zapier, l’API ou MCP",
         ],
       },
       {
@@ -101,7 +101,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Vous décidez ce qu’il dit, réserve et transfère",
-        body: "Vous écrivez les règles en langage courant : ce que le réceptionniste peut dire aux appelants, ce qu’il peut réserver et quand il vous passe l’appel. Sur RINGTOZ Cloud, nous gérons l’hébergement, la surveillance et les mises à jour. Sur votre propre serveur, vous exécutez le même code.",
+        body: "Vous écrivez les règles en langage courant : ce que le réceptionniste peut dire aux appelants, ce qu’il peut réserver et quand il vous passe l’appel. Nous gérons l’hébergement, la surveillance et les mises à jour, et vous gardez votre temps pour votre entreprise.",
         points: [
           "Ajoutez votre site web, vos documents, vos services et vos heures à ses connaissances",
           "Consultez le résumé, la transcription et le résultat de chaque appel dans le tableau de bord",
@@ -117,7 +117,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
     ],
     ctaHeading: "Essayez RINGTOZ avec vos propres appels",
     ctaBody:
-      "Commencez avec le forfait gratuit et ses 30 minutes vocales par mois, sans carte, ou lisez d’abord le code sur GitHub.",
+      "Commencez avec le forfait gratuit et ses 30 minutes vocales par mois, sans carte.",
   }),
 
   "/solutions/after-hours-answering-service/": frenchPage(
@@ -276,7 +276,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Les nouveaux patients réservent dès le premier appel",
-          body: "RINGTOZ recueille l’assureur du patient et le motif de la visite, propose des plages libres pendant vos heures d’ouverture et réserve l’examen dans Google Calendar, Cal.com ou Calendly. Si vous préférez confirmer chaque visite vous-même, réglez-le pour qu’il enregistre l’heure souhaitée comme une demande pour votre équipe. Les patients qui acceptent reçoivent une confirmation par texto et un rappel la veille. Sur RINGTOZ Cloud, les textos vont aux numéros américains et canadiens.",
+          body: "RINGTOZ recueille l’assureur du patient et le motif de la visite, propose des plages libres pendant vos heures d’ouverture et réserve l’examen dans Google Calendar, Cal.com ou Calendly. Si vous préférez confirmer chaque visite vous-même, réglez-le pour qu’il enregistre l’heure souhaitée comme une demande pour votre équipe. Les patients qui acceptent reçoivent une confirmation par texto et un rappel la veille. Les textos vont aux numéros américains et canadiens.",
           points: [
             "Réserve pour le cabinet, ou pour chaque dentiste et hygiéniste",
             "Les patients peuvent déplacer ou annuler depuis le numéro qui a servi à réserver, si vous activez les modifications de rendez-vous",
@@ -332,7 +332,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "RINGTOZ est-il conforme à HIPAA ?",
           answer:
-            "RINGTOZ ne revendique aucune conformité HIPAA. Pour chaque appel, il conserve l’enregistrement, une transcription, un résumé d’une ligne, le numéro de l’appelant et le nom qu’il donne, ainsi que tout rendez-vous réservé. Les forfaits payants gardent les enregistrements et les transcriptions 90 jours, et les messages 365 jours. Le forfait gratuit les garde 30 jours. L’auto-hébergement garde la copie de ces données détenue par RINGTOZ sur vos propres serveurs, mais Twilio et OpenAI traitent tout de même l’audio des appels. Vérifiez auprès de votre responsable de la conformité avant que les patients appellent.",
+            "RINGTOZ ne revendique aucune conformité HIPAA. Pour chaque appel, il conserve l’enregistrement, une transcription, un résumé d’une ligne, le numéro de l’appelant et le nom qu’il donne, ainsi que tout rendez-vous réservé. Les forfaits payants gardent les enregistrements et les transcriptions 90 jours, et les messages 365 jours. Le forfait gratuit les garde 30 jours. Twilio et OpenAI traitent l’audio des appels. Vérifiez auprès de votre responsable de la conformité avant que les patients appellent.",
         },
         {
           question:
@@ -353,7 +353,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Peut-il réserver les rendez-vous des nouveaux patients ?",
           answer:
-            "Oui. Il recueille le nom du nouveau patient, son numéro de téléphone, son assureur, le motif de la visite et l’heure souhaitée, puis réserve une plage libre dans Google Calendar, Cal.com ou Calendly pendant vos heures d’ouverture. Vous pouvez aussi lui demander d’enregistrer l’heure souhaitée comme une demande que votre équipe confirme. Si le patient accepte, il lui envoie par texto une confirmation et un rappel 24 heures avant. Sur RINGTOZ Cloud, les textos vont aux numéros américains et canadiens.",
+            "Oui. Il recueille le nom du nouveau patient, son numéro de téléphone, son assureur, le motif de la visite et l’heure souhaitée, puis réserve une plage libre dans Google Calendar, Cal.com ou Calendly pendant vos heures d’ouverture. Vous pouvez aussi lui demander d’enregistrer l’heure souhaitée comme une demande que votre équipe confirme. Si le patient accepte, il lui envoie par texto une confirmation et un rappel 24 heures avant. Les textos vont aux numéros américains et canadiens.",
         },
         {
           question: "Dans quelles langues les patients peuvent-ils parler ?",
@@ -388,10 +388,6 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         {
           label: "Prise de rendez-vous par IA",
           href: "/solutions/ai-appointment-scheduler/",
-        },
-        {
-          label: "Réceptionniste IA auto-hébergé",
-          href: "/solutions/self-hosted-ai-receptionist/",
         },
         { label: "Tarifs", href: "/pricing/" },
       ],
@@ -480,7 +476,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Envoie-t-il des rappels de rendez-vous ?",
           answer:
-            "Oui. Les clients qui acceptent les textos pendant l’appel reçoivent une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation s’ils annulent. Sur RINGTOZ Cloud, ces textos ne vont qu’aux numéros des États-Unis et du Canada, et vous ne pouvez modifier ni leur moment d’envoi ni leur texte.",
+            "Oui. Les clients qui acceptent les textos pendant l’appel reçoivent une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation s’ils annulent. Ces textos ne vont qu’aux numéros des États-Unis et du Canada, et vous ne pouvez modifier ni leur moment d’envoi ni leur texte.",
         },
         {
           question: "Peut-il répondre aux questions sur les prix et les services ?",
@@ -528,125 +524,6 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
     }
   ),
 
-  "/solutions/self-hosted-ai-receptionist/": frenchPage(
-    "/solutions/self-hosted-ai-receptionist/",
-    {
-      title: "Réceptionniste IA auto-hébergé et open source | RINGTOZ",
-      description:
-        "RINGTOZ, réceptionniste IA auto-hébergé et open source, tourne sur votre serveur avec Docker Compose ou Railway. Vos enregistrements restent chez vous.",
-      eyebrow: "Auto-hébergement",
-      h1: "Un réceptionniste IA auto-hébergé qui garde vos dossiers d’appel sur votre serveur",
-      intro:
-        "Un réceptionniste IA hébergé conserve les enregistrements de vos clients sur les serveurs de quelqu’un d’autre. RINGTOZ répond à vos appels, réserve les rendez-vous et prend les messages depuis un serveur que vous gérez, et y conserve chaque enregistrement, transcription et contact.",
-      heroFootnote:
-        "L’auto-hébergement est gratuit sous licence MIT. Vous payez directement votre hébergeur, Twilio et OpenAI.",
-      imageAlt:
-        "RINGTOZ installé comme réceptionniste IA auto-hébergé sur votre propre serveur",
-      proofPoints: [
-        "Un seul serveur avec 2 vCPU et 4 Go de RAM",
-        "Docker Compose ou le modèle Railway",
-        "Vos propres comptes Twilio et OpenAI",
-      ],
-      sections: [
-        {
-          title: "Docker Compose sur un seul serveur",
-          body: "Un seul fichier docker-compose.yml fait tourner le tableau de bord, le worker, PostgreSQL, Redis et Caddy sur une machine. Un script remplit chaque mot de passe et chaque secret. Il vous reste à ajouter votre domaine, votre clé OpenAI et vos identifiants Twilio.",
-          points: [
-            "Docker Engine 24 ou plus récent, avec Compose v2",
-            "Node.js 22 ou plus récent pour générer les secrets",
-            "Un domaine en HTTPS pour le tableau de bord",
-          ],
-        },
-        {
-          title: "Le modèle Railway",
-          body: "Railway crée les services, les bases de données et un compartiment de stockage, et génère chaque secret. Vous collez votre clé OpenAI et vos identifiants Twilio. Les appels de test dans le navigateur fonctionnent dès la fin du déploiement.",
-          points: [
-            "Mots de passe et secrets générés par Railway",
-            "Votre compte créé sur votre nouveau tableau de bord",
-            "Courriel, appels téléphoniques et Google Calendar à configurer ensuite",
-          ],
-        },
-        {
-          title: "Vos dossiers d’appel restent sur votre serveur",
-          body: "Les enregistrements, les transcriptions, les contacts et les réglages sont stockés dans la base PostgreSQL et le stockage que vous gérez, et vous choisissez comment les sauvegarder. Twilio et OpenAI traitent quand même l’audio des appels en direct avec vos comptes. Vérifiez leurs conditions pour votre usage.",
-          points: [
-            "Rôles de base de données distincts et sécurité au niveau des lignes pour chaque service",
-            "Enregistrements sur un volume local ou dans un compartiment compatible S3",
-            "Traces, métriques et journaux envoyés vers tout service compatible OTLP",
-          ],
-        },
-        {
-          title: "Modifiez le code selon vos appels",
-          body: "Vous obtenez le même monorepo TypeScript qui fait tourner RINGTOZ Cloud. Modifiez les instructions du réceptionniste dans packages/agent-core, ou ajoutez un outil qui le relie aux logiciels que votre équipe utilise déjà.",
-          points: [
-            "Clavardage et embeddings vers tout point de terminaison compatible OpenAI",
-            "Appels vocaux sur OpenAI GPT-Live avec votre clé",
-          ],
-        },
-      ],
-      faqs: [
-        {
-          question: "Qu’est-ce qu’un réceptionniste IA auto-hébergé ?",
-          answer:
-            "Un réceptionniste IA auto-hébergé tourne sur un serveur que vous contrôlez plutôt que chez le fournisseur. Il répond toujours à vos appels, réserve les rendez-vous et prend les messages, mais le tableau de bord, la base de données et les enregistrements restent sur votre machine. RINGTOZ est open source sous licence MIT : vous pouvez l’installer vous-même.",
-        },
-        {
-          question: "RINGTOZ est-il open source ?",
-          answer:
-            "Oui. RINGTOZ est publié sous licence MIT. Vous pouvez lire, forker, modifier, partager et déployer le code. Gardez l’avis de droit d’auteur et d’autorisation avec les copies ou les parties importantes du logiciel.",
-        },
-        {
-          question: "Que faut-il pour l’auto-héberger ?",
-          answer:
-            "Le guide Docker Compose demande Docker Engine 24 ou plus récent avec Compose v2, Node.js 22 ou plus récent pour générer les secrets, et un serveur avec au moins 2 vCPU, 4 Go de RAM et un disque persistant. Les appels réels demandent aussi un domaine en HTTPS pour le tableau de bord et vos propres comptes Twilio et OpenAI. Les appels téléphoniques ajoutent un trunk SIP Elastic de Twilio. Le modèle Railway configure les services et les bases de données pour vous.",
-        },
-        {
-          question: "Puis-je utiliser mon propre LLM ou ma propre clé d’API ?",
-          answer:
-            "Oui. Une installation auto-hébergée fonctionne avec vos propres clés. Le clavardage du site et les embeddings des connaissances acceptent tout point de terminaison compatible OpenAI : vous pouvez les diriger vers un autre fournisseur ou vers un modèle que vous hébergez, s’il gère les appels d’outils et si le modèle d’embeddings renvoie 1 536 dimensions. Les appels vocaux passent par OpenAI GPT-Live avec votre propre compte OpenAI.",
-        },
-        {
-          question: "Combien coûte l’auto-hébergement ?",
-          answer:
-            "RINGTOZ ne facture aucuns frais de licence pour l’auto-hébergement. Vous payez votre hébergeur, Twilio pour les numéros et les minutes d’appel, et OpenAI pour les appels, chacun avec votre propre compte. Comptez les heures que votre équipe passera sur les mises à jour, les sauvegardes et la surveillance avant de comparer avec un forfait Cloud.",
-        },
-        {
-          question: "Comment fonctionnent les mises à jour ?",
-          answer:
-            "Sauvegardez PostgreSQL et votre stockage, récupérez la nouvelle version sur GitHub, lisez ses migrations et ses nouvelles variables, puis reconstruisez et redémarrez. Le migrateur applique les changements à la base avant le démarrage du tableau de bord et du worker. Figez la version que vous avez testée plutôt que de déployer chaque changement du projet.",
-        },
-        {
-          question: "Qu’en est-il de la confidentialité et de la conformité ?",
-          answer:
-            "L’auto-hébergement place l’application et les données d’entreprise qu’elle stocke sur une infrastructure que vous contrôlez. Twilio, OpenAI, votre hébergeur et chaque intégration que vous branchez traitent quand même une partie de chaque appel. Vérifiez comment chacun traite les données et faites votre propre évaluation de confidentialité et de conformité.",
-        },
-        {
-          question: "Une agence peut-elle auto-héberger RINGTOZ pour ses clients ?",
-          answer:
-            "Oui. La licence MIT permet aux agences de modifier et de distribuer RINGTOZ pour leurs clients, et les fonctions de partenaire en marque blanche fonctionnent sur une installation auto-hébergée. Le nom, les logos et l’image de marque RINGTOZ restent soumis à des droits de marque distincts.",
-        },
-        {
-          question: "Offrez-vous du soutien pour les installations auto-hébergées ?",
-          answer:
-            "Oui. La communauté vous aide gratuitement sur Discord et dans les issues GitHub. Pour obtenir l’aide de notre équipe, achetez un forfait Support Premium ou Support Enterprise. Les deux ajoutent un support par courriel avec des délais de réponse cibles, ainsi que de l’aide pour installer et mettre à niveau votre déploiement. Enterprise vous donne aussi un canal Slack privé et un ingénieur attitré. La page des tarifs de l’auto-hébergement indique les prix et le contenu de chaque forfait.",
-        },
-      ],
-      faqHeading: "Questions sur les réceptionnistes IA auto-hébergés",
-      relatedLinks: [
-        {
-          label: "Guide d’auto-hébergement",
-          href: "https://docs.ringtoz.com/self-hosting/overview",
-        },
-        { label: "Tarifs de l’auto-hébergement", href: "/pricing/self-hosted/" },
-        { label: "Marque blanche", href: "/white-label/" },
-      ],
-      ctaHeading: "Installez RINGTOZ sur votre propre serveur",
-      ctaBody:
-        "Le guide d’auto-hébergement présente les services, les comptes fournisseurs et les sauvegardes dont vous vous occuperez. Le guide Docker Compose vous accompagne dans une installation sur un seul serveur.",
-      ctaPrimaryLabel: "Lire le guide d’auto-hébergement",
-      ctaPrimaryHref: "https://docs.ringtoz.com/self-hosting/overview",
-    }
-  ),
 
   "/solutions/ai-receptionist-for-plumbers/": tradeCopy(
     "/solutions/ai-receptionist-for-plumbers/",
@@ -1736,7 +1613,7 @@ export const restoredFrenchSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Où les données des appels sont-elles traitées ?",
           answer:
-            "RINGTOZ est une entreprise canadienne. Elle traite les données d’appel au Canada, aux États-Unis et dans les autres pays où ses fournisseurs, comme OpenAI et Twilio, exercent leurs activités, comme l’explique sa politique de confidentialité. Si les données doivent rester sur des serveurs que vous contrôlez, vous pouvez auto-héberger RINGTOZ.",
+            "RINGTOZ est une entreprise canadienne. Elle traite les données d’appel au Canada, aux États-Unis et dans les autres pays où ses fournisseurs, comme OpenAI et Twilio, exercent leurs activités, comme l’explique sa politique de confidentialité.",
         },
         {
           question: "Fonctionne-t-il avec mon logiciel de prise de rendez-vous ?",
