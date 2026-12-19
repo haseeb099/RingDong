@@ -223,7 +223,7 @@ export const apiPartnerTemplateSchema = z.object({
   id,
   name: z.string(),
   created_at: timestamp,
-  manifest: z.record(z.string(), z.unknown()).describe("The setup the template copies, in the format of ringdong onboard's manifest."),
+  manifest: z.record(z.string(), z.unknown()).describe("The setup the template copies, in the format of ringtoz onboard's manifest."),
 });
 
 export const apiPartnerTemplateCreateSchema = z.strictObject({
