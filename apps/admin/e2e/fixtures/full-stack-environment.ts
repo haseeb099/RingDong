@@ -2,6 +2,8 @@
 // its specs need to match. Every value is a throwaway: the carriers, Calendly,
 // Firecrawl and the embedding provider are fakes, and scripts/e2e-local.sh runs these specs after the others.
 
+import { pathToFileURL } from "node:url";
+
 // E2E_THIRD_PARTY_PORT moves the fakes off 18092 when another full-stack run holds it.
 export const THIRD_PARTY_PORT = Number(process.env.E2E_THIRD_PARTY_PORT ?? 18092);
 export const THIRD_PARTY_ORIGIN = `http://127.0.0.1:${THIRD_PARTY_PORT}`;
@@ -17,8 +19,9 @@ export const POLAR_EXTRA_NUMBERS_PRODUCT_ID = "e2e-extra-numbers-monthly";
 const polarProductIds = Object.fromEntries(["STARTER", "GROWTH", "SCALE"].flatMap((tier) => ["MONTHLY", "ANNUAL"].map((interval) => [`POLAR_PARTNER_${tier}_${interval}_PRODUCT_ID`, `e2e-${tier.toLowerCase()}-${interval.toLowerCase()}`])));
 
 export function fullStackEnvironment(baseURL: string, carrierRedirect: string): Record<string, string> {
+  const redirectHref = carrierRedirect.startsWith("file://") ? carrierRedirect : pathToFileURL(carrierRedirect).href;
   return {
-    NODE_OPTIONS: `--import=${carrierRedirect}`,
+    NODE_OPTIONS: `--import=${redirectHref}`,
     E2E_CARRIER_FAKE_URL: THIRD_PARTY_ORIGIN,
     DEPLOYMENT_MODE: "cloud",
     // Specs sign up and invite at example.invalid and example.test, which a production cloud build refuses otherwise.

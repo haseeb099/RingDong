@@ -20,6 +20,7 @@ export const DASHBOARD_NAMESPACES = ["common", "nav", "settings", "agent", "dash
  * a translation request.
  */
 export const PARTNER_NAMESPACES = ["common", "nav", "onboarding", "partner", "demos", "auth", "intros"];
+export const PLATFORM_NAMESPACES = ["common", "nav", "admin"];
 
 export function routeNamespaces(pathname: string): string[] {
   const section = stripLocalePrefix(pathname).split("/")[1] ?? "";
@@ -36,5 +37,6 @@ export function routeNamespaces(pathname: string): string[] {
   // A partner's host shows this, in onboarding's shell, to someone with no business there.
   if (section === "no-businesses") return ["common", "onboarding"];
   if (section === "partner") return PARTNER_NAMESPACES;
+  if (section === "platform") return PLATFORM_NAMESPACES;
   return DASHBOARD_NAMESPACES;
 }

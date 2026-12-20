@@ -1034,3 +1034,23 @@ export function MarketingEmailsSkeleton({ labels }: { labels: { title: string; l
     </section>
   );
 }
+
+/** Stands in for the platform super-admin console: KPI cards, section tabs, search bar, and workspace table. */
+export function PlatformConsoleSkeleton({
+  metricTitles,
+  tabLabels,
+}: {
+  metricTitles: ReadonlyArray<string>;
+  tabLabels: string[];
+}) {
+  return (
+    <div aria-busy="true" className="flex flex-col gap-6">
+      <MetricCardGridSkeleton count={4} titles={metricTitles} />
+      <TabsListSkeleton labels={tabLabels} />
+      <div className="flex items-center justify-between gap-4">
+        <TableSearchSkeleton />
+      </div>
+      <TableCardSkeleton columns={6} />
+    </div>
+  );
+}

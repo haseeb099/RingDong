@@ -114,3 +114,4 @@ export { recordCallSchedulingProgress } from "./callOutcome";
 export type { CallAction, CallActionAppointment, CallTextKind, CallTransferResult } from "./callActions";
 export * from "./teamActivity";
 export * from "./numberRegistrations";
+export * from "./platformAdmin";

@@ -74,6 +74,8 @@ const adminEnv = {
   // unless this is set. Specs that need a self-hosted business set it on the row.
   DEPLOYMENT_MODE: "cloud",
   E2E_ALLOW_RESERVED_EMAIL: "true",
+  PLATFORM_ADMIN_EMAILS: "platform-admin-e2e-0@example.invalid,platform-admin-e2e-1@example.invalid,platform-admin-e2e-2@example.invalid",
+  SECURITY_CONTACT_EMAIL: "security@ringtoz.test",
 };
 
 export default defineConfig({
@@ -82,11 +84,12 @@ export default defineConfig({
   testIgnore: ["**/visual-parity.e2e.ts", "**/new-operator-visual.e2e.ts", "**/loading-parity.e2e.ts", "**/invitation-parity.e2e.ts", ...(fullStack ? [] : ["**/full-stack/**"])],
   fullyParallel: false,
   // Operator fixtures share persisted active-workspace state across spec files.
-  ...(process.env.PARITY_OPERATOR_USER_ID || fullStack ? { workers: 1 } : {}),
+  ...(process.env.PARITY_OPERATOR_USER_ID || fullStack ? { workers: 1 } : process.env.PLAYWRIGHT_WORKERS ? { workers: Number(process.env.PLAYWRIGHT_WORKERS) } : {}),
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL,
+    timezoneId: "UTC",
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

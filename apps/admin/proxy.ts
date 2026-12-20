@@ -79,6 +79,8 @@ const hostOnlyPrefixes = [
   "/api/webhooks/",
   "/api/internal/",
   "/api/branding/initial",
+  "/platform",
+  "/api/platform",
   "/partner/signup",
   "/partner/login",
   "/api/partner/signup",

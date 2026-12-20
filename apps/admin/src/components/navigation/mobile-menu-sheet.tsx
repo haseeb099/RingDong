@@ -18,7 +18,7 @@ import { useAgents } from "@/hooks/use-agents";
 import { agentIdOf, levelFor, type Direction, type MenuLevel } from "@/lib/navigation-levels";
 import { useAccountMenu, useLeavePartnerBusiness, type NavigationUser } from "./account-menu";
 import { AgentMenu } from "./agent-menu";
-import { PartnerConsoleRow } from "./console-switch";
+import { PartnerConsoleRow, PlatformConsoleRow } from "./console-switch";
 import { BackRow, MenuGroup, MenuNavigationContext, MenuRow, useMenuLinkClick } from "./menu-parts";
 import { useNavLinks, type NavLink } from "./nav-group";
 import { openSearch, useSearchReady } from "./search-button";
@@ -59,7 +59,7 @@ function DrillRow({ icon: Icon, label, onSelect }: { icon: NavLink["icon"]; labe
  * Agents, Business and Settings, which open their menus in the sheet. One
  * list, so every row sits the same gap from the next.
  */
-function RootMenu({ closeThen, onDrill, partnerConsole }: { closeThen: (next?: () => void) => void; onDrill: (level: SheetLevel) => void; partnerConsole: boolean }) {
+function RootMenu({ closeThen, onDrill, partnerConsole, platformConsole }: { closeThen: (next?: () => void) => void; onDrill: (level: SheetLevel) => void; partnerConsole: boolean; platformConsole: boolean }) {
   const { t } = useTranslation("nav");
   const leave = useLeavePartnerBusiness();
   const pathname = usePathname();
@@ -73,6 +73,7 @@ function RootMenu({ closeThen, onDrill, partnerConsole }: { closeThen: (next?: (
   return (
     <MenuGroup>
       {partnerConsole ? <PartnerConsoleRow onLeave={leave ? () => void leave() : undefined} /> : null}
+      {platformConsole ? <PlatformConsoleRow /> : null}
       {searchReady ? (
         <SidebarMenuItem>
           <SidebarMenuButton onClick={() => closeThen(openSearch)}>
@@ -165,7 +166,7 @@ function useBack() {
 }
 
 /** The menu the sheet shows, which opens on the current page's section, as the sidebar does. */
-function SheetMenus({ closeThen, onFeedback, partnerConsole, user }: { closeThen: (next?: () => void) => void; onFeedback: () => void; partnerConsole: boolean; user: NavigationUser }) {
+function SheetMenus({ closeThen, onFeedback, partnerConsole, platformConsole, user }: { closeThen: (next?: () => void) => void; onFeedback: () => void; partnerConsole: boolean; platformConsole: boolean; user: NavigationUser }) {
   const pathname = usePathname();
   const back = useBack();
   const [state, setState] = useState<{ shown: SheetLevel; direction: Direction | null }>(() => ({ shown: levelFor(pathname), direction: null }));
@@ -173,7 +174,7 @@ function SheetMenus({ closeThen, onFeedback, partnerConsole, user }: { closeThen
   const { shown } = state;
   const agentId = agentIdOf(shown as MenuLevel);
   let menu: ReactNode;
-  if (shown === "root") menu = <RootMenu closeThen={closeThen} onDrill={show} partnerConsole={partnerConsole} />;
+  if (shown === "root") menu = <RootMenu closeThen={closeThen} onDrill={show} partnerConsole={partnerConsole} platformConsole={platformConsole} />;
   else {
     const { label, to } = back(shown);
     menu = <>
@@ -214,6 +215,7 @@ type MobileMenuSheetProps = {
   finalFocus: RefObject<HTMLElement | null>;
   onFeedback: () => void;
   partnerConsole: boolean;
+  platformConsole?: boolean;
   user: NavigationUser;
 };
 
@@ -223,7 +225,7 @@ type MobileMenuSheetProps = {
  * the tab bar, with the same menus and the account menu below them. While a
  * trial runs, its card is pinned to the bottom edge.
  */
-export function MobileMenuSheet({ closeThen, finalFocus, navigate, onFeedback, open, partnerConsole, user }: MobileMenuSheetProps) {
+export function MobileMenuSheet({ closeThen, finalFocus, navigate, onFeedback, open, partnerConsole, platformConsole = false, user }: MobileMenuSheetProps) {
   const { t } = useTranslation(["nav", "common"]);
   return (
     <Sheet onOpenChange={(next) => { if (!next) closeThen(); }} open={open}>
@@ -244,7 +246,7 @@ export function MobileMenuSheet({ closeThen, finalFocus, navigate, onFeedback, o
           </SheetClose>
         </div>
         <MenuNavigationContext.Provider value={navigate}>
-          <SheetMenus closeThen={closeThen} onFeedback={onFeedback} partnerConsole={partnerConsole} user={user} />
+          <SheetMenus closeThen={closeThen} onFeedback={onFeedback} partnerConsole={partnerConsole} platformConsole={platformConsole} user={user} />
         </MenuNavigationContext.Provider>
       </SheetContent>
     </Sheet>

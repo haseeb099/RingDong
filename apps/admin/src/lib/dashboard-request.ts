@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { localizePublicPath } from "@/lib/locale-path";
 import { localeFromRequestHeaders } from "@/lib/locale-request";
+import { isRequestUserPlatformAdmin } from "@/lib/platform-admin";
 import { NO_BUSINESSES_PATH, opensPartnerConsole, readResolvedBrand, requestBrandScope } from "@/lib/request-brand";
 
 /**
@@ -22,13 +23,14 @@ export const readDashboardRequest = cache(async () => {
   const session = await getSession(new Headers(requestHeaders));
   if (!session) redirect(localizePublicPath("/login", locale));
   const brand = requestBrandScope(requestHeaders);
-  const [onboarding, memberships, businesses] = await Promise.all([
+  const resolved = readResolvedBrand(requestHeaders);
+  const [onboarding, memberships, businesses, platformAdmin] = await Promise.all([
     getActiveOnboardingState(getAppDatabase().db, session.user.id, brand),
     listUserPartners({ db: getAppDatabase().db }, session.user.id),
     listUserBusinesses(getAppDatabase().db, session.user.id, brand),
+    resolved?.kind === "partner" ? Promise.resolve(false) : isRequestUserPlatformAdmin(session.user.id),
   ]);
   // The partners whose console opens here: on a partner's host, only that partner.
-  const resolved = readResolvedBrand(requestHeaders);
   const partners = memberships.filter(({ partnerId }) => opensPartnerConsole(resolved, partnerId));
   // Someone on a partner's team with no business of their own works in the partner console.
   if (onboarding.stage === "create_business" && !onboarding.businessId && partners.length > 0) redirect("/partner");
@@ -53,6 +55,7 @@ export const readDashboardRequest = cache(async () => {
     can: (capability: Capability) => capabilities.includes(capability),
     opensPartnerBilling,
     partnerConsole: partners.length > 0,
+    platformConsole: platformAdmin,
   };
 });
 

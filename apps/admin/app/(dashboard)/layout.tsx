@@ -30,7 +30,7 @@ async function loadAgents(request: { businessId: string | null; can: (capability
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const request = await readDashboardRequest();
-  const { capabilities, locale, localeSource, partnerConsole, user } = request;
+  const { capabilities, locale, localeSource, partnerConsole, platformConsole, user } = request;
   const cookieStore = await cookies();
   const [agents, seenPageIntros] = await Promise.all([loadAgents(request), loadSeenPageIntros(createDomainContext(), user.id, cookieStore)]);
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
@@ -41,6 +41,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         capabilities={capabilities}
         pageIntros={{ seen: seenPageIntros, businessId: request.businessId }}
         partnerConsole={partnerConsole}
+        platformConsole={platformConsole}
         sidebarOpen={sidebarOpen}
         user={{ email: user.email, name: user.name }}
       >

@@ -76,6 +76,20 @@ export async function startWidgetProvider(): Promise<{ server: Server; requests:
     }
     response.end("data: [DONE]\n\n");
   });
-  await new Promise<void>((resolve, reject) => { server.once("error", reject); server.listen(18090, "0.0.0.0", resolve); });
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const onError = (err: Error) => { server.off("listening", onListening); reject(err); };
+        const onListening = () => { server.off("error", onError); resolve(); };
+        server.once("error", onError);
+        server.once("listening", onListening);
+        server.listen(18090, "0.0.0.0");
+      });
+      break;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "EADDRINUSE" || attempt >= 40) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+  }
   return { server, requests };
 }

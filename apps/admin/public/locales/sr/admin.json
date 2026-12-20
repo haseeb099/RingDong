@@ -1,1 +1,112 @@
-{}
+{
+  "title": "Konzola platforme",
+  "actions": {
+    "refresh": "Osveži",
+    "dashboard": "Kontrolna tabla",
+    "suspend": "Suspenduj",
+    "reactivate": "Reaktiviraj",
+    "confirmSuspend": "Suspenduj radni prostor",
+    "confirmReactivate": "Reaktiviraj radni prostor",
+    "cancel": "Otkaži"
+  },
+  "search": {
+    "placeholder": "Pretraži radne prostore ili imejl adrese kupaca"
+  },
+  "metrics": {
+    "businesses": "Radni prostori",
+    "subscriptions": "Aktivne pretplate",
+    "revenue30d": "Neto prihod za 30 dana",
+    "voiceMinutes": "Mesečni minuti poziva",
+    "businessesDetail": "{{active}} aktivnih, {{suspended}} suspendovanih, {{onboarding}} u podešavanju",
+    "subscriptionsDetail": "{{pastDue}} dospelih, {{users}} potvrđenih naloga",
+    "revenueDetail": "{{total}} ukupan neto prihod",
+    "usageDetail": "{{chats}} razgovora, {{numbers}} aktivnih brojeva"
+  },
+  "tabs": {
+    "businesses": "Radni prostori",
+    "users": "Kupci",
+    "billing": "Naplata",
+    "numbers": "Brojevi telefona",
+    "reliability": "Pouzdanost",
+    "support": "Podrška",
+    "audit": "Dnevnik revizije",
+    "system": "Platforma"
+  },
+  "columns": {
+    "workspace": "Radni prostor",
+    "owner": "Vlasnik",
+    "plan": "Paket",
+    "onboarding": "Podešavanje",
+    "usage": "Mesečna potrošnja",
+    "status": "Status",
+    "action": "Radnja",
+    "email": "Imejl",
+    "name": "Ime",
+    "verified": "Potvrđen",
+    "role": "Uloga",
+    "workspaces": "Radni prostori",
+    "created": "Kreirano",
+    "amount": "Iznos",
+    "occurred": "Datum",
+    "number": "Broj telefona",
+    "carrier": "Operater",
+    "webhook": "Webhook",
+    "provider": "Provajder",
+    "event": "Događaj",
+    "topic": "Tema",
+    "attempts": "Pokušaji",
+    "error": "Greška",
+    "message": "Poruka",
+    "actor": "Akter",
+    "entity": "Entitet",
+    "setting": "Podešavanje",
+    "value": "Vrednost"
+  },
+  "status": {
+    "active": "Aktivan",
+    "suspended": "Suspendovan",
+    "verified": "Potvrđen",
+    "unverified": "Nepotvrđen",
+    "ready": "Spreman",
+    "unconfigured": "Nije podešeno",
+    "enabled": "Uključeno",
+    "disabled": "Isključeno"
+  },
+  "sections": {
+    "failedPayments": "Problemi sa naplatom",
+    "transactions": "Nedavne transakcije",
+    "webhooks": "Problemi sa webhook pozivima",
+    "outbox": "Greške pozadinskih poslova",
+    "providers": "Stanje provajdera",
+    "config": "Konfiguracija platforme"
+  },
+  "config": {
+    "deploymentMode": "Režim okruženja",
+    "environment": "Okruženje",
+    "appBaseUrl": "URL aplikacije",
+    "multiCurrency": "Naplata u više valuta",
+    "securityContact": "Kontakt za bezbednost",
+    "period": "Tekući obračunski period"
+  },
+  "dialog": {
+    "suspendTitle": "Suspendovati {{name}}?",
+    "reactivateTitle": "Reaktivirati {{name}}?",
+    "reasonLabel": "Razlog"
+  },
+  "empty": {
+    "businesses": "Nema pronađenih radnih prostora",
+    "users": "Nema pronađenih kupaca",
+    "failedPayments": "Nema problema sa naplatom",
+    "transactions": "Nema transakcija",
+    "numbers": "Nema dodeljenih brojeva telefona",
+    "webhooks": "Nema neuspelih webhook poziva",
+    "outbox": "Nema neuspelih pozadinskih poslova",
+    "support": "Nema poruka podršci",
+    "audit": "Nema zapisa revizije"
+  },
+  "toast": {
+    "suspended": "Radni prostor je suspendovan",
+    "reactivated": "Radni prostor je reaktiviran",
+    "failed": "Radnja nije uspela"
+  }
+}

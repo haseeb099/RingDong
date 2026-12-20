@@ -1,1 +1,112 @@
-{}
+{
+  "title": "Console plateforme",
+  "actions": {
+    "refresh": "Actualiser",
+    "dashboard": "Tableau de bord",
+    "suspend": "Suspendre",
+    "reactivate": "Réactiver",
+    "confirmSuspend": "Suspendre l'espace",
+    "confirmReactivate": "Réactiver l'espace",
+    "cancel": "Annuler"
+  },
+  "search": {
+    "placeholder": "Rechercher des espaces ou e-mails clients"
+  },
+  "metrics": {
+    "businesses": "Espaces",
+    "subscriptions": "Abonnements actifs",
+    "revenue30d": "Revenu net 30 jours",
+    "voiceMinutes": "Minutes vocales du mois",
+    "businessesDetail": "{{active}} actifs, {{suspended}} suspendus, {{onboarding}} en configuration",
+    "subscriptionsDetail": "{{pastDue}} en retard, {{users}} comptes vérifiés",
+    "revenueDetail": "{{total}} revenu net cumulé",
+    "usageDetail": "{{chats}} discussions, {{numbers}} numéros actifs"
+  },
+  "tabs": {
+    "businesses": "Espaces",
+    "users": "Clients",
+    "billing": "Facturation",
+    "numbers": "Numéros",
+    "reliability": "Fiabilité",
+    "support": "Support",
+    "audit": "Journal d'audit",
+    "system": "Plateforme"
+  },
+  "columns": {
+    "workspace": "Espace",
+    "owner": "Propriétaire",
+    "plan": "Forfait",
+    "onboarding": "Configuration",
+    "usage": "Usage mensuel",
+    "status": "Statut",
+    "action": "Action",
+    "email": "E-mail",
+    "name": "Nom",
+    "verified": "Vérifié",
+    "role": "Rôle",
+    "workspaces": "Espaces",
+    "created": "Créé le",
+    "amount": "Montant",
+    "occurred": "Date",
+    "number": "Numéro",
+    "carrier": "Opérateur",
+    "webhook": "Webhook",
+    "provider": "Fournisseur",
+    "event": "Événement",
+    "topic": "Sujet",
+    "attempts": "Tentatives",
+    "error": "Erreur",
+    "message": "Message",
+    "actor": "Acteur",
+    "entity": "Entité",
+    "setting": "Paramètre",
+    "value": "Valeur"
+  },
+  "status": {
+    "active": "Actif",
+    "suspended": "Suspendu",
+    "verified": "Vérifié",
+    "unverified": "Non vérifié",
+    "ready": "Prêt",
+    "unconfigured": "Non configuré",
+    "enabled": "Activé",
+    "disabled": "Désactivé"
+  },
+  "sections": {
+    "failedPayments": "Incidents de paiement",
+    "transactions": "Transactions récentes",
+    "webhooks": "Incidents webhooks",
+    "outbox": "Erreurs de tâches",
+    "providers": "Santé des fournisseurs",
+    "config": "Configuration plateforme"
+  },
+  "config": {
+    "deploymentMode": "Mode de déploiement",
+    "environment": "Environnement",
+    "appBaseUrl": "URL de l'application",
+    "multiCurrency": "Paiement multidevise",
+    "securityContact": "Contact sécurité",
+    "period": "Période d'usage"
+  },
+  "dialog": {
+    "suspendTitle": "Suspendre {{name}} ?",
+    "reactivateTitle": "Réactiver {{name}} ?",
+    "reasonLabel": "Motif"
+  },
+  "empty": {
+    "businesses": "Aucun espace trouvé",
+    "users": "Aucun client trouvé",
+    "failedPayments": "Aucun incident de paiement",
+    "transactions": "Aucune transaction",
+    "numbers": "Aucun numéro attribué",
+    "webhooks": "Aucun webhook en échec",
+    "outbox": "Aucune tâche en erreur",
+    "support": "Aucun message support",
+    "audit": "Aucune entrée d'audit"
+  },
+  "toast": {
+    "suspended": "Espace suspendu",
+    "reactivated": "Espace réactivé",
+    "failed": "Action impossible"
+  }
+}

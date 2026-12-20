@@ -15,7 +15,7 @@ import { agentIdOf, directionBetween, levelFor, type Direction, type MenuLevel }
 import { ACCOUNT_PAGES, BUSINESS_PAGES, currentSettingsPage, WORKSPACE_PAGES } from "@/lib/settings-pages";
 import { AccountMenu, useLeavePartnerBusiness, type NavigationUser } from "./account-menu";
 import { AgentMenu } from "./agent-menu";
-import { ConsoleSwitchMenu, PartnerConsoleRow } from "./console-switch";
+import { ConsoleSwitchMenu, PartnerConsoleRow, PlatformConsoleRow } from "./console-switch";
 import { BackRow, MenuRow, SectionTrailing } from "./menu-parts";
 import { NavGroup, useNavLinks, type NavLink } from "./nav-group";
 import { SearchButton } from "./search-button";
@@ -113,7 +113,7 @@ function useSectionTitle() {
  * Settings swaps the middle for that one's menu, with a row back. The switcher,
  * the partner console for a partner member, search and the account menu never move.
  */
-export function NavigationSidebar({ partnerConsole = false, user }: { partnerConsole?: boolean; user: NavigationUser }) {
+export function NavigationSidebar({ partnerConsole = false, platformConsole = false, user }: { partnerConsole?: boolean; platformConsole?: boolean; user: NavigationUser }) {
   const menu = useMenuLevel();
   const sectionTitle = useSectionTitle();
   const agentId = agentIdOf(menu.shown);
@@ -126,7 +126,12 @@ export function NavigationSidebar({ partnerConsole = false, user }: { partnerCon
           <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden"><WorkspaceSwitcher /></div>
           <NotificationBell side="right" />
         </div>
-        {partnerConsole ? <ConsoleSwitchMenu><PartnerConsoleRow onLeave={leave ? () => void leave() : undefined} /></ConsoleSwitchMenu> : null}
+        {partnerConsole || platformConsole ? (
+          <ConsoleSwitchMenu>
+            {partnerConsole ? <PartnerConsoleRow onLeave={leave ? () => void leave() : undefined} /> : null}
+            {platformConsole ? <PlatformConsoleRow /> : null}
+          </ConsoleSwitchMenu>
+        ) : null}
         <SearchButton />
       </SidebarHeader>
       <SidebarContent className="overflow-x-hidden">
