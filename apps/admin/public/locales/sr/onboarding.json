@@ -235,6 +235,7 @@
     "compareTitle": "Detaljno poređenje paketa",
     "compareDescription": "Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona na 14 dana. Starter i Pro uključuju namenski broj i mesečnu količinu potrošnje.",
     "featureHeader": "Funkcija",
+    "currencyLabel": "Valuta",
     "billingInterval": {
       "label": "Period naplate",
       "monthly": "Mesečno",

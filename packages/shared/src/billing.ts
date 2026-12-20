@@ -1,3 +1,6 @@
+import { normalizeBillingCurrency, regionalPlanPrices, type BillingCurrency } from "./planCurrency";
+import { resolveExtraNumberMonthlyMinor } from "./regionalTelephony";
+
 export const billingPlanSlugs = [
   "self_host",
   "free_cloud",
@@ -101,11 +104,39 @@ export function includesStaffFirst(entitlement: Pick<Entitlement, "live" | "sour
 }
 
 /**
- * A direct plan's entitlement, from the plan catalog. `live` and the cap come
- * from the business's billing account; amounts are US cents.
+ * A direct plan's entitlement, from the plan catalog and regional overage catalog.
+ * `live`, `currency`, and the spending cap come from the business's billing account;
+ * all overage rates and `capMinor` are in integer minor units of `overage.currency`
+ * (zero-decimal for JPY, two-decimal for GBP/EUR/USD/etc.).
  */
-export function planEntitlement(plan: BillingPlanSlug, account: { live: boolean; capMinor: number | null } = { live: false, capMinor: null }): Entitlement {
+export function planEntitlement(
+  plan: BillingPlanSlug,
+  account: {
+    live: boolean;
+    capMinor: number | null;
+    currency?: string | null;
+    overageRatesOverride?: Partial<{
+      voiceMinute: number;
+      alertSms: number;
+      outboundAttempt: number;
+    }>;
+  } = { live: false, capMinor: null },
+): Entitlement {
   const terms = billingPlanCatalog[plan];
+  const resolvedCurrency: BillingCurrency = normalizeBillingCurrency(account.currency) ?? "USD";
+  const regional = (plan === "starter" || plan === "pro")
+    ? regionalPlanPrices[resolvedCurrency][plan]
+    : null;
+  const defaultVoiceRate = regional
+    ? regional.voiceOverageRatePerMinuteMinor
+    : (terms.voiceOverageRatePerMinuteCents ?? 0);
+  const defaultSmsRate = regional
+    ? regional.alertSmsOverageRatePerSegmentMinor
+    : (terms.alertSmsOverageRatePerSegmentCents ?? 0);
+  const defaultOutboundRate = regional
+    ? regional.outboundCallAttemptOverageRateMinor
+    : (terms.outboundCallAttemptOverageRateCents ?? 0);
+
   return {
     live: account.live,
     // A plan the host doesn't bill, which only a self-hosted server has, has no limit.
@@ -118,13 +149,13 @@ export function planEntitlement(plan: BillingPlanSlug, account: { live: boolean;
     },
     overage: {
       enabled: terms.overagesBillable,
-      currency: "USD",
+      currency: resolvedCurrency,
       rates: {
-        voiceMinute: terms.voiceOverageRatePerMinuteCents ?? 0,
+        voiceMinute: account.overageRatesOverride?.voiceMinute ?? defaultVoiceRate,
         // Polar never bills website chats, so a plan's chats add no spend and never use the cap.
         chat: 0,
-        alertSms: terms.alertSmsOverageRatePerSegmentCents ?? 0,
-        outboundAttempt: terms.outboundCallAttemptOverageRateCents ?? 0,
+        alertSms: account.overageRatesOverride?.alertSms ?? defaultSmsRate,
+        outboundAttempt: account.overageRatesOverride?.outboundAttempt ?? defaultOutboundRate,
       },
       capMinor: account.capMinor,
     },
@@ -295,6 +326,8 @@ export const billingErrorCodes = {
   checkoutInProgress: "checkout_in_progress",
   subscriptionActive: "subscription_active",
   agentLimitReached: "agent_limit_reached",
+  currencyMismatch: "currency_mismatch",
+  currencyNotSupported: "currency_not_supported",
 } as const;
 
 export type BillingErrorCode =
@@ -363,6 +396,19 @@ export function extraNumberMonthlyCents(countryCode: string, kind: ExtraNumberKi
   if (!isExtraNumberCountry(countryCode)) return undefined;
   const prices: Partial<Record<ExtraNumberKind, number>> = extraNumberPrices[countryCode];
   return prices[kind];
+}
+
+/**
+ * An extra number's monthly price in integer minor units of `currency` (from the
+ * regional telephony cost catalog), or undefined when that kind isn't sold in the market.
+ */
+export function extraNumberMonthlyMinor(
+  countryCode: string,
+  kind: ExtraNumberKind,
+  currency = "USD",
+  env: Record<string, string | undefined> = process.env,
+): number | undefined {
+  return resolveExtraNumberMonthlyMinor(countryCode, kind, currency, env);
 }
 
 /**
@@ -758,7 +804,11 @@ export type BillingTransactionSummary = {
   kind: BillingTransactionKind;
   sourceId: string;
   status: string;
+  /** Integer minor units in `currency` (zero-decimal for JPY, two-decimal for GBP/EUR/USD). */
   amountCents: number;
+  subtotalAmountCents?: number | null;
+  taxAmountCents?: number | null;
+  refundedAmountCents?: number | null;
   currency: string;
   description: string | null;
   occurredAt: string;
@@ -768,6 +818,8 @@ export type BillingTransactionSummary = {
 export type BillingStatus = {
   plan: BillingPlanSlug;
   billingKey: string;
+  currency: BillingCurrency;
+  taxBehavior?: "location" | "inclusive" | "exclusive" | null;
   subscriptionState: string;
   billingInterval: BillingInterval | null;
   activeAddons: Array<BillingAddonSlug>;

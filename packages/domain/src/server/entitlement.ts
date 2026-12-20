@@ -69,7 +69,7 @@ async function partnerBusinessEntitlement(tx: DatabaseTransaction, businessId: s
 export async function loadBusinessBilling(tx: DatabaseTransaction, businessId: string): Promise<BusinessBilling> {
   const [business, account] = await inOrder([
     () => tx.select({ status: businesses.status, deploymentMode: businesses.deploymentMode, partnerId: businesses.partnerId }).from(businesses).where(eq(businesses.id, businessId)).limit(1).then((rows) => rows[0]),
-    () => tx.select({ plan: billingAccounts.plan, subscriptionState: billingAccounts.subscriptionState, overageSpendingCapCents: billingAccounts.overageSpendingCapCents, billingInterval: billingAccounts.billingInterval, packageId: billingAccounts.packageId, stripeSubscriptionState: billingAccounts.stripeSubscriptionState, overageEnabled: billingAccounts.overageEnabled, overageCurrency: billingAccounts.overageCurrency, overageVoiceMinuteRateMinor: billingAccounts.overageVoiceMinuteRateMinor, overageChatRateMinor: billingAccounts.overageChatRateMinor, overageCapMinor: billingAccounts.overageCapMinor }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)).limit(1).then((rows) => rows[0]),
+    () => tx.select({ plan: billingAccounts.plan, currency: billingAccounts.currency, subscriptionState: billingAccounts.subscriptionState, overageSpendingCapCents: billingAccounts.overageSpendingCapCents, billingInterval: billingAccounts.billingInterval, packageId: billingAccounts.packageId, stripeSubscriptionState: billingAccounts.stripeSubscriptionState, overageEnabled: billingAccounts.overageEnabled, overageCurrency: billingAccounts.overageCurrency, overageVoiceMinuteRateMinor: billingAccounts.overageVoiceMinuteRateMinor, overageChatRateMinor: billingAccounts.overageChatRateMinor, overageCapMinor: billingAccounts.overageCapMinor }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)).limit(1).then((rows) => rows[0]),
   ]);
   if (business?.status && business.status !== "active") {
     return { plan: "free_cloud", billingInterval: null, entitlement: suspendedEntitlement() };
@@ -79,7 +79,7 @@ export async function loadBusinessBilling(tx: DatabaseTransaction, businessId: s
   return {
     plan,
     billingInterval: account?.billingInterval ?? null,
-    entitlement: planEntitlement(plan, { live: hasLiveEntitlement(account), capMinor: account?.overageSpendingCapCents ?? null }),
+    entitlement: planEntitlement(plan, { live: hasLiveEntitlement(account), capMinor: account?.overageSpendingCapCents ?? null, currency: account?.currency ?? "USD" }),
   };
 }
 

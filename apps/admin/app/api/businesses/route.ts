@@ -1,10 +1,12 @@
 import { isRuntimeLocale } from "@lobbystack/shared";
 import { NextResponse } from "next/server";
 
+import { billingAccounts, withBusinessTransaction } from "@lobbystack/db";
 import { attributeBusiness, createBusiness, deleteBusiness, ianaTimeZone, listUserBusinesses, updateBusiness } from "@lobbystack/domain";
 import { PolarBillingProvider } from "@lobbystack/providers";
 import { jsonError } from "@/lib/api-helpers";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";
+import { resolveRequestPricingContext } from "@/lib/polar-pricing";
 import { requestTrialDeviceHash } from "@/lib/trial-device";
 import { operatorRoute, signedInRoute } from "@/lib/operator-request";
 import { requestBrandScope } from "@/lib/request-brand";
@@ -17,7 +19,7 @@ export const GET = signedInRoute(async ({ request, userId, domain }) => NextResp
 export const POST = signedInRoute(async ({ request, userId, body: input, domain }) => {
   // A partner creates its own businesses from its console. Its domain makes no direct business.
   if (requestBrandScope(request.headers).kind === "partner") return jsonError("Only the company that runs this site can add a business here.", 403, "partner_host");
-  const body = input as { name?: string; slug?: string; timezone?: string; businessType?: string; referralCode?: unknown; browserLocale?: unknown };
+  const body = input as { name?: string; slug?: string; timezone?: string; businessType?: string; referralCode?: unknown; browserLocale?: unknown; currency?: unknown };
   if (!body.name || !body.timezone || !body.businessType) {
     return jsonError("name, timezone, and businessType are required.", 400);
   }
@@ -26,6 +28,22 @@ export const POST = signedInRoute(async ({ request, userId, body: input, domain 
   }
   // The browser names the zone and the server's time zone data may not know it; owners can change it in AI settings.
   const created = await createBusiness(domain, { userId, name: body.name, ...(body.slug !== undefined ? { slug: body.slug } : {}), timezone: ianaTimeZone(body.timezone) ?? "UTC", businessType: body.businessType, browserTimezone: requestBrowserTimezone(request), deviceHash: requestTrialDeviceHash(request), ...(isRuntimeLocale(body.browserLocale) ? { defaultLocale: body.browserLocale, defaultLocaleGuessed: true } : {}) });
+  // Persist the visitor's validated currency preference onto the workspace's billing account for onboarding & checkout.
+  const pricing = await resolveRequestPricingContext(request, {
+    manualCurrency: typeof body.currency === "string" ? body.currency : null,
+  });
+  if (pricing.selectedCurrency !== "USD" && domain.db) {
+    await withBusinessTransaction(domain.db, { userId, businessId: created.businessId, actorType: "operator" }, async (tx) => {
+      await tx.insert(billingAccounts).values({
+        businessId: created.businessId,
+        billingKey: `business:${created.businessId}`,
+        currency: pricing.selectedCurrency,
+      }).onConflictDoUpdate({
+        target: billingAccounts.businessId,
+        set: { currency: pricing.selectedCurrency, updatedAt: new Date() },
+      });
+    });
+  }
   // Attribute at creation, before the plan step can take a payment, so the
   // referrer earns commission on the first order too.
   if (typeof body.referralCode === "string" && body.referralCode) {

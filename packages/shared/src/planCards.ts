@@ -1,6 +1,11 @@
 import { billingPlanCatalog } from "./billing";
 import { intlLocale } from "./locales";
-import { formatPlanMoney, regionalPlanPrices, type PlanCurrency } from "./planCurrency";
+import {
+  formatPlanMoney,
+  regionalPlanPrices,
+  type PlanCurrency,
+  type RegionalPlanPrice,
+} from "./planCurrency";
 
 export * from "./planCurrency";
 
@@ -126,9 +131,24 @@ const price = (locale: string, currency: PlanCurrency, minor: number) => currenc
 const rate = (c: Copy, locale: string, currency: PlanCurrency, minor: number) => currency === "USD" ? c.rate(minor) : formatPlanMoney(locale, currency, minor, 2);
 const count = (locale: string, value: number | null) => value === null ? null : new Intl.NumberFormat(intlLocale(locale)).format(value);
 
-function paidCard(slug: "starter" | "pro", c: Copy, name: string, locale: string, currency: PlanCurrency): PlanCard {
+export type PlanCardsOptions = {
+  priceOverrides?: Partial<Record<"starter" | "pro", Partial<RegionalPlanPrice>>>;
+};
+
+function paidCard(
+  slug: "starter" | "pro",
+  c: Copy,
+  name: string,
+  locale: string,
+  currency: PlanCurrency,
+  options?: PlanCardsOptions,
+): PlanCard {
   const plan = billingPlanCatalog[slug];
-  const charge = regionalPlanPrices[currency][slug];
+  const baseCharge = regionalPlanPrices[currency][slug];
+  const charge: RegionalPlanPrice = {
+    ...baseCharge,
+    ...(options?.priceOverrides?.[slug] ?? {}),
+  };
   const text = c[slug];
   return {
     slug,
@@ -150,7 +170,11 @@ function paidCard(slug: "starter" | "pro", c: Copy, name: string, locale: string
   };
 }
 
-export function planCards(requested: string, currency: PlanCurrency = "USD"): PlanCard[] {
+export function planCards(
+  requested: string,
+  currency: PlanCurrency = "USD",
+  options?: PlanCardsOptions,
+): PlanCard[] {
   // Numbers follow the cards' language, English for one they don't have.
   const locale = requested.slice(0, 2) in copy ? requested.slice(0, 2) : "en";
   const c = copy[locale as PlanCardLocale];
@@ -166,8 +190,8 @@ export function planCards(requested: string, currency: PlanCurrency = "USD"): Pl
       lines: [{ label: c.free.minutes(free.voiceSecondsIncluded / 60) }, { label: c.free.number, sublabel: c.free.numberTrial }, { label: c.chats(count(locale, free.chatAiTokensIncluded)) }, { label: c.agents(free.includedAgents) }, { label: c.calls(free.concurrentCalls) }, { label: c.integrations }, { label: c.free.support }],
       featured: false,
     },
-    paidCard("starter", c, "Starter", locale, currency),
-    paidCard("pro", c, "Pro", locale, currency),
+    paidCard("starter", c, "Starter", locale, currency, options),
+    paidCard("pro", c, "Pro", locale, currency, options),
     {
       slug: "enterprise",
       name: "Enterprise",

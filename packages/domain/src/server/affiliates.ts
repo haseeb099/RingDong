@@ -1,6 +1,7 @@
 import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
 
 import { affiliateAttributions, affiliateClicks, affiliateCommissions, affiliatePayoutItems, affiliatePayoutRuns, affiliateProfileStats, affiliateProfiles, affiliateVoidedSources, businesses, users, withBusinessTransaction, withDispatcherTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { currencyMinorUnitsPerMajor, normalizeIsoCurrency, resolveFxReferenceRates } from "@lobbystack/shared";
 
 import type { DomainContext } from "./context";
 
@@ -23,6 +24,22 @@ export function normalizeAffiliateReferralCode(value: string): string {
 
 function centsForCommission(amountCents: number): number {
   return Math.max(0, Math.floor(amountCents * COMMISSION_RATE));
+}
+
+/**
+ * Affiliate payout runs settle in USD cents. Convert non-USD order amounts from
+ * their native minor units (including zero-decimal currencies like JPY) into
+ * USD cents using the documented FX reference table rather than adding raw
+ * minor units across currencies.
+ */
+export function convertAffiliateBaseToUsdCents(amountMinor: number, currency: string): number {
+  if (!Number.isFinite(amountMinor) || amountMinor <= 0) return 0;
+  const iso = normalizeIsoCurrency(currency) ?? "USD";
+  if (iso === "USD") return Math.trunc(amountMinor);
+  const rate = resolveFxReferenceRates().usdPerMajorUnit[iso];
+  if (rate === undefined || !Number.isFinite(rate) || rate <= 0) return 0;
+  const majorUnits = amountMinor / currencyMinorUnitsPerMajor(iso);
+  return Math.max(0, Math.round(majorUnits * rate * 100));
 }
 
 function addDays(date: Date, days: number): Date {
@@ -152,32 +169,33 @@ export async function recordAffiliateCommissionInTransaction(
   // Events can be reconciled out of order: a paid event retried after the refund must not revive the commission.
   if ((await tx.select({ sourceKey: affiliateVoidedSources.sourceKey }).from(affiliateVoidedSources).where(eq(affiliateVoidedSources.sourceKey, sourceKey)).limit(1))[0]) return null;
 
+  const usdBaseAmountCents = convertAffiliateBaseToUsdCents(input.amountCents, input.currency);
   const existing = (await tx.select({ id: affiliateCommissions.id, profileId: affiliateCommissions.affiliateProfileId, status: affiliateCommissions.status, amountCents: affiliateCommissions.amountCents, commissionCents: affiliateCommissions.commissionCents, payoutItemId: affiliateCommissions.payoutItemId }).from(affiliateCommissions).where(eq(affiliateCommissions.sourceKey, sourceKey)).limit(1))[0];
   if (existing) {
     if (existing.status === "paid" || existing.status === "voided") return existing.id;
     // An order's kept amount only falls as refunds land, so a stale paid event cannot raise it back.
-    const amountCents = Math.min(input.amountCents, existing.amountCents);
+    const amountCents = Math.min(usdBaseAmountCents, existing.amountCents);
     const commissionCents = centsForCommission(amountCents);
     if (commissionCents <= 0) return await voidCommission(sourceKey, normalizedStatus);
     const deltaCents = commissionCents - existing.commissionCents;
     if (existing.payoutItemId && deltaCents !== 0) await adjustPayoutItem(existing.payoutItemId, deltaCents);
-    await tx.update(affiliateCommissions).set({ billingTransactionId: input.billingTransactionId, amountCents, commissionCents, currency: input.currency.toLowerCase(), status: "pending", payoutState: existing.payoutItemId ? "assigned" : "unassigned", occurredAt: input.occurredAt, clearsAt: addDays(input.occurredAt, HOLD_DAYS), updatedAt: now }).where(eq(affiliateCommissions.id, existing.id));
+    await tx.update(affiliateCommissions).set({ billingTransactionId: input.billingTransactionId, amountCents, commissionCents, currency: DEFAULT_CURRENCY, status: "pending", payoutState: existing.payoutItemId ? "assigned" : "unassigned", occurredAt: input.occurredAt, clearsAt: addDays(input.occurredAt, HOLD_DAYS), updatedAt: now }).where(eq(affiliateCommissions.id, existing.id));
     if (existing.status === "pending" && deltaCents !== 0) {
       await tx.update(affiliateProfileStats).set({ pendingCommissionCents: sql`${affiliateProfileStats.pendingCommissionCents} + ${deltaCents}`, updatedAt: now }).where(eq(affiliateProfileStats.affiliateProfileId, existing.profileId));
     }
     return existing.id;
   }
 
-  const commissionCents = centsForCommission(input.amountCents);
+  const commissionCents = centsForCommission(usdBaseAmountCents);
   if (commissionCents <= 0) return null;
   const [commission] = await tx.insert(affiliateCommissions).values({
     affiliateProfileId: attribution.profileId,
     referredBusinessId: input.businessId,
     sourceKey,
     billingTransactionId: input.billingTransactionId,
-    amountCents: input.amountCents,
+    amountCents: usdBaseAmountCents,
     commissionCents,
-    currency: input.currency.toLowerCase(),
+    currency: DEFAULT_CURRENCY,
     status: "pending",
     payoutState: "unassigned",
     occurredAt: input.occurredAt,

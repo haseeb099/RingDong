@@ -181,6 +181,7 @@
       "close": "Fermer",
       "enterpriseSubject": "Forfait Entreprise",
       "billingIntervalLabel": "Intervalle de facturation",
+      "currencyLabel": "Devise",
       "annualDiscount": "Économisez 20 %",
       "billingIntervals": {
         "monthly": "Mensuel",
@@ -268,6 +269,7 @@
         "invoice": "Facture"
       },
       "invoice": "Facture",
+      "taxIncluded": "Taxes : {{amount}}",
       "refundedAmount": "Remboursé : {{amount}}",
       "statusLabels": {
         "paid": "Payé",
@@ -282,7 +284,9 @@
     },
     "checkoutErrors": {
       "inProgress": "Un paiement est déjà en cours pour cet espace de travail. Terminez-le ou lancez-en un nouveau dans 30 minutes.",
-      "subscriptionActive": "Cet espace de travail a déjà un forfait payant. Pour le modifier, utilisez Gérer l'abonnement sur la page Forfait."
+      "subscriptionActive": "Cet espace de travail a déjà un forfait payant. Pour le modifier, utilisez Gérer l'abonnement sur la page Forfait.",
+      "currencyMismatch": "Les tarifs ont été mis à jour. Actualisez la page et réessayez.",
+      "currencyNotSupported": "Cette devise n'est pas disponible pour le paiement."
     },
     "cancel": {
       "title": "Annuler votre forfait {{plan}} ?",

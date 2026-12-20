@@ -4,12 +4,22 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { brandLinks, contactEmailFor, hasLiveEntitlement, type BillingInterval, type BillingPlanSlug, type HostedCheckoutPlanIntervals } from "@lobbystack/shared";
+import {
+  brandLinks,
+  contactEmailFor,
+  hasLiveEntitlement,
+  regionalPlanPrices,
+  type BillingCurrency,
+  type BillingInterval,
+  type BillingPlanSlug,
+  type HostedCheckoutPlanIntervals,
+  type RegionalPaidPlans,
+} from "@lobbystack/shared";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { requestJson } from "@/lib/request-json";
 import { selectActiveBusiness } from "@/lib/active-business";
 import { CHECKOUT_UNAVAILABLE_AFTER_MS, checkoutRefusalKey, isProviderUnavailable } from "@/lib/checkout-errors";
-import { rememberedPlan } from "@/lib/remembered-plan";
+import { persistBrowserCurrencyPreference, rememberedCurrency, rememberedPlan } from "@/lib/remembered-plan";
 import { setUpgradeInProgress } from "@/lib/upgrade-in-progress";
 import type { WorkspaceViewModel } from "@/lib/page-view-models";
 import { UpgradePlanDialog, type HostedUpgradePlan } from "./upgrade-plan-dialog";
@@ -17,9 +27,13 @@ import { UpgradePlanDialogProvider } from "./upgrade-plan-dialog-context";
 
 type WorkspaceResponse = { businesses: WorkspaceViewModel[] };
 type Billing = {
-  account: { plan: string | null; billingInterval: string | null; subscriptionState: string | null } | null;
+  account: { plan: string | null; currency?: string | null; billingInterval: string | null; subscriptionState: string | null } | null;
   availableCheckoutPlans: HostedUpgradePlan[];
   availableCheckoutIntervals: HostedCheckoutPlanIntervals;
+  multiCurrencyEnabled?: boolean;
+  availableCurrencies?: BillingCurrency[];
+  selectedCurrency?: BillingCurrency;
+  pricesByCurrency?: Partial<Record<BillingCurrency, RegionalPaidPlans>>;
 };
 type Checkout = { businessId: string; requestId: string; target: HostedUpgradePlan };
 
@@ -29,6 +43,7 @@ export function LiveUpgradePlanProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<HostedUpgradePlan>("starter");
   const [interval, setInterval] = useState<BillingInterval>("monthly");
+  const [pickedCurrency, setPickedCurrency] = useState<BillingCurrency | null>(null);
   const [checkout, setCheckout] = useState<Checkout | null>(null);
   const [slowCheckout, setSlowCheckout] = useState(false);
   const [checkoutUnavailable, setCheckoutUnavailable] = useState(false);
@@ -39,8 +54,23 @@ export function LiveUpgradePlanProvider({ children }: { children: ReactNode }) {
   const businessId = useActiveBusiness().business?.businessId;
   const billing = useQuery({ queryKey: ["billing", businessId], enabled: Boolean(businessId && open), queryFn: () => requestJson<Billing>(`/api/billing?businessId=${encodeURIComponent(businessId!)}`) });
   const activeBusinessId = () => selectActiveBusiness(client.getQueryData<WorkspaceResponse>(["businesses"])?.businesses)?.businessId;
+
+  const multiCurrencyEnabled = billing.data?.multiCurrencyEnabled === true && (billing.data.availableCurrencies?.length ?? 0) > 1;
+  const availableCurrencies: BillingCurrency[] = multiCurrencyEnabled
+    ? (billing.data!.availableCurrencies ?? ["USD"])
+    : ["USD"];
+  const activeCurrency: BillingCurrency = multiCurrencyEnabled
+    ? (pickedCurrency && availableCurrencies.includes(pickedCurrency)
+        ? pickedCurrency
+        : billing.data?.selectedCurrency && availableCurrencies.includes(billing.data.selectedCurrency)
+          ? billing.data.selectedCurrency
+          : "USD")
+    : "USD";
+  const activePrices = billing.data?.pricesByCurrency?.[activeCurrency] ?? regionalPlanPrices[activeCurrency];
+
   const mutation = useMutation({
-    mutationFn: (input: { businessId: string; target: HostedUpgradePlan; billingInterval: BillingInterval }) => requestJson<{ requestId: string; checkoutUrl?: string }>("/api/billing/checkout", { method: "POST", body: JSON.stringify(input) }),
+    mutationFn: (input: { businessId: string; target: HostedUpgradePlan; billingInterval: BillingInterval; currency?: BillingCurrency; expectedAmountMinor?: number }) =>
+      requestJson<{ requestId: string; checkoutUrl?: string }>("/api/billing/checkout", { method: "POST", body: JSON.stringify(input) }),
     onSuccess: (result, input) => {
       if (activeBusinessId() !== input.businessId) return;
       setCheckout({ businessId: input.businessId, requestId: result.requestId, target: input.target });
@@ -118,7 +148,11 @@ export function LiveUpgradePlanProvider({ children }: { children: ReactNode }) {
     setUpgradeInProgress(upgrading);
     return () => setUpgradeInProgress(false);
   }, [upgrading]);
-  const openDialog = () => { setSelectedPlan(rememberedPlan() ?? "starter"); setOpen(true); };
+  const openDialog = () => {
+    setSelectedPlan(rememberedPlan() ?? "starter");
+    setPickedCurrency(rememberedCurrency());
+    setOpen(true);
+  };
   const dismissCheckout = () => {
     setCheckout(null);
     setCheckoutUnavailable(false);
@@ -132,6 +166,7 @@ export function LiveUpgradePlanProvider({ children }: { children: ReactNode }) {
     {businessId && billing.data ? <UpgradePlanDialog
       availableCheckoutPlans={billing.data.availableCheckoutPlans ?? []}
       availableCheckoutIntervals={billing.data.availableCheckoutIntervals ?? { starter: [], pro: [] }}
+      {...(multiCurrencyEnabled ? { availableCurrencies, currency: activeCurrency, priceOverrides: activePrices } : {})}
       billingInterval={interval}
       checkoutUnavailable={checkoutUnavailable}
       currentPlan={plan}
@@ -140,10 +175,25 @@ export function LiveUpgradePlanProvider({ children }: { children: ReactNode }) {
       loadingPlan={checkout?.target ?? (mutation.isPending ? mutation.variables.target : null)}
       onBillingIntervalChange={setInterval}
       onContactEnterprise={() => window.location.assign(`mailto:${contactEmailFor(brandLinks(), "sales")}?subject=${encodeURIComponent(t("billing.upgradeDialog.enterpriseSubject"))}`)}
+      {...(multiCurrencyEnabled
+        ? {
+            onCurrencyChange: (nextCurrency: BillingCurrency) => {
+              setPickedCurrency(nextCurrency);
+              persistBrowserCurrencyPreference(nextCurrency);
+            },
+          }
+        : {})}
       onDismissCheckout={() => changeOpen(false)}
       onOpenChange={changeOpen}
       onStartCheckout={(target, billingInterval) => {
-        mutation.mutate({ businessId, target, billingInterval });
+        if (multiCurrencyEnabled) {
+          const expectedAmountMinor = billingInterval === "annual"
+            ? activePrices[target].annualChargeMinor
+            : activePrices[target].monthlyChargeMinor;
+          mutation.mutate({ businessId, target, billingInterval, currency: activeCurrency, expectedAmountMinor });
+        } else {
+          mutation.mutate({ businessId, target, billingInterval });
+        }
       }}
       open={open}
       selectedPlan={selectedPlan}

@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { PolarBillingProvider, PolarRequestError, PolarSubscriptionReader } from "./polarBilling";
+import {
+  POLAR_API_VERSION,
+  PolarBillingProvider,
+  PolarCatalogReader,
+  PolarRequestError,
+  PolarSubscriptionReader,
+} from "./polarBilling";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -45,7 +51,138 @@ describe("PolarBillingProvider", () => {
     expect(fetchMock).toHaveBeenCalledWith("https://polar.example/v1/checkouts/", expect.objectContaining({ method: "POST" }));
     const request = fetchMock.mock.calls[0]?.[1] as RequestInit;
     expect(new Headers(request.headers).get("idempotency-key")).toBe("billing-checkout:request-1");
+    expect(new Headers(request.headers).get("polar-version")).toBe(POLAR_API_VERSION);
+    expect(new Headers(request.headers).get("polar-organization")).toBe("organization");
     expect(JSON.parse(String(request.body))).toEqual({ products: ["product-1"], customer_email: "owner@example.com", external_customer_id: "business:1", success_url: "https://app.example/settings/plan?checkout=success", return_url: "https://app.example/settings/plan", customer_metadata: { externalCustomerId: "business:1" } });
+  });
+
+  it("creates a multi-currency checkout with validated currency, trusted customer IP, billing country, and tax breakdown", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        id: "checkout-gbp-1",
+        url: "https://polar.example/checkout-gbp-1",
+        currency: "gbp",
+        amount: 2_500,
+        net_amount: 2_500,
+        tax_amount: 500,
+        total_amount: 3_000,
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const provider = new PolarBillingProvider({ accessToken: "token", organizationId: "organization", baseUrl: "https://polar.example" });
+
+    await expect(
+      provider.createCheckout({
+        productId: "prod-starter-monthly",
+        customerEmail: "owner@uk-clinic.example",
+        externalCustomerId: "business:uk-1",
+        successUrl: "https://app.example/settings/plan?checkout=success",
+        returnUrl: "https://app.example/settings/plan",
+        currency: "GBP",
+        customerIpAddress: "203.0.113.42",
+        billingCountry: "GB",
+        metadata: { requestedCurrency: "GBP" },
+        idempotencyKey: "billing-checkout:req-gbp",
+      }),
+    ).resolves.toEqual({
+      checkoutId: "checkout-gbp-1",
+      checkoutUrl: "https://polar.example/checkout-gbp-1",
+      currency: "GBP",
+      amountMinor: 2_500,
+      netAmountMinor: 2_500,
+      taxAmountMinor: 500,
+      totalAmountMinor: 3_000,
+    });
+
+    const request = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(request.body))).toEqual({
+      products: ["prod-starter-monthly"],
+      customer_email: "owner@uk-clinic.example",
+      external_customer_id: "business:uk-1",
+      success_url: "https://app.example/settings/plan?checkout=success",
+      return_url: "https://app.example/settings/plan",
+      customer_metadata: { externalCustomerId: "business:uk-1" },
+      currency: "gbp",
+      customer_ip_address: "203.0.113.42",
+      customer_billing_address: { country: "GB" },
+      metadata: { requestedCurrency: "GBP" },
+    });
+  });
+
+  it("parses authoritative multi-currency Polar product prices and excludes currencies missing required meter rates", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        id: "prod-starter",
+        name: "Starter Monthly",
+        is_recurring: true,
+        is_archived: false,
+        recurring_interval: "month",
+        recurring_interval_count: 1,
+        prices: [
+          { id: "p-usd-fixed", amount_type: "fixed", price_currency: "usd", price_amount: 3_000, tax_behavior: "location", is_archived: false },
+          { id: "p-usd-voice", amount_type: "metered_unit", price_currency: "usd", meter_id: "mtr-voice", meter: { id: "mtr-voice", name: "Voice Minutes" }, unit_amount: "20", cap_amount: null, tax_behavior: "location", is_archived: false },
+          { id: "p-gbp-fixed", amount_type: "fixed", price_currency: "gbp", price_amount: 2_500, tax_behavior: "inclusive", is_archived: false },
+          { id: "p-gbp-voice", amount_type: "metered_unit", price_currency: "gbp", meter_id: "mtr-voice", meter: { id: "mtr-voice", name: "Voice Minutes" }, unit_amount: "16", cap_amount: null, tax_behavior: "inclusive", is_archived: false },
+          { id: "p-jpy-fixed", amount_type: "fixed", price_currency: "jpy", price_amount: 4_500, tax_behavior: "exclusive", is_archived: false },
+          { id: "p-jpy-voice", amount_type: "metered_unit", price_currency: "jpy", meter_id: "mtr-voice", meter: { id: "mtr-voice", name: "Voice Minutes" }, unit_amount: "30", cap_amount: null, tax_behavior: "exclusive", is_archived: false },
+          // EUR has fixed price but is missing the voice meter price -> must NOT appear in supportedCurrencies!
+          { id: "p-eur-fixed-incomplete", amount_type: "fixed", price_currency: "eur", price_amount: 2_900, tax_behavior: "inclusive", is_archived: false },
+          // Archived AUD price -> ignored
+          { id: "p-aud-archived", amount_type: "fixed", price_currency: "aud", price_amount: 4_500, tax_behavior: "inclusive", is_archived: true },
+        ],
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const catalog = new PolarCatalogReader({ accessToken: "token", organizationId: "organization", baseUrl: "https://polar.example" });
+
+    const snapshot = await catalog.getProduct({ productId: "prod-starter" });
+    expect(snapshot.supportedCurrencies).toEqual(["GBP", "JPY", "USD"]);
+    expect(snapshot.fixedPrices.find((p) => p.currency === "GBP")).toEqual({
+      id: "p-gbp-fixed",
+      currency: "GBP",
+      amountMinor: 2_500,
+      taxBehavior: "inclusive",
+    });
+    expect(snapshot.fixedPrices.find((p) => p.currency === "JPY")?.amountMinor).toBe(4_500);
+  });
+
+  it("upgrades or downgrades an active subscription in place while preserving its locked currency", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        id: "sub-gbp-1",
+        product_id: "prod-pro-monthly",
+        status: "active",
+        currency: "gbp",
+        amount: 8_500,
+        current_period_end: "2027-01-20T00:00:00Z",
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const provider = new PolarBillingProvider({ accessToken: "token", organizationId: "organization", baseUrl: "https://polar.example" });
+
+    await expect(
+      provider.updateSubscriptionPlan({
+        subscriptionId: "sub-gbp-1",
+        productId: "prod-pro-monthly",
+        prorationBehavior: "prorate",
+      }),
+    ).resolves.toEqual({
+      subscriptionId: "sub-gbp-1",
+      productId: "prod-pro-monthly",
+      status: "active",
+      currency: "GBP",
+      amountMinor: 8_500,
+      currentPeriodEnd: "2027-01-20T00:00:00Z",
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith("https://polar.example/v1/subscriptions/sub-gbp-1", expect.objectContaining({ method: "PATCH" }));
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1].body))).toEqual({
+      product_id: "prod-pro-monthly",
+      proration_behavior: "prorate",
+    });
   });
   it("cancels a subscription at the end of its period with the customer's reason and comment", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id: "sub/1", cancel_at_period_end: true, ends_at: "2026-11-12T00:00:00Z", current_period_end: "2026-11-12T00:00:00Z" }) });

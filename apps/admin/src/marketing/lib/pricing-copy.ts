@@ -20,6 +20,7 @@ export const pricingSectionCopy = {
     feature: "Feature",
     included: "Included",
     notIncluded: "Not included",
+    taxNote: "Applicable VAT, GST or sales tax is calculated at checkout.",
   },
   fr: {
     heading: "Des forfaits pour entreprises de toute taille",
@@ -39,6 +40,7 @@ export const pricingSectionCopy = {
     feature: "Fonctionnalité",
     included: "Inclus",
     notIncluded: "Non inclus",
+    taxNote: "La TVA ou taxe sur les ventes applicable est calculée au paiement.",
   },
   es: {
     heading: "Planes para negocios de todos los tamaños",
@@ -58,6 +60,7 @@ export const pricingSectionCopy = {
     feature: "Función",
     included: "Incluido",
     notIncluded: "No incluido",
+    taxNote: "El IVA o impuesto aplicable se calcula al pagar.",
   },
   sr: {
     heading: "Paketi za firme svih veličina",
@@ -76,11 +79,12 @@ export const pricingSectionCopy = {
     feature: "Funkcija",
     included: "Uključeno",
     notIncluded: "Nije uključeno",
+    taxNote: "Odgovarajući PDV ili porez obračunava se pri plaćanju.",
   },
 } satisfies Record<Locale, Record<string, string>>
 
 /** The labels of the Monthly / Annual switch and the currency picker. */
 export function billingSwitchLabels(locale: Locale) {
-  const { monthly, annual, save, billingLabel, currencyLabel } = pricingSectionCopy[locale]
-  return { monthly, annual, save, billingLabel, currencyLabel }
+  const { monthly, annual, save, billingLabel, currencyLabel, taxNote } = pricingSectionCopy[locale]
+  return { monthly, annual, save, billingLabel, currencyLabel, taxNote }
 }

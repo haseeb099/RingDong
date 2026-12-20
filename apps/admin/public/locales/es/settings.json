@@ -181,6 +181,7 @@
       "close": "Cerrar",
       "enterpriseSubject": "Plan Enterprise",
       "billingIntervalLabel": "Periodicidad de facturación",
+      "currencyLabel": "Moneda",
       "annualDiscount": "Ahorre un 20 %",
       "billingIntervals": {
         "monthly": "Mensual",
@@ -268,6 +269,7 @@
         "invoice": "Factura"
       },
       "invoice": "Factura",
+      "taxIncluded": "Impuestos: {{amount}}",
       "refundedAmount": "Reembolsado: {{amount}}",
       "statusLabels": {
         "paid": "Pagado",
@@ -282,7 +284,9 @@
     },
     "checkoutErrors": {
       "inProgress": "Ya hay un pago abierto para este espacio de trabajo. Termínelo o inicie uno nuevo dentro de 30 minutos.",
-      "subscriptionActive": "Este espacio de trabajo ya tiene un plan de pago. Para cambiarlo, use Gestionar suscripción en la página Plan."
+      "subscriptionActive": "Este espacio de trabajo ya tiene un plan de pago. Para cambiarlo, use Gestionar suscripción en la página Plan.",
+      "currencyMismatch": "Los precios se actualizaron. Actualice la página e inténtelo de nuevo.",
+      "currencyNotSupported": "Esta moneda no está disponible para el pago."
     },
     "cancel": {
       "title": "¿Cancelar su plan {{plan}}?",

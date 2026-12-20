@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import type { PlatformAdminBusinessRow, PlatformAdminSnapshot } from "@lobbystack/domain";
+import { currencyFractionDigits, currencyMinorUnitsPerMajor, normalizeIsoCurrency } from "@lobbystack/shared";
 import { PlatformConsoleSkeleton } from "@/components/loading-skeletons";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -30,14 +31,19 @@ function formatUsdCents(cents: number, locale: string): string {
   }).format(cents / 100);
 }
 
-function formatMinorCurrency(cents: number, currency: string, locale: string): string {
+function formatMinorCurrency(minor: number, currency: string, locale: string): string {
+  const iso = normalizeIsoCurrency(currency) ?? currency.trim().toUpperCase();
+  const digits = currencyFractionDigits(iso);
+  const scale = currencyMinorUnitsPerMajor(iso);
   try {
     return new Intl.NumberFormat(intlLocale(locale), {
       style: "currency",
-      currency: currency.toUpperCase(),
-    }).format(cents / 100);
+      currency: iso,
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    }).format(minor / scale);
   } catch {
-    return `${(cents / 100).toFixed(2)} ${currency.toUpperCase()}`;
+    return `${(minor / scale).toFixed(digits)} ${iso}`;
   }
 }
 
@@ -110,6 +116,14 @@ export function PlatformConsoleSurface() {
   });
 
   const data = snapshotQuery.data;
+  const buckets30dByCurrency = new Map(
+    (data?.metrics.revenueByCurrency30d ?? []).map((b) => [b.currency.toUpperCase(), b]),
+  );
+  const totalBuckets = data?.metrics.revenueByCurrencyTotal ?? [];
+  const consolidated30d = data?.metrics.consolidated30d;
+  const consolidatedTotal = data?.metrics.consolidatedTotal;
+  const consolidated30dNet = consolidated30d ? consolidated30d.netReportingMinor : Number(data?.metrics.revenue30dCents ?? 0);
+  const consolidatedTotalNet = consolidatedTotal ? consolidatedTotal.netReportingMinor : Number(data?.metrics.totalNetRevenueCents ?? 0);
 
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
@@ -161,10 +175,10 @@ export function PlatformConsoleSurface() {
             </div>
             <div className="flex flex-col gap-2 border-b p-5 sm:border-r sm:border-b-0">
               <span className="type-card-title">{t("metrics.revenue30d")}</span>
-              <span className="type-metric">{formatUsdCents(Number(data.metrics.revenue30dCents), locale)}</span>
+              <span className="type-metric">{formatUsdCents(consolidated30dNet, locale)}</span>
               <span className="type-body-muted">
                 {t("metrics.revenueDetail", {
-                  total: formatUsdCents(Number(data.metrics.totalNetRevenueCents), locale),
+                  total: formatUsdCents(consolidatedTotalNet, locale),
                 })}
               </span>
             </div>
@@ -242,8 +256,13 @@ export function PlatformConsoleSurface() {
                               </div>
                             </TableCell>
                             <TableCell>
-                              <div className="flex flex-col">
-                                <span className="font-medium">{business.plan}</span>
+                              <div className="flex flex-col gap-0.5">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="font-medium">{business.plan}</span>
+                                  {business.billingCurrency ? (
+                                    <Badge variant="outline">{business.billingCurrency}</Badge>
+                                  ) : null}
+                                </div>
                                 <span className="type-body-muted">{business.subscriptionState ?? "-"}</span>
                               </div>
                             </TableCell>
@@ -326,6 +345,99 @@ export function PlatformConsoleSurface() {
 
             <TabsContent className="mt-4 flex flex-col gap-6" value="billing">
               <section className="flex flex-col gap-3">
+                <h2 className="type-section-title">{t("sections.revenueByCurrency")}</h2>
+                {totalBuckets.length === 0 ? (
+                  <EmptyState title={t("empty.revenueByCurrency")} />
+                ) : (
+                  <TableCard>
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>{t("columns.currency")}</TableHead>
+                          <TableHead className="text-right">{t("columns.net30d")}</TableHead>
+                          <TableHead className="text-right">{t("columns.gross")}</TableHead>
+                          <TableHead className="text-right">{t("columns.refunded")}</TableHead>
+                          <TableHead className="text-right">{t("columns.tax")}</TableHead>
+                          <TableHead className="text-right">{t("columns.netTotal")}</TableHead>
+                          <TableHead className="text-right">{t("columns.orders")}</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {totalBuckets.map((bucket) => {
+                          const code = bucket.currency.toUpperCase();
+                          const recent = buckets30dByCurrency.get(code);
+                          return (
+                            <TableRow key={code}>
+                              <TableCell className="font-mono font-medium">{code}</TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatMinorCurrency(recent?.netMinor ?? 0, code, locale)}
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatMinorCurrency(bucket.grossMinor, code, locale)}
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatMinorCurrency(bucket.refundedMinor, code, locale)}
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {formatMinorCurrency(bucket.taxMinor, code, locale)}
+                              </TableCell>
+                              <TableCell className="text-right font-medium tabular-nums">
+                                {formatMinorCurrency(bucket.netMinor, code, locale)}
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {numberFmt.format(bucket.orderCount)}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </TableCard>
+                )}
+              </section>
+
+              {consolidatedTotal ? (
+                <section className="flex flex-col gap-3">
+                  <h2 className="type-section-title">{t("sections.consolidatedRevenue")}</h2>
+                  <Surface className="flex flex-col gap-4 p-5">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                      <div className="flex flex-col gap-1">
+                        <span className="type-body-muted">{t("columns.net30d")}</span>
+                        <span className="type-title tabular-nums">{formatUsdCents(consolidated30dNet, locale)}</span>
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <span className="type-body-muted">{t("columns.gross")}</span>
+                        <span className="type-title tabular-nums">{formatUsdCents(consolidatedTotal.grossReportingMinor, locale)}</span>
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <span className="type-body-muted">{t("columns.refunded")}</span>
+                        <span className="type-title tabular-nums">{formatUsdCents(consolidatedTotal.refundedReportingMinor, locale)}</span>
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <span className="type-body-muted">{t("columns.netTotal")}</span>
+                        <span className="type-title tabular-nums">{formatUsdCents(consolidatedTotal.netReportingMinor, locale)}</span>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-1 border-t pt-3 type-caption text-muted-foreground">
+                      <span>
+                        {t("fx.referenceNote", {
+                          source: consolidatedTotal.source,
+                          date: consolidatedTotal.effectiveDate,
+                        })}
+                      </span>
+                      {consolidatedTotal.appliedRates.length > 0 ? (
+                        <span className="font-mono">
+                          {consolidatedTotal.appliedRates
+                            .map((r) => `1 ${r.currency} = ${r.usdPerMajorUnit} USD`)
+                            .join(" · ")}
+                        </span>
+                      ) : null}
+                    </div>
+                  </Surface>
+                </section>
+              ) : null}
+
+              <section className="flex flex-col gap-3">
                 <h2 className="type-section-title">{t("sections.failedPayments")}</h2>
                 {data.failedPayments.length === 0 ? (
                   <EmptyState title={t("empty.failedPayments")} />
@@ -344,7 +456,12 @@ export function PlatformConsoleSurface() {
                         {data.failedPayments.map((row) => (
                           <TableRow key={row.businessId}>
                             <TableCell className="font-medium">{row.businessName}</TableCell>
-                            <TableCell>{row.plan ?? "-"}</TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-1.5">
+                                <span>{row.plan ?? "-"}</span>
+                                {row.currency ? <Badge variant="outline">{row.currency}</Badge> : null}
+                              </div>
+                            </TableCell>
                             <TableCell>
                               <Badge variant="destructive">{row.subscriptionState ?? "-"}</Badge>
                             </TableCell>
@@ -376,7 +493,7 @@ export function PlatformConsoleSurface() {
                         {data.recentTransactions.map((tx) => (
                           <TableRow key={tx.id}>
                             <TableCell className="font-medium">{tx.businessName}</TableCell>
-                            <TableCell>
+                            <TableCell className="tabular-nums">
                               {formatMinorCurrency(tx.amountCents - tx.refundedAmountCents, tx.currency, locale)}
                             </TableCell>
                             <TableCell>
@@ -610,6 +727,10 @@ export function PlatformConsoleSurface() {
                       <TableRow>
                         <TableCell className="font-medium">{t("config.multiCurrency")}</TableCell>
                         <TableCell>{t(data.runtime.multiCurrencyCheckoutEnabled ? "status.enabled" : "status.disabled")}</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-medium">{t("config.enabledCurrencies")}</TableCell>
+                        <TableCell className="font-mono">{(data.runtime.enabledBillingCurrencies ?? ["USD"]).join(", ")}</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">{t("config.securityContact")}</TableCell>

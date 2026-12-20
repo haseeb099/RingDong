@@ -1,3 +1,4 @@
+import type { PlanCurrency } from "@lobbystack/shared/plan-cards"
 import type { Locale } from "@/marketing/i18n/config"
 
 const APP_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "https://app.ringtoz.com"
@@ -7,6 +8,8 @@ type AppAuthLinkOptions = {
   returnTo?: string
   // The dashboard keeps it through signup and offers it first when upgrading.
   plan?: "starter" | "pro"
+  // Keeps the visitor's selected billing currency across signup, OAuth, onboarding, and checkout.
+  currency?: PlanCurrency
   // The signup page starts Google sign-in as soon as it loads.
   google?: boolean
 }
@@ -17,12 +20,13 @@ type AppAuthLinkOptions = {
 function appAuthUrl(
   page: "login" | "signup",
   locale: Locale,
-  { source, returnTo, plan, google }: AppAuthLinkOptions = {}
+  { source, returnTo, plan, currency, google }: AppAuthLinkOptions = {}
 ) {
   const url = new URL(`/${locale}/${page}`, APP_ORIGIN)
   if (source) url.searchParams.set("source", source)
   if (returnTo) url.searchParams.set("returnTo", returnTo)
   if (plan) url.searchParams.set("plan", plan)
+  if (currency && currency !== "USD") url.searchParams.set("currency", currency)
   if (google) url.searchParams.set("provider", "google")
   return url.toString()
 }

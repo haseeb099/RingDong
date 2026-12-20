@@ -34,8 +34,8 @@ Every check in this record uses one of five statuses:
 
 | Check | Status | Verified outcome |
 | --- | --- | --- |
-| Existing database upgrade to `0262_platform_admin_console.sql` | `PASSED` | Applied cleanly on PostgreSQL 16 (`pgvector/pgvector:pg16`) |
-| Clean database initialization & 2-pass idempotency | `PASSED` | `251` migrations applied cleanly on fresh `lobbystack_test`; second pass applied `0` |
+| Existing database upgrade to `0263_multi_currency_billing.sql` | `PASSED` | Applied cleanly on PostgreSQL 16 (`pgvector/pgvector:pg16`); `app.keep_billing_currency_integrity` trigger and updated `app.platform_admin_snapshot` verified |
+| Clean database initialization & 2-pass idempotency | `PASSED` | `252` migrations applied cleanly on fresh `lobbystack_test`; second pass applied `0` |
 | Schema & Drizzle parity (`pnpm db:check`) | `PASSED` | Schema matches migration catalog |
 | Forced RLS verification (`VERIFY_RLS_BEHAVIOR=true pnpm db:verify-rls`) | `PASSED` | RLS enabled and forced across all `118` public tables across runtime roles |
 | SQL audit 1: `SELECT count(*) FROM businesses WHERE deployment_mode <> 'cloud';` | `PASSED` | Returned `0` rows |
@@ -84,17 +84,18 @@ All previously skipped PostgreSQL and Redis `*.integration.test.ts` suites were 
 
 ## 4. Polar product audit and obsolete-product archival plan
 
-### Catalog audit (`packages/shared/src/billing.ts`)
+### Catalog audit (`packages/shared/src/billing.ts`, `planCurrency.ts`, `regionalTelephony.ts`)
 
-- **Active hosted plans (USD)**:
-  - `free`: $0, 30 included voice minutes, no overage billing.
-  - `starter`: $30/month (`POLAR_STARTER_MONTHLY_PRODUCT_ID`) or $288/year (`POLAR_STARTER_ANNUAL_PRODUCT_ID`), 150 included minutes, $0.20/min overage.
-  - `pro`: $100/month (`POLAR_PRO_MONTHLY_PRODUCT_ID`) or $960/year (`POLAR_PRO_ANNUAL_PRODUCT_ID`), 500 included minutes, $0.18/min overage.
+- **Active & proposed hosted plans (`GBP` / `EUR` / `USD` initial, extensible to 16 ISO 4217 currencies)**:
+  - `free`: £0 / €0 / $0, 30 included voice minutes, no overage billing.
+  - `starter`: £25 / €29 / $30 monthly (`POLAR_STARTER_MONTHLY_PRODUCT_ID`) or £240 / €276 / $288 annual (20% discount, `POLAR_STARTER_ANNUAL_PRODUCT_ID`), 150 included minutes, £0.16 / €0.19 / $0.20 per minute proposed overage.
+  - `pro`: £85 / €99 / $100 monthly (`POLAR_PRO_MONTHLY_PRODUCT_ID`) or £816 / €948 / $960 annual (20% discount, `POLAR_PRO_ANNUAL_PRODUCT_ID`), 500 included minutes, £0.14 / €0.17 / $0.18 per minute proposed overage.
+  - `CAD` (C$42 / C$139), `AUD` (A$45 / A$149), `NZD`, `CHF`, `SEK`, `NOK`, `DKK`, `PLN`, `AED`, `SAR`, `INR`, `JPY` (zero-decimal), and `SGD` supported in the central catalog and minor-unit math (`REGIONAL_PRICING_OVERRIDES_JSON`, `REGIONAL_TELEPHONY_COSTS_JSON`, `PLATFORM_FX_RATES_JSON`).
 - **Optional metered / partner products**:
-  - `POLAR_EXTRA_NUMBERS_PRODUCT_ID` ($0.01 unit meter `billing.extra_numbers`).
+  - `POLAR_EXTRA_NUMBERS_PRODUCT_ID` (1 minor unit per currency on meter `billing.extra_numbers`, priced per market via `regionalTelephony.ts`).
   - Six `POLAR_PARTNER_*` products (Starter $49/$468, Growth $199/$1,908, Scale $499/$4,788).
-- **Regional currencies (GBP, EUR, CAD, AUD)**:
-  - `NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED` defaults to `false`. Marketing and pricing pages display only the authoritative USD Polar checkout amounts unless multi-currency Polar products are provisioned and verified.
+- **Commercial multi-currency gate**:
+  - `NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED` defaults to `false`. Non-USD commercial pricing remains off until owner approval and Polar product/meter verification finish. When enabled, `/api/pricing` intersects configured Polar products and meters (`@polar-sh/sdk/2026-10`), resolves trusted geolocation (`cf-ipcountry` / `TRUSTED_CLIENT_COUNTRY_HEADER`) and manual selection (`ringtoz_currency`), locks subscription currency across renewals, and rejects checkout mismatches (`409`).
 
 ### Obsolete Polar product archival plan (`OWNER ACTION REQUIRED`)
 

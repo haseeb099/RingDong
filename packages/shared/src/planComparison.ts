@@ -1,6 +1,12 @@
 import { billingPlanCatalog, contentRetentionDaysByPlan } from "./billing";
 import { intlLocale } from "./locales";
 import type { PlanCardLocale } from "./planCards";
+import {
+  formatPlanMoney,
+  regionalPlanPrices,
+  type PlanCurrency,
+  type RegionalPlanPrice,
+} from "./planCurrency";
 
 /**
  * The plan comparison table shown on the pricing page and in onboarding.
@@ -137,15 +143,34 @@ const copy: Record<PlanCardLocale, Copy> = {
 const { free_cloud: free, starter, pro } = billingPlanCatalog;
 const enterprise = billingPlanCatalog.enterprise;
 
-export function planComparison(requested: string): ComparisonGroup[] {
+export type PlanComparisonOptions = {
+  priceOverrides?: Partial<Record<"starter" | "pro", Partial<RegionalPlanPrice>>>;
+};
+
+export function planComparison(
+  requested: string,
+  currency: PlanCurrency = "USD",
+  options?: PlanComparisonOptions,
+): ComparisonGroup[] {
   // Numbers follow the table's language, English for one it doesn't have.
   const locale = requested.slice(0, 2) in copy ? requested.slice(0, 2) : "en";
   const c = copy[locale as PlanCardLocale];
+  const starterRegional: RegionalPlanPrice = {
+    ...regionalPlanPrices[currency].starter,
+    ...(options?.priceOverrides?.starter ?? {}),
+  };
+  const proRegional: RegionalPlanPrice = {
+    ...regionalPlanPrices[currency].pro,
+    ...(options?.priceOverrides?.pro ?? {}),
+  };
+  const formatRate = (minor: number) =>
+    currency === "USD" ? c.rate(minor) : formatPlanMoney(locale, currency, minor, 2);
+
   const row = (feature: Feature, free: ComparisonValue, paid: ComparisonValue | { starter: ComparisonValue; pro: ComparisonValue }, enterprise: ComparisonValue = true): ComparisonRow => {
     const split = typeof paid === "object" && "starter" in paid ? paid : { starter: paid, pro: paid };
     return { feature: c.features[feature], free, starter: split.starter, pro: split.pro, enterprise };
   };
-  const allowance = (count: number, rateCents: number, unit: "min" | "attempt" | "segment", noun: "minutes" | "attempts" | "notifications") => ({ included: c.included(count, noun), then: c.then(c.rate(rateCents), unit) });
+  const allowance = (count: number, rateMinor: number, unit: "min" | "attempt" | "segment", noun: "minutes" | "attempts" | "notifications") => ({ included: c.included(count, noun), then: c.then(formatRate(rateMinor), unit) });
   const mb = (bytes: number) => c.megabytes(bytes / (1024 * 1024));
   const number = (value: number) => new Intl.NumberFormat(intlLocale(locale)).format(value);
   // Enterprise shows no limit.
@@ -154,10 +179,10 @@ export function planComparison(requested: string): ComparisonGroup[] {
   const callLimit = (limit: number | null) => limit === null ? c.unlimitedCalls : String(limit);
   return [
     { category: c.groups[0], rows: [
-      row("voiceMinutes", { included: c.included(free.voiceSecondsIncluded / 60, "minutes") }, { starter: allowance(starter.voiceSecondsIncluded / 60, starter.voiceOverageRatePerMinuteCents, "min", "minutes"), pro: allowance(pro.voiceSecondsIncluded / 60, pro.voiceOverageRatePerMinuteCents, "min", "minutes") }, c.custom),
+      row("voiceMinutes", { included: c.included(free.voiceSecondsIncluded / 60, "minutes") }, { starter: allowance(starter.voiceSecondsIncluded / 60, starterRegional.voiceOverageRatePerMinuteMinor, "min", "minutes"), pro: allowance(pro.voiceSecondsIncluded / 60, proRegional.voiceOverageRatePerMinuteMinor, "min", "minutes") }, c.custom),
       row("websiteChats", chats(free.chatAiTokensIncluded), { starter: chats(starter.chatAiTokensIncluded), pro: chats(pro.chatAiTokensIncluded) }, chats(null)),
-      row("outboundCalls", { included: c.included(free.outboundCallAttemptsIncluded, "attempts") }, { starter: allowance(starter.outboundCallAttemptsIncluded, starter.outboundCallAttemptOverageRateCents, "attempt", "attempts"), pro: allowance(pro.outboundCallAttemptsIncluded, pro.outboundCallAttemptOverageRateCents, "attempt", "attempts") }, c.custom),
-      row("alertSms", { included: c.included(free.alertSmsSegmentsIncluded, "notifications") }, { starter: allowance(starter.alertSmsSegmentsIncluded, starter.alertSmsOverageRatePerSegmentCents, "segment", "notifications"), pro: allowance(pro.alertSmsSegmentsIncluded, pro.alertSmsOverageRatePerSegmentCents, "segment", "notifications") }, c.custom),
+      row("outboundCalls", { included: c.included(free.outboundCallAttemptsIncluded, "attempts") }, { starter: allowance(starter.outboundCallAttemptsIncluded, starterRegional.outboundCallAttemptOverageRateMinor, "attempt", "attempts"), pro: allowance(pro.outboundCallAttemptsIncluded, proRegional.outboundCallAttemptOverageRateMinor, "attempt", "attempts") }, c.custom),
+      row("alertSms", { included: c.included(free.alertSmsSegmentsIncluded, "notifications") }, { starter: allowance(starter.alertSmsSegmentsIncluded, starterRegional.alertSmsOverageRatePerSegmentMinor, "segment", "notifications"), pro: allowance(pro.alertSmsSegmentsIncluded, proRegional.alertSmsOverageRatePerSegmentMinor, "segment", "notifications") }, c.custom),
       row("knowledgeStorage", mb(free.knowledgeStorageBytes), { starter: mb(starter.knowledgeStorageBytes), pro: mb(pro.knowledgeStorageBytes) }, c.custom),
       row("phoneNumbers", c.freeForDays, c.dedicated, c.multiple),
       // A plan with no agent limit says Unlimited. "Agents" is masculine in French and Spanish.

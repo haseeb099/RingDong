@@ -233,6 +233,7 @@
     "compareTitle": "Compare plans in detail",
     "compareDescription": "Free gives you 30 voice minutes a month and a phone number for 14 days. Starter and Pro include a dedicated number and monthly usage allowances.",
     "featureHeader": "Feature",
+    "currencyLabel": "Currency",
     "billingInterval": {
       "label": "Billing interval",
       "monthly": "Monthly",

@@ -1,7 +1,15 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { extraNumberPrices, planSellsExtraNumbers, type BillingPlanSlug } from "@lobbystack/shared";
+import {
+  currencyFractionDigits,
+  currencyMinorUnitsPerMajor,
+  extraNumberCountries,
+  normalizeBillingCurrency,
+  planSellsExtraNumbers,
+  resolveExtraNumberMonthlyMinor,
+  type BillingPlanSlug,
+} from "@lobbystack/shared";
 
 import { useBusinessNumbers } from "@/hooks/use-business-numbers";
 import { intlLocale } from "@/lib/locale";
@@ -17,13 +25,31 @@ type NumbersResponse = {
   extraNumbers?: { available: boolean; priced: boolean; subscribed?: boolean; checkoutAvailable?: boolean; refusal: string | null };
 };
 
-/** The cheapest extra number in the catalog, which the add-on's card starts its price from. */
-const lowestExtraNumberCents = Math.min(...Object.values(extraNumberPrices).flatMap((prices) => Object.values(prices as Record<string, number>)));
-
 type Translate = ReturnType<typeof useTranslation<"settings">>["t"];
 
-function addOnPrice(t: Translate, language: string): string {
-  const price = new Intl.NumberFormat(intlLocale(language), { style: "currency", currency: "USD" }).format(lowestExtraNumberCents / 100);
+function lowestExtraNumberMinorForCurrency(currency: string): number {
+  const resolved = normalizeBillingCurrency(currency) ?? "USD";
+  let lowest = Number.POSITIVE_INFINITY;
+  for (const country of extraNumberCountries) {
+    for (const kind of ["local", "mobile", "toll_free"] as const) {
+      const val = resolveExtraNumberMonthlyMinor(country, kind, resolved);
+      if (typeof val === "number" && val < lowest) lowest = val;
+    }
+  }
+  return Number.isFinite(lowest) ? lowest : 115;
+}
+
+function addOnPrice(t: Translate, language: string, currency = "USD"): string {
+  const iso = normalizeBillingCurrency(currency) ?? "USD";
+  const minor = lowestExtraNumberMinorForCurrency(iso);
+  const digits = currencyFractionDigits(iso);
+  const scale = currencyMinorUnitsPerMajor(iso);
+  const price = new Intl.NumberFormat(intlLocale(language), {
+    style: "currency",
+    currency: iso,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(minor / scale);
   return t("billing.addOns.extraNumbers.price", { price });
 }
 
@@ -32,14 +58,24 @@ function addOnPrice(t: Translate, language: string): string {
  * through their own Polar subscription. Shown on plans that sell them, while
  * this deployment sells the add-on or the business already has it.
  */
-export function BillingAddOns({ businessId, plan, canManage }: { businessId: string; plan: BillingPlanSlug; canManage: boolean }) {
+export function BillingAddOns({
+  businessId,
+  plan,
+  canManage,
+  currency = "USD",
+}: {
+  businessId: string;
+  plan: BillingPlanSlug;
+  canManage: boolean;
+  currency?: string;
+}) {
   const { i18n, t } = useTranslation("settings");
   const sells = planSellsExtraNumbers(plan);
   const numbers = useBusinessNumbers<NumbersResponse>(businessId, { enabled: sells });
   const checkout = useStartExtraNumbersCheckout(businessId);
   const confirming = useExtraNumbersCheckoutReturn(businessId);
   if (!sells) return null;
-  if (numbers.isLoading) return <BillingAddOnsSkeleton />;
+  if (numbers.isLoading) return <BillingAddOnsSkeleton currency={currency} />;
   const extra = numbers.data?.extraNumbers;
   const active = extra?.subscribed === true;
   if (!active && !extra?.checkoutAvailable) return null;
@@ -54,7 +90,7 @@ export function BillingAddOns({ businessId, plan, canManage }: { businessId: str
             {active ? <CardAction><Badge variant="secondary">{t("billing.addOns.active")}</Badge></CardAction> : null}
           </CardHeader>
           <CardContent className="flex flex-col gap-1">
-            <p className="type-title text-foreground">{addOnPrice(t, i18n.language)}</p>
+            <p className="type-title text-foreground">{addOnPrice(t, i18n.language, currency)}</p>
             {active ? <p className="type-body-muted">{t("billing.addOns.extraNumbers.count", { count })}</p> : null}
           </CardContent>
           {!active && canManage ? (
@@ -71,7 +107,7 @@ export function BillingAddOns({ businessId, plan, canManage }: { businessId: str
 }
 
 /** Stands in for the add-ons while the business's numbers load. */
-export function BillingAddOnsSkeleton() {
+export function BillingAddOnsSkeleton({ currency = "USD" }: { currency?: string } = {}) {
   const { i18n, t } = useTranslation("settings");
   return (
     <SectionSkeleton title={t("billing.addOns.title")}>
@@ -82,7 +118,7 @@ export function BillingAddOnsSkeleton() {
             <HiddenTextSkeleton className="type-body">{t("billing.addOns.extraNumbers.description")}</HiddenTextSkeleton>
           </CardHeader>
           <CardContent>
-            <HiddenTextSkeleton className="type-title">{addOnPrice(t, i18n.language)}</HiddenTextSkeleton>
+            <HiddenTextSkeleton className="type-title">{addOnPrice(t, i18n.language, currency)}</HiddenTextSkeleton>
           </CardContent>
           <CardFooter>
             <SmallButtonSkeleton label={t("billing.addOns.get")} />

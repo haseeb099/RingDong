@@ -1,7 +1,8 @@
+import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { businesses } from "@lobbystack/db";
+import { billingAccounts, billingTransactions, businesses } from "@lobbystack/db";
 
 import adminCopy from "../public/locales/en/admin.json" with { type: "json" };
 
@@ -37,6 +38,55 @@ test("platform super-admin console lists customer workspaces, enforces authoriza
     const customer = await signUpOwner(database, customerPage, testInfo, "platform-customer");
     fixtures.emails.push(customer.email);
     fixtures.businessIds.push(customer.businessId);
+
+    // Seed GBP subscription + GBP and EUR settled orders so /platform verifies per-currency & FX reporting.
+    await database.db
+      .insert(billingAccounts)
+      .values({
+        businessId: customer.businessId,
+        billingKey: `business:${customer.businessId}`,
+        plan: "starter",
+        currency: "GBP",
+        recurringAmountMinor: 2500,
+        billingInterval: "monthly",
+        subscriptionState: "active",
+      })
+      .onConflictDoUpdate({
+        target: billingAccounts.businessId,
+        set: {
+          plan: "starter",
+          currency: "GBP",
+          recurringAmountMinor: 2500,
+          billingInterval: "monthly",
+          subscriptionState: "active",
+        },
+      });
+    await database.db.insert(billingTransactions).values([
+      {
+        businessId: customer.businessId,
+        kind: "order",
+        sourceId: `ord_e2e_gbp_${randomUUID()}`,
+        status: "paid",
+        amountCents: 2500,
+        refundedAmountCents: 0,
+        subtotalAmountMinor: 2500,
+        taxAmountMinor: 0,
+        currency: "gbp",
+        occurredAt: new Date(),
+      },
+      {
+        businessId: customer.businessId,
+        kind: "order",
+        sourceId: `ord_e2e_eur_${randomUUID()}`,
+        status: "paid",
+        amountCents: 9900,
+        refundedAmountCents: 0,
+        subtotalAmountMinor: 9900,
+        taxAmountMinor: 0,
+        currency: "eur",
+        occurredAt: new Date(),
+      },
+    ]);
 
     const customerOverviewRes = await customerPage.request.get(`${baseURL}/api/platform/overview`);
     expect(customerOverviewRes.status()).toBe(403);
@@ -75,6 +125,14 @@ test("platform super-admin console lists customer workspaces, enforces authoriza
 
     await adminPage.goto("/platform");
     await expect(adminPage.getByRole("heading", { level: 1, name: adminCopy.title, exact: true })).toBeVisible();
+
+    // Verify Billing tab shows separate native GBP and EUR buckets plus consolidated FX reporting.
+    await adminPage.getByRole("tab", { name: adminCopy.tabs.billing, exact: true }).click();
+    await expect(adminPage.getByRole("heading", { name: adminCopy.sections.revenueByCurrency, exact: true })).toBeVisible();
+    await expect(adminPage.getByRole("heading", { name: adminCopy.sections.consolidatedRevenue, exact: true })).toBeVisible();
+    await expect(adminPage.getByRole("cell", { name: "GBP", exact: true })).toBeVisible();
+    await expect(adminPage.getByRole("cell", { name: "EUR", exact: true })).toBeVisible();
+    await adminPage.getByRole("tab", { name: adminCopy.tabs.businesses, exact: true }).click();
 
     // Filter to the newly created customer workspace and suspend it through the UI.
     await adminPage.getByPlaceholder(adminCopy.search.placeholder).fill(customer.businessName);

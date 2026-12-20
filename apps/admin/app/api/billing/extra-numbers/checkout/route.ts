@@ -4,6 +4,7 @@ import { createExtraNumbersCheckoutRequest, loadExtraNumbersCheckoutInTransactio
 import { extraNumbersProductId, isUuid } from "@lobbystack/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
+import { trustedClientCountry, trustedClientIp } from "@/lib/trusted-client-ip";
 
 export const dynamic = "force-dynamic";
 
@@ -17,9 +18,16 @@ export const GET = operatorRoute(async ({ request, businessId, transaction }) =>
 });
 
 /** Starts a Polar checkout for the monthly extra numbers add-on, which comes before the first extra number. */
-export const POST = operatorRoute(async ({ userId, businessId, body, domain }) => {
+export const POST = operatorRoute(async ({ request, userId, businessId, body, domain }) => {
   if (!extraNumbersProductId(process.env) || !process.env.POLAR_ACCESS_TOKEN) return jsonError("This deployment doesn't sell extra numbers.", 409);
   if (body.agentId !== undefined && !isUuid(body.agentId)) return jsonError("agentId must be a UUID.");
-  const requestId = await createExtraNumbersCheckoutRequest(domain, { userId, businessId, agentId: typeof body.agentId === "string" ? body.agentId : null, forRegistration: body.forRegistration === true });
+  const requestId = await createExtraNumbersCheckoutRequest(domain, {
+    userId,
+    businessId,
+    agentId: typeof body.agentId === "string" ? body.agentId : null,
+    forRegistration: body.forRegistration === true,
+    customerIp: trustedClientIp(request) ?? null,
+    countryCode: trustedClientCountry(request) ?? null,
+  });
   return NextResponse.json({ requestId }, { status: 202 });
 });

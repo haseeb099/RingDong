@@ -1,7 +1,7 @@
 import { eq, sql } from "drizzle-orm";
 
 import { users, withBusinessTransaction, type Database } from "@lobbystack/db";
-import { enforcedDeploymentMode } from "@lobbystack/shared";
+import { consolidateRevenueBuckets, enabledBillingCurrenciesFromEnv, enforcedDeploymentMode, resolveFxReferenceRates, type BillingCurrency, type ConsolidatedRevenueReport, type CurrencyRevenueBucket } from "@lobbystack/shared";
 
 import { AuthorizationError } from "../authz";
 import { periodKeyFor } from "./usage";
@@ -17,6 +17,10 @@ export type PlatformAdminMetrics = {
   pastDueSubscriptions: number;
   revenue30dCents: number;
   totalNetRevenueCents: number;
+  revenueByCurrency30d: CurrencyRevenueBucket[];
+  revenueByCurrencyTotal: CurrencyRevenueBucket[];
+  consolidated30d: ConsolidatedRevenueReport;
+  consolidatedTotal: ConsolidatedRevenueReport;
   periodVoiceSeconds: number;
   periodChats: number;
   activePhoneNumbers: number;
@@ -35,6 +39,7 @@ export type PlatformAdminBusinessRow = {
   ownerEmail: string | null;
   ownerEmailVerified: boolean;
   plan: string;
+  billingCurrency?: string;
   billingInterval: string | null;
   subscriptionState: string | null;
   currentPeriodEnd: string | null;
@@ -71,6 +76,7 @@ export type PlatformAdminFailedPaymentRow = {
   businessId: string;
   businessName: string;
   plan: string | null;
+  currency?: string;
   subscriptionState: string | null;
   currentPeriodEnd: string | null;
   updatedAt: string;
@@ -84,6 +90,8 @@ export type PlatformAdminTransactionRow = {
   status: string;
   amountCents: number;
   refundedAmountCents: number;
+  taxAmountMinor?: number | null;
+  subtotalAmountMinor?: number | null;
   currency: string;
   occurredAt: string;
 };
@@ -144,6 +152,7 @@ export type PlatformRuntimeSummary = {
   nodeEnv: string;
   appBaseUrl: string | null;
   multiCurrencyCheckoutEnabled: boolean;
+  enabledBillingCurrencies: BillingCurrency[];
   securityContactConfigured: boolean;
   providers: PlatformProviderHealthItem[];
 };
@@ -210,6 +219,7 @@ export function summarizePlatformRuntime(env: Record<string, string | undefined>
     nodeEnv: env.NODE_ENV ?? "development",
     appBaseUrl: env.APP_BASE_URL?.trim() || env.NEXT_PUBLIC_APP_URL?.trim() || null,
     multiCurrencyCheckoutEnabled: env.NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED === "true",
+    enabledBillingCurrencies: enabledBillingCurrenciesFromEnv(env),
     securityContactConfigured: hasValue("SECURITY_CONTACT_EMAIL"),
     providers,
   };
@@ -285,8 +295,23 @@ export async function getPlatformAdminSnapshot(
       return rows.rows[0]?.snapshot;
     });
     if (!raw) throw new Error("Platform snapshot returned no payload.");
+    const fxRates = resolveFxReferenceRates(env);
+    const revenueByCurrency30d = Array.isArray(raw.metrics.revenueByCurrency30d) ? raw.metrics.revenueByCurrency30d : [];
+    const revenueByCurrencyTotal = Array.isArray(raw.metrics.revenueByCurrencyTotal) ? raw.metrics.revenueByCurrencyTotal : [];
+    const consolidated30d = consolidateRevenueBuckets(revenueByCurrency30d, fxRates);
+    const consolidatedTotal = consolidateRevenueBuckets(revenueByCurrencyTotal, fxRates);
     return {
       ...raw,
+      metrics: {
+        ...raw.metrics,
+        revenueByCurrency30d,
+        revenueByCurrencyTotal,
+        consolidated30d,
+        consolidatedTotal,
+        // Consolidated USD reporting minor units converted per currency via FX reference rates; never raw cross-currency sums.
+        revenue30dCents: consolidated30d.netReportingMinor,
+        totalNetRevenueCents: consolidatedTotal.netReportingMinor,
+      },
       runtime: summarizePlatformRuntime(env),
     };
   } catch (error) {

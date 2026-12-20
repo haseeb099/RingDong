@@ -235,6 +235,7 @@
     "compareTitle": "Compare los planes en detalle",
     "compareDescription": "Free le da 30 minutos de voz al mes y un número de teléfono durante 14 días. Starter y Pro incluyen un número dedicado y uso mensual incluido.",
     "featureHeader": "Función",
+    "currencyLabel": "Moneda",
     "billingInterval": {
       "label": "Periodo de facturación",
       "monthly": "Mensual",

@@ -181,6 +181,7 @@
       "close": "Close",
       "enterpriseSubject": "Enterprise plan",
       "billingIntervalLabel": "Billing interval",
+      "currencyLabel": "Currency",
       "annualDiscount": "Save 20%",
       "billingIntervals": {
         "monthly": "Monthly",
@@ -268,6 +269,7 @@
         "invoice": "Invoice"
       },
       "invoice": "Invoice",
+      "taxIncluded": "Tax {{amount}}",
       "refundedAmount": "Refunded {{amount}}",
       "statusLabels": {
         "paid": "Paid",
@@ -282,7 +284,9 @@
     },
     "checkoutErrors": {
       "inProgress": "A checkout is already open for this workspace. Finish it, or start a new one after 30 minutes.",
-      "subscriptionActive": "This workspace already has a paid plan. To change it, use Manage subscription on the Plan page."
+      "subscriptionActive": "This workspace already has a paid plan. To change it, use Manage subscription on the Plan page.",
+      "currencyMismatch": "Plan pricing updated. Refresh the page and try again.",
+      "currencyNotSupported": "This currency isn't available for checkout right now."
     },
     "cancel": {
       "title": "Cancel your {{plan}} plan?",

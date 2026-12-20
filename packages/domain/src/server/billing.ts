@@ -1,7 +1,7 @@
 import { and, desc, eq, gt, inArray, isNotNull, like, lt, lte, or, sql } from "drizzle-orm";
 
 import { auditLogs, billingAccounts, billingCheckoutRequests, billingTransactions, billingUsageEvents, businesses, enqueueOutbox, partnerBillingAccounts, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { billingErrorCodes, DEFAULT_WEB_CALL_MAX_DURATION_MS, hasLiveEntitlement, liveSubscriptionStates, MAX_WEB_CALL_MAX_DURATION_MS, type BillingPlanSlug } from "@lobbystack/shared";
+import { billingErrorCodes, DEFAULT_WEB_CALL_MAX_DURATION_MS, hasLiveEntitlement, liveSubscriptionStates, MAX_WEB_CALL_MAX_DURATION_MS, normalizeBillingCurrency, normalizeIsoCurrency, resolveRegionalPlanPrices, type BillingCurrency, type BillingPlanSlug } from "@lobbystack/shared";
 import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
 
 import type { DomainContext } from "./context";
@@ -149,9 +149,22 @@ const openCheckoutWindowMs = 30 * 60_000;
  * checkout is open. Asking again for the same open checkout returns it, and
  * asking for another plan replaces your own.
  */
+export type CreateBillingCheckoutInput = {
+  userId: string;
+  businessId: string;
+  target: BillingCheckoutTarget;
+  billingInterval: BillingInterval;
+  currency?: string | null | undefined;
+  customerIp?: string | null | undefined;
+  countryCode?: string | null | undefined;
+  expectedAmountMinor?: number | null | undefined;
+  authoritativeAmountMinor?: number | null | undefined;
+  allowedCurrencies?: readonly BillingCurrency[] | undefined;
+};
+
 export async function createBillingCheckoutRequest(
   context: DomainContext,
-  input: { userId: string; businessId: string; target: BillingCheckoutTarget; billingInterval: BillingInterval },
+  input: CreateBillingCheckoutInput,
 ): Promise<string> {
   return await withBusinessTransaction(context.db, { ...input, actorType: "operator" }, async (tx) => {
     await requireBusinessAdmin(tx, input);
@@ -167,7 +180,7 @@ export async function createBillingCheckoutRequest(
  */
 export async function createBillingCheckoutRequestInTransaction(
   tx: DatabaseTransaction,
-  input: { userId: string; businessId: string; target: BillingCheckoutTarget; billingInterval: BillingInterval },
+  input: CreateBillingCheckoutInput,
 ): Promise<string> {
   // Two tabs asking at once would both see no open checkout without this.
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`billing-checkout:${input.businessId}`}, 0))`);
@@ -175,30 +188,85 @@ export async function createBillingCheckoutRequestInTransaction(
   await lockBillingAccount(tx, input.businessId);
   // A partner's business pays its partner, never the host through Polar.
   await requireBusinessCapability(tx, { businessId: input.businessId, capability: "billing" });
-  const account = (await tx.select({ source: billingAccounts.source, plan: billingAccounts.plan, subscriptionState: billingAccounts.subscriptionState }).from(billingAccounts).where(eq(billingAccounts.businessId, input.businessId)).limit(1))[0];
+  const account = (await tx.select({ source: billingAccounts.source, plan: billingAccounts.plan, currency: billingAccounts.currency, subscriptionState: billingAccounts.subscriptionState }).from(billingAccounts).where(eq(billingAccounts.businessId, input.businessId)).limit(1))[0];
   if (isManagedBillingAccount(account)) throw Object.assign(new Error("This business is on a managed plan, so RINGTOZ bills it directly."), { status: 409 });
   if ((await loadEntitlement(tx, input.businessId)).live) {
     throw Object.assign(new Error("This workspace already has a paid plan. Change it from Manage subscription."), { status: 409, code: billingErrorCodes.subscriptionActive });
   }
-  const open = (await tx.select({ id: billingCheckoutRequests.id, requestedByUserId: billingCheckoutRequests.requestedByUserId, target: billingCheckoutRequests.target, billingInterval: billingCheckoutRequests.billingInterval })
+
+  let resolvedCurrency: BillingCurrency;
+  if (input.currency !== undefined && input.currency !== null && input.currency.trim().length > 0) {
+    const normalized = normalizeBillingCurrency(input.currency);
+    if (!normalized || (input.allowedCurrencies && !input.allowedCurrencies.includes(normalized))) {
+      throw Object.assign(new Error("This currency is not available for checkout."), { status: 400, code: billingErrorCodes.currencyNotSupported });
+    }
+    resolvedCurrency = normalized;
+  } else {
+    const accountCurrency = normalizeBillingCurrency(account?.currency);
+    resolvedCurrency = accountCurrency && (!input.allowedCurrencies || input.allowedCurrencies.includes(accountCurrency))
+      ? accountCurrency
+      : (input.allowedCurrencies?.[0] ?? "USD");
+  }
+
+  if (input.expectedAmountMinor !== undefined && input.expectedAmountMinor !== null) {
+    if (!Number.isSafeInteger(input.expectedAmountMinor) || input.expectedAmountMinor < 0) {
+      throw Object.assign(new Error("Expected checkout amount is invalid."), { status: 400, code: billingErrorCodes.currencyMismatch });
+    }
+    const regionalEntry = resolveRegionalPlanPrices()[resolvedCurrency][input.target];
+    const catalogAmountMinor =
+      input.authoritativeAmountMinor !== undefined && input.authoritativeAmountMinor !== null
+        ? input.authoritativeAmountMinor
+        : input.billingInterval === "annual"
+          ? regionalEntry.annualChargeMinor
+          : regionalEntry.monthlyChargeMinor;
+    if (input.expectedAmountMinor !== catalogAmountMinor) {
+      throw Object.assign(
+        new Error(`Displayed checkout amount (${input.expectedAmountMinor} ${resolvedCurrency}) does not match active price (${catalogAmountMinor} ${resolvedCurrency}).`),
+        { status: 409, code: billingErrorCodes.currencyMismatch },
+      );
+    }
+  }
+
+  const open = (await tx.select({
+    id: billingCheckoutRequests.id,
+    requestedByUserId: billingCheckoutRequests.requestedByUserId,
+    target: billingCheckoutRequests.target,
+    billingInterval: billingCheckoutRequests.billingInterval,
+    currency: billingCheckoutRequests.currency,
+    expectedAmountMinor: billingCheckoutRequests.expectedAmountMinor,
+  })
     .from(billingCheckoutRequests)
     .where(and(eq(billingCheckoutRequests.businessId, input.businessId), inArray(billingCheckoutRequests.target, ["starter", "pro"]), inArray(billingCheckoutRequests.status, ["pending", "processing", "ready"]), gt(billingCheckoutRequests.createdAt, new Date(Date.now() - openCheckoutWindowMs))))
     .orderBy(desc(billingCheckoutRequests.createdAt))
     .limit(1))[0];
   if (open) {
     if (open.requestedByUserId !== input.userId) throw Object.assign(new Error("A checkout is already open for this workspace."), { status: 409, code: billingErrorCodes.checkoutInProgress });
-    if (open.target === input.target && open.billingInterval === input.billingInterval) return open.id;
-    // The same person picking another plan, such as after Polar's back arrow, replaces their own checkout.
+    const sameCurrency = (normalizeBillingCurrency(open.currency) ?? "USD") === resolvedCurrency;
+    const sameExpectedAmount = input.expectedAmountMinor === undefined || open.expectedAmountMinor === (input.expectedAmountMinor ?? null);
+    if (open.target === input.target && open.billingInterval === input.billingInterval && sameCurrency && sameExpectedAmount) return open.id;
+    // The same person picking another plan or currency replaces their own checkout.
     // The old Polar session stays open, but Polar allows one active subscription per customer
     // (keep "Allow multiple subscriptions" off), so paying in both tabs can't start two.
     await tx.update(billingCheckoutRequests).set({ status: "superseded", updatedAt: new Date() }).where(and(eq(billingCheckoutRequests.id, open.id), eq(billingCheckoutRequests.businessId, input.businessId)));
   }
-  await tx.insert(billingAccounts).values({ businessId: input.businessId, billingKey: `business:${input.businessId}` }).onConflictDoNothing({ target: billingAccounts.businessId });
+  await tx.insert(billingAccounts).values({
+    businessId: input.businessId,
+    billingKey: `business:${input.businessId}`,
+    currency: resolvedCurrency,
+  }).onConflictDoUpdate({
+    target: billingAccounts.businessId,
+    set: { currency: resolvedCurrency, updatedAt: new Date() },
+  });
+  const normalizedCountry = input.countryCode && /^[A-Za-z]{2}$/.test(input.countryCode.trim()) ? input.countryCode.trim().toUpperCase() : null;
   const [request] = await tx.insert(billingCheckoutRequests).values({
     businessId: input.businessId,
     requestedByUserId: input.userId,
     target: input.target,
     billingInterval: input.billingInterval,
+    currency: resolvedCurrency,
+    customerIp: input.customerIp?.trim().slice(0, 64) || null,
+    countryCode: normalizedCountry,
+    expectedAmountMinor: input.expectedAmountMinor ?? null,
     status: "pending",
   }).returning({ id: billingCheckoutRequests.id });
   if (!request) throw new Error("Billing checkout request could not be created.");
@@ -293,6 +361,10 @@ export async function loadBillingCheckoutRequest(
   businessId: string;
   target: BillingCheckoutTarget;
   billingInterval: BillingInterval;
+  currency?: BillingCurrency;
+  customerIp?: string | null;
+  countryCode?: string | null;
+  expectedAmountMinor?: number | null;
   status: string;
   checkoutId: string | null;
   checkoutUrl: string | null;
@@ -307,6 +379,10 @@ export async function loadBillingCheckoutRequest(
       businessId: billingCheckoutRequests.businessId,
       target: billingCheckoutRequests.target,
       billingInterval: billingCheckoutRequests.billingInterval,
+      currency: billingCheckoutRequests.currency,
+      customerIp: billingCheckoutRequests.customerIp,
+      countryCode: billingCheckoutRequests.countryCode,
+      expectedAmountMinor: billingCheckoutRequests.expectedAmountMinor,
       status: billingCheckoutRequests.status,
       checkoutId: billingCheckoutRequests.checkoutId,
       checkoutUrl: billingCheckoutRequests.checkoutUrl,
@@ -325,6 +401,7 @@ export async function loadBillingCheckoutRequest(
       ...row,
       target: row.target,
       billingInterval: row.billingInterval,
+      currency: normalizeBillingCurrency(row.currency) ?? "USD",
       externalCustomerId: row.billingKey ?? `business:${input.businessId}`,
     };
   });
@@ -370,7 +447,72 @@ export function billingCheckoutReturnUrls(input: { appUrl: string; requestId: st
 }
 
 /** What a plan checkout needs from Polar, the way the worker's billing.createCheckout job asks for it. */
-export type BillingCheckoutProviderRequest = { target: BillingCheckoutTarget; billingInterval: BillingInterval; customerEmail: string; externalCustomerId: string; successUrl: string; returnUrl: string; idempotencyKey: string };
+export type BillingCheckoutProviderRequest = {
+  target: BillingCheckoutTarget;
+  billingInterval: BillingInterval;
+  currency: BillingCurrency;
+  customerIp: string | null;
+  countryCode: string | null;
+  expectedAmountMinor: number | null;
+  customerEmail: string;
+  externalCustomerId: string;
+  successUrl: string;
+  returnUrl: string;
+  idempotencyKey: string;
+};
+
+function isCheckoutIntegrityFailure(error: unknown): error is Error & { status?: number; code?: string } {
+  if (!(error instanceof Error)) return false;
+  const code = (error as { code?: unknown }).code;
+  return code === billingErrorCodes.currencyMismatch || code === billingErrorCodes.currencyNotSupported;
+}
+
+/**
+ * Verifies that a Polar product offers the requested currency (fixed + all
+ * attached meters) and matches the displayed amount if `expectedAmountMinor`
+ * was recorded on the checkout request.
+ */
+export function verifyCheckoutCurrencyAndPrice(input: {
+  requestedCurrency: string;
+  expectedAmountMinor?: number | null | undefined;
+  productSupportedCurrencies?: readonly string[] | undefined;
+  productFixedPrices?: ReadonlyArray<{ currency: string; amountMinor: number }> | undefined;
+  checkoutCurrency?: string | undefined;
+  checkoutAmountMinor?: number | undefined;
+}): void {
+  const iso = normalizeIsoCurrency(input.requestedCurrency);
+  if (!iso) {
+    throw Object.assign(new Error("Requested checkout currency is invalid."), { status: 400, code: billingErrorCodes.currencyNotSupported });
+  }
+  if (input.productSupportedCurrencies && !input.productSupportedCurrencies.includes(iso)) {
+    throw Object.assign(new Error(`Polar product is not configured for ${iso} checkout.`), { status: 400, code: billingErrorCodes.currencyNotSupported });
+  }
+  if (input.productFixedPrices) {
+    const matchingPrice = input.productFixedPrices.find((price) => price.currency.toUpperCase() === iso);
+    if (!matchingPrice) {
+      throw Object.assign(new Error(`Polar product has no fixed price for ${iso}.`), { status: 400, code: billingErrorCodes.currencyNotSupported });
+    }
+    if (input.expectedAmountMinor !== undefined && input.expectedAmountMinor !== null && matchingPrice.amountMinor !== input.expectedAmountMinor) {
+      throw Object.assign(
+        new Error(`Displayed price (${input.expectedAmountMinor} ${iso}) does not match authoritative Polar price (${matchingPrice.amountMinor} ${iso}).`),
+        { status: 409, code: billingErrorCodes.currencyMismatch },
+      );
+    }
+  }
+  if (input.checkoutCurrency && input.checkoutCurrency.toUpperCase() !== iso) {
+    throw Object.assign(
+      new Error(`Polar checkout opened in ${input.checkoutCurrency.toUpperCase()} instead of requested ${iso}.`),
+      { status: 409, code: billingErrorCodes.currencyMismatch },
+    );
+  }
+  if (input.expectedAmountMinor !== undefined && input.expectedAmountMinor !== null && input.checkoutAmountMinor !== undefined && input.checkoutAmountMinor !== input.expectedAmountMinor) {
+    // Allow netAmountMinor comparison when tax is added on top; callers pass netAmountMinor or base product price.
+    throw Object.assign(
+      new Error(`Polar checkout net amount (${input.checkoutAmountMinor} ${iso}) did not match expected ${input.expectedAmountMinor} ${iso}.`),
+      { status: 409, code: billingErrorCodes.currencyMismatch },
+    );
+  }
+}
 
 /**
  * Opens a plan checkout in the request that asked for it, so the person goes
@@ -389,7 +531,19 @@ export async function openBillingCheckoutNow(
 ): Promise<string | null> {
   const scope = { userId: input.userId, businessId: input.businessId, actorType: "operator" as const };
   const request = await withBusinessTransaction(context.db, scope, async (tx) => {
-    const row = (await tx.select({ status: billingCheckoutRequests.status, checkoutUrl: billingCheckoutRequests.checkoutUrl, target: billingCheckoutRequests.target, billingInterval: billingCheckoutRequests.billingInterval, customerEmail: users.email, billingKey: billingAccounts.billingKey, onboardingStage: businesses.onboardingStage })
+    const row = (await tx.select({
+      status: billingCheckoutRequests.status,
+      checkoutUrl: billingCheckoutRequests.checkoutUrl,
+      target: billingCheckoutRequests.target,
+      billingInterval: billingCheckoutRequests.billingInterval,
+      currency: billingCheckoutRequests.currency,
+      customerIp: billingCheckoutRequests.customerIp,
+      countryCode: billingCheckoutRequests.countryCode,
+      expectedAmountMinor: billingCheckoutRequests.expectedAmountMinor,
+      customerEmail: users.email,
+      billingKey: billingAccounts.billingKey,
+      onboardingStage: businesses.onboardingStage,
+    })
       .from(billingCheckoutRequests)
       .innerJoin(users, eq(users.id, billingCheckoutRequests.requestedByUserId))
       .innerJoin(businesses, eq(businesses.id, billingCheckoutRequests.businessId))
@@ -399,7 +553,13 @@ export async function openBillingCheckoutNow(
     if (!row || !isBillingCheckoutTarget(row.target) || !isBillingInterval(row.billingInterval)) return null;
     if (row.status === "ready") return { kind: "ready" as const, checkoutUrl: row.checkoutUrl };
     if (!await claimBillingCheckoutRequestInTransaction(tx, input)) return null;
-    return { kind: "claimed" as const, ...row, target: row.target, billingInterval: row.billingInterval };
+    return {
+      kind: "claimed" as const,
+      ...row,
+      target: row.target,
+      billingInterval: row.billingInterval,
+      currency: normalizeBillingCurrency(row.currency) ?? "USD",
+    };
   });
   if (!request) return null;
   if (request.kind === "ready") return request.checkoutUrl;
@@ -408,12 +568,23 @@ export async function openBillingCheckoutNow(
     checkout = await createCheckout({
       target: request.target,
       billingInterval: request.billingInterval,
+      currency: request.currency,
+      customerIp: request.customerIp,
+      countryCode: request.countryCode,
+      expectedAmountMinor: request.expectedAmountMinor,
       customerEmail: request.customerEmail,
       externalCustomerId: request.billingKey ?? `business:${input.businessId}`,
       ...billingCheckoutReturnUrls({ appUrl: input.appUrl, requestId: input.requestId, onboardingStage: request.onboardingStage }),
       idempotencyKey: `billing-checkout:${input.requestId}`,
     });
-  } catch {
+  } catch (error) {
+    if (isCheckoutIntegrityFailure(error)) {
+      await withBusinessTransaction(context.db, scope, async (tx) => {
+        await tx.update(billingCheckoutRequests).set({ status: "error", error: error.message, retryAt: null, updatedAt: new Date() })
+          .where(and(eq(billingCheckoutRequests.id, input.requestId), eq(billingCheckoutRequests.businessId, input.businessId), eq(billingCheckoutRequests.status, "processing")));
+      });
+      throw error;
+    }
     // The worker takes it from here. Its job may have found the request held
     // and waited out the lease, so a fresh job starts it now.
     await withBusinessTransaction(context.db, scope, async (tx) => {
@@ -495,6 +666,110 @@ export async function markBillingCheckoutFailed(
     }
     return rows.length > 0;
   });
+}
+
+export type ChangeSubscriptionPlanResult = {
+  subscriptionId: string;
+  plan: BillingCheckoutTarget;
+  billingInterval: BillingInterval;
+  currency: BillingCurrency;
+  status: string;
+  amountMinor?: number;
+};
+
+/**
+ * Upgrades or downgrades an active Polar subscription in place while preserving
+ * the customer's locked subscription currency. Verifies the target Polar
+ * product defines a price in that currency before mutating the subscription.
+ */
+export async function changeSubscriptionPlan(
+  context: DomainContext,
+  input: {
+    userId: string;
+    businessId: string;
+    target: BillingCheckoutTarget;
+    billingInterval: BillingInterval;
+    prorationBehavior?: "invoice" | "prorate" | "next_period";
+  },
+  provider: {
+    getProduct(input: { productId: string }): Promise<{ supportedCurrencies: string[]; fixedPrices: Array<{ currency: string; amountMinor: number }> }>;
+    updateSubscriptionPlan(input: { subscriptionId: string; productId: string; prorationBehavior?: "invoice" | "prorate" | "next_period" }): Promise<{ subscriptionId: string; status: string; currency?: string | null; amountMinor?: number | null }>;
+  },
+  resolveProductId: (target: BillingCheckoutTarget, interval: BillingInterval) => string,
+): Promise<ChangeSubscriptionPlanResult> {
+  const current = await withBusinessTransaction(context.db, { userId: input.userId, businessId: input.businessId, actorType: "operator" }, async (tx) => {
+    await requireBusinessAdmin(tx, input);
+    await requireBusinessCapability(tx, { businessId: input.businessId, capability: "billing" });
+    const [account] = await tx.select({
+      source: billingAccounts.source,
+      subscriptionId: billingAccounts.subscriptionId,
+      plan: billingAccounts.plan,
+      billingInterval: billingAccounts.billingInterval,
+      currency: billingAccounts.currency,
+      subscriptionState: billingAccounts.subscriptionState,
+    }).from(billingAccounts).where(eq(billingAccounts.businessId, input.businessId)).limit(1);
+    if (isManagedBillingAccount(account)) {
+      throw Object.assign(new Error("Managed enterprise plans cannot be changed self-serve."), { status: 409 });
+    }
+    if (!account?.subscriptionId || !isLiveSubscriptionState(account.subscriptionState)) {
+      throw Object.assign(new Error("An active subscription is required to change plans."), { status: 409 });
+    }
+    const lockedCurrency = normalizeBillingCurrency(account.currency) ?? "USD";
+    return {
+      subscriptionId: account.subscriptionId,
+      previousPlan: account.plan,
+      previousInterval: account.billingInterval,
+      currency: lockedCurrency,
+    };
+  });
+
+  const productId = resolveProductId(input.target, input.billingInterval);
+  const product = await provider.getProduct({ productId });
+  verifyCheckoutCurrencyAndPrice({
+    requestedCurrency: current.currency,
+    productSupportedCurrencies: product.supportedCurrencies,
+    productFixedPrices: product.fixedPrices,
+  });
+
+  const updated = await provider.updateSubscriptionPlan({
+    subscriptionId: current.subscriptionId,
+    productId,
+    prorationBehavior: input.prorationBehavior ?? "prorate",
+  });
+  if (updated.currency && updated.currency.toUpperCase() !== current.currency) {
+    throw Object.assign(
+      new Error(`Polar changed subscription currency from ${current.currency} to ${updated.currency.toUpperCase()}.`),
+      { status: 409, code: billingErrorCodes.currencyMismatch },
+    );
+  }
+
+  await withBusinessTransaction(context.db, { userId: input.userId, businessId: input.businessId, actorType: "operator" }, async (tx) => {
+    await tx.insert(auditLogs).values({
+      businessId: input.businessId,
+      actorUserId: input.userId,
+      eventType: "billing.subscription_plan_change_requested",
+      entityType: "billing_account",
+      entityId: input.businessId,
+      payload: {
+        subscriptionId: current.subscriptionId,
+        previousPlan: current.previousPlan,
+        previousInterval: current.previousInterval,
+        targetPlan: input.target,
+        targetInterval: input.billingInterval,
+        currency: current.currency,
+        prorationBehavior: input.prorationBehavior ?? "prorate",
+      },
+    });
+  });
+
+  return {
+    subscriptionId: updated.subscriptionId,
+    plan: input.target,
+    billingInterval: input.billingInterval,
+    currency: current.currency,
+    status: updated.status,
+    ...(updated.amountMinor !== undefined && updated.amountMinor !== null ? { amountMinor: updated.amountMinor } : {}),
+  };
 }
 
 function isBillingCheckoutTarget(value: string): value is BillingCheckoutTarget {
@@ -800,6 +1075,9 @@ export async function reconcileBillingProviderEvent(
       customerId: billingAccounts.customerId,
       subscriptionId: billingAccounts.subscriptionId,
       plan: billingAccounts.plan,
+      currency: billingAccounts.currency,
+      recurringAmountMinor: billingAccounts.recurringAmountMinor,
+      taxBehavior: billingAccounts.taxBehavior,
       subscriptionState: billingAccounts.subscriptionState,
       billingInterval: billingAccounts.billingInterval,
       source: billingAccounts.source,
@@ -838,6 +1116,12 @@ export async function reconcileBillingProviderEvent(
       const subscriptionState = stringField(transactionPayload, "subscriptionState") ?? stringField(payload, "subscriptionState") ?? (event.eventType.startsWith("subscription.") ? stringField(payload, "status") ?? event.eventType.slice("subscription.".length) : undefined);
       const currentPeriodStart = dateField(transactionPayload, "currentPeriodStart", "current_period_start") ?? dateField(payload, "currentPeriodStart", "current_period_start") ?? dateField(subscription, "currentPeriodStart", "current_period_start");
       const currentPeriodEnd = dateField(transactionPayload, "currentPeriodEnd", "current_period_end") ?? dateField(payload, "currentPeriodEnd", "current_period_end") ?? dateField(subscription, "currentPeriodEnd", "current_period_end");
+      const rawSubscriptionCurrency = stringField(payload, "subscriptionCurrency") ?? (event.eventType.startsWith("subscription.") ? stringField(payload, "currency") : stringField(subscription, "currency"));
+      const subscriptionCurrency = normalizeIsoCurrency(rawSubscriptionCurrency);
+      const rawSubscriptionAmount = numberField(payload, "subscriptionAmountMinor") ?? (event.eventType.startsWith("subscription.") ? numberField(payload, "amount") : numberField(subscription, "amount"));
+      const subscriptionAmountMinor = rawSubscriptionAmount !== undefined && Number.isSafeInteger(Math.trunc(rawSubscriptionAmount)) && rawSubscriptionAmount >= 0 ? Math.trunc(rawSubscriptionAmount) : undefined;
+      const rawTaxBehavior = stringField(payload, "taxBehavior", "tax_behavior") ?? stringField(subscription, "taxBehavior", "tax_behavior");
+      const subscriptionTaxBehavior = rawTaxBehavior === "location" || rawTaxBehavior === "inclusive" || rawTaxBehavior === "exclusive" ? rawTaxBehavior : undefined;
       // One Polar customer can hold several subscriptions, so the event changes the plan only
       // when it's about the subscription the account stores, or a live plan that replaces it.
       // A support plan, or a product from the other catalog, sells this account nothing.
@@ -860,6 +1144,17 @@ export async function reconcileBillingProviderEvent(
       const appliedState = ends ? "canceled" : subscriptionState;
       const appliedPeriodStart = ends ? undefined : currentPeriodStart;
       const appliedPeriodEnd = ends ? undefined : currentPeriodEnd;
+      // Preserve locked subscription currency across renewals of the same subscriptionId; only a brand-new subscription can establish a new currency.
+      const sameExistingSubscription = Boolean(existing?.subscriptionId && eventSubscriptionId && existing.subscriptionId === eventSubscriptionId && isLiveSubscriptionState(existing.subscriptionState));
+      const existingLockedCurrency = normalizeIsoCurrency(existing?.currency);
+      const appliedCurrency = ends
+        ? undefined
+        : sameExistingSubscription && existingLockedCurrency
+          ? existingLockedCurrency
+          : subscriptionCurrency;
+      const currencyDrift = Boolean(sameExistingSubscription && existingLockedCurrency && subscriptionCurrency && existingLockedCurrency !== subscriptionCurrency);
+      const appliedAmountMinor = ends || currencyDrift ? undefined : subscriptionAmountMinor;
+      const appliedTaxBehavior = ends ? undefined : subscriptionTaxBehavior;
       // A Polar retry or replay can arrive after a newer snapshot of the subscription was applied.
       // Only the same subscription's snapshots count: another of the customer's subscriptions is no newer copy of this one.
       // Both sides are normalized ISO strings (polar-event.ts), so text order is time order.
@@ -889,6 +1184,9 @@ export async function reconcileBillingProviderEvent(
         ...(subscriptionId ? { subscriptionId } : {}),
         ...(appliedPlan ? { plan: appliedPlan } : {}),
         ...(appliedInterval ? { billingInterval: appliedInterval } : {}),
+        ...(appliedCurrency ? { currency: appliedCurrency } : {}),
+        ...(appliedAmountMinor !== undefined ? { recurringAmountMinor: appliedAmountMinor } : {}),
+        ...(appliedTaxBehavior ? { taxBehavior: appliedTaxBehavior } : {}),
         ...(appliedState ? { subscriptionState: appliedState } : {}),
         ...(appliedPeriodStart ? { currentPeriodStart: appliedPeriodStart } : {}),
         ...(appliedPeriodEnd ? { currentPeriodEnd: appliedPeriodEnd } : {}),
@@ -950,6 +1248,8 @@ export async function reconcileBillingProviderEvent(
               previousState: existing?.subscriptionState ?? null,
               subscriptionState: appliedState ?? existing?.subscriptionState ?? null,
               billingInterval: appliedInterval ?? existing?.billingInterval ?? null,
+              currency: appliedCurrency ?? existing?.currency ?? "USD",
+              ...(currencyDrift ? { currencyDriftBlocked: subscriptionCurrency } : {}),
             },
           });
         }
@@ -962,6 +1262,9 @@ export async function reconcileBillingProviderEvent(
     const transactionKind = event.eventType.startsWith("order.") && payload.selfHostedSupport !== true ? "order" : undefined;
     const sourceId = stringField(transactionPayload, "id", "orderId") ?? stringField(payload, "id", "orderId") ?? event.providerEventId;
     const amountCents = numberField(transactionPayload, "totalAmount", "total_amount", "amountCents", "amount") ?? numberField(payload, "totalAmount", "total_amount", "amountCents", "amount");
+    const subtotalAmountMinor = numberField(transactionPayload, "subtotalAmount", "subtotal_amount") ?? numberField(payload, "subtotalAmount", "subtotal_amount");
+    const taxAmountMinor = numberField(transactionPayload, "taxAmount", "tax_amount") ?? numberField(payload, "taxAmount", "tax_amount");
+    const netAmountMinor = numberField(transactionPayload, "netAmount", "net_amount") ?? numberField(payload, "netAmount", "net_amount");
     const currency = stringField(transactionPayload, "currency") ?? stringField(payload, "currency");
     if (transactionKind && sourceId && amountCents !== undefined && currency) {
       const status = stringField(transactionPayload, "status") ?? stringField(payload, "status") ?? event.eventType.split(".").at(-1) ?? "received";
@@ -972,6 +1275,9 @@ export async function reconcileBillingProviderEvent(
       const polarCustomerId = stringField(transactionPayload, "customerId", "customer_id") ?? stringField(payload, "customerId", "customer_id");
       const description = stringField(transactionPayload, "description", "reason") ?? stringField(payload, "description", "reason");
       const invoiceUrl = stringField(transactionPayload, "invoiceUrl", "invoice_url") ?? stringField(payload, "invoiceUrl", "invoice_url");
+      const cleanSubtotal = subtotalAmountMinor !== undefined && Number.isSafeInteger(Math.trunc(subtotalAmountMinor)) && subtotalAmountMinor >= 0 ? Math.trunc(subtotalAmountMinor) : undefined;
+      const cleanTax = taxAmountMinor !== undefined && Number.isSafeInteger(Math.trunc(taxAmountMinor)) && taxAmountMinor >= 0 ? Math.trunc(taxAmountMinor) : undefined;
+      const cleanNet = netAmountMinor !== undefined && Number.isSafeInteger(Math.trunc(netAmountMinor)) && netAmountMinor >= 0 ? Math.trunc(netAmountMinor) : undefined;
       const [transaction] = await tx.insert(billingTransactions).values({
         businessId: input.businessId,
         kind: transactionKind,
@@ -979,6 +1285,9 @@ export async function reconcileBillingProviderEvent(
         status,
         amountCents,
         refundedAmountCents: refundedCents,
+        ...(cleanSubtotal !== undefined ? { subtotalAmountMinor: cleanSubtotal } : {}),
+        ...(cleanTax !== undefined ? { taxAmountMinor: cleanTax } : {}),
+        ...(cleanNet !== undefined ? { netAmountMinor: cleanNet } : {}),
         currency: currency.toLowerCase(),
         ...(description ? { description } : {}),
         ...(invoiceUrl ? { invoiceUrl } : {}),
@@ -995,6 +1304,9 @@ export async function reconcileBillingProviderEvent(
           amountCents,
           // Refunds only add up, so a paid event retried after a refund cannot erase it.
           refundedAmountCents: sql`greatest(${billingTransactions.refundedAmountCents}, excluded.refunded_amount_cents)`,
+          ...(cleanSubtotal !== undefined ? { subtotalAmountMinor: cleanSubtotal } : {}),
+          ...(cleanTax !== undefined ? { taxAmountMinor: cleanTax } : {}),
+          ...(cleanNet !== undefined ? { netAmountMinor: cleanNet } : {}),
           currency: currency.toLowerCase(),
           ...(description ? { description } : {}),
           ...(invoiceUrl ? { invoiceUrl } : {}),

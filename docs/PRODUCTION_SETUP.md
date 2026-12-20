@@ -13,30 +13,38 @@ Complete every step on this page before RINGTOZ accepts live customer sign-ups o
 
 ## Polar billing
 
-Create a Polar organization as merchant of record and confirm commercial pricing before live activation.
+Create a Polar organization as merchant of record and confirm commercial pricing before live activation. RINGTOZ integrates `@polar-sh/sdk` against Polar API version `2026-10`.
 
-Create one recurring USD product in Polar for each paid plan interval and assign its ID:
+Create one recurring product in Polar for each paid plan interval and assign its ID:
 
-| Plan | Default catalog price (USD) | Included voice | Overage rate | Environment variable |
+| Plan | Proposed monthly / annual price (GBP / EUR / USD) | Included voice | Proposed voice overage | Environment variable |
 | --- | --- | --- | --- | --- |
-| Free | $0 | 30 minutes | Not billed | None |
-| Starter monthly | $30 / month | 150 minutes | $0.20 / minute | `POLAR_STARTER_MONTHLY_PRODUCT_ID` |
-| Starter annual | $288 / year | 150 minutes | $0.20 / minute | `POLAR_STARTER_ANNUAL_PRODUCT_ID` |
-| Pro monthly | $100 / month | 500 minutes | $0.18 / minute | `POLAR_PRO_MONTHLY_PRODUCT_ID` |
-| Pro annual | $960 / year | 500 minutes | $0.18 / minute | `POLAR_PRO_ANNUAL_PRODUCT_ID` |
+| Free | £0 / €0 / $0 | 30 minutes | Not billed | None |
+| Starter monthly | £25 / €29 / $30 | 150 minutes | £0.16 / €0.19 / $0.20 per minute | `POLAR_STARTER_MONTHLY_PRODUCT_ID` |
+| Starter annual (20% off) | £240 / €276 / $288 | 150 minutes | £0.16 / €0.19 / $0.20 per minute | `POLAR_STARTER_ANNUAL_PRODUCT_ID` |
+| Pro monthly | £85 / €99 / $100 | 500 minutes | £0.14 / €0.17 / $0.18 per minute | `POLAR_PRO_MONTHLY_PRODUCT_ID` |
+| Pro annual (20% off) | £816 / €948 / $960 | 500 minutes | £0.14 / €0.17 / $0.18 per minute | `POLAR_PRO_ANNUAL_PRODUCT_ID` |
 
 Set these Polar credentials on `admin` and `worker`:
 
 - `POLAR_ACCESS_TOKEN`
 - `POLAR_ORGANIZATION_ID`
 - `POLAR_WEBHOOK_SECRET`
-- `POLAR_SERVER` (`sandbox` for staging, `production` for live)
+- `POLAR_API_BASE_URL` (`https://sandbox-api.polar.sh` for sandbox, unset or `https://api.polar.sh` for production)
 
 Register the webhook endpoint in Polar at `https://<APP_BASE_URL host>/api/webhooks/polar` using `POLAR_WEBHOOK_SECRET`. Webhook requests verify Standard Webhooks HMAC signatures, enforce timestamp replay windows, deduplicate via `provider_events`, and write `audit_logs` entries on reconciliation.
 
-### Regional currency display
+### Multi-currency checkout, geolocation, and regional overrides
 
-Commercial pricing pages show USD prices by default (`NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED=false`) so visitors never see converted GBP, EUR, CAD, or AUD display estimates that differ from the Polar checkout currency. Set `NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED=true` only after Polar multi-currency checkout products are configured and verified for those currencies.
+Commercial pricing defaults to USD (`NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED=false`). Do not set `NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED=true` or add live non-USD prices in Polar until the owner signs off on regional plan, overage, and telephony prices.
+
+Before turning on multi-currency checkout:
+
+1. Configure `GBP`, `EUR`, and `USD` prices on all four Starter/Pro Polar products AND on every attached usage meter (`billing.voice_minutes`, `billing.alert_sms_segments`, `billing.outbound_call_attempts`) plus `POLAR_EXTRA_NUMBERS_PRODUCT_ID` (`billing.extra_numbers` at 1 minor unit per currency). Polar requires every currency on a product to define the same price and meter set.
+2. Verify that Polar returns authoritative prices matching the catalog (`GET /api/pricing`). If Polar lacks a currency on any Starter/Pro product or meter, `/api/pricing` automatically omits that currency and checkout rejects mismatches with `currency_mismatch` (`409`).
+3. Set `TRUSTED_CLIENT_IP_HEADER` (for example `CF-Connecting-IP` behind Cloudflare) and, when using a non-Cloudflare edge, `TRUSTED_CLIENT_COUNTRY_HEADER` (for example `x-vercel-ip-country` or `cloudfront-viewer-country`). `admin` detects visitor country from the trusted edge header, allows manual currency selection (persisted in the `ringtoz_currency` cookie, `localStorage`, onboarding, and workspace creation), and forwards the validated currency and customer IP to Polar checkout for VAT/GST/sales-tax calculation.
+4. Set `NEXT_PUBLIC_BILLING_ENABLED_CURRENCIES` to expand beyond `GBP,EUR,USD` as additional markets launch (`CAD`, `AUD`, `NZD`, `CHF`, `SEK`, `NOK`, `DKK`, `PLN`, `AED`, `SAR`, `INR`, `JPY`, `SGD`).
+5. Use `REGIONAL_PRICING_OVERRIDES_JSON`, `REGIONAL_TELEPHONY_COSTS_JSON`, and `PLATFORM_FX_RATES_JSON` on `admin` and `worker` when adjusting regional plan/overage rates, regional extra-number charges, or `/platform` consolidated USD FX reporting rates without redeploying code.
 
 ### Optional and retired Polar products
 

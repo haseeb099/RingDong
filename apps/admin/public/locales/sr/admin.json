@@ -60,7 +60,14 @@
     "actor": "Akter",
     "entity": "Entitet",
     "setting": "Podešavanje",
-    "value": "Vrednost"
+    "value": "Vrednost",
+    "currency": "Valuta",
+    "net30d": "Neto 30 dana",
+    "gross": "Bruto",
+    "refunded": "Povraćaji",
+    "tax": "Porez",
+    "netTotal": "Ukupno neto",
+    "orders": "Porudžbine"
   },
   "status": {
     "active": "Aktivan",
@@ -73,6 +80,8 @@
     "disabled": "Isključeno"
   },
   "sections": {
+    "revenueByCurrency": "Prihod po valutama",
+    "consolidatedRevenue": "Konsolidovani izveštaj (USD referenca)",
     "failedPayments": "Problemi sa naplatom",
     "transactions": "Nedavne transakcije",
     "webhooks": "Problemi sa webhook pozivima",
@@ -80,11 +89,15 @@
     "providers": "Stanje provajdera",
     "config": "Konfiguracija platforme"
   },
+  "fx": {
+    "referenceNote": "Referentni kurs ({{source}}, {{date}})"
+  },
   "config": {
     "deploymentMode": "Režim okruženja",
     "environment": "Okruženje",
     "appBaseUrl": "URL aplikacije",
     "multiCurrency": "Naplata u više valuta",
+    "enabledCurrencies": "Uključene valute naplate",
     "securityContact": "Kontakt za bezbednost",
     "period": "Tekući obračunski period"
   },
@@ -96,6 +109,7 @@
   "empty": {
     "businesses": "Nema pronađenih radnih prostora",
     "users": "Nema pronađenih kupaca",
+    "revenueByCurrency": "Još nema naplaćenog prihoda",
     "failedPayments": "Nema problema sa naplatom",
     "transactions": "Nema transakcija",
     "numbers": "Nema dodeljenih brojeva telefona",

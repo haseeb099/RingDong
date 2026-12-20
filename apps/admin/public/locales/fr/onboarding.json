@@ -235,6 +235,7 @@
     "compareTitle": "Comparer les forfaits en détail",
     "compareDescription": "Free vous donne 30 minutes vocales par mois et un numéro de téléphone pendant 14 jours. Starter et Pro comprennent un numéro dédié et des volumes mensuels.",
     "featureHeader": "Fonctionnalité",
+    "currencyLabel": "Devise",
     "billingInterval": {
       "label": "Intervalle de facturation",
       "monthly": "Mensuel",

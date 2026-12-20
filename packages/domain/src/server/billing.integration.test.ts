@@ -129,7 +129,7 @@ describe.skipIf(!testUrl)("checkout guard against dedicated PostgreSQL roles", (
       const asked: BillingCheckoutProviderRequest[] = [];
       const polar = async (request: BillingCheckoutProviderRequest) => { asked.push(request); return { checkoutId: "checkout_now", checkoutUrl: "https://polar.example.invalid/checkout_now" }; };
       await expect(openNow(requestId, polar)).resolves.toBe("https://polar.example.invalid/checkout_now");
-      expect(asked).toEqual([{ target: "pro", billingInterval: "monthly", customerEmail: email, externalCustomerId: `business:${businessId}`, successUrl: `https://app.example.invalid/billing/success?requestId=${requestId}`, returnUrl: "https://app.example.invalid/onboarding/plan", idempotencyKey: `billing-checkout:${requestId}` }]);
+      expect(asked).toEqual([{ target: "pro", billingInterval: "monthly", currency: "USD", customerEmail: email, externalCustomerId: `business:${businessId}`, successUrl: `https://app.example.invalid/billing/success?requestId=${requestId}`, returnUrl: "https://app.example.invalid/onboarding/plan", idempotencyKey: `billing-checkout:${requestId}`, customerIp: null, countryCode: null, expectedAmountMinor: null }]);
       expect((await tx.select({ status: billingCheckoutRequests.status, checkoutId: billingCheckoutRequests.checkoutId }).from(billingCheckoutRequests).where(eq(billingCheckoutRequests.id, requestId)))[0]).toEqual({ status: "ready", checkoutId: "checkout_now" });
       // A second click asks for the same plan, gets the same request, and opens the same checkout without asking Polar again.
       await expect(checkout("pro")).resolves.toBe(requestId);

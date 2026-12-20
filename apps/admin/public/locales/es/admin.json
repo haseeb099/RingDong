@@ -60,7 +60,14 @@
     "actor": "Actor",
     "entity": "Entidad",
     "setting": "Ajuste",
-    "value": "Valor"
+    "value": "Valor",
+    "currency": "Moneda",
+    "net30d": "Neto 30 días",
+    "gross": "Bruto",
+    "refunded": "Reembolsos",
+    "tax": "Impuestos",
+    "netTotal": "Neto total",
+    "orders": "Pedidos"
   },
   "status": {
     "active": "Activo",
@@ -73,6 +80,8 @@
     "disabled": "Desactivado"
   },
   "sections": {
+    "revenueByCurrency": "Ingresos por moneda",
+    "consolidatedRevenue": "Informe consolidado (referencia USD)",
     "failedPayments": "Incidencias de pago",
     "transactions": "Transacciones recientes",
     "webhooks": "Incidencias de webhooks",
@@ -80,11 +89,15 @@
     "providers": "Estado de proveedores",
     "config": "Configuración de plataforma"
   },
+  "fx": {
+    "referenceNote": "Tipo de cambio de referencia ({{source}}, {{date}})"
+  },
   "config": {
     "deploymentMode": "Modo de despliegue",
     "environment": "Entorno",
     "appBaseUrl": "URL de la aplicación",
     "multiCurrency": "Pago multidivisa",
+    "enabledCurrencies": "Monedas de pago activas",
     "securityContact": "Contacto de seguridad",
     "period": "Periodo de uso"
   },
@@ -96,6 +109,7 @@
   "empty": {
     "businesses": "No se encontraron espacios",
     "users": "No se encontraron clientes",
+    "revenueByCurrency": "Aún no hay ingresos liquidados",
     "failedPayments": "Sin incidencias de pago",
     "transactions": "Sin transacciones",
     "numbers": "Sin números asignados",
