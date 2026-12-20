@@ -58,7 +58,7 @@ export const nameKey = (value: string) => value.trim().toLowerCase();
 
 const receptionistSchema = apiReceptionistUpdateSchema.refine((receptionist) => receptionist.regenerate_summary === undefined, {
   path: ["regenerate_summary"],
-  message: "It isn't a setting, so every run would write a new profile. Run ringdong receptionist set --regenerate-summary once instead.",
+  message: "It isn't a setting, so every run would write a new profile. Run ringtoz receptionist set --regenerate-summary once instead.",
 }).refine((receptionist) => receptionist.summary === undefined, {
   path: ["summary"],
   message: "AI writes the business profile from the knowledge, so it can't be set. Put this text in knowledge.texts instead.",

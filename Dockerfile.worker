@@ -29,6 +29,7 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/
 
 ARG SERVICE_VERSION=development
 ENV NODE_ENV=production
+ENV DEPLOYMENT_MODE=cloud
 ENV SERVICE_VERSION=$SERVICE_VERSION
 LABEL org.opencontainers.image.revision=$SERVICE_VERSION
 WORKDIR /app

@@ -74,7 +74,7 @@ export const whoami: Command = {
   },
 };
 
-const profilesUsage = "ringtoz profiles\nlobbystack profiles use <name>";
+const profilesUsage = "ringtoz profiles\nringtoz profiles use <name>";
 
 export const profiles: Command = {
   summary: "List the saved profiles, or pick the one commands use.",

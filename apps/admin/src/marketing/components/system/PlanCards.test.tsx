@@ -5,7 +5,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest"
 import { PlanCards } from "@/marketing/components/system/PlanCards"
 import { setPlanCurrency } from "@/marketing/lib/plan-currency"
 import { billingSwitchLabels } from "@/marketing/lib/pricing-copy"
-import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
+import { commercialPlanCardsByCurrency, pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
 
 beforeAll(() => {
   globalThis.ResizeObserver ??= class {
@@ -47,5 +47,13 @@ describe("PlanCards currency", () => {
     render(<PlanCards cards={pricingPlanCardsByCurrency("en", "test").USD} labels={billingSwitchLabels("en")} />)
     expect(screen.getByText("$24")).toBeTruthy()
     expect(screen.queryByRole("combobox")).toBeNull()
+  })
+
+  it("disables converted regional currencies on commercial pages unless multi-currency checkout is enabled", () => {
+    expect(commercialPlanCardsByCurrency("en", "pricing_plan", {})).toBeUndefined()
+    expect(commercialPlanCardsByCurrency("en", "pricing_plan", { NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED: "false" })).toBeUndefined()
+    const enabled = commercialPlanCardsByCurrency("en", "pricing_plan", { NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED: "true" })
+    expect(enabled?.GBP).toBeDefined()
+    expect(enabled?.USD).toBeDefined()
   })
 })

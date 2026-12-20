@@ -8,7 +8,7 @@ import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import type { Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { billingSwitchLabels, pricingSectionCopy } from "@/marketing/lib/pricing-copy"
-import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
+import { commercialPlanCardsByCurrency, pricingPlanCards } from "@/marketing/lib/pricing-plan-cards"
 import { cn } from "@/marketing/lib/utils"
 
 // The table's rows come from the shared plan comparison, which onboarding uses too.
@@ -17,7 +17,8 @@ const planColumns = ["Free", "Starter", "Pro", "Enterprise"] as const
 export function PricingSection({ locale = "en" }: { locale?: Locale }) {
   const copy = pricingSectionCopy[locale]
   const comparisonGroups = planComparison(locale)
-  const planCardsByCurrency = pricingPlanCardsByCurrency(locale, "pricing_plan")
+  const usdCards = pricingPlanCards(locale, "pricing_plan", "USD")
+  const cardsByCurrency = commercialPlanCardsByCurrency(locale, "pricing_plan")
 
   return (
     <>
@@ -30,8 +31,8 @@ export function PricingSection({ locale = "en" }: { locale?: Locale }) {
           <PlanCards
             className="mt-10"
             headingLevel="h2"
-            cards={planCardsByCurrency.USD}
-            cardsByCurrency={planCardsByCurrency}
+            cards={usdCards}
+            {...(cardsByCurrency ? { cardsByCurrency } : {})}
             labels={billingSwitchLabels(locale)}
           />
         </div>

@@ -7,9 +7,13 @@ contentType: "How-to"
 
 La commande `ringtoz` travaille avec RINGTOZ par l'[API](/fr/api/overview). `ringtoz onboard` lit un fichier qui décrit une entreprise et rend l'entreprise conforme à ce fichier. Elle crée l'entreprise, ajoute ses connaissances, configure l'agent et les services, choisit un forfait, réserve un numéro de téléphone et envoie au propriétaire un lien pour prendre le relais. Quand vous modifiez le fichier et la relancez, elle ne change que ce qui diffère.
 
-## Installer la commande
+<Note>
+La plupart des entreprises configurent et gèrent leur réceptionniste directement dans le [tableau de bord RINGTOZ](https://app.ringtoz.com), par l'[API HTTP](/fr/api/overview) ou depuis un assistant IA via le [serveur MCP](/fr/ai/mcp). L'utilitaire `ringtoz` est un outil de provisionnement interne et partenaire ; les [modèles partenaires](/fr/white-label/templates) en marque blanche utilisent le même format de manifeste décrit ci-dessous.
+</Note>
 
-La commande tient en un seul fichier, `bin.js`, qui s'exécute avec Node.js 26. Pour l'obtenir, écrivez à [hello@ringtoz.com](mailto:hello@ringtoz.com). Enregistrez le fichier où vous voulez, puis créez un alias :
+## Exécuter la commande
+
+La commande est fournie sous la forme `bin.js` pour Node.js aux opérateurs autorisés et aux partenaires agences (elle n'est pas requise pour l'inscription standard d'un client) :
 
 ```bash
 alias ringtoz="node /path/to/bin.js"

@@ -42,7 +42,24 @@ export function pricingPlanCards(locale: Locale, section: string, currency: Plan
   })
 }
 
-/** The direct plans' cards in every currency, so the page can show the visitor's. */
+/** The direct plans' cards in every currency, for callers that support multi-currency checkout. */
 export function pricingPlanCardsByCurrency(locale: Locale, section: string): Record<PlanCurrency, PlanCard[]> {
   return Object.fromEntries(planCurrencies.map((currency) => [currency, pricingPlanCards(locale, section, currency)])) as Record<PlanCurrency, PlanCard[]>
+}
+
+/**
+ * Multi-currency plan cards are exposed on commercial surfaces only when the
+ * billing provider is configured with multi-currency checkout products.
+ * Until then, RINGTOZ displays the exact USD checkout amounts Polar charges.
+ */
+export function multiCurrencyCheckoutEnabled(env: Record<string, string | undefined> = process.env): boolean {
+  return env.NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED === "true"
+}
+
+export function commercialPlanCardsByCurrency(
+  locale: Locale,
+  section: string,
+  env: Record<string, string | undefined> = process.env
+): Record<PlanCurrency, PlanCard[]> | undefined {
+  return multiCurrencyCheckoutEnabled(env) ? pricingPlanCardsByCurrency(locale, section) : undefined
 }

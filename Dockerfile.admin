@@ -42,7 +42,8 @@ ARG POSTHOG_PROJECT_ID=266281
 ARG BRAND_APP_NAME
 ARG BRAND_LOGO_URL
 # The cloud ignores saved branding, so its prerendered pages show the logo at once.
-ARG DEPLOYMENT_MODE
+ARG DEPLOYMENT_MODE=cloud
+ENV DEPLOYMENT_MODE=$DEPLOYMENT_MODE
 # Where the admin's outside links go: the website, the terms and privacy pages,
 # the docs, and the one contact address. Next.js writes them into the build, so
 # changing one takes a rebuild. Unset or empty links to LobbyStack's.
