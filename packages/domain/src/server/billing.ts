@@ -1,6 +1,6 @@
 import { and, desc, eq, gt, inArray, isNotNull, like, lt, lte, or, sql } from "drizzle-orm";
 
-import { billingAccounts, billingCheckoutRequests, billingTransactions, billingUsageEvents, businesses, enqueueOutbox, partnerBillingAccounts, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { auditLogs, billingAccounts, billingCheckoutRequests, billingTransactions, billingUsageEvents, businesses, enqueueOutbox, partnerBillingAccounts, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
 import { billingErrorCodes, DEFAULT_WEB_CALL_MAX_DURATION_MS, hasLiveEntitlement, liveSubscriptionStates, MAX_WEB_CALL_MAX_DURATION_MS, type BillingPlanSlug } from "@lobbystack/shared";
 import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
 
@@ -936,6 +936,23 @@ export async function reconcileBillingProviderEvent(
         });
         // The extra numbers add-on bills only while the plan is live, so it's canceled or resumed with it.
         if (isPaid !== wasPaid) await enqueueExtraNumbersSubscriptionSync(tx, input.businessId, isPaid ? "plan-started" : "plan-ended");
+        if (Object.keys(subscriptionFields).length > 0) {
+          await tx.insert(auditLogs).values({
+            businessId: input.businessId,
+            eventType: "billing.subscription_reconciled",
+            entityType: "billing_account",
+            payload: {
+              provider: "polar",
+              providerEventType: event.eventType,
+              providerEventId: event.providerEventId,
+              previousPlan: existing?.plan ?? null,
+              plan: appliedPlan ?? existing?.plan ?? null,
+              previousState: existing?.subscriptionState ?? null,
+              subscriptionState: appliedState ?? existing?.subscriptionState ?? null,
+              billingInterval: appliedInterval ?? existing?.billingInterval ?? null,
+            },
+          });
+        }
       }
       }
     }
@@ -990,6 +1007,23 @@ export async function reconcileBillingProviderEvent(
         },
       }).returning({ id: billingTransactions.id });
       if (!transaction) throw new Error("Billing transaction could not be persisted.");
+      await tx.insert(auditLogs).values({
+        businessId: input.businessId,
+        eventType: "billing.transaction_recorded",
+        entityType: "billing_transaction",
+        entityId: transaction.id,
+        payload: {
+          provider: "polar",
+          providerEventType: event.eventType,
+          providerEventId: event.providerEventId,
+          kind: transactionKind,
+          sourceId,
+          status,
+          amountCents,
+          refundedAmountCents: refundedCents,
+          currency: currency.toLowerCase(),
+        },
+      });
       // Extra numbers sell at the carrier's cost, so their orders earn no commission.
       if (!addonProduct) await recordAffiliateCommissionInTransaction(tx, {
         businessId: input.businessId,

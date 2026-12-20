@@ -135,6 +135,25 @@ export function planEntitlement(plan: BillingPlanSlug, account: { live: boolean;
   };
 }
 
+/** Zero-allowance entitlement enforced immediately when a business is suspended. */
+export function suspendedEntitlement(): Entitlement {
+  return {
+    live: false,
+    source: "plan",
+    allowance: { voiceSeconds: 0, chats: 0, alertSms: 0, outboundAttempts: 0 },
+    overage: {
+      enabled: false,
+      currency: "USD",
+      rates: { voiceMinute: 0, chat: 0, alertSms: 0, outboundAttempt: 0 },
+      capMinor: 0,
+    },
+    poolPartnerId: null,
+    includedNumbers: 0,
+    includedAgents: 0,
+    concurrentCalls: 0,
+  };
+}
+
 /** How tightly the widget's request rate limits hold a business's website chat. */
 export type WidgetChatRateTier = "free" | "paid" | "unlimited";
 

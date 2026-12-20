@@ -2,7 +2,7 @@ import { eq, and, sql } from "drizzle-orm";
 
 import type { AuthzRole } from "@lobbystack/contracts";
 import type { DatabaseTransaction } from "@lobbystack/db";
-import { businessMemberships } from "@lobbystack/db";
+import { businesses, businessMemberships } from "@lobbystack/db";
 import type { PartnerRole } from "@lobbystack/shared";
 
 export class AuthorizationError extends Error {
@@ -36,12 +36,13 @@ export function hasMinimumRole(role: string, minimum: AuthzRole): boolean {
  */
 export const PARTNER_ACCESS_ROLE = "business_admin" satisfies AuthzRole;
 
-/** The person's role on the business's own team, or null when they aren't on it. */
+/** The person's role on the business's own team, or null when they aren't on it or the business is suspended. */
 export async function readTeamRole(tx: DatabaseTransaction, input: { userId: string; businessId: string }): Promise<AuthzRole | null> {
   const [membership] = await tx
     .select({ role: businessMemberships.role })
     .from(businessMemberships)
-    .where(and(eq(businessMemberships.userId, input.userId), eq(businessMemberships.businessId, input.businessId), eq(businessMemberships.status, "active")))
+    .innerJoin(businesses, eq(businesses.id, businessMemberships.businessId))
+    .where(and(eq(businessMemberships.userId, input.userId), eq(businessMemberships.businessId, input.businessId), eq(businessMemberships.status, "active"), eq(businesses.status, "active")))
     .limit(1);
   return (membership?.role as AuthzRole | undefined) ?? null;
 }
@@ -53,8 +54,12 @@ export async function readTeamRole(tx: DatabaseTransaction, input: { userId: str
  * The transaction must act as the person.
  */
 export async function readPartnerAccessRole(tx: DatabaseTransaction, input: { userId: string; businessId: string }): Promise<PartnerRole | null> {
-  const rows = await tx.execute<{ role: PartnerRole | null }>(sql`select app.partner_access_role(${input.businessId}::uuid) as role where app.current_user_id() = ${input.userId}::uuid`);
-  return rows.rows[0]?.role ?? null;
+  const [opened] = await tx
+    .select({ role: sql<PartnerRole | null>`app.partner_access_role(${businesses.id})` })
+    .from(businesses)
+    .where(and(eq(businesses.id, input.businessId), eq(businesses.status, "active"), sql`app.current_user_id() = ${input.userId}::uuid`))
+    .limit(1);
+  return opened?.role ?? null;
 }
 
 /**

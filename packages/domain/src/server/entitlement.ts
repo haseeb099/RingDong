@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
 import { billingAccounts, businesses, inOrder, partnerPackages, type DatabaseTransaction } from "@lobbystack/db";
-import { billedOutsideEntitlement, enforcedDeploymentMode, hasLiveEntitlement, hasLivePackageSubscription, isBillingPlanSlug, liveSubscriptionStates, packageEntitlement, partnerFeatures, planEntitlement, type BillingPlanSlug, type Entitlement } from "@lobbystack/shared";
+import { billedOutsideEntitlement, enforcedDeploymentMode, hasLiveEntitlement, hasLivePackageSubscription, isBillingPlanSlug, liveSubscriptionStates, packageEntitlement, partnerFeatures, planEntitlement, suspendedEntitlement, type BillingPlanSlug, type Entitlement } from "@lobbystack/shared";
 
 import { partnerBusinessAnswersInTransaction } from "./partnerLifecycle";
 
@@ -68,9 +68,12 @@ async function partnerBusinessEntitlement(tx: DatabaseTransaction, businessId: s
  */
 export async function loadBusinessBilling(tx: DatabaseTransaction, businessId: string): Promise<BusinessBilling> {
   const [business, account] = await inOrder([
-    () => tx.select({ deploymentMode: businesses.deploymentMode, partnerId: businesses.partnerId }).from(businesses).where(eq(businesses.id, businessId)).limit(1).then((rows) => rows[0]),
+    () => tx.select({ status: businesses.status, deploymentMode: businesses.deploymentMode, partnerId: businesses.partnerId }).from(businesses).where(eq(businesses.id, businessId)).limit(1).then((rows) => rows[0]),
     () => tx.select({ plan: billingAccounts.plan, subscriptionState: billingAccounts.subscriptionState, overageSpendingCapCents: billingAccounts.overageSpendingCapCents, billingInterval: billingAccounts.billingInterval, packageId: billingAccounts.packageId, stripeSubscriptionState: billingAccounts.stripeSubscriptionState, overageEnabled: billingAccounts.overageEnabled, overageCurrency: billingAccounts.overageCurrency, overageVoiceMinuteRateMinor: billingAccounts.overageVoiceMinuteRateMinor, overageChatRateMinor: billingAccounts.overageChatRateMinor, overageCapMinor: billingAccounts.overageCapMinor }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)).limit(1).then((rows) => rows[0]),
   ]);
+  if (business?.status && business.status !== "active") {
+    return { plan: "free_cloud", billingInterval: null, entitlement: suspendedEntitlement() };
+  }
   if (business?.partnerId) return { plan: "self_host", billingInterval: null, entitlement: await partnerBusinessEntitlement(tx, businessId, business.partnerId, account) };
   const plan = effectiveBillingPlan({ deploymentMode: business?.deploymentMode ?? "cloud", accountPlan: account?.plan ?? null, subscriptionState: account?.subscriptionState ?? null });
   return {

@@ -106,14 +106,14 @@ export async function readBusinessAccess(tx: DatabaseTransaction, input: { userI
     .select({ role: businessMemberships.role, partnerId: businesses.partnerId, accessLevel: businesses.partnerAccessLevel })
     .from(businessMemberships)
     .innerJoin(businesses, eq(businesses.id, businessMemberships.businessId))
-    .where(and(eq(businessMemberships.userId, input.userId), eq(businessMemberships.businessId, input.businessId), eq(businessMemberships.status, "active")))
+    .where(and(eq(businessMemberships.userId, input.userId), eq(businessMemberships.businessId, input.businessId), eq(businessMemberships.status, "active"), eq(businesses.status, "active")))
     .limit(1);
   if (member) return accessFrom({ businessId: input.businessId, via: "membership", role: member.role as AuthzRole, partnerRole: null, partnerId: member.partnerId, accessLevel: member.accessLevel });
   // The database decides whether an open lets the person in, as row-level security does.
   const [opened] = await tx
     .select({ partnerId: businesses.partnerId, accessLevel: businesses.partnerAccessLevel, partnerRole: sql<PartnerRole | null>`app.partner_access_role(${businesses.id})` })
     .from(businesses)
-    .where(and(eq(businesses.id, input.businessId), sql`app.current_user_id() = ${input.userId}::uuid`))
+    .where(and(eq(businesses.id, input.businessId), eq(businesses.status, "active"), sql`app.current_user_id() = ${input.userId}::uuid`))
     .limit(1);
   if (!opened?.partnerRole || !opened.partnerId) return null;
   return accessFrom({ businessId: input.businessId, via: "partner", role: PARTNER_ACCESS_ROLE, partnerRole: opened.partnerRole, partnerId: opened.partnerId, accessLevel: opened.accessLevel });
