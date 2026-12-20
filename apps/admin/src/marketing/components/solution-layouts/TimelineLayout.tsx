@@ -22,7 +22,7 @@ import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { getCopy, localizeHref } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 import { billingSwitchLabels } from "@/marketing/lib/pricing-copy"
-import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
+import { commercialPlanCardsByCurrency, pricingPlanCards } from "@/marketing/lib/pricing-plan-cards"
 import type { SeoLandingPage } from "@/marketing/lib/seo-landing-pages"
 import {
   afterHoursIndustries,
@@ -222,14 +222,15 @@ export function TimelineLayout({ page, locale }: SeoLandingPageProps) {
 }
 
 function PlansSection({ section, locale }: { section: SeoLandingPage["sections"][number]; locale: SeoLandingPageProps["locale"] }) {
-  const planCardsByCurrency = pricingPlanCardsByCurrency(locale, "solution_cost")
+  const usdCards = pricingPlanCards(locale, "solution_cost", "USD")
+  const cardsByCurrency = commercialPlanCardsByCurrency(locale, "solution_cost")
   return (
     <section className={sectionSpacing} id="cost">
       <div className={container}>
         <SectionTitle centered intro={section.body} className="max-w-3xl">
           {section.title}
         </SectionTitle>
-        <PlanCards className="mt-10" cards={planCardsByCurrency.USD} cardsByCurrency={planCardsByCurrency} labels={billingSwitchLabels(locale)} />
+        <PlanCards className="mt-10" cards={usdCards} {...(cardsByCurrency ? { cardsByCurrency } : {})} labels={billingSwitchLabels(locale)} />
       </div>
     </section>
   )

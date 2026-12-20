@@ -29,7 +29,7 @@ RINGTOZ es una recepcionista con IA para pequeñas empresas que dependen de las 
 - Programa de afiliados: ${absoluteUrl("/es/affiliate-program/")}
 - Recepcionista con IA de marca blanca: ${absoluteUrl("/es/white-label/")}
 - Calculadora: ${absoluteUrl("/es/missed-call-revenue-calculator/")}
-- Blog: ${absoluteUrl("/es/blog/")}
+- Registro de cambios: ${absoluteUrl("/es/changelog/")}
 `
 
 export const GET = () =>

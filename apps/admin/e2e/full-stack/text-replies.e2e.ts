@@ -68,7 +68,7 @@ test("text replies stay off by default, and an enabled business's inbound text g
     expect(thirdParties.carrier.messagesTo(customer)).toEqual([]);
 
     // The host turns it on with the same command a deployment uses.
-    await run("pnpm", ["text-replies:set", "--business", owner.businessId, "--on"], { cwd: repoRoot, env: { ...process.env, LOBBYSTACK_SKIP_ENV_FILES: "true", DATABASE_URL: process.env.REPLACEMENT_E2E_DATABASE_URL!, LOBBYSTACK_MIGRATOR_DATABASE_URL: process.env.REPLACEMENT_E2E_DATABASE_URL! } });
+    await run(process.platform === "win32" ? "pnpm.cmd" : "pnpm", ["text-replies:set", "--business", owner.businessId, "--on"], { cwd: repoRoot, shell: process.platform === "win32", env: { ...process.env, LOBBYSTACK_SKIP_ENV_FILES: "true", DATABASE_URL: process.env.REPLACEMENT_E2E_DATABASE_URL!, LOBBYSTACK_MIGRATOR_DATABASE_URL: process.env.REPLACEMENT_E2E_DATABASE_URL! } });
     expect(await flag()).toBe(true);
 
     await inboundText(request, baseURL!, { from: customer, to: number.e164, body: "Are you open on weekends?" });

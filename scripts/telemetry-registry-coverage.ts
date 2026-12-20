@@ -29,7 +29,7 @@ async function sourceFiles(directory: string): Promise<string[]> {
       return sourceFiles(path);
     }
     if (!SOURCE_EXTENSIONS.has(extname(path)) || /\.test\.tsx?$/.test(path)) return [];
-    if (path.endsWith("packages/telemetry/src/index.ts")) return [];
+    if (path.replaceAll("\\", "/").endsWith("packages/telemetry/src/index.ts")) return [];
     return [path];
   }));
   return files.flat();
@@ -43,7 +43,7 @@ function transportForPath(path: string, event: TelemetryEventName): TelemetryTra
 async function main(): Promise<void> {
   const paths = (await Promise.all(ROOTS.map(sourceFiles))).flat();
   const sources = await Promise.all(paths.map(async (path) => ({
-    path: relative(process.cwd(), path),
+    path: relative(process.cwd(), path).replaceAll("\\", "/"),
     source: await readFile(path, "utf8"),
   })));
   const failures: string[] = [];

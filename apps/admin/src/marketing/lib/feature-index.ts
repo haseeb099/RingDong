@@ -136,9 +136,9 @@ export const featureIndexCopy = {
         body: "Set up and manage your receptionist from the AI assistant you already use.",
       },
       api: {
-        title: "API and CLI",
+        title: "HTTP API",
         tagline: "Build on calls and bookings",
-        body: "Read calls, contacts and messages, book appointments, and set up a business from your own code or the ringdong command.",
+        body: "Read calls, contacts and messages, book appointments, and set up a business from your own code.",
       },
       whiteLabel: {
         title: "White-label",
@@ -218,9 +218,9 @@ export const featureIndexCopy = {
         body: "Configurez et gérez votre réceptionniste depuis l’assistant IA que vous utilisez déjà.",
       },
       api: {
-        title: "API et CLI",
+        title: "API HTTP",
         tagline: "Construisez sur vos appels",
-        body: "Lisez les appels, les contacts et les messages, prenez des rendez‑vous et configurez une entreprise depuis votre code ou la commande ringdong.",
+        body: "Lisez les appels, les contacts et les messages, prenez des rendez‑vous et configurez une entreprise depuis votre propre code.",
       },
       whiteLabel: {
         title: "Marque blanche",
@@ -300,9 +300,9 @@ export const featureIndexCopy = {
         body: "Configure y gestione su recepcionista desde el asistente de IA que ya usa.",
       },
       api: {
-        title: "API y CLI",
+        title: "API HTTP",
         tagline: "Construya sobre llamadas y citas",
-        body: "Lea llamadas, contactos y mensajes, reserve citas y configure un negocio desde su código o el comando ringdong.",
+        body: "Lea llamadas, contactos y mensajes, reserve citas y configure un negocio desde su propio código.",
       },
       whiteLabel: {
         title: "Marca blanca",
@@ -382,9 +382,9 @@ export const featureIndexCopy = {
         body: "Podesite recepcionera i upravljajte njime iz AI asistenta koji već koristite.",
       },
       api: {
-        title: "API i CLI",
+        title: "HTTP API",
         tagline: "Gradite na pozivima i terminima",
-        body: "Čitajte pozive, kontakte i poruke, zakazujte termine i podesite firmu iz svog koda ili komandom ringdong.",
+        body: "Čitajte pozive, kontakte i poruke, zakazujte termine i podesite firmu iz sopstvenog koda.",
       },
       whiteLabel: {
         title: "White-label",

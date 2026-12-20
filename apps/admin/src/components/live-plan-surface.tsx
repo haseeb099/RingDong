@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { billingPlanCatalog, type BillingPlanSlug } from "@lobbystack/shared";
+import {
+  billingPlanCatalog,
+  normalizeBillingCurrency,
+  regionalPlanPrices,
+  type BillingCurrency,
+  type BillingPlanSlug,
+  type RegionalPaidPlans,
+} from "@lobbystack/shared";
 import { ArrowUpRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { requestJson } from "@/lib/request-json";
@@ -27,21 +34,47 @@ import { formatDateTime, intlLocale } from "@/lib/locale";
 type Billing = {
   availableCheckoutPlans: Array<"starter" | "pro">;
   availableCheckoutIntervals: { starter: string[]; pro: string[] };
+  availableCurrencies?: BillingCurrency[];
+  selectedCurrency?: BillingCurrency;
+  pricesByCurrency?: Partial<Record<BillingCurrency, RegionalPaidPlans>>;
   permissions: BillingPermissions;
   effectivePlan: BillingPlanSlug;
   planEndsAt?: string | null;
-  account: { plan: string | null; billingKey: string; subscriptionId?: string | null; billingInterval: string | null; subscriptionState: string | null; currentPeriodStart: string | null; currentPeriodEnd: string | null; overageSpendingCapCents: number | null } | null;
+  account: {
+    plan: string | null;
+    currency?: string | null;
+    recurringAmountMinor?: number | null;
+    taxBehavior?: string | null;
+    billingKey: string;
+    subscriptionId?: string | null;
+    billingInterval: string | null;
+    subscriptionState: string | null;
+    currentPeriodStart: string | null;
+    currentPeriodEnd: string | null;
+    overageSpendingCapCents: number | null;
+  } | null;
   usage: Array<{ periodKey: string; usageKind: string; quantity: number; syncStatus: string }>;
-  transactions: Array<{ kind: string; sourceId: string; status: string; amountCents: number; refundedAmountCents: number; currency: string; description: string | null; invoiceUrl: string | null; occurredAt: string }>;
+  transactions: Array<{
+    kind: string;
+    sourceId: string;
+    status: string;
+    amountCents: number;
+    refundedAmountCents: number;
+    subtotalAmountMinor?: number | null;
+    taxAmountMinor?: number | null;
+    currency: string;
+    description: string | null;
+    invoiceUrl: string | null;
+    occurredAt: string;
+  }>;
   usageStatus: { usageComplete: boolean; voiceBlocked: boolean; alertSmsBlocked: boolean; outboundCallAttemptsBlocked: boolean; overageSpendingCapReached: boolean; overageSpendCents: number; overageSpendingCapCents: number | null } | null;
 };
 
 function formatBillingDate(value: string | null, locale = "en"): string { return value ? formatDateTime(value, locale, { month: "short", day: "numeric", year: "numeric" }) : "—"; }
 
-
 export function LivePlanSurface() {
   const { i18n, t } = useTranslation("settings");
-  const money = (cents: number, currency = "usd") => formatMoney(cents, currency, i18n.language);
+  const money = (minor: number, currency = "usd") => formatMoney(minor, currency, i18n.language);
   const searchParams = useSearchParams();
   const router = useRouter();
   const openUpgradePlanDialog = useOpenUpgradePlanDialog();
@@ -60,9 +93,23 @@ export function LivePlanSurface() {
   if (businesses.isError || billing.isError || !business || !billing.data) return <PageSurface title={t("sections.billing")}><Surface className="flex flex-col items-start gap-4 p-6"><p role="alert">{t("billing.usage.unavailable")}</p><Button variant="outline" onClick={() => { if (businesses.isError || !business) void businesses.refetch(); else void billing.refetch(); }}>{t("billing.actions.retry")}</Button></Surface></PageSurface>;
 
   const account = billing.data?.account;
+  const accountCurrency = normalizeBillingCurrency(account?.currency) ?? billing.data.selectedCurrency ?? "USD";
   const plan = billing.data.effectivePlan;
   const catalog = billingPlanCatalog[plan];
-  const monthlyPrice = account?.billingInterval === "annual" ? catalog.annualEffectiveMonthlyChargeCents : catalog.monthlyChargeCents;
+  const regional = billing.data.pricesByCurrency?.[accountCurrency] ?? regionalPlanPrices[accountCurrency];
+  const monthlyPrice =
+    plan === "starter" || plan === "pro"
+      ? account?.recurringAmountMinor !== undefined && account?.recurringAmountMinor !== null
+        ? account.billingInterval === "annual"
+          ? Math.round(account.recurringAmountMinor / 12)
+          : account.recurringAmountMinor
+        : account?.billingInterval === "annual"
+          ? regional[plan].annualEffectiveMonthlyChargeMinor
+          : regional[plan].monthlyChargeMinor
+      : account?.billingInterval === "annual"
+        ? catalog.annualEffectiveMonthlyChargeCents
+        : catalog.monthlyChargeCents;
+
   const included = [catalog.voiceSecondsIncluded === null ? t("billing.currentPlan.includedVoiceCustom") : `${Math.round(catalog.voiceSecondsIncluded / 60)} ${t("billing.currentPlan.includedVoiceLabel")}`, catalog.outboundCallAttemptsIncluded === null ? t("billing.currentPlan.includedOutboundCustom") : `${catalog.outboundCallAttemptsIncluded} ${t("billing.currentPlan.includedOutboundLabel")}`, catalog.alertSmsSegmentsIncluded === null ? t("billing.currentPlan.includedSmsCustom") : `${catalog.alertSmsSegmentsIncluded} ${t("billing.currentPlan.includedSmsLabel")}`, catalog.knowledgeStorageBytes === null ? t("billing.currentPlan.includedStorageCustom") : t("billing.currentPlan.includedStorage", { amount: (catalog.knowledgeStorageBytes / (catalog.knowledgeStorageBytes >= 1024 ** 3 ? 1024 ** 3 : 1024 ** 2)).toLocaleString(intlLocale(i18n.language)), unit: catalog.knowledgeStorageBytes >= 1024 ** 3 ? "GB" : "MB" })];
   const permissions = billing.data?.permissions;
   // A paying business changes plans in the customer portal; checkout refuses it.
@@ -86,7 +133,7 @@ export function LivePlanSurface() {
                 <div className="flex flex-wrap items-end gap-2">
                   {monthlyPrice !== null ? (
                     <span className="type-metric">
-                      {money(monthlyPrice!)}
+                      {money(monthlyPrice!, accountCurrency)}
                     </span>
                   ) : (
                     <span className="type-body-lg text-muted-foreground">
@@ -165,8 +212,8 @@ export function LivePlanSurface() {
         </div>
       </Surface>
     </SectionBlock>
-    <BillingAddOns businessId={business.businessId} canManage={permissions?.hasBillingManagementAccess === true} plan={plan} />
-    {plan !== "self_host" ? <><SpendingCapSection key={business.businessId} businessId={business.businessId} locale={i18n.language} t={(key, options) => t(key, options ?? {})} status={{ plan, overageSpendingCapCents: account?.overageSpendingCapCents ?? null, overageSpendCents: billing.data?.usageStatus?.overageSpendCents ?? 0, overageSpendCentsComplete: billing.data?.usageStatus?.usageComplete ?? true, overageSpendingCapReached: billing.data?.usageStatus?.overageSpendingCapReached ?? false, hasBillingManagementAccess: permissions?.hasBillingManagementAccess === true }} /><Transactions locale={i18n.language} transactions={billing.data?.transactions ?? []} t={t} /></> : null}
+    <BillingAddOns businessId={business.businessId} canManage={permissions?.hasBillingManagementAccess === true} currency={accountCurrency} plan={plan} />
+    {plan !== "self_host" ? <><SpendingCapSection key={business.businessId} businessId={business.businessId} locale={i18n.language} t={(key, options) => t(key, options ?? {})} status={{ plan, currency: accountCurrency, overageSpendingCapCents: account?.overageSpendingCapCents ?? null, overageSpendCents: billing.data?.usageStatus?.overageSpendCents ?? 0, overageSpendCentsComplete: billing.data?.usageStatus?.usageComplete ?? true, overageSpendingCapReached: billing.data?.usageStatus?.overageSpendingCapReached ?? false, hasBillingManagementAccess: permissions?.hasBillingManagementAccess === true }} /><Transactions locale={i18n.language} transactions={billing.data?.transactions ?? []} t={t} /></> : null}
     </div>
   </PageSurface>;
 }
@@ -214,6 +261,11 @@ function Transactions({ transactions, t, locale }: { transactions: Billing["tran
                   <TableCell className="text-right type-title tabular-nums text-foreground">
                     {isRefund ? "−" : ""}
                     {formatMoney(tx.amountCents, tx.currency, locale)}
+                    {typeof tx.taxAmountMinor === "number" && tx.taxAmountMinor > 0 ? (
+                      <div className="type-caption text-muted-foreground">
+                        {t("billing.transactions.taxIncluded", { amount: formatMoney(tx.taxAmountMinor, tx.currency, locale) })}
+                      </div>
+                    ) : null}
                     {tx.refundedAmountCents > 0 ? (
                       <div className="type-caption text-muted-foreground">
                         {t("billing.transactions.refundedAmount", { amount: formatMoney(tx.refundedAmountCents, tx.currency, locale) })}

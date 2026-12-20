@@ -5,24 +5,43 @@ import { requestJson } from "@/lib/request-json";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { useStepNavigation } from "@/lib/use-step-navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { brandLinks, contactEmailFor, errorCode } from "@lobbystack/shared";
+import {
+  billingErrorCodes,
+  brandLinks,
+  contactEmailFor,
+  errorCode,
+  isPlanCurrency,
+  planCards,
+  planCurrencySymbol,
+  regionalPlanPrices,
+  type BillingCurrency,
+  type RegionalPaidPlans,
+} from "@lobbystack/shared";
 import { ArrowRight, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { planCards, billingErrorCodes } from "@lobbystack/shared";
 
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FieldError } from "@/components/ui/field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OnboardingPlanComparison } from "@/components/onboarding-plan-comparison";
 import { useTelemetry } from "@/components/product-analytics";
 import { CHECKOUT_UNAVAILABLE_AFTER_MS, checkoutRefusalKey, isProviderUnavailable } from "@/lib/checkout-errors";
+import { persistBrowserCurrencyPreference, rememberedCurrency } from "@/lib/remembered-plan";
 import { cn } from "@/lib/utils";
 
 type BillingInterval = "monthly" | "annual";
 type Plan = "free_cloud" | "starter" | "pro" | "enterprise";
 type Checkout = { id: string; status: string; checkoutUrl: string | null; error: string | null };
-type BillingStatus = { checkoutAvailable: boolean; availableCheckoutPlans?: Array<"starter" | "pro">; availableCheckoutIntervals?: { starter: BillingInterval[]; pro: BillingInterval[] } };
-
+type BillingStatus = {
+  checkoutAvailable: boolean;
+  availableCheckoutPlans?: Array<"starter" | "pro">;
+  availableCheckoutIntervals?: { starter: BillingInterval[]; pro: BillingInterval[] };
+  multiCurrencyEnabled?: boolean;
+  availableCurrencies?: BillingCurrency[];
+  selectedCurrency?: BillingCurrency;
+  pricesByCurrency?: Partial<Record<BillingCurrency, RegionalPaidPlans>>;
+};
 
 /** The cards each variant shows: the plans after a trial number, or the paid plans when no trial was possible. */
 const VARIANT_PLANS: Record<"trial" | "paid", readonly Plan[]> = {
@@ -41,6 +60,7 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
   const { navigate, navigating } = useStepNavigation();
   const telemetry = useTelemetry();
   const [interval, setInterval] = useState<BillingInterval>("monthly");
+  const [pickedCurrency, setPickedCurrency] = useState<BillingCurrency | null>(() => rememberedCurrency());
   const [checkoutRequestId, setCheckoutRequestId] = useState<string | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [slowCheckout, setSlowCheckout] = useState(false);
@@ -49,6 +69,20 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
   const redirectedRequestId = useRef<string | null>(null);
   const { business } = useActiveBusiness();
   const billing = useQuery({ queryKey: ["billing", business?.businessId], queryFn: () => requestJson<BillingStatus>(`/api/billing?businessId=${encodeURIComponent(business!.businessId)}`), enabled: Boolean(business) });
+
+  const multiCurrencyEnabled = billing.data?.multiCurrencyEnabled === true && (billing.data.availableCurrencies?.length ?? 0) > 1;
+  const availableCurrencies: BillingCurrency[] = multiCurrencyEnabled
+    ? (billing.data!.availableCurrencies ?? ["USD"])
+    : ["USD"];
+  const activeCurrency: BillingCurrency = multiCurrencyEnabled
+    ? (pickedCurrency && availableCurrencies.includes(pickedCurrency)
+        ? pickedCurrency
+        : billing.data?.selectedCurrency && availableCurrencies.includes(billing.data.selectedCurrency)
+          ? billing.data.selectedCurrency
+          : "USD")
+    : "USD";
+  const activePrices = billing.data?.pricesByCurrency?.[activeCurrency] ?? regionalPlanPrices[activeCurrency];
+
   const checkout = useQuery({
     queryKey: ["onboarding-checkout", business?.businessId, checkoutRequestId],
     queryFn: () => requestJson<Checkout>(`/api/billing/checkout?businessId=${encodeURIComponent(business!.businessId)}&requestId=${encodeURIComponent(checkoutRequestId!)}`),
@@ -64,7 +98,15 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
   // The trial plans are the last step; without a number the plans lead back to the number step.
   const afterPaying = variant === "trial" ? { stage: "complete", route: "/" } : { stage: "phone_number", route: "/onboarding/number" };
   const startCheckout = useMutation({
-    mutationFn: (target: "starter" | "pro") => requestJson<{ requestId: string; checkoutUrl?: string }>("/api/billing/checkout", { method: "POST", body: JSON.stringify({ businessId: business!.businessId, target, billingInterval: interval }) }),
+    mutationFn: (target: "starter" | "pro") => {
+      const expectedAmountMinor = interval === "annual"
+        ? activePrices[target].annualChargeMinor
+        : activePrices[target].monthlyChargeMinor;
+      const payload = multiCurrencyEnabled
+        ? { businessId: business!.businessId, target, billingInterval: interval, currency: activeCurrency, expectedAmountMinor }
+        : { businessId: business!.businessId, target, billingInterval: interval };
+      return requestJson<{ requestId: string; checkoutUrl?: string }>("/api/billing/checkout", { method: "POST", body: JSON.stringify(payload) });
+    },
     // The request opens the checkout itself when Polar answers in time; otherwise the worker does, and the page polls.
     onSuccess: ({ requestId, checkoutUrl }) => {
       setCheckoutUnavailable(false);
@@ -145,15 +187,44 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
     else window.location.assign(`mailto:${contactEmailFor(brandLinks(), "sales")}?subject=${encodeURIComponent(t("plan.enterpriseSubject"))}`);
   }
 
+  const currencyItems = availableCurrencies.map((code) => ({
+    value: code,
+    label: `${code} ${planCurrencySymbol(code)}`.trim(),
+  }));
+
   return (
     <div className="flex flex-col gap-12">
 
-      {!checkoutUnavailable ? <div className="flex justify-center">
+      {!checkoutUnavailable ? <div className="flex flex-wrap items-center justify-center gap-3">
         <Tabs onValueChange={(value) => setInterval(value as typeof interval)} value={interval}>
           <TabsList aria-label={t("plan.billingInterval.label")}>
             {(["monthly", "annual"] as const).map((value) => <TabsTrigger disabled={Boolean(pendingPlan) || (availableIntervals.length > 0 && !availableIntervals.includes(value))} key={value} value={value}>{t(`plan.billingInterval.${value}`)}{value === "annual" ? <span className="ml-1 rounded-full bg-emerald-100 px-2 py-0.5 type-label text-emerald-700">{t("plan.billingInterval.save")}</span> : null}</TabsTrigger>)}
           </TabsList>
         </Tabs>
+        {multiCurrencyEnabled ? (
+          <Select
+            disabled={Boolean(pendingPlan)}
+            items={currencyItems}
+            value={activeCurrency}
+            onValueChange={(val) => {
+              if (isPlanCurrency(val) && availableCurrencies.includes(val)) {
+                setPickedCurrency(val);
+                persistBrowserCurrencyPreference(val);
+              }
+            }}
+          >
+            <SelectTrigger aria-label={t("plan.currencyLabel")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {currencyItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : null}
       </div> : null}
       {checkoutUnavailable ? (
         <div className="flex flex-col items-center gap-4 rounded-xl border border-border/70 bg-muted/20 p-6" role="alert">
@@ -163,7 +234,7 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
       ) : null}
       {!checkoutUnavailable && slowCheckout ? <p className="text-center type-body-muted" role="status">{t("settings:billing.upgradeDialog.providerSlow")}</p> : null}
       {!checkoutUnavailable ? <div className="grid gap-6 md:grid-cols-3">
-        {planCards(i18n.language).filter((tier) => VARIANT_PLANS[variant].includes(tier.slug)).map((tier) => {
+        {planCards(i18n.language, activeCurrency, { priceOverrides: activePrices }).filter((tier) => VARIANT_PLANS[variant].includes(tier.slug)).map((tier) => {
           const paid = tier.slug === "starter" || tier.slug === "pro";
           const busy = tier.slug === "free_cloud" ? pendingPlan === "free_cloud" : paid && pendingPlan === "paid";
           const price = tier.price[interval];
@@ -179,7 +250,7 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
         })}
       </div> : null}
       {selectFree.isError || checkoutFailure || checkoutError ? <FieldError>{selectFree.error?.message ?? checkoutFailure ?? checkoutError ?? t("plan.continueFailed")}</FieldError> : null}
-      <OnboardingPlanComparison locale={i18n.language} t={t} />
+      <OnboardingPlanComparison currency={activeCurrency} locale={i18n.language} priceOverrides={activePrices} t={t} />
     </div>
   );
 }

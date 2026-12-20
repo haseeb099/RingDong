@@ -33,7 +33,6 @@ export const markdownAlternatePath = (pathname: string) => {
     "/affiliate-program/",
     "/white-label/",
     "/missed-call-revenue-calculator/",
-    "/blog/",
     "/changelog/",
     "/docs/api/",
   ])
@@ -48,15 +47,13 @@ export const markdownAlternatePath = (pathname: string) => {
     "/white-label/": "/white-label.md",
     "/missed-call-revenue-calculator/":
       "/missed-call-revenue-calculator/index.md",
-    "/blog/": "/blog.md",
     "/changelog/": "/changelog.md",
     "/docs/api/": "/docs/api.md",
   }
 
   if (
     hasLocalePrefix &&
-    !localizedMarkdownBasePaths.has(basePath) &&
-    !basePath.startsWith("/blog/")
+    !localizedMarkdownBasePaths.has(basePath)
   ) {
     return undefined
   }
@@ -64,8 +61,6 @@ export const markdownAlternatePath = (pathname: string) => {
   if (alternates[basePath]) return `${localePrefix}${alternates[basePath]}`
   const seoLandingPage = seoLandingPageByPath(basePath)
   if (seoLandingPage?.group === "company")
-    return `${localePrefix}${basePath.slice(0, -1)}.md`
-  if (basePath.startsWith("/blog/"))
     return `${localePrefix}${basePath.slice(0, -1)}.md`
 
   return undefined
@@ -104,11 +99,6 @@ export const apiCatalog = {
           href: absoluteUrl("/schema/page.json"),
           type: "application/ld+json",
           title: "RINGTOZ page schema graph",
-        },
-        {
-          href: absoluteUrl("/schema/post.json"),
-          type: "application/ld+json",
-          title: "RINGTOZ blog schema graph",
         },
         {
           href: absoluteUrl("/index.md"),
@@ -248,22 +238,6 @@ export const openApiDocument = {
         },
       },
     },
-    "/feed.xml": {
-      get: {
-        summary: "Get the RINGTOZ RSS feed",
-        operationId: "getRssFeed",
-        responses: {
-          "200": {
-            description: "RSS 2.0 feed for RINGTOZ blog posts.",
-            content: {
-              "application/rss+xml": {
-                schema: { type: "string" },
-              },
-            },
-          },
-        },
-      },
-    },
     "/schemamap.xml": {
       get: {
         summary: "Get the schema endpoint map",
@@ -287,22 +261,6 @@ export const openApiDocument = {
         responses: {
           "200": {
             description: "Corpus-wide JSON-LD graph for public pages.",
-            content: {
-              "application/ld+json": {
-                schema: { type: "object" },
-              },
-            },
-          },
-        },
-      },
-    },
-    "/schema/post.json": {
-      get: {
-        summary: "Get the blog post schema graph",
-        operationId: "getPostSchemaGraph",
-        responses: {
-          "200": {
-            description: "Corpus-wide JSON-LD graph for blog posts.",
             content: {
               "application/ld+json": {
                 schema: { type: "object" },
@@ -475,7 +433,7 @@ export const publicStatus = {
 export const mcpServerCard = {
   schemaVersion: "0.1.0",
   serverInfo: {
-    name: "ringdong-public-discovery",
+    name: "ringtoz-public-discovery",
     version: "0.1.0",
   },
   transport: {
@@ -670,7 +628,7 @@ RINGTOZ is a hosted AI receptionist for call-heavy small businesses. It answers 
 - Owner alerts by email, with optional SMS notifications on paid plans.
 - Inbox, call history, recordings, transcripts, summaries, contact profiles, analytics, and action-required views.
 - Speaks 70+ languages and switches to the caller's language.
-- Webhooks, an HTTP API, the ringdong CLI, and an MCP server for AI assistants.
+- Webhooks, an HTTP API, and an MCP server for AI assistants.
 - A white-label option for agencies.
 
 ${featureIndexMarkdown("en")}

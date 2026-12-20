@@ -24,10 +24,13 @@ test("checkout return waits for billing confirmation and localized spending caps
     await transaction(async tx => {
       await tx.insert(businesses).values({ id: businessId, slug: `checkout-return-${businessId}`, name: "Checkout certification", timezone: "UTC", businessType: "clinic", onboardingStage: "verify_phone" });
       await tx.insert(businessMemberships).values({ businessId, userId: operator.userId, role: "business_owner", status: "active" });
-      await tx.insert(billingAccounts).values({ businessId, billingKey: `business:${businessId}`, plan: "free_cloud" });
-      await tx.insert(billingCheckoutRequests).values({ id: requestId, businessId, requestedByUserId: operator.userId, target: "pro", billingInterval: "monthly", status: "ready", checkoutId: `fixture-${requestId}`, checkoutUrl: "https://example.invalid/checkout" });
+      await tx.insert(billingAccounts).values({ businessId, billingKey: `business:${businessId}`, plan: "free_cloud", currency: "GBP" });
+      await tx.insert(billingCheckoutRequests).values({ id: requestId, businessId, requestedByUserId: operator.userId, target: "pro", billingInterval: "monthly", currency: "GBP", status: "ready", checkoutId: `fixture-${requestId}`, checkoutUrl: "https://example.invalid/checkout" });
     });
     await auth.db.update(users).set({ activeBusinessId: businessId }).where(eq(users.id, operator.userId));
+    const pricingRes = await context.request.get(`${baseURL}/api/pricing`);
+    expect(pricingRes.status()).toBe(200);
+    expect((await pricingRes.json()).availableCurrencies).toContain("USD");
     const statusUrl = `${baseURL}/api/billing/checkout?businessId=${businessId}&requestId=${requestId}`;
     expect((await (await context.request.get(statusUrl)).json()).synced).toBe(false);
     expect((await context.request.get(`${baseURL}/api/billing/checkout?businessId=${randomUUID()}&requestId=${requestId}`)).status()).toBe(403);
@@ -37,7 +40,7 @@ test("checkout return waits for billing confirmation and localized spending caps
     expect((await (await firstPoll).json()).synced).toBe(false);
     await expect(page.getByRole("heading", { name: settings.billing.success.received.title, exact: true })).toBeVisible();
     // Simulate a validated webhook's durable billing result; never open a paid checkout.
-    await transaction(tx => tx.update(billingAccounts).set({ plan: "pro", billingInterval: "monthly", subscriptionState: "active" }).where(eq(billingAccounts.businessId, businessId)));
+    await transaction(tx => tx.update(billingAccounts).set({ plan: "pro", billingInterval: "monthly", subscriptionState: "active", currency: "GBP" }).where(eq(billingAccounts.businessId, businessId)));
     await page.getByRole("button", { name: settings.billing.success.number.choose, exact: true }).click();
     await expect(page).toHaveURL(`${baseURL}/onboarding/number`);
     await transaction(async tx => {

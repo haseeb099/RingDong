@@ -30,7 +30,8 @@
     "/onboarding/language",
     "/onboarding/reading",
     "/onboarding/meet",
-    "/onboarding/[...removed]"
+    "/onboarding/[...removed]",
+    "/platform"
   ],
   "localizedPortRoutes": [
     "/[locale]/accept-invite",
@@ -1730,6 +1731,13 @@
       "comparison": "port-baseline",
       "dynamicKey": "agentId",
       "referencePath": "/agent/knowledge"
+    },
+    {
+      "path": "/platform",
+      "fixtureState": "operator",
+      "state": "default",
+      "comparison": "excluded",
+      "reason": "New platform super-admin console"
     }
   ]
 }

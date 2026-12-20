@@ -205,15 +205,15 @@ const en: McpCopy = {
       codex: {
         label: "Codex",
         steps: [
-          "Run `codex mcp add ringdong --url https://app.ringtoz.com/api/mcp`.",
-          "Run `codex mcp login ringdong`. Codex opens RINGTOZ in your browser.",
+          "Run `codex mcp add ringtoz --url https://app.ringtoz.com/api/mcp`.",
+          "Run `codex mcp login ringtoz`. Codex opens RINGTOZ in your browser.",
           "Sign in, pick your business and click Allow access. The ChatGPT desktop app and the Codex IDE extension use the same connection.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Add RINGTOZ to `~/.cursor/mcp.json` as `\"ringdong\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }` under `mcpServers`.",
+          "Add RINGTOZ to `~/.cursor/mcp.json` as `\"ringtoz\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }` under `mcpServers`.",
           "Open Cursor's MCP settings under Customize. Cursor asks you to sign in.",
           "Sign in to RINGTOZ, pick your business and click Allow access.",
         ],
@@ -370,15 +370,15 @@ const fr: McpCopy = {
       codex: {
         label: "Codex",
         steps: [
-          "Lancez `codex mcp add ringdong --url https://app.ringtoz.com/api/mcp`.",
-          "Lancez `codex mcp login ringdong`. Codex ouvre RINGTOZ dans votre navigateur.",
+          "Lancez `codex mcp add ringtoz --url https://app.ringtoz.com/api/mcp`.",
+          "Lancez `codex mcp login ringtoz`. Codex ouvre RINGTOZ dans votre navigateur.",
           "Connectez-vous, choisissez votre entreprise et cliquez sur Autoriser l'accès. L'application de bureau ChatGPT et l'extension Codex pour IDE utilisent la même connexion.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Ajoutez RINGTOZ à `~/.cursor/mcp.json` sous `mcpServers` : `\"ringdong\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }`.",
+          "Ajoutez RINGTOZ à `~/.cursor/mcp.json` sous `mcpServers` : `\"ringtoz\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }`.",
           "Ouvrez les réglages MCP de Cursor sous Customize. Cursor vous demande de vous connecter.",
           "Connectez-vous à RINGTOZ, choisissez votre entreprise et cliquez sur Autoriser l'accès.",
         ],
@@ -535,15 +535,15 @@ const es: McpCopy = {
       codex: {
         label: "Codex",
         steps: [
-          "Ejecute `codex mcp add ringdong --url https://app.ringtoz.com/api/mcp`.",
-          "Ejecute `codex mcp login ringdong`. Codex abre RINGTOZ en su navegador.",
+          "Ejecute `codex mcp add ringtoz --url https://app.ringtoz.com/api/mcp`.",
+          "Ejecute `codex mcp login ringtoz`. Codex abre RINGTOZ en su navegador.",
           "Inicie sesión, elija su negocio y haga clic en Permitir acceso. La app de escritorio de ChatGPT y la extensión de Codex para IDE usan la misma conexión.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Agregue RINGTOZ a `~/.cursor/mcp.json` dentro de `mcpServers`: `\"ringdong\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }`.",
+          "Agregue RINGTOZ a `~/.cursor/mcp.json` dentro de `mcpServers`: `\"ringtoz\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }`.",
           "Abra la configuración de MCP de Cursor en Customize. Cursor le pide iniciar sesión.",
           "Inicie sesión en RINGTOZ, elija su negocio y haga clic en Permitir acceso.",
         ],
@@ -700,15 +700,15 @@ const sr: McpCopy = {
       codex: {
         label: "Codex",
         steps: [
-          "Pokrenite `codex mcp add ringdong --url https://app.ringtoz.com/api/mcp`.",
-          "Pokrenite `codex mcp login ringdong`. Codex otvara RINGTOZ u pregledaču.",
+          "Pokrenite `codex mcp add ringtoz --url https://app.ringtoz.com/api/mcp`.",
+          "Pokrenite `codex mcp login ringtoz`. Codex otvara RINGTOZ u pregledaču.",
           "Prijavite se, izaberite firmu i kliknite na Dozvoli pristup. ChatGPT aplikacija za računar i Codex dodatak za IDE koriste istu vezu.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Dodajte RINGTOZ u `~/.cursor/mcp.json` pod `mcpServers`: `\"ringdong\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }`.",
+          "Dodajte RINGTOZ u `~/.cursor/mcp.json` pod `mcpServers`: `\"ringtoz\": { \"url\": \"https://app.ringtoz.com/api/mcp\" }`.",
           "Otvorite MCP podešavanja u Cursor-u, pod Customize. Cursor traži da se prijavite.",
           "Prijavite se na RINGTOZ, izaberite firmu i kliknite na Dozvoli pristup.",
         ],

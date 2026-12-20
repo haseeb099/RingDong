@@ -318,7 +318,21 @@ export async function startThirdParties(): Promise<ThirdParties> {
     if (url.pathname === "/openai/v1/embeddings" && request.method === "POST") return embeddingsApi(response, raw);
     send(response, 404, { message: "Unknown third party." });
   });
-  await new Promise<void>((resolve, reject) => { server.once("error", reject); server.listen(THIRD_PARTY_PORT, "127.0.0.1", resolve); });
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const onError = (err: Error) => { server.off("listening", onListening); reject(err); };
+        const onListening = () => { server.off("error", onError); resolve(); };
+        server.once("error", onError);
+        server.once("listening", onListening);
+        server.listen(THIRD_PARTY_PORT, "127.0.0.1");
+      });
+      break;
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code !== "EADDRINUSE" || attempt >= 40) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+  }
 
   return {
     carrier: {

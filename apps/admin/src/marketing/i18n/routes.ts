@@ -50,7 +50,6 @@ export const localizeHref = (locale: Locale, href: string) => {
     href.startsWith("/openapi.json") ||
     href.startsWith("/schema/") ||
     href.startsWith("/schemamap.xml") ||
-    href.startsWith("/feed.xml") ||
     href.startsWith("/llms.txt") ||
     href.endsWith(".md") ||
     href.endsWith(".txt")

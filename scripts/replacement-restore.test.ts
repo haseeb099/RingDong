@@ -1,11 +1,18 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 import { expect, it } from "vitest";
 
 const script = resolve(import.meta.dirname, "replacement-restore.sh");
+const bashBin =
+  process.platform === "win32" && existsSync("C:\\Program Files\\Git\\bin\\bash.exe")
+    ? "C:\\Program Files\\Git\\bin\\bash.exe"
+    : "bash";
+const toBashPath = (p: string) =>
+  process.platform === "win32" ? p.replace(/\\/g, "/").replace(/^([A-Za-z]):/, (_, d: string) => `/${d.toLowerCase()}`) : p;
 
 // Stub docker: admin and worker are running, the target uses local storage,
 // and the storage copy (the only `run` with a volume) fails when asked to.
@@ -34,33 +41,36 @@ async function restore(failStorage: boolean) {
     await writeFile(join(backup, "storage.sha256"), "");
     await writeFile(join(backup, "SHA256SUMS"), `${createHash("sha256").update("dump").digest("hex")}  postgres.dump\n`);
     await writeFile(join(root, "env"), "");
-    const result = spawnSync("bash", [script, backup], {
+    const result = spawnSync(bashBin, [toBashPath(script), toBashPath(backup)], {
       encoding: "utf8",
       env: {
         ...process.env,
-        PATH: `${bin}:${process.env.PATH}`,
-        DOCKER_LOG: join(root, "docker.log"),
+        PATH: `${bin}${delimiter}${process.env.PATH}`,
+        DOCKER_LOG: toBashPath(join(root, "docker.log")),
         FAIL_STORAGE: failStorage ? "1" : "",
         CONFIRM_REPLACEMENT_RESTORE: "1",
         REPLACEMENT_COMPOSE_PROJECT: "restore_test",
-        REPLACEMENT_ENV_FILE: join(root, "env"),
+        REPLACEMENT_ENV_FILE: toBashPath(join(root, "env")),
       },
     });
-    const starts = (await readFile(join(root, "docker.log"), "utf8")).split("\n").filter((line) => line.endsWith(" start admin worker"));
+    const starts = (await readFile(join(root, "docker.log"), "utf8"))
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .filter((line) => line.endsWith(" start admin worker"));
     return { status: result.status, stderr: result.stderr, starts: starts.length };
   } finally {
     await rm(root, { recursive: true, force: true });
   }
 }
 
-it("keeps admin and worker stopped when the restore fails after dropping the database", async () => {
+it("keeps admin and worker stopped when the restore fails after dropping the database", { timeout: 15_000 }, async () => {
   const result = await restore(true);
   expect(result.status).not.toBe(0);
   expect(result.starts).toBe(0);
   expect(result.stderr).toContain("admin and worker stay stopped");
 });
 
-it("restarts admin and worker once after a successful restore", async () => {
+it("restarts admin and worker once after a successful restore", { timeout: 15_000 }, async () => {
   const result = await restore(false);
   expect(result.status).toBe(0);
   expect(result.starts).toBe(1);

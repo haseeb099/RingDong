@@ -37,15 +37,15 @@ Pour déconnecter Claude, allez dans **Réglages** > **Clés API** dans RINGTOZ 
 Ajoutez le serveur, puis connectez-vous depuis Claude Code :
 
 ```bash
-claude mcp add --transport http ringdong https://app.ringtoz.com/api/mcp
+claude mcp add --transport http ringtoz https://app.ringtoz.com/api/mcp
 ```
 
-Lancez Claude Code, exécutez `/mcp`, sélectionnez `ringdong` et choisissez de vous authentifier. Votre navigateur ouvre la page de connexion et d'autorisation de RINGTOZ.
+Lancez Claude Code, exécutez `/mcp`, sélectionnez `ringtoz` et choisissez de vous authentifier. Votre navigateur ouvre la page de connexion et d'autorisation de RINGTOZ.
 
 Pour utiliser plutôt une clé API, passez-la dans un en-tête :
 
 ```bash
-claude mcp add --transport http ringdong https://app.ringtoz.com/api/mcp \
+claude mcp add --transport http ringtoz https://app.ringtoz.com/api/mcp \
   --header "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
@@ -63,7 +63,7 @@ Si vous préférez utiliser une clé API plutôt que le connecteur, exécutez [`
     ```json claude_desktop_config.json
     {
       "mcpServers": {
-        "ringdong": {
+        "ringtoz": {
           "command": "npx",
           "args": [
             "-y",
@@ -103,10 +103,10 @@ curl https://api.anthropic.com/v1/messages \
     "mcp_servers": [{
       "type": "url",
       "url": "https://app.ringtoz.com/api/mcp",
-      "name": "ringdong",
+      "name": "ringtoz",
       "authorization_token": "'"$RINGTOZ_API_KEY"'"
     }],
-    "tools": [{ "type": "mcp_toolset", "mcp_server_name": "ringdong" }],
+    "tools": [{ "type": "mcp_toolset", "mcp_server_name": "ringtoz" }],
     "messages": [{ "role": "user", "content": "Which messages are still open?" }]
   }'
 ```

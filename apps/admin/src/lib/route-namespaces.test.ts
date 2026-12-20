@@ -27,3 +27,6 @@ it("gives the partner console its own copy, its Demos page's, the account form's
     expect(routeNamespaces(path)).toEqual(["common", "nav", "onboarding", "partner", "demos", "auth", "intros"]);
   }
 });
+it("gives the platform console only common, nav, and admin namespaces", () => {
+  expect(routeNamespaces("/platform")).toEqual(["common", "nav", "admin"]);
+});

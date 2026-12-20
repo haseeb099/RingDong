@@ -16,7 +16,6 @@ RINGTOZ nudi javne resurse za otkrivanje namenjene agentima i integratorima. Ovi
 - Kontekst za LLM: ${absoluteUrl("/llms.txt")}
 - Mapa šema: ${absoluteUrl("/schemamap.xml")}
 - Graf šeme stranica: ${absoluteUrl("/schema/page.json")}
-- Graf šeme bloga: ${absoluteUrl("/schema/post.json")}
 - Indeks agent skills resursa: ${absoluteUrl("/.well-known/agent-skills/index.json")}
 - Kartica MCP servera: ${absoluteUrl("/.well-known/mcp/server-card.json")}
 

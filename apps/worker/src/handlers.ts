@@ -8,7 +8,7 @@ import { realtimeEventSchema, type JobEnvelope } from "@lobbystack/contracts";
 import { HOST_EMAIL_BRAND, billingMeterEventNames, detectSiteLanguage, emailSender, getPolarMeteredUsagePayload, intlLocale, isUuid, normalizeRuntimeLocale, parseDeploymentMode, parseEmailBrandReference, extraNumbersProductId, partnerFeatures, partnerTierProductId, WEBSITE_NOT_FOUND_ERROR, type BillingUsageKind, type EmailBrandReference, type ProductUpdateEntry } from "@lobbystack/shared";
 import { appointments, calls, contacts, enqueueOutbox, knowledgeChunks, knowledgeDocuments, messages, notifications, phoneNumbers, storageObjects, websiteIngestionJobs, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
 import { enqueueKnowledgeDerivedRefresh, finishBusinessProfileRegenerate, forgetStaleRetiredCalendarTokens, loadBusinessHoursInput, loadBusinessProfileInput, markBusinessHoursChecked, websiteExcludedPageUrls, recordBusinessProfileGenerated, resetGeneratedBusinessProfile, saveGeneratedBusinessHours, saveGeneratedBusinessProfile, type ProfileRegenerateOutcome } from "@lobbystack/domain";
-import { billingCheckoutLeaseEndsAt, billingCheckoutReturnUrls, checkKnowledgeStorageLimit, claimBillingCheckoutRequest, countPublishableOutboxMessages, deferBillingCheckoutRequest, deleteCallRecordingForRetention, deleteExpiredObjectsForBusiness, deleteStoredObjects, deleteSentProductEventsBefore, expireProspectDemos, finalizeConversationSession, loadCallSummaryInput, generateAffiliatePayoutRun, indexCrawledWebsitePage, indexDocumentText, loadBillingCheckoutRequest, loadBillingUsageEvent, loadPendingProductEvents, markBillingCheckoutCreated, markBillingCheckoutFailed, markBillingUsageSynced, markKnowledgeDocumentFailed, markProductEventsSent, reconcileBillingProviderEvent, recordAiGenerationEvent, recordCallProviderPricing, loadLiveCallForPricing, recordProductEvent, recordSmsProviderPricing, refreshBusinessSnapshot, runPrivacyRetentionSweep, updateNotificationDeliveryStatus, updateOperatorNotificationDeliveryStatus, chunkText, embeddingInputsForChunk, hashContent, upsertWebsiteDocument, planReminderOf, queuePlanReminderEmail, queueWelcomeEmail, type GeneratedCallSummary } from "@lobbystack/domain";
+import { billingCheckoutLeaseEndsAt, billingCheckoutReturnUrls, checkKnowledgeStorageLimit, claimBillingCheckoutRequest, countPublishableOutboxMessages, deferBillingCheckoutRequest, deleteCallRecordingForRetention, deleteExpiredObjectsForBusiness, deleteStoredObjects, deleteSentProductEventsBefore, expireProspectDemos, finalizeConversationSession, loadCallSummaryInput, generateAffiliatePayoutRun, indexCrawledWebsitePage, indexDocumentText, loadBillingCheckoutRequest, loadBillingUsageEvent, loadPendingProductEvents, markBillingCheckoutCreated, markBillingCheckoutFailed, markBillingUsageSynced, markKnowledgeDocumentFailed, markProductEventsSent, reconcileBillingProviderEvent, recordAiGenerationEvent, recordCallProviderPricing, loadLiveCallForPricing, recordProductEvent, recordSmsProviderPricing, refreshBusinessSnapshot, runPrivacyRetentionSweep, updateNotificationDeliveryStatus, updateOperatorNotificationDeliveryStatus, verifyCheckoutCurrencyAndPrice, chunkText, embeddingInputsForChunk, hashContent, upsertWebsiteDocument, planReminderOf, queuePlanReminderEmail, queueWelcomeEmail, type GeneratedCallSummary } from "@lobbystack/domain";
 import { PRODUCT_UPDATE_ENTRIES, markNumberMissingAtCarrier, postNumberReleasedInTransaction, postProductUpdates, pruneNumberTrialMarks, listAllBusinessIds, reconcileCarrierNumbers, type CarrierReconciliation } from "@lobbystack/domain";
 import { deliverOutbound, markFeedbackEmailFailed, markFeedbackEmailSent, queueDailyOperatorSummaries, refreshUnitEconomicsMonth } from "@lobbystack/domain";
 import { NUMBER_ORDER_MAX_WAIT_MS, purchaseRegistrationFor, claimNumberProvisioning, completeNumberProvisioning, deferNumberProvisioning, desiredNumberRouting, refreshStaleRefusedCallForwards, enqueueNumberRouting, resolveRefusedCallForward, failNumberProvisioning, isSharedSmsSender, loadNumberReleaseEmail, loadNumberTrialEmail, numberProvisioningLeaseEndsAt, queueNumberWaitlistEmails, sharedSmsSender, sweepNumberReleases, sweepNumberTrial } from "@lobbystack/domain";
@@ -82,7 +82,12 @@ export type WorkerDependencies = {
   telephony?: Pick<Telephony, "forNumber" | "alertSms"> & Partial<Pick<Telephony, "carriers">>;
   /** The dispatcher's connection, which lists every business for a job that reads them all. Without it, those jobs are skipped. */
   dispatcher?: Database;
-  polar?: { recordUsage(input: { eventName: string; externalCustomerId: string; quantity: number; timestamp: string; idempotencyKey: string; businessId: string; usageKind: string }): Promise<void>; createCheckout?(input: { productId: string; customerEmail: string; externalCustomerId: string; successUrl: string; returnUrl: string; idempotencyKey?: string }): Promise<{ checkoutUrl: string; checkoutId: string }>; setCancelAtPeriodEnd?(input: { subscriptionId: string; cancelAtPeriodEnd: boolean }): Promise<void> };
+  polar?: {
+    recordUsage(input: { eventName: string; externalCustomerId: string; quantity: number; timestamp: string; idempotencyKey: string; businessId: string; usageKind: string }): Promise<void>;
+    createCheckout?(input: { productId: string; customerEmail: string; externalCustomerId: string; successUrl: string; returnUrl: string; idempotencyKey?: string; currency?: string; customerIpAddress?: string; billingCountry?: string }): Promise<{ checkoutUrl: string; checkoutId: string; currency?: string; netAmountMinor?: number }>;
+    getProduct?(input: { productId: string }): Promise<{ supportedCurrencies: string[]; fixedPrices: Array<{ currency: string; amountMinor: number }> }>;
+    setCancelAtPeriodEnd?(input: { subscriptionId: string; cancelAtPeriodEnd: boolean }): Promise<void>;
+  };
   /** The daily billing sync's reads: Polar's subscriptions, and the dispatcher's list of businesses. Without both, it's skipped. */
   billingSync?: { polar: SubscriptionPages; dispatcher: Database };
   /** Sets partners' own domains up: Cloudflare for SaaS or Caddy, as partnerFeatures decides, and DNS for partners' TXT records. Without it, their jobs are skipped. */
@@ -1102,13 +1107,35 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
       if (!request) return { status: "skipped", entityId: requestId };
       let checkout!: ProviderCheckout;
       try {
-        checkout = await dependencies.polar.createCheckout({
-          productId: polarCheckoutProductId(request.target, request.billingInterval),
+        const productId = polarCheckoutProductId(request.target, request.billingInterval);
+        if (request.currency && dependencies.polar.getProduct) {
+          const product = await dependencies.polar.getProduct({ productId });
+          verifyCheckoutCurrencyAndPrice({
+            requestedCurrency: request.currency,
+            expectedAmountMinor: request.expectedAmountMinor,
+            productSupportedCurrencies: product.supportedCurrencies,
+            productFixedPrices: product.fixedPrices,
+          });
+        }
+        const created = await dependencies.polar.createCheckout({
+          productId,
           customerEmail: request.customerEmail,
           externalCustomerId: request.externalCustomerId,
+          ...(request.currency ? { currency: request.currency } : {}),
+          ...(request.customerIp ? { customerIpAddress: request.customerIp } : {}),
+          ...(request.countryCode ? { billingCountry: request.countryCode } : {}),
           ...billingCheckoutReturnUrls({ appUrl: process.env.APP_BASE_URL ?? "http://localhost:3000", requestId, onboardingStage: request.onboardingStage }),
           idempotencyKey: `billing-checkout:${requestId}`,
         });
+        if (request.currency) {
+          verifyCheckoutCurrencyAndPrice({
+            requestedCurrency: request.currency,
+            expectedAmountMinor: request.expectedAmountMinor,
+            checkoutCurrency: created.currency,
+            checkoutAmountMinor: created.netAmountMinor,
+          });
+        }
+        checkout = created;
       } catch (error) {
         const failure = providerFailure(error);
         if (failure.transient) {
@@ -1159,14 +1186,24 @@ async function dispatchJob(job: JobEnvelope, dependencies: WorkerDependencies, e
       try {
         const appUrl = (process.env.APP_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
         const pageUrl = request.agentId ? `${appUrl}/agents/${encodeURIComponent(request.agentId)}/channels/phone` : `${appUrl}/workspace/billing`;
-        checkout = await dependencies.polar.createCheckout({
+        if (request.currency && dependencies.polar.getProduct) {
+          const product = await dependencies.polar.getProduct({ productId });
+          if (!product.supportedCurrencies.includes(request.currency.toUpperCase())) {
+            throw Object.assign(new Error(`Extra numbers product is not configured for ${request.currency}.`), { status: 400, code: "currency_not_supported" });
+          }
+        }
+        const created = await dependencies.polar.createCheckout({
           productId,
           customerEmail: request.customerEmail,
           externalCustomerId: request.externalCustomerId,
+          ...(request.currency ? { currency: request.currency } : {}),
+          ...(request.customerIp ? { customerIpAddress: request.customerIp } : {}),
+          ...(request.countryCode ? { billingCountry: request.countryCode } : {}),
           successUrl: `${pageUrl}?extraNumbersCheckout=${encodeURIComponent(requestId)}`,
           returnUrl: pageUrl,
           idempotencyKey: `extra-numbers-checkout:${requestId}`,
         });
+        checkout = created;
       } catch (error) {
         const failure = providerFailure(error);
         if (failure.transient) {

@@ -15,7 +15,7 @@ import { getCopy, localizeHref, type Locale } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { billingSwitchLabels } from "@/marketing/lib/pricing-copy"
-import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
+import { commercialPlanCardsByCurrency, pricingPlanCards } from "@/marketing/lib/pricing-plan-cards"
 import { dashboardShot } from "@/marketing/lib/screenshots"
 
 type LocalizedProps = { locale: Locale }
@@ -276,14 +276,15 @@ export function ControlSection({ locale }: LocalizedProps) {
 /** Section 9: Pricing Preview — sourced directly from pricingPlanCards. */
 export function PricingPreviewSection({ locale }: LocalizedProps) {
   const copy = homeSectionsCopy[locale].pricing
-  const planCardsByCurrency = pricingPlanCardsByCurrency(locale, "pricing_preview")
+  const usdCards = pricingPlanCards(locale, "pricing_preview", "USD")
+  const cardsByCurrency = commercialPlanCardsByCurrency(locale, "pricing_preview")
   return (
     <section className="section-spacing" id="pricing-preview">
       <div className={container}>
         <SectionTitle centered eyebrow={eyebrow(locale, "home.pricing")} intro={copy.body} className="max-w-[44rem]">
           {copy.heading}
         </SectionTitle>
-        <PlanCards className="mt-10" cards={planCardsByCurrency.USD} cardsByCurrency={planCardsByCurrency} labels={billingSwitchLabels(locale)} />
+        <PlanCards className="mt-10" cards={usdCards} {...(cardsByCurrency ? { cardsByCurrency } : {})} labels={billingSwitchLabels(locale)} />
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <ButtonLink
             href={localizeHref(locale, "/pricing/")}

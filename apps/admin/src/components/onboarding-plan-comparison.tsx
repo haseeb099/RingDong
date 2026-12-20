@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { planCards, planComparison, type ComparisonValue } from "@lobbystack/shared";
+import { planCards, planComparison, type ComparisonValue, type PlanCardsOptions, type PlanCurrency } from "@lobbystack/shared";
 import { useTranslation } from "react-i18next";
 import { Check, Minus } from "lucide-react";
 
@@ -24,8 +24,19 @@ function ComparisonCell({ t, value }: { t: OnboardingT; value: ComparisonValue }
   );
 }
 
-export function OnboardingPlanComparison({ locale, t }: { locale: string; t: OnboardingT }) {
-  const name = Object.fromEntries(planCards(locale).map((card) => [card.slug, card.name]));
+export function OnboardingPlanComparison({
+  locale,
+  t,
+  currency = "USD",
+  priceOverrides,
+}: {
+  locale: string;
+  t: OnboardingT;
+  currency?: PlanCurrency;
+  priceOverrides?: PlanCardsOptions["priceOverrides"];
+}) {
+  const options: PlanCardsOptions | undefined = priceOverrides ? { priceOverrides } : undefined;
+  const name = Object.fromEntries(planCards(locale, currency, options).map((card) => [card.slug, card.name]));
   return (
     <section id="compare">
       <h2 className="mb-4 text-center type-page-title">
@@ -46,7 +57,7 @@ export function OnboardingPlanComparison({ locale, t }: { locale: string; t: Onb
             </tr>
           </thead>
           <tbody>
-            {planComparison(locale).map((group) => (
+            {planComparison(locale, currency, options).map((group) => (
               <Fragment key={group.category}>
                 <tr><td className="pt-8 pb-3 type-meta" colSpan={5}>{group.category}</td></tr>
                 {group.rows.map((row) => (

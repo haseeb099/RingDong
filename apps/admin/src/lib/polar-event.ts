@@ -1,4 +1,4 @@
-import { extraNumbersProductId, isUuid, partnerTierForProduct, retiredSupportProduct } from "@lobbystack/shared";
+import { extraNumbersProductId, isUuid, normalizeIsoCurrency, partnerTierForProduct, retiredSupportProduct } from "@lobbystack/shared";
 
 type RecordValue = Record<string, unknown>;
 const record = (value: unknown): RecordValue => value && typeof value === "object" && !Array.isArray(value) ? value as RecordValue : {};
@@ -54,6 +54,15 @@ export function normalizePolarEvent(type: string, data: RecordValue, env: Record
   const subscriptionId = text(subscription.id) ?? text(data.subscription_id);
   const customerId = text(customer.id) ?? text(data.customer_id);
   const subscriptionState = text(subscription.status);
+  const subscriptionCurrency = normalizeIsoCurrency(text(subscription.currency));
+  const rawSubAmount = subscription.amount;
+  const subscriptionAmountMinor = typeof rawSubAmount === "number" && Number.isSafeInteger(rawSubAmount) && rawSubAmount >= 0 ? rawSubAmount : undefined;
+  const subscriptionPrices = Array.isArray(subscription.prices) ? subscription.prices : [];
+  const rawTaxBehavior = subscriptionPrices
+    .map((entry) => text(record(entry).tax_behavior))
+    .find((val) => val === "location" || val === "inclusive" || val === "exclusive")
+    ?? text(subscription.tax_behavior);
+  const taxBehavior = rawTaxBehavior === "location" || rawTaxBehavior === "inclusive" || rawTaxBehavior === "exclusive" ? rawTaxBehavior : undefined;
   // Reconcile orders subscription snapshots by this, so a late retry cannot roll state back.
   const modifiedAt = new Date(text(subscription.modified_at) ?? text(subscription.created_at) ?? Number.NaN);
   const subscriptionModifiedAt = Number.isNaN(modifiedAt.valueOf()) ? undefined : modifiedAt.toISOString();
@@ -70,6 +79,9 @@ export function normalizePolarEvent(type: string, data: RecordValue, env: Record
       ...(match ? { plan: match.plan, billingInterval: match.interval } : {}),
       ...(tier ? { partnerTier: tier.tier, billingInterval: tier.billingInterval } : {}),
       ...(subscriptionState ? { subscriptionState } : {}),
+      ...(subscriptionCurrency ? { subscriptionCurrency } : {}),
+      ...(subscriptionAmountMinor !== undefined ? { subscriptionAmountMinor } : {}),
+      ...(taxBehavior ? { taxBehavior } : {}),
       ...(subscriptionModifiedAt ? { subscriptionModifiedAt } : {}),
       ...(supportPlan ? { selfHostedSupport: true } : {}),
       ...(foreignProduct ? { foreignProduct: true } : {}),

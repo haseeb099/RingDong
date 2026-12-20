@@ -5,6 +5,8 @@ export function checkoutRefusalKey(error: unknown): string | null {
   const code = errorCode(error);
   if (code === billingErrorCodes.checkoutInProgress) return "billing.checkoutErrors.inProgress";
   if (code === billingErrorCodes.subscriptionActive) return "billing.checkoutErrors.subscriptionActive";
+  if (code === billingErrorCodes.currencyMismatch) return "billing.checkoutErrors.currencyMismatch";
+  if (code === billingErrorCodes.currencyNotSupported) return "billing.checkoutErrors.currencyNotSupported";
   return null;
 }
 

@@ -13,7 +13,6 @@ RINGTOZ exposes public discovery resources for agents and integrators. These end
 - LLM context: ${absoluteUrl("/llms.txt")}
 - Schema map: ${absoluteUrl("/schemamap.xml")}
 - Page schema graph: ${absoluteUrl("/schema/page.json")}
-- Blog schema graph: ${absoluteUrl("/schema/post.json")}
 - Agent skills index: ${absoluteUrl("/.well-known/agent-skills/index.json")}
 - MCP server card: ${absoluteUrl("/.well-known/mcp/server-card.json")}
 `

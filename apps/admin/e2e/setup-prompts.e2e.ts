@@ -43,7 +43,7 @@ for (const { path, locale, prompts } of surfaces) {
       await expect(button).toHaveText(copy);
       await button.click();
       await expect(button).toHaveText(copied);
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPrompts[id]);
+      expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n")).toBe(setupPrompts[id]);
       await expect(button).toHaveText(copy, { timeout: 5_000 });
     }
   });
@@ -77,5 +77,5 @@ test("stacks the button under its text at phone width, without side scrolling", 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await noCode.getByRole("button").click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(setupPrompts["no-code"]);
+  expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n")).toBe(setupPrompts["no-code"]);
 });

@@ -18,12 +18,20 @@ Copy your four recurring product IDs into the matching environment variables. Re
 
 | Product | Price | Environment variable |
 | --- | --- | --- |
-| Starter monthly | $30 each month | `POLAR_STARTER_MONTHLY_PRODUCT_ID` |
-| Starter annual | $288 each year | `POLAR_STARTER_ANNUAL_PRODUCT_ID` |
-| Pro monthly | $100 each month | `POLAR_PRO_MONTHLY_PRODUCT_ID` |
-| Pro annual | $960 each year | `POLAR_PRO_ANNUAL_PRODUCT_ID` |
+| Starter monthly | $30 / £25 / €29 each month | `POLAR_STARTER_MONTHLY_PRODUCT_ID` |
+| Starter annual | $288 / £240 / €276 each year | `POLAR_STARTER_ANNUAL_PRODUCT_ID` |
+| Pro monthly | $100 / £85 / €99 each month | `POLAR_PRO_MONTHLY_PRODUCT_ID` |
+| Pro annual | $960 / £816 / €948 each year | `POLAR_PRO_ANNUAL_PRODUCT_ID` |
 
 Use `starter` or `pro` for checkout, with monthly or annual billing. The checkout worker ignores separate product IDs for AI-generated text messages.
+
+### Multi-currency products and meters (`Polar-Version: 2026-10`)
+
+RINGTOZ calls Polar through `@polar-sh/sdk/2026-10` and sends `Polar-Version: 2026-10` on every request.
+
+Polar attaches multiple currencies to a single product (`prices[]`). Every currency enabled on a recurring product must define both the fixed recurring price and a metered unit price for each attached meter (`billing.voice_minutes`, `billing.alert_sms_segments`, `billing.outbound_call_attempts`). On `POLAR_EXTRA_NUMBERS_PRODUCT_ID`, define a 1-minor-unit metered price (`1` pence for `GBP`, `1` cent for `EUR`/`USD`/`CAD`/`AUD`, `1` yen for `JPY`) on `billing.extra_numbers` for each enabled currency.
+
+Keep `NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED=false` until owner approval and Polar product verification finish. When enabled, `/api/pricing` inspects the configured Polar products, exposes only currencies supported across all four Starter/Pro products and their meters, and `POST /api/billing/checkout` plus `POST /api/billing/change-plan` enforce subscription currency locking and price-mismatch checks.
 
 ## Create the partner tier products
 
@@ -200,7 +208,9 @@ The Next.js app exposes these billing entry points:
 
 | Route | Purpose |
 | --- | --- |
-| `POST /api/billing/checkout` | Queue a Starter or Pro checkout request. Returns HTTP 409 while the business has a live paid plan or a checkout from the last 30 minutes. |
+| `POST /api/billing/checkout` | Queue a Starter or Pro checkout request with validated `currency` and trusted `customerIpAddress`. Returns HTTP 409 while the business has a live paid plan, when an open checkout in the same currency exists, or on `currency_mismatch`. |
+| `POST /api/billing/change-plan` | Upgrade or downgrade an active Starter or Pro subscription in place (`PATCH /v1/subscriptions/{id}`) while preserving the business's locked subscription currency. |
+| `GET /api/pricing` / `POST /api/pricing` | Resolve authoritative Polar multi-currency catalog, visitor geolocation currency, tax presentation mode, and persisted `ringtoz_currency` preference cookie. |
 | `POST /api/billing/portal` | Create a customer portal session for an active paid subscription. |
 | `POST /api/billing/cancel` | Cancel an active Starter or Pro subscription at the end of its billing period. |
 | `POST /api/billing/extra-numbers/checkout` | Queue a checkout for the extra numbers add-on. Returns HTTP 409 while the add-on is live, when the business can't buy priced extra numbers, or when `POLAR_EXTRA_NUMBERS_PRODUCT_ID` isn't set. `GET` with `requestId` polls it. |

@@ -258,6 +258,8 @@ export const SCHEMA_MIGRATIONS = [
   "0259_appointment_change_verifications_call_index.sql",
   "0260_number_trial_network_count.sql",
   "0261_call_disclosure_and_account_erasure.sql",
+  "0262_platform_admin_console.sql",
+  "0263_multi_currency_billing.sql",
 ] as const;
 
 const CONCURRENT_INDEX_DIRECTIVE = /^-- lobbystack:concurrent-index ([a-z][a-z0-9_]*)$/m;

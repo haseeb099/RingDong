@@ -181,6 +181,7 @@
       "close": "Zatvori",
       "enterpriseSubject": "Enterprise paket",
       "billingIntervalLabel": "Period naplate",
+      "currencyLabel": "Valuta",
       "annualDiscount": "Uštedite 20%",
       "billingIntervals": {
         "monthly": "Mesečno",
@@ -268,6 +269,7 @@
         "invoice": "Račun"
       },
       "invoice": "Račun",
+      "taxIncluded": "Porez: {{amount}}",
       "refundedAmount": "Vraćeno: {{amount}}",
       "statusLabels": {
         "paid": "Plaćeno",
@@ -282,7 +284,9 @@
     },
     "checkoutErrors": {
       "inProgress": "Za ovaj radni prostor je već otvoreno plaćanje. Završite ga ili započnite novo za 30 minuta.",
-      "subscriptionActive": "Ovaj radni prostor već ima plaćeni paket. Da biste ga promenili, koristite Upravljaj pretplatom na stranici Paket."
+      "subscriptionActive": "Ovaj radni prostor već ima plaćeni paket. Da biste ga promenili, koristite Upravljaj pretplatom na stranici Paket.",
+      "currencyMismatch": "Cene paketa su ažurirane. Osvežite stranicu i pokušajte ponovo.",
+      "currencyNotSupported": "Ova valuta trenutno nije dostupna za plaćanje."
     },
     "cancel": {
       "title": "Otkazati {{plan}} paket?",

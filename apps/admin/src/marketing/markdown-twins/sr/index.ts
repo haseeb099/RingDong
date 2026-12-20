@@ -29,7 +29,7 @@ RINGTOZ je AI recepcioner za male firme koje zavise od poziva, termina i brzog o
 - Program preporuka: ${absoluteUrl("/sr/affiliate-program/")}
 - White-label AI recepcioner: ${absoluteUrl("/sr/white-label/")}
 - Kalkulator: ${absoluteUrl("/sr/missed-call-revenue-calculator/")}
-- Blog: ${absoluteUrl("/sr/blog/")}
+- Dnevnik izmena: ${absoluteUrl("/sr/changelog/")}
 `
 
 export const GET = () =>

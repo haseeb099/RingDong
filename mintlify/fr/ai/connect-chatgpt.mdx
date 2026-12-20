@@ -42,7 +42,7 @@ curl https://api.openai.com/v1/responses \
     "model": "gpt-6-luna",
     "tools": [{
       "type": "mcp",
-      "server_label": "ringdong",
+      "server_label": "ringtoz",
       "server_url": "https://app.ringtoz.com/api/mcp",
       "headers": { "Authorization": "Bearer '"$RINGTOZ_API_KEY"'" },
       "require_approval": "always"
@@ -58,8 +58,8 @@ curl https://api.openai.com/v1/responses \
 L'application de bureau ChatGPT, la CLI Codex et l'extension Codex pour IDE partagent la même configuration MCP : vous n'ajoutez RINGTOZ qu'une fois. Ajoutez le serveur, puis connectez-vous :
 
 ```bash
-codex mcp add ringdong --url https://app.ringtoz.com/api/mcp
-codex mcp login ringdong
+codex mcp add ringtoz --url https://app.ringtoz.com/api/mcp
+codex mcp login ringtoz
 ```
 
 `codex mcp login` ouvre RINGTOZ dans votre navigateur. Connectez-vous, choisissez l'espace de travail, décochez ce que Codex ne doit pas faire et cliquez sur **Autoriser l'accès**. Codex s'enregistre lui-même auprès de RINGTOZ : vous n'avez besoin ni d'identifiant ni de secret client. Demandez ensuite à Codex d'appeler `get_business` pour vérifier la connexion.
@@ -69,7 +69,7 @@ codex mcp login ringdong
 Pour utiliser plutôt une clé API, ajoutez RINGTOZ à `~/.codex/config.toml`. Codex lit la clé dans la variable d'environnement que vous indiquez :
 
 ```toml ~/.codex/config.toml
-[mcp_servers.ringdong]
+[mcp_servers.ringtoz]
 url = "https://app.ringtoz.com/api/mcp"
 bearer_token_env_var = "RINGTOZ_API_KEY"
 ```

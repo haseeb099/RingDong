@@ -1,0 +1,40 @@
+name: Production Readiness Gates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-readiness-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  security-and-prerender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.15.0
+      - name: Read the Node version from the Dockerfiles
+        id: node
+        run: |
+          v=$(sed -n 's/^FROM node:\([0-9.]*\)-.*/\1/p' Dockerfile.* | sort -u)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Dockerfile.* should share one node:X.Y.Z image, found: ${v:-none}"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.node.outputs.version }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Audit production dependencies for high/critical advisories
+        run: pnpm audit --audit-level=high --prod
+      - run: pnpm build
+      - name: Verify prerendered public and marketing pages
+        run: pnpm admin:prerender-check

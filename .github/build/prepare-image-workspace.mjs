@@ -10,7 +10,7 @@ if (!process.argv.includes("--lockfile-only")) {
 
 // The lockfile has two-space importer keys and six-space dependency keys.
 // Keep resolution/snapshot records intact; fetch traverses the retained importers.
-const raw = readFileSync("pnpm-lock.yaml", "utf8");
+const raw = readFileSync("pnpm-lock.yaml", "utf8").replaceAll("\r\n", "\n");
 // pnpm 12 writes a leading document that locks pnpm itself; only the project's document is projected.
 const projectStart = raw.startsWith("---\n") ? raw.indexOf("\n---\n", 4) + 5 : 0;
 const pnpmDocument = raw.slice(0, projectStart);
@@ -42,5 +42,5 @@ for (const line of lock.split("\n")) {
   if (!skip) lines.push(line);
 }
 writeFileSync("pnpm-lock.yaml", pnpmDocument + lines.join("\n"));
-const workspace = readFileSync("pnpm-workspace.yaml", "utf8");
+const workspace = readFileSync("pnpm-workspace.yaml", "utf8").replaceAll("\r\n", "\n");
 writeFileSync("pnpm-workspace.yaml", workspace.replace(/^  - mintlify\n/m, ""));

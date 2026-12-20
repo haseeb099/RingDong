@@ -23,6 +23,8 @@ export type PolarSubscriptionSnapshot = {
   endsAt: string | null;
   modifiedAt: string | null;
   cancelAtPeriodEnd: boolean;
+  currency?: string | null;
+  amountMinor?: number | null;
 };
 
 export type PolarSubscriptionPage = { items: PolarSubscriptionSnapshot[]; totalCount: number; maxPage: number };
@@ -74,6 +76,8 @@ export type BillingSyncChange = {
   endsAt: string | null;
   modifiedAt: string | null;
   cancelAtPeriodEnd: boolean;
+  currency?: string | null;
+  amountMinor?: number | null;
 };
 
 export type MismatchRow = {
@@ -157,7 +161,16 @@ function latest(subscriptions: PolarSubscriptionSnapshot[]): PolarSubscriptionSn
  */
 function syncChange(subscription: PolarSubscriptionSnapshot, account: AppBillingAccount, plan: { plan: string; interval: string } | undefined, reasons: MismatchReason[]): BillingSyncChange | null {
   if (reasons.includes("several live Polar subscriptions")) return null;
-  const base = { subscriptionId: subscription.id, state: subscription.status, periodEnd: subscription.currentPeriodEnd, endsAt: subscription.endsAt, modifiedAt: subscription.modifiedAt, cancelAtPeriodEnd: subscription.cancelAtPeriodEnd };
+  const base = {
+    subscriptionId: subscription.id,
+    state: subscription.status,
+    periodEnd: subscription.currentPeriodEnd,
+    endsAt: subscription.endsAt,
+    modifiedAt: subscription.modifiedAt,
+    cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+    ...(subscription.currency ? { currency: subscription.currency } : {}),
+    ...(typeof subscription.amountMinor === "number" ? { amountMinor: subscription.amountMinor } : {}),
+  };
   if (isLive(subscription.status)) {
     const differs = reasons.some((reason) => reason === "live in Polar but not in app" || reason === "plan differs" || reason === "status differs" || reason === "period end differs");
     return plan && differs ? { ...base, plan: plan.plan, billingInterval: plan.interval } : null;

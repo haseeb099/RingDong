@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { and, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 
 import { agents, billingAccounts, billingCheckoutRequests, businesses, businessNumberCharges, enqueueOutbox, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { extraNumberMonthlyCents, isExtraNumberCountry, planSellsExtraNumbers, soldNumberKind, type ExtraNumberKind } from "@lobbystack/shared";
+import { isExtraNumberCountry, normalizeBillingCurrency, planSellsExtraNumbers, resolveExtraNumberMonthlyMinor, soldNumberKind, type BillingCurrency, type ExtraNumberKind } from "@lobbystack/shared";
 
 import { requireBusinessAdmin } from "../authz";
 import type { DomainContext } from "./context";
@@ -65,12 +65,13 @@ export async function extraNumberAvailabilityInTransaction(tx: DatabaseTransacti
 
 /**
  * What an extra number of this country and kind costs the business each
- * month, in US cents: null when it's free, and undefined when the plan sells
- * it but extraNumberPrices has no price for that kind there.
+ * month, in integer minor units of `currency` (defaults to USD): null when
+ * it's free, and undefined when the plan sells it but the regional telephony
+ * catalog has no price for that kind there.
  */
-export function extraNumberPriceFor(availability: ExtraNumberAvailability, countryCode: string, kind: ExtraNumberKind): number | null | undefined {
+export function extraNumberPriceFor(availability: ExtraNumberAvailability, countryCode: string, kind: ExtraNumberKind, currency: string = "USD"): number | null | undefined {
   if (!availability.priced) return null;
-  return extraNumberMonthlyCents(countryCode, kind);
+  return resolveExtraNumberMonthlyMinor(countryCode, kind, currency);
 }
 
 function unsupportedKind(): Error {
@@ -99,26 +100,33 @@ export async function searchExtraNumbers(context: DomainContext, input: { userId
   return { ...await offerExtraNumbers({ ...input, ...found, selection, countryLocked: lockedCountry !== null }, provider), countryFixed: lockedCountry !== null };
 }
 
-/** What a search for extra numbers needs from the business, in the caller's transaction: whether it can buy one, and its time zone. */
-export async function extraNumberSearchInTransaction(tx: DatabaseTransaction, businessId: string): Promise<{ availability: ExtraNumberAvailability; timezone: string | null; deploymentMode: string | null }> {
+/** What a search for extra numbers needs from the business, in the caller's transaction: whether it can buy one, its time zone, and its billing currency. */
+export async function extraNumberSearchInTransaction(tx: DatabaseTransaction, businessId: string): Promise<{ availability: ExtraNumberAvailability; timezone: string | null; deploymentMode: string | null; billingCurrency: BillingCurrency }> {
   const [business] = await tx.select({ timezone: businesses.timezone, deploymentMode: businesses.deploymentMode }).from(businesses).where(eq(businesses.id, businessId)).limit(1);
-  return { availability: await extraNumberAvailabilityInTransaction(tx, businessId), timezone: business?.timezone ?? null, deploymentMode: business?.deploymentMode ?? null };
+  const [account] = await tx.select({ currency: billingAccounts.currency }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)).limit(1);
+  return {
+    availability: await extraNumberAvailabilityInTransaction(tx, businessId),
+    timezone: business?.timezone ?? null,
+    deploymentMode: business?.deploymentMode ?? null,
+    billingCurrency: normalizeBillingCurrency(account?.currency) ?? "USD",
+  };
 }
 
-/** Searches the carrier and signs each extra number offer with its price, once the caller read the business's availability. */
-export async function offerExtraNumbers(input: { userId: string; businessId: string; availability: ExtraNumberAvailability; timezone: string | null; selection?: Partial<NumberSelection> | undefined; limit?: number | undefined; claimTokenSecret: string; countryLocked?: boolean | undefined }, provider: NumberInventoryProvider) {
+/** Searches the carrier and signs each extra number offer with its price in the business's billing currency. */
+export async function offerExtraNumbers(input: { userId: string; businessId: string; availability: ExtraNumberAvailability; timezone: string | null; billingCurrency?: BillingCurrency | string | undefined; selection?: Partial<NumberSelection> | undefined; limit?: number | undefined; claimTokenSecret: string; countryLocked?: boolean | undefined }, provider: NumberInventoryProvider) {
   const { availability, timezone } = input;
   if (!availability.available) throw refused(availability.refusal);
   const market = resolveBusinessNumberMarket({ selection: input.selection, timezone });
   const countryCode = market.countryCode;
   if (!isExtraNumberCountry(countryCode)) throw Object.assign(new Error("Phone numbers aren't available in this country yet."), { status: 400, code: "unsupported_country" });
   const kind = soldNumberKind(countryCode, input.selection?.kind);
-  const monthlyCents = extraNumberPriceFor(availability, countryCode, kind);
+  const currency = normalizeBillingCurrency(input.billingCurrency) ?? "USD";
+  const monthlyCents = extraNumberPriceFor(availability, countryCode, kind, currency);
   if (monthlyCents === undefined) throw unsupportedKind();
   const selection: Partial<NumberSelection> = { ...input.selection, countryCode, kind };
   const numbers = (await offerBusinessNumbers({ userId: input.userId, businessId: input.businessId, purpose: "extra", eligibility: { market, trial: undefined, countryFixed: false, smsRequired: false, ...(input.countryLocked ? { countryLocked: true } : {}) }, selection, limit: input.limit, claimTokenSecret: input.claimTokenSecret, ...(monthlyCents === null ? {} : { monthlyPriceCents: monthlyCents }) }, provider))
     .map(({ trial: _trial, ...number }) => number);
-  return { market, kind, numbers, price: monthlyCents === null ? null : { countryCode, kind, monthlyCents, currency: "USD" as const }, subscribed: availability.subscribed };
+  return { market, kind, numbers, price: monthlyCents === null ? null : { countryCode, kind, monthlyCents, currency }, subscribed: availability.subscribed };
 }
 
 /**
@@ -152,7 +160,9 @@ async function checkExtraNumberOfferInTransaction(tx: DatabaseTransaction, input
   if (!agent) throw refused("agent_not_found");
   const availability = await extraNumberAvailabilityInTransaction(tx, input.businessId);
   if (!availability.available) throw refused(availability.refusal);
-  const price = extraNumberPriceFor(availability, input.offer.countryCode.toUpperCase(), input.offer.selection.kind);
+  const [account] = await tx.select({ currency: billingAccounts.currency }).from(billingAccounts).where(eq(billingAccounts.businessId, input.businessId)).limit(1);
+  const billingCurrency = normalizeBillingCurrency(account?.currency) ?? "USD";
+  const price = extraNumberPriceFor(availability, input.offer.countryCode.toUpperCase(), input.offer.selection.kind, billingCurrency);
   // A kind no longer priced, a price that changed, or a plan that now prices what was free.
   if (price === undefined || (price ?? undefined) !== input.offer.selection.monthlyPriceCents) throw refused("extra_number_price_changed");
   // The add-on bills the number's months, so a priced number waits for it.
@@ -202,7 +212,7 @@ function conflictError(message: string, code: string): Error {
  * `agentId` names the agent whose phone page Polar sends the payer back to.
  * Callers authorize first.
  */
-export async function createExtraNumbersCheckoutRequestInTransaction(tx: DatabaseTransaction, input: { userId: string; businessId: string; agentId?: string | null | undefined; forRegistration?: boolean | undefined }): Promise<string> {
+export async function createExtraNumbersCheckoutRequestInTransaction(tx: DatabaseTransaction, input: { userId: string; businessId: string; agentId?: string | null | undefined; forRegistration?: boolean | undefined; customerIp?: string | null | undefined; countryCode?: string | null | undefined }): Promise<string> {
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`billing-checkout:${input.businessId}`}, 0))`);
   const found = await extraNumberAvailabilityInTransaction(tx, input.businessId);
   // A number bought under the business's own carrier registration bills through the add-on even as its first number.
@@ -214,24 +224,38 @@ export async function createExtraNumbersCheckoutRequestInTransaction(tx: Databas
     const [agent] = await tx.select({ id: agents.id }).from(agents).where(and(eq(agents.businessId, input.businessId), eq(agents.id, input.agentId), isNull(agents.archivedAt))).limit(1);
     if (!agent) throw refused("agent_not_found");
   }
-  const [open] = await tx.select({ id: billingCheckoutRequests.id, requestedByUserId: billingCheckoutRequests.requestedByUserId })
+  const [account] = await tx.select({ currency: billingAccounts.currency }).from(billingAccounts).where(eq(billingAccounts.businessId, input.businessId)).limit(1);
+  const resolvedCurrency = normalizeBillingCurrency(account?.currency) ?? "USD";
+  const [open] = await tx.select({ id: billingCheckoutRequests.id, requestedByUserId: billingCheckoutRequests.requestedByUserId, currency: billingCheckoutRequests.currency })
     .from(billingCheckoutRequests)
     .where(and(eq(billingCheckoutRequests.businessId, input.businessId), eq(billingCheckoutRequests.target, EXTRA_NUMBERS_CHECKOUT_TARGET), inArray(billingCheckoutRequests.status, ["pending", "processing", "ready"]), gt(billingCheckoutRequests.createdAt, new Date(Date.now() - openExtraNumbersCheckoutMs))))
     .orderBy(desc(billingCheckoutRequests.createdAt))
     .limit(1);
   if (open) {
     if (open.requestedByUserId !== input.userId) throw conflictError("A checkout is already open for this workspace.", "checkout_in_progress");
-    return open.id;
+    if ((normalizeBillingCurrency(open.currency) ?? "USD") === resolvedCurrency) return open.id;
+    await tx.update(billingCheckoutRequests).set({ status: "superseded", updatedAt: new Date() }).where(and(eq(billingCheckoutRequests.id, open.id), eq(billingCheckoutRequests.businessId, input.businessId)));
   }
-  await tx.insert(billingAccounts).values({ businessId: input.businessId, billingKey: `business:${input.businessId}` }).onConflictDoNothing({ target: billingAccounts.businessId });
-  const [request] = await tx.insert(billingCheckoutRequests).values({ businessId: input.businessId, requestedByUserId: input.userId, target: EXTRA_NUMBERS_CHECKOUT_TARGET, billingInterval: "monthly", status: "pending", agentId: input.agentId ?? null }).returning({ id: billingCheckoutRequests.id });
+  await tx.insert(billingAccounts).values({ businessId: input.businessId, billingKey: `business:${input.businessId}`, currency: resolvedCurrency }).onConflictDoNothing({ target: billingAccounts.businessId });
+  const normalizedCountry = input.countryCode && /^[A-Za-z]{2}$/.test(input.countryCode.trim()) ? input.countryCode.trim().toUpperCase() : null;
+  const [request] = await tx.insert(billingCheckoutRequests).values({
+    businessId: input.businessId,
+    requestedByUserId: input.userId,
+    target: EXTRA_NUMBERS_CHECKOUT_TARGET,
+    billingInterval: "monthly",
+    currency: resolvedCurrency,
+    customerIp: input.customerIp?.trim().slice(0, 64) || null,
+    countryCode: normalizedCountry,
+    status: "pending",
+    agentId: input.agentId ?? null,
+  }).returning({ id: billingCheckoutRequests.id });
   if (!request) throw new Error("Extra numbers checkout request could not be created.");
   // Its own topic, so a worker from before the add-on leaves it for one that knows it.
   await enqueueOutbox(tx, { topic: "billing.createExtraNumbersCheckout", businessId: input.businessId, aggregateType: "billing_checkout_request", aggregateId: request.id, dedupeKey: `extra-numbers-checkout:${request.id}`, payload: { requestId: request.id } });
   return request.id;
 }
 
-export async function createExtraNumbersCheckoutRequest(context: DomainContext, input: { userId: string; businessId: string; agentId?: string | null | undefined; forRegistration?: boolean | undefined }): Promise<string> {
+export async function createExtraNumbersCheckoutRequest(context: DomainContext, input: { userId: string; businessId: string; agentId?: string | null | undefined; forRegistration?: boolean | undefined; customerIp?: string | null | undefined; countryCode?: string | null | undefined }): Promise<string> {
   return await withBusinessTransaction(context.db, { ...input, actorType: "operator" }, async (tx) => {
     await requireBusinessAdmin(tx, input);
     return await createExtraNumbersCheckoutRequestInTransaction(tx, input);
@@ -251,17 +275,26 @@ export async function loadExtraNumbersCheckoutInTransaction(tx: DatabaseTransact
   return { ...row, status, subscribed: await extraNumbersSubscriptionLiveInTransaction(tx, input.businessId) };
 }
 
-/** What the worker needs to make an extra numbers checkout: who pays, the Polar customer, and the page to come back to. */
-export async function loadExtraNumbersCheckoutRequest(context: DomainContext, input: { businessId: string; requestId: string }): Promise<{ customerEmail: string; externalCustomerId: string; agentId: string | null } | null> {
+/** What the worker needs to make an extra numbers checkout: who pays, the Polar customer, the currency, and the page to come back to. */
+export async function loadExtraNumbersCheckoutRequest(context: DomainContext, input: { businessId: string; requestId: string }): Promise<{ customerEmail: string; externalCustomerId: string; agentId: string | null; currency?: BillingCurrency; customerIp?: string | null; countryCode?: string | null } | null> {
   return await withBusinessTransaction(context.db, { businessId: input.businessId, actorType: "worker" }, async (tx) => {
-    const [row] = await tx.select({ customerEmail: users.email, billingKey: billingAccounts.billingKey, agentId: billingCheckoutRequests.agentId })
+    const [row] = await tx.select({
+      customerEmail: users.email,
+      billingKey: billingAccounts.billingKey,
+      accountCurrency: billingAccounts.currency,
+      requestCurrency: billingCheckoutRequests.currency,
+      customerIp: billingCheckoutRequests.customerIp,
+      countryCode: billingCheckoutRequests.countryCode,
+      agentId: billingCheckoutRequests.agentId,
+    })
       .from(billingCheckoutRequests)
       .innerJoin(users, eq(users.id, billingCheckoutRequests.requestedByUserId))
       .leftJoin(billingAccounts, eq(billingAccounts.businessId, billingCheckoutRequests.businessId))
       .where(and(eq(billingCheckoutRequests.id, input.requestId), eq(billingCheckoutRequests.businessId, input.businessId), eq(billingCheckoutRequests.target, EXTRA_NUMBERS_CHECKOUT_TARGET)))
       .limit(1);
     if (!row) return null;
-    return { customerEmail: row.customerEmail, externalCustomerId: row.billingKey ?? `business:${input.businessId}`, agentId: row.agentId };
+    const currency = normalizeBillingCurrency(row.accountCurrency) ?? normalizeBillingCurrency(row.requestCurrency) ?? "USD";
+    return { customerEmail: row.customerEmail, externalCustomerId: row.billingKey ?? `business:${input.businessId}`, agentId: row.agentId, currency, customerIp: row.customerIp, countryCode: row.countryCode };
   });
 }
 

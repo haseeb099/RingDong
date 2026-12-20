@@ -1,5 +1,5 @@
 ---
-name: ringdong
+name: ringtoz
 title: "RINGTOZ skill for AI agents"
 sidebarTitle: "Skill for agents"
 description: "Use the RINGTOZ MCP tools to read a business's calls, messages, contacts and appointments, book and change appointments, update opening hours and add FAQs. Use when a RINGTOZ MCP server is connected."

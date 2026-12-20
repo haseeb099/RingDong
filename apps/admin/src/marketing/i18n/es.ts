@@ -72,11 +72,6 @@ export const es = {
       description:
         "Calcule los ingresos semanales, mensuales y anuales en riesgo por llamadas perdidas, y cuánto podría recuperar con una recepcionista 24/7.",
     },
-    "/blog/": {
-      title: "Blog y novedades de RINGTOZ",
-      description:
-        "Novedades del producto y guías prácticas sobre recepcionistas con IA, atención telefónica, reserva de citas y automatización de llamadas para pequeñas empresas.",
-    },
     "/changelog/": {
       title: "Registro de cambios de RINGTOZ",
       description:
@@ -85,7 +80,7 @@ export const es = {
     "/docs/api/": {
       title: "Documentación de la API pública de RINGTOZ",
       description:
-        "Consulte los endpoints públicos de RINGTOZ, metadatos OpenAPI, estado del servicio, grafos JSON-LD, RSS, recursos Markdown y documentación de integración.",
+        "Consulte los endpoints públicos de RINGTOZ, metadatos OpenAPI, estado del servicio, grafos JSON-LD, recursos Markdown y documentación de integración.",
     },
     "/privacy/": {
       title: "Política de privacidad - RINGTOZ",
@@ -105,7 +100,7 @@ export const es = {
     "/search/": {
       title: "Búsqueda - RINGTOZ",
       description:
-        "Busque en las páginas de RINGTOZ, artículos del blog, recursos del producto, precios y documentación pública para agentes.",
+        "Busque en las páginas de RINGTOZ, recursos del producto, precios y documentación pública para agentes.",
     },
     "/features/mcp/": {
       title: "Servidor MCP de recepcionista con IA para Claude y ChatGPT | RINGTOZ",

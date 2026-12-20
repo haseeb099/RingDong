@@ -1,1 +1,126 @@
-{}
+{
+  "title": "Platform console",
+  "actions": {
+    "refresh": "Refresh",
+    "dashboard": "Workspace dashboard",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "confirmSuspend": "Suspend workspace",
+    "confirmReactivate": "Reactivate workspace",
+    "cancel": "Cancel"
+  },
+  "search": {
+    "placeholder": "Search workspaces or customer emails"
+  },
+  "metrics": {
+    "businesses": "Workspaces",
+    "subscriptions": "Active subscriptions",
+    "revenue30d": "30-day net revenue",
+    "voiceMinutes": "Monthly voice minutes",
+    "businessesDetail": "{{active}} active, {{suspended}} suspended, {{onboarding}} onboarding",
+    "subscriptionsDetail": "{{pastDue}} past due, {{users}} verified users",
+    "revenueDetail": "{{total}} total net revenue",
+    "usageDetail": "{{chats}} chats, {{numbers}} active numbers"
+  },
+  "tabs": {
+    "businesses": "Workspaces",
+    "users": "Customers",
+    "billing": "Billing",
+    "numbers": "Phone numbers",
+    "reliability": "Reliability",
+    "support": "Support",
+    "audit": "Audit log",
+    "system": "Platform"
+  },
+  "columns": {
+    "workspace": "Workspace",
+    "owner": "Owner",
+    "plan": "Plan",
+    "onboarding": "Onboarding",
+    "usage": "Monthly usage",
+    "status": "Status",
+    "action": "Action",
+    "email": "Email",
+    "name": "Name",
+    "verified": "Verified",
+    "role": "Role",
+    "workspaces": "Workspaces",
+    "created": "Created",
+    "amount": "Amount",
+    "occurred": "Date",
+    "number": "Phone number",
+    "carrier": "Carrier",
+    "webhook": "Webhook",
+    "provider": "Provider",
+    "event": "Event",
+    "topic": "Topic",
+    "attempts": "Attempts",
+    "error": "Error",
+    "message": "Message",
+    "actor": "Actor",
+    "entity": "Entity",
+    "setting": "Setting",
+    "value": "Value",
+    "currency": "Currency",
+    "net30d": "30-day net",
+    "gross": "Gross",
+    "refunded": "Refunds",
+    "tax": "Tax",
+    "netTotal": "Total net",
+    "orders": "Orders"
+  },
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "ready": "Ready",
+    "unconfigured": "Unconfigured",
+    "enabled": "Enabled",
+    "disabled": "Disabled"
+  },
+  "sections": {
+    "revenueByCurrency": "Revenue by currency",
+    "consolidatedRevenue": "Consolidated reporting (USD reference)",
+    "failedPayments": "Payment issues",
+    "transactions": "Recent transactions",
+    "webhooks": "Webhook issues",
+    "outbox": "Background job errors",
+    "providers": "Provider health",
+    "config": "Platform configuration"
+  },
+  "fx": {
+    "referenceNote": "FX reference ({{source}}, {{date}})"
+  },
+  "config": {
+    "deploymentMode": "Deployment mode",
+    "environment": "Environment",
+    "appBaseUrl": "Application URL",
+    "multiCurrency": "Multi-currency checkout",
+    "enabledCurrencies": "Enabled checkout currencies",
+    "securityContact": "Security contact",
+    "period": "Current usage period"
+  },
+  "dialog": {
+    "suspendTitle": "Suspend {{name}}?",
+    "reactivateTitle": "Reactivate {{name}}?",
+    "reasonLabel": "Reason"
+  },
+  "empty": {
+    "businesses": "No workspaces found",
+    "users": "No customers found",
+    "revenueByCurrency": "No settled revenue yet",
+    "failedPayments": "No payment issues",
+    "transactions": "No billing transactions",
+    "numbers": "No phone numbers provisioned",
+    "webhooks": "No failed or stalled webhooks",
+    "outbox": "No failed background jobs",
+    "support": "No support submissions",
+    "audit": "No audit entries"
+  },
+  "toast": {
+    "suspended": "Workspace suspended",
+    "reactivated": "Workspace reactivated",
+    "failed": "Action failed"
+  }
+}

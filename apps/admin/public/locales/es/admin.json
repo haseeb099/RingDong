@@ -1,1 +1,126 @@
-{}
+{
+  "title": "Consola de plataforma",
+  "actions": {
+    "refresh": "Actualizar",
+    "dashboard": "Panel del espacio",
+    "suspend": "Suspender",
+    "reactivate": "Reactivar",
+    "confirmSuspend": "Suspender espacio",
+    "confirmReactivate": "Reactivar espacio",
+    "cancel": "Cancelar"
+  },
+  "search": {
+    "placeholder": "Buscar espacios o correos de clientes"
+  },
+  "metrics": {
+    "businesses": "Espacios",
+    "subscriptions": "Suscripciones activas",
+    "revenue30d": "Ingresos netos 30 días",
+    "voiceMinutes": "Minutos de voz del mes",
+    "businessesDetail": "{{active}} activos, {{suspended}} suspendidos, {{onboarding}} en configuración",
+    "subscriptionsDetail": "{{pastDue}} vencidas, {{users}} cuentas verificadas",
+    "revenueDetail": "{{total}} ingresos netos totales",
+    "usageDetail": "{{chats}} chats, {{numbers}} números activos"
+  },
+  "tabs": {
+    "businesses": "Espacios",
+    "users": "Clientes",
+    "billing": "Facturación",
+    "numbers": "Números",
+    "reliability": "Fiabilidad",
+    "support": "Soporte",
+    "audit": "Registro de auditoría",
+    "system": "Plataforma"
+  },
+  "columns": {
+    "workspace": "Espacio",
+    "owner": "Propietario",
+    "plan": "Plan",
+    "onboarding": "Configuración",
+    "usage": "Uso mensual",
+    "status": "Estado",
+    "action": "Acción",
+    "email": "Correo",
+    "name": "Nombre",
+    "verified": "Verificado",
+    "role": "Rol",
+    "workspaces": "Espacios",
+    "created": "Creado",
+    "amount": "Importe",
+    "occurred": "Fecha",
+    "number": "Número",
+    "carrier": "Operador",
+    "webhook": "Webhook",
+    "provider": "Proveedor",
+    "event": "Evento",
+    "topic": "Tema",
+    "attempts": "Intentos",
+    "error": "Error",
+    "message": "Mensaje",
+    "actor": "Actor",
+    "entity": "Entidad",
+    "setting": "Ajuste",
+    "value": "Valor",
+    "currency": "Moneda",
+    "net30d": "Neto 30 días",
+    "gross": "Bruto",
+    "refunded": "Reembolsos",
+    "tax": "Impuestos",
+    "netTotal": "Neto total",
+    "orders": "Pedidos"
+  },
+  "status": {
+    "active": "Activo",
+    "suspended": "Suspendido",
+    "verified": "Verificado",
+    "unverified": "Sin verificar",
+    "ready": "Listo",
+    "unconfigured": "Sin configurar",
+    "enabled": "Activado",
+    "disabled": "Desactivado"
+  },
+  "sections": {
+    "revenueByCurrency": "Ingresos por moneda",
+    "consolidatedRevenue": "Informe consolidado (referencia USD)",
+    "failedPayments": "Incidencias de pago",
+    "transactions": "Transacciones recientes",
+    "webhooks": "Incidencias de webhooks",
+    "outbox": "Errores de tareas",
+    "providers": "Estado de proveedores",
+    "config": "Configuración de plataforma"
+  },
+  "fx": {
+    "referenceNote": "Tipo de cambio de referencia ({{source}}, {{date}})"
+  },
+  "config": {
+    "deploymentMode": "Modo de despliegue",
+    "environment": "Entorno",
+    "appBaseUrl": "URL de la aplicación",
+    "multiCurrency": "Pago multidivisa",
+    "enabledCurrencies": "Monedas de pago activas",
+    "securityContact": "Contacto de seguridad",
+    "period": "Periodo de uso"
+  },
+  "dialog": {
+    "suspendTitle": "¿Suspender {{name}}?",
+    "reactivateTitle": "¿Reactivar {{name}}?",
+    "reasonLabel": "Motivo"
+  },
+  "empty": {
+    "businesses": "No se encontraron espacios",
+    "users": "No se encontraron clientes",
+    "revenueByCurrency": "Aún no hay ingresos liquidados",
+    "failedPayments": "Sin incidencias de pago",
+    "transactions": "Sin transacciones",
+    "numbers": "Sin números asignados",
+    "webhooks": "Sin webhooks fallidos",
+    "outbox": "Sin tareas fallidas",
+    "support": "Sin mensajes de soporte",
+    "audit": "Sin registros de auditoría"
+  },
+  "toast": {
+    "suspended": "Espacio suspendido",
+    "reactivated": "Espacio reactivado",
+    "failed": "No se pudo completar la acción"
+  }
+}

@@ -3,7 +3,6 @@ import type { GraphEntity } from "@jdevalk/seo-graph-core"
 import { marketingStaticParams } from "@/marketing/build"
 import { publicPages } from "@/marketing/lib/pages"
 import {
-  blogJsonLd,
   breadcrumbJsonLd,
   imageObjectJsonLd,
   organizationJsonLd,
@@ -31,7 +30,6 @@ export const GET = createSchemaEndpoint({
       ...(page.path === "/"
         ? [softwareApplicationJsonLd(), productJsonLd()]
         : []),
-      ...(page.path === "/blog/" ? [blogJsonLd()] : []),
       imageObjectJsonLd({
         path: page.path,
         alt: page.title,
@@ -40,7 +38,7 @@ export const GET = createSchemaEndpoint({
         title: page.title,
         description: page.description,
         path: page.path,
-        type: page.path === "/blog/" ? "CollectionPage" : "WebPage",
+        type: page.path === "/changelog/" ? "CollectionPage" : "WebPage",
       }),
       breadcrumbJsonLd([
         { name: "Home", path: "/" },

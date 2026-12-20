@@ -22,14 +22,14 @@ Ajoutez RINGTOZ à `~/.cursor/mcp.json` pour l'utiliser dans tous vos projets, o
 ```json mcp.json
 {
   "mcpServers": {
-    "ringdong": {
+    "ringtoz": {
       "url": "https://app.ringtoz.com/api/mcp"
     }
   }
 }
 ```
 
-Cursor se connecte avec OAuth. Ouvrez **Customize** dans la barre latérale de Cursor, repérez `ringdong` parmi les serveurs MCP et connectez-le. Cursor ouvre RINGTOZ dans votre navigateur : connectez-vous, choisissez l'espace de travail, décochez ce que Cursor ne doit pas faire et cliquez sur **Autoriser l'accès**.
+Cursor se connecte avec OAuth. Ouvrez **Customize** dans la barre latérale de Cursor, repérez `ringtoz` parmi les serveurs MCP et connectez-le. Cursor ouvre RINGTOZ dans votre navigateur : connectez-vous, choisissez l'espace de travail, décochez ce que Cursor ne doit pas faire et cliquez sur **Autoriser l'accès**.
 
 Si le serveur ne se connecte pas, ouvrez le panneau Output (Cmd+Shift+U) et sélectionnez **MCP Logs**.
 
@@ -40,7 +40,7 @@ Pour utiliser plutôt une clé API, ajoutez un en-tête `Authorization`. Cursor 
 ```json mcp.json
 {
   "mcpServers": {
-    "ringdong": {
+    "ringtoz": {
       "url": "https://app.ringtoz.com/api/mcp",
       "headers": {
         "Authorization": "Bearer ${env:RINGTOZ_API_KEY}"
@@ -52,12 +52,12 @@ Pour utiliser plutôt une clé API, ajoutez un en-tête `Authorization`. Cursor 
 
 ## VS Code
 
-VS Code ajoute les serveurs distants avec un parcours guidé. Ouvrez la palette de commandes (Cmd+Shift+P), exécutez **MCP: Add Server**, choisissez **HTTP (HTTP or Server-Sent Events)** et collez l'URL du serveur. Saisissez `ringdong` comme identifiant du serveur, puis choisissez **Global** > **Copilot Global** pour utiliser RINGTOZ dans tous vos espaces de travail. VS Code enregistre cette entrée dans `~/.copilot/mcp-config.json` :
+VS Code ajoute les serveurs distants avec un parcours guidé. Ouvrez la palette de commandes (Cmd+Shift+P), exécutez **MCP: Add Server**, choisissez **HTTP (HTTP or Server-Sent Events)** et collez l'URL du serveur. Saisissez `ringtoz` comme identifiant du serveur, puis choisissez **Global** > **Copilot Global** pour utiliser RINGTOZ dans tous vos espaces de travail. VS Code enregistre cette entrée dans `~/.copilot/mcp-config.json` :
 
 ```json ~/.copilot/mcp-config.json
 {
   "mcpServers": {
-    "ringdong": {
+    "ringtoz": {
       "type": "http",
       "url": "https://app.ringtoz.com/api/mcp"
     }
@@ -67,7 +67,7 @@ VS Code ajoute les serveurs distants avec un parcours guidé. Ouvrez la palette 
 
 Pour partager le serveur avec votre équipe, ajoutez la même entrée dans un fichier `.mcp.json` à la racine de votre espace de travail et versionnez-le.
 
-Quand VS Code vous demande de vous connecter, RINGTOZ s'ouvre dans votre navigateur. Connectez-vous, choisissez l'espace de travail, décochez ce que VS Code ne doit pas faire et cliquez sur **Autoriser l'accès**. Si le serveur ne démarre pas, exécutez **MCP: List Servers**, sélectionnez `ringdong` et choisissez **Show Output**.
+Quand VS Code vous demande de vous connecter, RINGTOZ s'ouvre dans votre navigateur. Connectez-vous, choisissez l'espace de travail, décochez ce que VS Code ne doit pas faire et cliquez sur **Autoriser l'accès**. Si le serveur ne démarre pas, exécutez **MCP: List Servers**, sélectionnez `ringtoz` et choisissez **Show Output**.
 
 ### VS Code avec une clé API
 
@@ -76,7 +76,7 @@ Pour utiliser plutôt une clé API, ajoutez un en-tête `Authorization` qui lit 
 ```json ~/.copilot/mcp-config.json
 {
   "mcpServers": {
-    "ringdong": {
+    "ringtoz": {
       "type": "http",
       "url": "https://app.ringtoz.com/api/mcp",
       "headers": { "Authorization": "Bearer ${RINGTOZ_API_KEY}" }

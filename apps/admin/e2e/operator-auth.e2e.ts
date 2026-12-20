@@ -39,7 +39,7 @@ async function cleanupFixtures(): Promise<void> {
       "--username",
       "postgres",
       "--dbname",
-      "ringdong",
+      "lobbystack",
       "--set",
       "ON_ERROR_STOP=1",
       "--command",

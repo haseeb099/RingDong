@@ -2,12 +2,11 @@ import path from "node:path";
 import sharp from "sharp";
 
 import { marketingStaticParams } from "@/marketing/build";
-import { blogCollection } from "@/marketing/content/collections";
 import { MARKETING_BRAND } from "@/marketing/lib/brand";
 import { ogEntries } from "@/marketing/lib/pages";
 import { DEFAULT_DESCRIPTION, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/marketing/lib/seo";
 
-// Social cards at /og/<page>.jpg and /og/blog/<post id>.jpg, drawn at build time.
+// Social cards at /og/<page>.jpg, drawn at build time.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -19,15 +18,11 @@ type OgEntry = {
 };
 
 const entryMap = () => {
-  const entries: OgEntry[] = [
-    ...ogEntries.map((entry) => ({ slug: entry.slug, title: entry.title, description: entry.description })),
-    ...blogCollection().map((post) => ({
-      slug: `blog/${post.id}`,
-      title: post.data.title,
-      description: post.data.description,
-      coverImage: post.data.coverImage,
-    })),
-  ];
+  const entries: OgEntry[] = ogEntries.map((entry) => ({
+    slug: entry.slug,
+    title: entry.title,
+    description: entry.description,
+  }));
   return new Map(entries.map((entry) => [entry.slug, entry]));
 };
 

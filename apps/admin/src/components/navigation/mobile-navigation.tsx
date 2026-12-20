@@ -76,7 +76,7 @@ export function useMenuHistory() {
  * the full-screen menu sheet behind its Menu tab. Tablets and desktops keep
  * the sidebar, and this draws nothing there.
  */
-export function MobileNavigation({ partnerConsole = false, user }: { partnerConsole?: boolean; user: NavigationUser }) {
+export function MobileNavigation({ partnerConsole = false, platformConsole = false, user }: { partnerConsole?: boolean; platformConsole?: boolean; user: NavigationUser }) {
   const menu = useMenuHistory();
   const isMobile = useIsMobile();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -95,6 +95,7 @@ export function MobileNavigation({ partnerConsole = false, user }: { partnerCons
         onFeedback={() => setFeedbackOpen(true)}
         open={menu.open}
         partnerConsole={partnerConsole}
+        platformConsole={platformConsole}
         user={user}
       />
       {/* Outside the sheet, which closes before the dialog opens. */}

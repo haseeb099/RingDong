@@ -7,7 +7,7 @@ import { docsLocales, partnerTiersSnippet, partnerTiersSnippetPath } from "./wri
 
 describe("pnpm docs:partner-tiers", () => {
   it.each(docsLocales)("keeps the %s tier table in the Help Center in step with partnerTierCatalog", (locale) => {
-    expect(readFileSync(partnerTiersSnippetPath(locale), "utf8"), "Run pnpm docs:partner-tiers to write the tier tables again.").toBe(partnerTiersSnippet(locale));
+    expect(readFileSync(partnerTiersSnippetPath(locale), "utf8").replace(/\r\n/g, "\n"), "Run pnpm docs:partner-tiers to write the tier tables again.").toBe(partnerTiersSnippet(locale));
   });
 
   it("prints a row per tier, with Free's trial number and a rate's fraction of a cent", () => {

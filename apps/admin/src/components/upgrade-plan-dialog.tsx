@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import type { TFunction } from "i18next";
 
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
@@ -12,11 +13,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { planCards, type PlanCard } from "@lobbystack/shared";
-import type {
-  BillingInterval,
-  BillingPlanSlug,
-  HostedCheckoutPlanIntervals,
+import {
+  isPlanCurrency,
+  planCards,
+  planCurrencySymbol,
+  type BillingCurrency,
+  type BillingInterval,
+  type BillingPlanSlug,
+  type HostedCheckoutPlanIntervals,
+  type PlanCard,
+  type RegionalPaidPlans,
 } from "@lobbystack/shared";
 
 export type HostedUpgradePlan = "starter" | "pro";
@@ -30,38 +36,46 @@ function isHostedUpgradePlan(slug: PlanCard["slug"]): slug is HostedUpgradePlan 
 export function UpgradePlanDialog({
   availableCheckoutPlans,
   availableCheckoutIntervals,
+  availableCurrencies,
   billingInterval,
   checkoutUnavailable,
+  currency = "USD",
   currentPlan,
   loading,
   locale,
   loadingPlan,
   onBillingIntervalChange,
   onContactEnterprise,
+  onCurrencyChange,
   onDismissCheckout,
   onOpenChange,
   onStartCheckout,
   open,
+  priceOverrides,
   selectedPlan,
   slowCheckout,
   t,
 }: {
   availableCheckoutPlans: Array<"starter" | "pro">;
   availableCheckoutIntervals: HostedCheckoutPlanIntervals;
+  availableCurrencies?: readonly BillingCurrency[];
   billingInterval: BillingInterval;
   /** Whether the checkout waited long enough that the dialog stops polling and says payments are unavailable. */
   checkoutUnavailable: boolean;
+  currency?: BillingCurrency;
   currentPlan: BillingPlanSlug;
   loading: "checkout" | "portal" | null;
   locale: string;
   loadingPlan: HostedUpgradePlan | null;
   onBillingIntervalChange: (billingInterval: BillingInterval) => void;
   onContactEnterprise: () => void;
+  onCurrencyChange?: (currency: BillingCurrency) => void;
   /** Stops polling the checkout and closes the dialog. */
   onDismissCheckout: () => void;
   onOpenChange: (open: boolean) => void;
   onStartCheckout: (target: HostedUpgradePlan, billingInterval: BillingInterval) => void;
   open: boolean;
+  priceOverrides?: RegionalPaidPlans;
   /** The plan the dialog opens on, shown as the primary choice. */
   selectedPlan: HostedUpgradePlan;
   /** Whether the checkout has waited on the payment provider long enough to say so. */
@@ -82,6 +96,10 @@ export function UpgradePlanDialog({
   const selectedBillingInterval = switcherIntervals.includes(billingInterval)
     ? billingInterval
     : fallbackBillingInterval;
+  const currencyItems = (availableCurrencies ?? []).map((code) => ({
+    value: code,
+    label: `${code} ${planCurrencySymbol(code)}`.trim(),
+  }));
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -109,7 +127,7 @@ export function UpgradePlanDialog({
           </p>
         ) : null}
 
-        {!checkoutUnavailable ? <div className="flex justify-center">
+        {!checkoutUnavailable ? <div className="flex flex-wrap items-center justify-center gap-3">
           <Tabs onValueChange={(value) => onBillingIntervalChange(value as typeof selectedBillingInterval)} value={selectedBillingInterval}>
             <TabsList aria-label={t("billing.upgradeDialog.billingIntervalLabel")}>
               {switcherIntervals.map((interval) => (
@@ -124,10 +142,31 @@ export function UpgradePlanDialog({
               ))}
             </TabsList>
           </Tabs>
+          {onCurrencyChange && currencyItems.length > 1 ? (
+            <Select
+              disabled={loading === "checkout"}
+              items={currencyItems}
+              value={currency}
+              onValueChange={(val) => {
+                if (isPlanCurrency(val)) onCurrencyChange(val);
+              }}
+            >
+              <SelectTrigger aria-label={t("billing.upgradeDialog.currencyLabel")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {currencyItems.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ) : null}
         </div> : null}
 
         {!checkoutUnavailable ? <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {planCards(locale).map((card) => {
+          {planCards(locale, currency, priceOverrides ? { priceOverrides } : undefined).map((card) => {
             const isCurrentPlan = currentPlan === card.slug;
             const checkoutPlan = isHostedUpgradePlan(card.slug) ? card.slug : null;
             const isEnterprisePlan = card.slug === "enterprise";

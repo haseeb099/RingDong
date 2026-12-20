@@ -11,6 +11,7 @@ export function generateEnv(example, random = randomSecret) {
   const generated = [];
   const secrets = new Map();
   const output = example
+    .replace(/\r\n/g, "\n")
     .split("\n")
     .map((line) => {
       const match = KEY_LINE.exec(line);

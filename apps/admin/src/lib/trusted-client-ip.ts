@@ -60,21 +60,31 @@ export function trustedClientIp(
   return trustedClientIpFromHeaders(request.headers, env);
 }
 
+const TRUSTED_CLIENT_COUNTRY_HEADERS = [
+  "cf-ipcountry",
+  "x-vercel-ip-country",
+  "cloudfront-viewer-country",
+  "x-country-code",
+] as const;
+
 /**
- * The country Cloudflare placed the caller in, from `cf-ipcountry`. Cloudflare
- * sets it on every request it serves, and an edge in front of Cloudflare passes
- * it through, so a deployment reads it when it trusts Cloudflare's client
- * address header or names the country header in TRUSTED_CLIENT_COUNTRY_HEADER.
- * Behind an edge that does neither, a caller can send any country it likes.
+ * The country an edge proxy placed the caller in, such as Cloudflare's
+ * `cf-ipcountry`. Cloudflare sets it on every request it serves, and an edge in
+ * front of Cloudflare passes it through, so a deployment reads it when it
+ * trusts Cloudflare's client address header or explicitly names a trusted edge
+ * country header in TRUSTED_CLIENT_COUNTRY_HEADER. Behind an edge that does
+ * neither, a caller can send any country it likes.
  */
 export function trustedClientCountryFromHeaders(
   headers: Headers,
   env: Record<string, string | undefined> = process.env,
 ): string | undefined {
-  const trusted = trustedClientIpHeader(env) === "cf-connecting-ip" || env.TRUSTED_CLIENT_COUNTRY_HEADER?.trim().toLowerCase() === "cf-ipcountry";
-  if (!trusted) return undefined;
+  const configuredCountryHeader = env.TRUSTED_CLIENT_COUNTRY_HEADER?.trim().toLowerCase();
+  const allowedHeader = TRUSTED_CLIENT_COUNTRY_HEADERS.find((h) => h === configuredCountryHeader)
+    ?? (trustedClientIpHeader(env) === "cf-connecting-ip" ? "cf-ipcountry" : undefined);
+  if (!allowedHeader) return undefined;
   // Cloudflare's Tor code is T1, so the second character can be a digit.
-  const country = headers.get("cf-ipcountry")?.trim().toUpperCase();
+  const country = headers.get(allowedHeader)?.trim().toUpperCase();
   return country && /^[A-Z][A-Z0-9]$/.test(country) ? country : undefined;
 }
 

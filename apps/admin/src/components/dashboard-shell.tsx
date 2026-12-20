@@ -33,6 +33,8 @@ type DashboardShellProps = {
   pageIntros?: { seen: readonly PageIntroKey[] | null; businessId: string | null };
   /** The person is on a partner's team, so the account menu links to the partner console. */
   partnerConsole?: boolean;
+  /** The person is a verified platform super-admin, so the sidebar links to the platform console. */
+  platformConsole?: boolean;
   user: {
     email: string;
     name: string;
@@ -45,7 +47,7 @@ function getSidebarDefaultOpen(): boolean {
   return value?.split("=")[1] !== "false";
 }
 
-export function DashboardShell({ agents = null, capabilities = ALL_CAPABILITIES, children, pageIntros, partnerConsole = false, sidebarOpen, user }: DashboardShellProps) {
+export function DashboardShell({ agents = null, capabilities = ALL_CAPABILITIES, children, pageIntros, partnerConsole = false, platformConsole = false, sidebarOpen, user }: DashboardShellProps) {
   const { t } = useTranslation("common");
   const pathname = usePathname();
   const contentScrollRef = useRef<HTMLElement>(null);
@@ -75,7 +77,7 @@ export function DashboardShell({ agents = null, capabilities = ALL_CAPABILITIES,
         style={{ "--sidebar-width": "16rem" } as React.CSSProperties}
       >
         {/* Phones get the tab bar and its menu sheet in place of the sidebar. */}
-        {isMobile ? null : <NavigationSidebar partnerConsole={partnerConsole} user={user} />}
+        {isMobile ? null : <NavigationSidebar partnerConsole={partnerConsole} platformConsole={platformConsole} user={user} />}
         <SidebarInset
           ref={contentScrollRef}
           className="@container/content min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain md:has-data-[layout=fixed]:h-full peer-data-[variant=inset]:has-data-[layout=fixed]:h-[calc(100%-(var(--spacing)*4))]"
@@ -86,7 +88,7 @@ export function DashboardShell({ agents = null, capabilities = ALL_CAPABILITIES,
           </Main>
         </SidebarInset>
         <ShellRuntime />
-        <MobileNavigation partnerConsole={partnerConsole} user={user} />
+        <MobileNavigation partnerConsole={partnerConsole} platformConsole={platformConsole} user={user} />
       </SidebarProvider>
     </div>
     </PageIntrosProvider>

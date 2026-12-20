@@ -60,7 +60,6 @@ export function canonicalMarketingPathname(pathname: string): string {
 const machinePathPatterns: readonly RegExp[] = [
   /^\/robots\.txt$/,
   /^\/llms\.txt$/,
-  /^\/feed\.xml$/,
   /^\/schemamap\.xml$/,
   /^\/schema\/[a-z0-9-]+\.json$/,
   /^\/openapi\.json$/,

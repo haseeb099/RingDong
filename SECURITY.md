@@ -1,23 +1,24 @@
 # Security policy
 
-This policy covers RINGTOZ's hosted service: the dashboard and partner console at `app.ringtoz.com`, its API, MCP server and website chat widget, the marketing site and the Help Center. RINGTOZ runs the only deployment, so every report concerns that service or the code in this repository.
+This policy covers RINGTOZ's hosted service: the customer dashboard, partner console, and platform console at `app.ringtoz.com`, the HTTP API, MCP server, and website chat widget, the marketing site at `ringtoz.com`, and the Help Center at `docs.ringtoz.com`.
 
-## Reporting
+## Reporting a vulnerability
 
-Report security issues privately to the maintainers. Don't post them in a public issue, a forum or social media.
+Report security vulnerabilities privately through the contact published at `/.well-known/security.txt` on the hosted service (configured via the `SECURITY_CONTACT_EMAIL` environment variable). Do not post unpatched vulnerabilities in public issues, forums, or social media.
 
 Include:
 
-- the affected page, endpoint or commit
-- reproduction steps
-- expected impact
+- Affected hostname, route, endpoint, or commit
+- Step-by-step reproduction instructions
+- Potential security or privacy impact
 
-Don't access, change or delete data that isn't yours, and don't degrade the service while you test.
+While testing, do not access, modify, or delete another customer's data, and do not degrade service availability.
 
-## Security principles
+## Security controls
 
-- Verify inbound webhooks and OAuth callbacks.
-- Keep secrets out of the browser bundle.
-- Encrypt stored provider credentials and tokens.
-- Redact sensitive data from logs and telemetry.
-- Keep call recording off by default.
+- Enforce PostgreSQL row-level security (`ENABLE` + `FORCE ROW LEVEL SECURITY`) across tenant tables with role-separated database credentials.
+- Verify inbound billing, telephony, and OAuth webhooks with cryptographic signatures and replay-window checks.
+- Validate CSRF origins on cookie-authenticated state-changing requests and enforce HTTP security headers (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- Keep API keys, webhook secrets, and provider credentials server-side only and encrypt stored integration tokens at rest.
+- Redact secrets and personal data from structured logs and telemetry.
+- Keep call recording disabled unless explicitly enabled, with caller disclosure enabled by default.

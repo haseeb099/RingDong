@@ -84,13 +84,21 @@ else
   BACKUP_FORMAT=postgres-custom-plus-minio-mirror-v1
 fi
 
+sha256_hash() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$@"
+  else
+    shasum -a 256 "$@"
+  fi
+}
+
 (
   cd "$BACKUP_DIR"
   : > "$STORAGE_CHECKSUMS"
   while IFS= read -r file; do
-    shasum -a 256 "$file" >> "$STORAGE_CHECKSUMS"
+    sha256_hash "$file" >> "$STORAGE_CHECKSUMS"
   done < <(find "$STORAGE_DIRECTORY" -type f | LC_ALL=C sort)
-  shasum -a 256 postgres.dump "$STORAGE_CHECKSUMS" > SHA256SUMS
+  sha256_hash postgres.dump "$STORAGE_CHECKSUMS" > SHA256SUMS
 )
 
 cat > "$BACKUP_DIR/manifest.txt" <<EOF

@@ -21,10 +21,9 @@ The product combines AI voice, appointment scheduling, business knowledge, and h
 - [Affiliate program markdown](https://ringtoz.com/affiliate-program.md): AI-readable markdown summary of the RINGTOZ Affiliate Program terms and onboarding.
 - [White-label program markdown](https://ringtoz.com/white-label.md): AI-readable markdown summary of the RINGTOZ partner program and partner tiers.
 - [MCP server markdown](https://ringtoz.com/features/mcp.md): AI-readable markdown summary of the MCP server, its tools and scopes, and how to connect assistants.
-- [Blog](https://ringtoz.com/blog/): Product updates, research, resources and articles about AI agents, and business knowledge systems.
+- [Changelog](https://ringtoz.com/changelog/): Product releases, AI receptionist updates, telephony and calendar integrations, and dashboard improvements.
 - [Sitemap](https://ringtoz.com/sitemap-index.xml): Canonical sitemap for search engines and crawlers.
 - [Schema map](https://ringtoz.com/schemamap.xml): Structured-data endpoint map for agents.
-- [RSS feed](https://ringtoz.com/feed.xml): Full-content feed for blog discovery.
 
 ## Product summary
 

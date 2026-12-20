@@ -2,15 +2,13 @@
 
 import { isPlanCurrency, planCurrencies, planCurrencySymbol, type PlanCurrency } from "@lobbystack/shared/plan-cards"
 import { CircleCheck } from "lucide-react"
-import { Fragment, useState } from "react"
+import { Fragment, useMemo, useState } from "react"
 
 import { BillingIntervalSwitch, type BillingInterval } from "@/marketing/components/BillingIntervalSwitch"
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/marketing/components/ui/select"
 import { setPlanCurrency, usePlanCurrency } from "@/marketing/lib/plan-currency"
 import { cn } from "@/marketing/lib/utils"
-
-const currencyItems = planCurrencies.map((currency) => ({ value: currency, label: `${currency} ${planCurrencySymbol(currency)}` }))
 
 const billingIntervals: BillingInterval[] = ["monthly", "annual"]
 
@@ -37,16 +35,16 @@ export type PlanCard = {
 type PlanCardsProps = {
   /** The cards in USD, as prerendered HTML shows them. */
   cards: PlanCard[]
-  /** The same cards in each currency. With them, the cards follow the visitor's currency and offer a picker. */
-  cardsByCurrency?: Record<PlanCurrency, PlanCard[]>
-  labels: { monthly: string; annual: string; save: string; billingLabel: string; currencyLabel?: string }
+  /** The same cards in each enabled currency. With them, the cards follow the visitor's currency and offer a picker. */
+  cardsByCurrency?: Partial<Record<PlanCurrency, PlanCard[]>>
+  labels: { monthly: string; annual: string; save: string; billingLabel: string; currencyLabel?: string; taxNote?: string }
   defaultInterval?: BillingInterval
   /** h2 when the cards sit right under the page's h1, as on the pricing page. */
   headingLevel?: "h2" | "h3"
   className?: string
 }
 
-/** Glass pricing plan cards under a Monthly / Annual switch. */
+/** Glass pricing plan cards under a Monthly / Annual switch and optional currency selector. */
 export function PlanCards({
   cards: usdCards,
   cardsByCurrency,
@@ -56,19 +54,27 @@ export function PlanCards({
   className,
 }: PlanCardsProps) {
   const [interval, setInterval] = useState<BillingInterval>(defaultInterval)
-  const currency = usePlanCurrency()
+  const availableCurrencies = useMemo<PlanCurrency[]>(
+    () => (cardsByCurrency ? planCurrencies.filter((c) => Boolean(cardsByCurrency[c])) : []),
+    [cardsByCurrency],
+  )
+  const currency = usePlanCurrency(availableCurrencies)
+  const currencyItems = useMemo(
+    () => availableCurrencies.map((code) => ({ value: code, label: `${code} ${planCurrencySymbol(code)}`.trim() })),
+    [availableCurrencies],
+  )
   const cards = cardsByCurrency?.[currency] ?? usdCards
   const withDescriptions = cards.some((card) => card.description)
   return (
     <div className={className}>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <BillingIntervalSwitch labels={labels} onChange={setInterval} value={interval} />
-        {cardsByCurrency && (
+        {cardsByCurrency && currencyItems.length > 1 && (
           <Select
             items={currencyItems}
             value={currency}
             onValueChange={(value) => {
-              if (isPlanCurrency(value)) setPlanCurrency(value)
+              if (isPlanCurrency(value)) setPlanCurrency(value, { syncServer: true })
             }}
           >
             <SelectTrigger aria-label={labels.currencyLabel} className="bg-white">
@@ -84,6 +90,9 @@ export function PlanCards({
           </Select>
         )}
       </div>
+      {labels.taxNote ? (
+        <p className="mt-3 text-center text-xs text-muted-foreground">{labels.taxNote}</p>
+      ) : null}
       <div
         className={cn(
           "mt-10 grid gap-6 md:grid-cols-2",

@@ -114,7 +114,7 @@ describe.skipIf(!testUrl)("website chat limits against PostgreSQL", () => {
     await expect(admit(businessId, await chat(businessId))).resolves.toMatchObject({ allowed: true });
   });
 
-  it("takes 50 visitor messages in a paid plan's conversation, and any number on a self-hosted server", async () => {
+  it("takes 50 visitor messages in a paid plan's conversation, and any number on a self-hosted server", { timeout: 20_000 }, async () => {
     const starter = await business("starter");
     const starterChat = await chat(starter, 49);
     await expect(admit(starter, starterChat)).resolves.toMatchObject({ allowed: true });

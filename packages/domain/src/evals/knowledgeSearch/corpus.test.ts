@@ -10,8 +10,8 @@ describe("knowledge search benchmark corpus", () => {
   const clean = knowledgeSearchCorpus({ crawled: false, dropsHiddenContent: true });
   const text = normalized([...clean.pages.map((page) => page.markdown), ...clean.entries.map((entry) => `${entry.title}\n${entry.content}`)].join("\n"));
 
-  it("holds the website, the blog and the Help Center", () => {
-    expect(clean.pages.length).toBeGreaterThan(100);
+  it("holds the website and the Help Center", () => {
+    expect(clean.pages.length).toBeGreaterThan(80);
     expect(new Set(clean.pages.map((page) => page.url)).size).toBe(clean.pages.length);
     expect(clean.pages.filter((page) => page.url.startsWith("https://docs.ringtoz.com/")).length).toBeGreaterThan(50);
     expect(clean.pages.some((page) => page.markdown.startsWith("---"))).toBe(false);

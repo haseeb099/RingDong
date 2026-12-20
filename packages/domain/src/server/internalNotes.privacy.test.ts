@@ -29,12 +29,12 @@ describe("internal appointment notes", () => {
     const readers = ["packages/domain/src", "packages/agent-core/src", "packages/providers/src", "packages/shared/src", "packages/telemetry/src", "packages/db/src", "apps/worker/src"]
       .flatMap((directory) => sources(join(repo, directory)))
       .filter((path) => /internalNotes|internal_notes/.test(readFileSync(path, "utf8")))
-      .map((path) => relative(repo, path));
+      .map((path) => relative(repo, path).replaceAll("\\", "/"));
     expect(readers.filter((path) => !ALLOWED.has(path))).toEqual([]);
   });
 
   it("reach bookForCaller only from the operator's dashboard booking", () => {
-    const callers = sources(join(repo, "packages/domain/src")).filter((path) => /internalNotes:\s*input\.internalNotes|\binternalNotes\b.*bookForCaller/.test(readFileSync(path, "utf8"))).map((path) => relative(repo, path));
+    const callers = sources(join(repo, "packages/domain/src")).filter((path) => /internalNotes:\s*input\.internalNotes|\binternalNotes\b.*bookForCaller/.test(readFileSync(path, "utf8"))).map((path) => relative(repo, path).replaceAll("\\", "/"));
     expect(callers.every((path) => ALLOWED.has(path))).toBe(true);
     // The agent's tools never pass internal notes.
     expect(readFileSync(join(repo, "packages/agent-core/src/tools.ts"), "utf8")).not.toMatch(/internalNotes/);

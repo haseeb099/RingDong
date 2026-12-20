@@ -86,8 +86,8 @@ describe("landing i18n route helpers", () => {
       alternates("/cookie-policy/")
     )
     expect(
-      alternateLocaleLinks("/es/blog/")
-    ).toEqual(alternates("/blog/"))
+      alternateLocaleLinks("/es/changelog/")
+    ).toEqual(alternates("/changelog/"))
   })
 
   it("tags Serbian pages as Latin script", () => {
@@ -118,14 +118,11 @@ describe("landing i18n route helpers", () => {
 })
 
 describe("landing translated route registry", () => {
-  it("has SEO metadata for every non-blog translated route in every locale", () => {
+  it("has SEO metadata for every translated route in every locale", () => {
     const locales: Locale[] = [...SUPPORTED_LOCALES]
-    const checkedPaths = translatedBasePaths.filter(
-      (path) => path === "/blog/" || !path.startsWith("/blog/")
-    )
 
     for (const locale of locales) {
-      for (const path of checkedPaths) {
+      for (const path of translatedBasePaths) {
         const seo = getRouteSeo({ locale, path })
         expect(seo, `${locale} ${path}`).toBeDefined()
         expect(seo?.title, `${locale} ${path} title`).toBeTruthy()
@@ -176,18 +173,6 @@ describe("landing translated content coverage", () => {
       }
     }
   })
-
-  it.each(translatedLocales)(
-    "has a %s blog post for every English canonical blog slug",
-    (locale) => {
-      const englishSlugs = canonicalSlugsIn(pathFromHere("../../../content/blog"))
-      const localizedSlugs = canonicalSlugsIn(
-        pathFromHere(`../../../content/blog/${locale}`)
-      )
-
-      expect(localizedSlugs).toEqual(englishSlugs)
-    }
-  )
 
   it.each(translatedLocales)(
     "has a %s changelog entry for every English entry",

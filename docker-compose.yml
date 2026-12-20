@@ -38,7 +38,8 @@ services:
       retries: 20
 
   minio:
-    image: minio/minio:latest
+    image: cgr.dev/chainguard/minio:latest-dev
+    user: "0:0"
     profiles: [minio]
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
@@ -51,13 +52,14 @@ services:
     volumes:
       - minio_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/minio/health/live"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9000/minio/health/live >/dev/null"]
       interval: 5s
       timeout: 5s
       retries: 20
 
   minio-init:
-    image: minio/mc:latest
+    image: cgr.dev/chainguard/minio-client:latest-dev
+    user: "0:0"
     profiles: [minio]
     depends_on:
       minio:
@@ -65,7 +67,8 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command: >-
       "mc alias set local http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD} &&
-      mc mb --ignore-existing local/$${S3_BUCKET:-lobbystack}"
+      mc mb --ignore-existing local/$${S3_BUCKET:-lobbystack} &&
+      mc anonymous set none local/$${S3_BUCKET:-lobbystack}"
     environment:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-minioadmin}
       MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-minioadminminio}
@@ -116,6 +119,9 @@ services:
       APP_BASE_URL: ${APP_BASE_URL:-http://localhost}
       BRAND_APP_NAME: ${BRAND_APP_NAME:-}
       BRAND_LOGO_URL: ${BRAND_LOGO_URL:-}
+      PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-}
+      SECURITY_CONTACT_EMAIL: ${SECURITY_CONTACT_EMAIL:-}
+      NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED: ${NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED:-false}
       PARTNER_SIGNUP: ${PARTNER_SIGNUP:-}
       PARTNER_BASE_DOMAIN: ${PARTNER_BASE_DOMAIN:-}
       STRIPE_CONNECT_SECRET_KEY: ${STRIPE_CONNECT_SECRET_KEY:-}

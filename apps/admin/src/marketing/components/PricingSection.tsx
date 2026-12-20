@@ -1,14 +1,14 @@
-import { planComparison, type ComparisonValue } from "@lobbystack/shared/plan-comparison"
-import { Fragment } from "react"
+import type { PlanCurrency } from "@lobbystack/shared/plan-cards"
+import { planComparison, type ComparisonGroup } from "@lobbystack/shared/plan-comparison"
 
-import { ComparisonCell } from "@/marketing/components/pricing/ComparisonCell"
+import { ComparisonTableBody } from "@/marketing/components/pricing/ComparisonTableBody"
 import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { PlanCards } from "@/marketing/components/system/PlanCards"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import type { Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { billingSwitchLabels, pricingSectionCopy } from "@/marketing/lib/pricing-copy"
-import { pricingPlanCardsByCurrency } from "@/marketing/lib/pricing-plan-cards"
+import { commercialPlanCardsByCurrency, pricingPlanCards } from "@/marketing/lib/pricing-plan-cards"
 import { cn } from "@/marketing/lib/utils"
 
 // The table's rows come from the shared plan comparison, which onboarding uses too.
@@ -16,8 +16,17 @@ const planColumns = ["Free", "Starter", "Pro", "Enterprise"] as const
 
 export function PricingSection({ locale = "en" }: { locale?: Locale }) {
   const copy = pricingSectionCopy[locale]
-  const comparisonGroups = planComparison(locale)
-  const planCardsByCurrency = pricingPlanCardsByCurrency(locale, "pricing_plan")
+  const comparisonGroups = planComparison(locale, "USD")
+  const usdCards = pricingPlanCards(locale, "pricing_plan", "USD")
+  const cardsByCurrency = commercialPlanCardsByCurrency(locale, "pricing_plan")
+  const comparisonGroupsByCurrency = cardsByCurrency
+    ? Object.fromEntries(
+        (Object.keys(cardsByCurrency) as PlanCurrency[]).map((currency) => [
+          currency,
+          planComparison(locale, currency),
+        ]),
+      ) as Partial<Record<PlanCurrency, ComparisonGroup[]>>
+    : undefined
 
   return (
     <>
@@ -30,8 +39,8 @@ export function PricingSection({ locale = "en" }: { locale?: Locale }) {
           <PlanCards
             className="mt-10"
             headingLevel="h2"
-            cards={planCardsByCurrency.USD}
-            cardsByCurrency={planCardsByCurrency}
+            cards={usdCards}
+            {...(cardsByCurrency ? { cardsByCurrency } : {})}
             labels={billingSwitchLabels(locale)}
           />
         </div>
@@ -71,29 +80,12 @@ export function PricingSection({ locale = "en" }: { locale?: Locale }) {
                 </tr>
               </thead>
 
-              <tbody>
-                {comparisonGroups.map((group) => (
-                  <Fragment key={group.category}>
-                    <tr>
-                      <td colSpan={5} className="pt-8 pb-3 pl-6 font-mono text-xs font-semibold tracking-[0.06em] text-primary uppercase">
-                        {group.category}
-                      </td>
-                    </tr>
-                    {group.rows.map((row) => (
-                      <tr key={row.feature} className="border-t border-slate-900/[0.06] transition-colors hover:bg-white/60">
-                        <th scope="row" className="py-3.5 pr-8 pl-6 text-left font-medium text-foreground">
-                          {row.feature}
-                        </th>
-                        {([row.free, row.starter ?? row.pro, row.pro, row.enterprise] as ComparisonValue[]).map((value, i) => (
-                          <td key={i} className={cn("px-4 py-3.5 text-center", i === 2 && "bg-primary/[0.035]")}>
-                            <ComparisonCell includedLabel={copy.included} notIncludedLabel={copy.notIncluded} value={value} />
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </Fragment>
-                ))}
-              </tbody>
+              <ComparisonTableBody
+                defaultGroups={comparisonGroups}
+                {...(comparisonGroupsByCurrency ? { groupsByCurrency: comparisonGroupsByCurrency } : {})}
+                includedLabel={copy.included}
+                notIncludedLabel={copy.notIncluded}
+              />
             </table>
           </div>
         </div>

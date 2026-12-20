@@ -72,11 +72,6 @@ export const fr = {
       description:
         "Estimez le revenu hebdomadaire, mensuel et annuel à risque lorsque votre entreprise manque des appels prêts à réserver.",
     },
-    "/blog/": {
-      title: "Blog et mises à jour produit RINGTOZ",
-      description:
-        "Mises à jour produit et guides pratiques sur les réceptionnistes IA, la réponse téléphonique, la prise de rendez‑vous et l’automatisation des appels.",
-    },
     "/changelog/": {
       title: "Journal RINGTOZ du réceptionniste IA",
       description:
@@ -85,7 +80,7 @@ export const fr = {
     "/docs/api/": {
       title: "Documentation API publique RINGTOZ",
       description:
-        "Explorez les endpoints publics RINGTOZ, les métadonnées OpenAPI, le statut, les graphes JSON-LD, le flux RSS et les ressources Markdown.",
+        "Explorez les endpoints publics RINGTOZ, les métadonnées OpenAPI, le statut, les graphes JSON-LD et les ressources Markdown.",
     },
     "/privacy/": {
       title: "Politique de confidentialité - RINGTOZ",

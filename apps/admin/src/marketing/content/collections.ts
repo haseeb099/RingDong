@@ -6,26 +6,10 @@ import { z } from "zod"
 import { SUPPORTED_LOCALES } from "@/marketing/i18n/config"
 
 /**
- * The blog and changelog, read from apps/admin/content at build time. Each
+ * The changelog, read from apps/admin/content at build time. Each
  * entry is { id, body, data }.
  */
 export const CONTENT_ROOT = path.join(process.cwd(), "content")
-
-const blogSchema = z.object({
-  title: z.string().min(5).max(120),
-  seoTitle: z.string().min(18).max(60).optional(),
-  description: z.string().min(70).max(200),
-  pubDate: z.coerce.date(),
-  updatedDate: z.coerce.date().optional(),
-  author: z.string().default("RINGTOZ Team"),
-  authorImage: z.string().optional(),
-  coverImage: z.string().optional(),
-  coverImageAlt: z.string().min(20).max(180).optional(),
-  category: z.string().optional(),
-  featured: z.boolean().default(false),
-  locale: z.enum(SUPPORTED_LOCALES).default("en"),
-  canonicalSlug: z.string().optional(),
-})
 
 const changelogSchema = z.object({
   title: z.string().min(5).max(120),
@@ -50,7 +34,6 @@ export type CollectionEntry<Data> = {
   data: Data
 }
 
-export type BlogEntry = CollectionEntry<z.infer<typeof blogSchema>>
 export type ChangelogEntry = CollectionEntry<z.infer<typeof changelogSchema>>
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
@@ -85,13 +68,7 @@ function loadCollection<Schema extends z.ZodType>(name: string, schema: Schema):
     })
 }
 
-let blog: BlogEntry[] | undefined
 let changelog: ChangelogEntry[] | undefined
-
-/** Every blog post in every locale. Read once per process. */
-export function blogCollection(): BlogEntry[] {
-  return (blog ??= loadCollection("blog", blogSchema))
-}
 
 /** Every changelog entry in every locale. Read once per process. */
 export function changelogCollection(): ChangelogEntry[] {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Handshake, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { Handshake, LayoutDashboard, ShieldCheck, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
@@ -37,6 +37,12 @@ function ConsoleSwitchRow({ href, icon: Icon, label, onSelect }: { href: string;
 export function PartnerConsoleRow({ onLeave }: { onLeave?: (() => void) | undefined }) {
   const { t } = useTranslation("nav");
   return <ConsoleSwitchRow href="/partner" icon={Handshake} label={t("sidebar.partnerConsole")} onSelect={onLeave} />;
+}
+
+/** From the dashboard to the platform super-admin console. */
+export function PlatformConsoleRow() {
+  const { t } = useTranslation("nav");
+  return <ConsoleSwitchRow href="/platform" icon={ShieldCheck} label={t("sidebar.platformConsole")} />;
 }
 
 /** From the partner console back to the business dashboard. The dashboard's own layout replaces the console's, phone sheet included. */

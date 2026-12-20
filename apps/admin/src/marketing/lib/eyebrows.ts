@@ -37,8 +37,6 @@ const eyebrows = {
   "affiliate.details": ["Program terms", "Conditions du programme", "Condiciones del programa", "Uslovi programa"],
   "affiliate.guidelines": ["Guidelines", "Règles", "Normas", "Pravila"],
   "calculator.hero": ["Calculator", "Calculateur", "Calculadora", "Kalkulator"],
-  "blog.hero": ["Blog", "Blogue", "Blog", "Blog"],
-  "blog.topics": ["Topics", "Sujets", "Temas", "Teme"],
   "changelog.hero": ["Changelog", "Journal des changements", "Registro de cambios", "Dnevnik izmena"],
   "docs.hero": ["Developers", "Développeurs", "Desarrolladores", "Programeri"],
   "legal.hero": ["Legal", "Juridique", "Legal", "Pravno"],

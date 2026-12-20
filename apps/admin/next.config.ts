@@ -139,6 +139,12 @@ const nextConfig: NextConfig = {
       { source: "/pricing/self-hosted/", destination: "/pricing/", permanent: true },
       { source: "/:lang(fr|es|sr)/pricing/self-hosted", destination: "/:lang/pricing/", permanent: true },
       { source: "/:lang(fr|es|sr)/pricing/self-hosted/", destination: "/:lang/pricing/", permanent: true },
+      { source: "/blog", destination: "/changelog/", permanent: true },
+      { source: "/blog/", destination: "/changelog/", permanent: true },
+      { source: "/blog/:slug*", destination: "/changelog/", permanent: true },
+      { source: "/:lang(fr|es|sr)/blog", destination: "/:lang/changelog/", permanent: true },
+      { source: "/:lang(fr|es|sr)/blog/", destination: "/:lang/changelog/", permanent: true },
+      { source: "/:lang(fr|es|sr)/blog/:slug*", destination: "/:lang/changelog/", permanent: true },
       { source: "/partner/:partnerId/stripe", destination: "/partner/:partnerId/payments", permanent: true },
     ];
   },

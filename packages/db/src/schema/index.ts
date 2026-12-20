@@ -1739,6 +1739,9 @@ export const billingAccounts = pgTable(
     subscriptionState: varchar("subscription_state", { length: 32 }),
     currentPeriodStart: timestamp("current_period_start", { withTimezone: true }),
     currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
+    currency: varchar("currency", { length: 3 }).default("USD").notNull(),
+    recurringAmountMinor: integer("recurring_amount_minor"),
+    taxBehavior: varchar("tax_behavior", { length: 16 }),
     overageSpendingCapCents: integer("overage_spending_cap_cents"),
     // A partner's business (migration 0142): the package its partner sells it,
     // or null when the partner bills it outside LobbyStack, and its
@@ -1795,6 +1798,10 @@ export const billingCheckoutRequests = pgTable(
     requestedByUserId: uuid("requested_by_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
     target: varchar("target", { length: 32 }).notNull(),
     billingInterval: varchar("billing_interval", { length: 16 }).notNull(),
+    currency: varchar("currency", { length: 3 }).default("USD").notNull(),
+    customerIp: varchar("customer_ip", { length: 64 }),
+    countryCode: varchar("country_code", { length: 2 }),
+    expectedAmountMinor: integer("expected_amount_minor"),
     status: varchar("status", { length: 32 }).default("pending").notNull(),
     checkoutId: text("checkout_id"),
     checkoutUrl: text("checkout_url"),
@@ -1990,8 +1997,9 @@ export const businessNumberCharges = pgTable(
     phoneNumberId: uuid("phone_number_id").notNull().references(() => phoneNumbers.id, { onDelete: "cascade" }),
     claimId: uuid("claim_id").references(() => onboardingNumberClaimEvents.id, { onDelete: "set null" }),
     countryCode: varchar("country_code", { length: 2 }).notNull(),
-    // US cents a month.
+    // Integer minor units in `currency` per month.
     monthlyPriceCents: integer("monthly_price_cents").notNull(),
+    currency: varchar("currency", { length: 3 }).default("USD").notNull(),
     // The number's months run from here.
     startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
     monthsSettled: integer("months_settled").default(0).notNull(),
@@ -2017,6 +2025,9 @@ export const billingTransactions = pgTable(
     status: varchar("status", { length: 32 }).notNull(),
     amountCents: integer("amount_cents").notNull(),
     refundedAmountCents: integer("refunded_amount_cents").default(0).notNull(),
+    subtotalAmountMinor: integer("subtotal_amount_minor"),
+    taxAmountMinor: integer("tax_amount_minor"),
+    netAmountMinor: integer("net_amount_minor"),
     currency: varchar("currency", { length: 8 }).notNull(),
     description: text("description"),
     invoiceUrl: text("invoice_url"),

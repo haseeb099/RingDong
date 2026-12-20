@@ -7,9 +7,13 @@ contentType: "How-to"
 
 The `ringtoz` command works with RINGTOZ through the [API](/api/overview). `ringtoz onboard` reads one file that describes a business and makes the business match it. It creates the business, adds its knowledge, sets up the agent and services, picks a plan, claims a phone number, and sends the owner a link to take over. When you change the file and run it again, it changes only what differs.
 
-## Install the command
+<Note>
+Most businesses set up and manage their receptionist directly in the [RINGTOZ dashboard](https://app.ringtoz.com), through the [HTTP API](/api/overview), or from an AI assistant via the [MCP server](/ai/mcp). The `ringtoz` command-line utility is an internal and agency-partner provisioning tool; white-label [partner templates](/white-label/templates) use the same manifest format documented below.
+</Note>
 
-The command is one file, `bin.js`, which runs with Node.js 26. To get it, email [hello@ringtoz.com](mailto:hello@ringtoz.com). Save the file anywhere, then point an alias at it:
+## Run the command
+
+The command bundles as `bin.js` for Node.js and is distributed to authorized provisioning operators and agency partners rather than installed for standard customer onboarding:
 
 ```bash
 alias ringtoz="node /path/to/bin.js"

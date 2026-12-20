@@ -62,11 +62,6 @@ const pageCopy = {
         "Compact product, feature, pricing, and discovery context for LLMs.",
       ],
       [
-        "/feed.xml",
-        "application/rss+xml",
-        "Full-content RSS feed for blog discovery.",
-      ],
-      [
         "/schemamap.xml",
         "application/xml",
         "Structured-data endpoint discovery map.",
@@ -75,11 +70,6 @@ const pageCopy = {
         "/schema/page.json",
         "application/ld+json",
         "JSON-LD graph for public pages.",
-      ],
-      [
-        "/schema/post.json",
-        "application/ld+json",
-        "JSON-LD graph for blog posts.",
       ],
       ["/index.md", "text/markdown", "Homepage summary in markdown."],
       ["/features.md", "text/markdown", "Feature summary in markdown."],
@@ -176,11 +166,6 @@ const pageCopy = {
         "Contexte compact produit, fonctionnalités, tarifs et découverte pour les LLM.",
       ],
       [
-        "/feed.xml",
-        "application/rss+xml",
-        "Flux RSS complet pour la découverte du blog.",
-      ],
-      [
         "/schemamap.xml",
         "application/xml",
         "Carte de découverte des données structurées.",
@@ -189,11 +174,6 @@ const pageCopy = {
         "/schema/page.json",
         "application/ld+json",
         "Graphe JSON-LD des pages publiques.",
-      ],
-      [
-        "/schema/post.json",
-        "application/ld+json",
-        "Graphe JSON-LD des articles de blog.",
       ],
       [
         "/fr/index.md",
@@ -298,11 +278,6 @@ const pageCopy = {
         "Contexto breve de producto, funciones, precios y descubrimiento para LLM.",
       ],
       [
-        "/feed.xml",
-        "application/rss+xml",
-        "Feed RSS con el contenido completo del blog.",
-      ],
-      [
         "/schemamap.xml",
         "application/xml",
         "Mapa de descubrimiento de los endpoints de datos estructurados.",
@@ -311,11 +286,6 @@ const pageCopy = {
         "/schema/page.json",
         "application/ld+json",
         "Grafo JSON-LD de las páginas públicas.",
-      ],
-      [
-        "/schema/post.json",
-        "application/ld+json",
-        "Grafo JSON-LD de los artículos del blog.",
       ],
       [
         "/es/index.md",
@@ -423,11 +393,6 @@ const pageCopy = {
         "Sažet kontekst o proizvodu, funkcijama, cenama i otkrivanju za LLM modele.",
       ],
       [
-        "/feed.xml",
-        "application/rss+xml",
-        "RSS feed sa celim sadržajem bloga.",
-      ],
-      [
         "/schemamap.xml",
         "application/xml",
         "Mapa endpointa sa strukturiranim podacima.",
@@ -436,11 +401,6 @@ const pageCopy = {
         "/schema/page.json",
         "application/ld+json",
         "JSON-LD graf javnih stranica.",
-      ],
-      [
-        "/schema/post.json",
-        "application/ld+json",
-        "JSON-LD graf članaka na blogu.",
       ],
       [
         "/sr/index.md",
