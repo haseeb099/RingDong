@@ -46,7 +46,7 @@ Vous pouvez ajouter des points de terminaison dans le tableau de bord ou avec l'
 
     ```bash
     curl https://app.ringtoz.com/api/v1/webhooks \
-      -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+      -H "Authorization: Bearer $RINGTOZ_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"url":"https://example.com/hooks/ringtoz","events":["appointment.booked","call.completed"]}'
     ```
@@ -103,7 +103,7 @@ La signature couvre `{webhook-id}.{webhook-timestamp}.{raw body}`. Sa clé est l
 ```ts
 import { Webhook } from "standardwebhooks";
 
-const webhook = new Webhook(process.env.LOBBYSTACK_WEBHOOK_SECRET!);
+const webhook = new Webhook(process.env.RINGTOZ_WEBHOOK_SECRET!);
 
 export async function POST(request: Request) {
   const body = await request.text();
@@ -134,4 +134,4 @@ Cliquez sur **Changer le secret** sur le point de terminaison. L'ancien secret c
 
 ## Règles réseau
 
-Les points de terminaison doivent utiliser `https://` et pointer vers une adresse publique. RINGTOZ refuse les URL qui pointent vers des adresses privées, de bouclage, de liaison locale ou de métadonnées cloud, au moment où vous enregistrez le point de terminaison et à chaque livraison. Les déploiements auto-hébergés suivent la même règle.
+Les points de terminaison doivent utiliser `https://` et pointer vers une adresse publique. RINGTOZ refuse les URL qui pointent vers des adresses privées, de bouclage, de liaison locale ou de métadonnées cloud, au moment où vous enregistrez le point de terminaison et à chaque livraison.

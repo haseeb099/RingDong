@@ -27,7 +27,7 @@ const imageAlts: Record<Locale, string> = {
   sr: "RINGTOZ program preporuka",
 }
 const affiliateOgImage =
-  "/illustrations/open-source-ai-receptionist-affiliate-program-hero.webp"
+  "/illustrations/ai-receptionist-affiliate-program-hero.webp"
 
 export function affiliateProgramPageSeo(locale: Locale): MarketingPageSeo {
   const copy = getCopy(locale)

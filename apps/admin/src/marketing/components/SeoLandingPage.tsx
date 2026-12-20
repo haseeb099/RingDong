@@ -2,8 +2,6 @@ import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
 import { GeneralLayout } from "@/marketing/components/solution-layouts/GeneralLayout"
 import type { SeoLandingPageProps } from "@/marketing/components/solution-layouts/types"
-import { OpenSourceLayout } from "@/marketing/components/solution-layouts/OpenSourceLayout"
-import { SelfHostedLayout } from "@/marketing/components/solution-layouts/SelfHostedLayout"
 import { TimelineLayout } from "@/marketing/components/solution-layouts/TimelineLayout"
 import { TradeLayout } from "@/marketing/components/solution-layouts/TradeLayout"
 import { getCopy, localizePath, type Locale } from "@/marketing/i18n"
@@ -57,7 +55,5 @@ function layoutFor(page: SeoLandingPageData, locale: Locale) {
   if (locale === "en" && (page.slug === "after-hours-answering-service" || page.slug === "ai-receptionist-for-dental-offices")) {
     return TimelineLayout
   }
-  if (locale === "en" && page.slug === "self-hosted-ai-receptionist") return SelfHostedLayout
-  if (page.slug === "open-source-ai-receptionist") return OpenSourceLayout
   return GeneralLayout
 }

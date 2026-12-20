@@ -30,7 +30,6 @@ const tilts: Record<SceneName, Tilt> = {
   reschedule: "flat",
   serviceMenu: "right",
   eveningCalls: "left",
-  repo: "flat",
   businessTypes: "flat",
 }
 
@@ -39,7 +38,7 @@ export const sceneTilt = (scene: PickedScene) => tilts[scene.name]
 const product = (name: ProductSceneName): PickedScene => ({ kind: "product", name })
 const general = (name: GeneralSceneName): PickedScene => ({ kind: "general", name })
 
-const generalNames = new Set<SceneName>(["salonDay", "stylists", "reschedule", "serviceMenu", "eveningCalls", "repo", "businessTypes"])
+const generalNames = new Set<SceneName>(["salonDay", "stylists", "reschedule", "serviceMenu", "eveningCalls", "businessTypes"])
 const pick = (name: SceneName): PickedScene =>
   generalNames.has(name) ? general(name as GeneralSceneName) : product(name as ProductSceneName)
 
@@ -64,7 +63,7 @@ const ownScenes: Record<string, { hero: PickedScene; sections: PickedScene[] }> 
     sections: [general("stylists"), general("reschedule"), general("serviceMenu"), general("eveningCalls")],
   },
   about: {
-    hero: general("repo"),
+    hero: product("summary"),
     sections: [product("callCapture"), product("guardrails"), general("businessTypes"), product("knowledge")],
   },
 }
@@ -74,9 +73,9 @@ const ownScenes: Record<string, { hero: PickedScene; sections: PickedScene[] }> 
 // wins.
 const topics: Array<{ scenes: SceneName[]; words: RegExp }> = [
   {
-    scenes: ["guardrails", "repo"],
+    scenes: ["guardrails"],
     words:
-      /self-host|auto-h[ée]berg|autoaloj|hostov|(?<!\p{L})(serveur|server|servidor)|\bcode\b|c[óo]digo|otvorenog koda|izvorni kod|open source|infrastruct|infraestruct|infrastruktur|d[ée]ploy|desplieg|docker|railway|prompt/iu,
+      /(?<!\p{L})(serveur|server|servidor)|\bcode\b|c[óo]digo|infrastruct|infraestruct|infrastruktur|prompt/iu,
   },
   {
     scenes: ["handoff"],

@@ -1,6 +1,6 @@
 # LobbyStack SEO operating map
 
-This document records the intent behind the July 2026 landing-site remediation. It is the reference for future content additions, Search Console reviews, and external profile updates.
+This document records the intent behind LobbyStack's July 2026 landing-site remediation. It is the reference for future content additions, Search Console reviews, and external profile updates. RINGTOZ sells a hosted service only, so its pages and profiles don't target open-source or self-hosting searches.
 
 ## Query-to-page map
 
@@ -14,11 +14,6 @@ This document records the intent behind the July 2026 landing-site remediation. 
 | AI receptionist for electricians | `/solutions/ai-receptionist-for-electricians/` |
 | AI receptionist for salons and spas | `/solutions/ai-receptionist-for-salons-and-spas/` |
 | AI vs virtual receptionist | `/blog/ai-receptionist-vs-virtual-receptionist/` |
-| Open-source AI receptionist product | `/solutions/open-source-ai-receptionist/` |
-| Open-source receptionist architecture | `/blog/open-source-ai-receptionist-stack/` |
-| Best open-source phone-answering services | `/blog/best-open-source-ai-phone-answering-services/` |
-
-The open-source pages intentionally serve different stages of intent. Product copy should not turn the architecture guide into a sales landing page, and the product page should not become a general roundup.
 
 ## Search console baseline and review
 
@@ -48,8 +43,8 @@ After deployment:
 
 ## Entity and authority checklist
 
-Keep the product name, canonical homepage, logo, category, and description consistent on GitHub, Capterra, SourceForge, AlternativeTo, SaaSHub, and other verified profiles. The public schema may include a profile in `sameAs` only after its URL and representation of LobbyStack have been verified.
+Keep the product name, canonical homepage, logo, category, and description consistent on Capterra, AlternativeTo, SaaSHub, and other verified profiles. The public schema may include a profile in `sameAs` only after its URL and representation of the product have been verified.
 
-Check existing listings against current pricing and licensing before promoting them. The source repository uses the permissive MIT License. Keep trademark rights separate from the software license when discussing white-label use.
+Check existing listings against current pricing before promoting them. Each listing describes a hosted service. Remove any that offer downloads, source code, or a self-hosted edition.
 
 Request canonical links from existing editorial mentions that identify LobbyStack but omit or misdirect the official website. Do not use paid links, bulk directory submissions, or reciprocal-link schemes.

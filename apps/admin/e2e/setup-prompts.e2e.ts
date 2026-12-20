@@ -18,7 +18,6 @@ const surfaces: { path: string; locale: InterfaceLocale; prompts: SetupPromptId[
   { path: "/white-label/", locale: "en", prompts: ["white-label", "partner"] },
   { path: "/es/white-label/", locale: "es", prompts: ["white-label", "partner"] },
   { path: "/sr/white-label/", locale: "sr", prompts: ["white-label", "partner"] },
-  { path: "/solutions/self-hosted-ai-receptionist/", locale: "en", prompts: ["self-host"] },
 ];
 
 async function open(page: Page, path: string): Promise<void> {

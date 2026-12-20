@@ -1,10 +1,9 @@
 "use client"
 
 import { useState, type ChangeEvent, type ReactNode } from "react"
-import { appSignupUrl } from "@/marketing/lib/app-links"
+
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
 import { Input } from "@/marketing/components/ui/input"
-import { Slider } from "@/marketing/components/ui/slider"
 import {
   Select,
   SelectContent,
@@ -13,7 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/marketing/components/ui/select"
+import { Slider } from "@/marketing/components/ui/slider"
 import type { Locale } from "@/marketing/i18n"
+import { appSignupUrl } from "@/marketing/lib/app-links"
 
 const MAX_MISSED_CALLS_PER_WEEK = 500
 const MAX_AVERAGE_JOB_VALUE = 1_000_000
@@ -44,8 +45,8 @@ const copy = {
         <strong>{jobs} lost jobs</strong> every month.
       </>
     ),
-    tryFree: "Try RINGTOZ free",
-    estimateNote: "These are estimates. Actual results may vary.",
+    tryFree: "Get started with RINGTOZ",
+    estimateNote: "Estimates based on your inputs. Actual outcomes vary by business.",
     tradeLabels: {
       Custom: "Other trade",
       "General Contractor": "General Contractor",
@@ -57,13 +58,13 @@ const copy = {
     },
   },
   fr: {
-    inputsHeading: "Entrées du calculateur de revenu d’appels manqués",
+    inputsHeading: "Entrées du calculateur de revenu d'appels manqués",
     trade: "Métier / secteur",
     selectTrade: "Sélectionner un métier",
     missedCalls: "Appels manqués par semaine",
-    averageJobValue: "Valeur moyenne d’un travail ($)",
-    opportunityRate: "% d’appels qui sont de vraies occasions",
-    bookingRate: "Taux de réservation quand l’appel est pris",
+    averageJobValue: "Valeur moyenne d'un travail ($)",
+    opportunityRate: "% d'appels qui sont de vraies occasions",
+    bookingRate: "Taux de réservation quand l'appel est pris",
     monthlyRevenue: "Revenu mensuel à risque",
     yearlyResult: (yearly: string, jobs: string) => (
       <>
@@ -215,8 +216,8 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
     }
 
   return (
-    <div className="mt-12 grid overflow-hidden rounded-2xl border border-border/60 lg:grid-cols-12">
-      <div className="bg-background p-6 md:p-8 lg:col-span-7">
+    <div className="glass-panel mt-12 grid overflow-hidden lg:grid-cols-12">
+      <div className="bg-white/70 p-6 md:p-8 lg:col-span-7">
         <div
           className="flex flex-col gap-6"
           role="group"
@@ -226,12 +227,11 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
             {t.inputsHeading}
           </h2>
           <div>
-            <label id="trade-label" className="mb-2 block text-sm font-medium">
+            <label id="trade-label" className="mb-2 block text-sm font-medium text-foreground">
               {t.trade}
             </label>
-            {/* items lets the trigger show the translated label, not the key. */}
             <Select items={tradeItems} value={trade} onValueChange={handleTradeChange}>
-              <SelectTrigger className="w-full" aria-labelledby="trade-label">
+              <SelectTrigger className="w-full bg-white" aria-labelledby="trade-label">
                 <SelectValue placeholder={t.selectTrade} />
               </SelectTrigger>
               <SelectContent>
@@ -250,7 +250,7 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
             <div>
               <label
                 htmlFor="missed-calls"
-                className="mb-2 block text-sm font-medium"
+                className="mb-2 block text-sm font-medium text-foreground"
               >
                 {t.missedCalls}
               </label>
@@ -261,6 +261,7 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
                 min={0}
                 max={MAX_MISSED_CALLS_PER_WEEK}
                 value={calls}
+                className="bg-white"
                 onChange={handleNumberChange(
                   setCalls,
                   MAX_MISSED_CALLS_PER_WEEK
@@ -270,7 +271,7 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
             <div>
               <label
                 htmlFor="average-job-value"
-                className="mb-2 block text-sm font-medium"
+                className="mb-2 block text-sm font-medium text-foreground"
               >
                 {t.averageJobValue}
               </label>
@@ -281,6 +282,7 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
                 min={0}
                 max={MAX_AVERAGE_JOB_VALUE}
                 value={jobValue}
+                className="bg-white"
                 onChange={handleNumberChange(
                   setJobValue,
                   MAX_AVERAGE_JOB_VALUE
@@ -289,16 +291,16 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-border/50 pt-4">
+          <div className="flex flex-col gap-5 border-t border-slate-900/[0.06] pt-5">
             <div>
               <div className="mb-2 flex justify-between">
                 <label
                   id="opportunity-rate-label"
-                  className="text-sm font-medium"
+                  className="text-sm font-medium text-foreground"
                 >
                   {t.opportunityRate}
                 </label>
-                <span className="text-sm text-muted-foreground">
+                <span className="font-mono text-sm font-semibold text-primary">
                   {oppRate}%
                 </span>
               </div>
@@ -315,10 +317,10 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
 
             <div>
               <div className="mb-2 flex justify-between">
-                <label id="booking-rate-label" className="text-sm font-medium">
+                <label id="booking-rate-label" className="text-sm font-medium text-foreground">
                   {t.bookingRate}
                 </label>
-                <span className="text-sm text-muted-foreground">
+                <span className="font-mono text-sm font-semibold text-primary">
                   {bookRate}%
                 </span>
               </div>
@@ -336,13 +338,13 @@ export function MissedCallCalculator({ locale = "en" }: { locale?: Locale }) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-center gap-6 bg-beige p-6 md:p-8 lg:col-span-5">
+      <div className="flex flex-col justify-center gap-6 border-t border-slate-900/[0.06] bg-gradient-to-br from-[#EEF2FF]/90 via-white/80 to-[#ECFEFF]/80 p-6 md:p-8 lg:col-span-5 lg:border-t-0 lg:border-l">
         <div aria-live="polite">
           <h3 className="eyebrow">{t.monthlyRevenue}</h3>
-          <div className="ph-mask mt-4 font-heading text-5xl font-medium tracking-[-0.05em] text-foreground tabular-nums md:text-6xl">
+          <div className="ph-mask mt-4 font-heading text-5xl font-semibold tracking-[-0.04em] text-foreground tabular-nums md:text-6xl">
             {formatCurrency(revenueAtRiskMonthly)}
           </div>
-          <p className="ph-mask mt-4 text-base leading-6 text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground">
+          <p className="ph-mask mt-4 text-base leading-relaxed text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground">
             {t.yearlyResult(
               formatCurrency(revenueAtRiskYearly),
               new Intl.NumberFormat(numberFormatLocales[locale], {

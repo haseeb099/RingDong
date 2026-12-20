@@ -37,12 +37,6 @@ export type GeneralScenesCopy = {
     outcomes: { booked: string; rescheduled: string; message: string }
   }
   about: {
-    repo: string
-    repoBlurb: string
-    license: string
-    cloud: string
-    yourServer: string
-    sameCode: string
     businessTypes: string[]
     answersFor: string
   }
@@ -112,12 +106,6 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Booked", rescheduled: "Rescheduled", message: "Message for the team" },
     },
     about: {
-      repo: "ringdong/ringdong",
-      repoBlurb: "Open-source AI receptionist",
-      license: "MIT License",
-      cloud: "RINGTOZ Cloud",
-      yourServer: "Your server",
-      sameCode: "Same code",
       businessTypes: ["Salons and spas", "Dental offices", "Home services", "Property managers"],
       answersFor: "Answers for",
     },
@@ -154,12 +142,6 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Réservé", rescheduled: "Reporté", message: "Message pour l'équipe" },
     },
     about: {
-      repo: "ringdong/ringdong",
-      repoBlurb: "Réceptionniste IA open source",
-      license: "Licence MIT",
-      cloud: "RINGTOZ Cloud",
-      yourServer: "Votre serveur",
-      sameCode: "Même code",
       businessTypes: ["Salons et spas", "Cliniques dentaires", "Services à domicile", "Gestion immobilière"],
       answersFor: "Répond pour",
     },
@@ -196,12 +178,6 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Reservada", rescheduled: "Cambiada", message: "Mensaje para el equipo" },
     },
     about: {
-      repo: "ringdong/ringdong",
-      repoBlurb: "Recepcionista con IA de código abierto",
-      license: "Licencia MIT",
-      cloud: "RINGTOZ Cloud",
-      yourServer: "Su servidor",
-      sameCode: "El mismo código",
       businessTypes: ["Salones y spas", "Consultorios dentales", "Servicios del hogar", "Administración de inmuebles"],
       answersFor: "Contesta para",
     },
@@ -238,12 +214,6 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Zakazano", rescheduled: "Pomereno", message: "Poruka za tim" },
     },
     about: {
-      repo: "ringdong/ringdong",
-      repoBlurb: "AI recepcioner otvorenog koda",
-      license: "MIT licenca",
-      cloud: "RINGTOZ Cloud",
-      yourServer: "Vaš server",
-      sameCode: "Isti kod",
       businessTypes: ["Saloni i spa centri", "Stomatološke ordinacije", "Usluge u domu", "Upravljanje nekretninama"],
       answersFor: "Odgovara za",
     },

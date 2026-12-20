@@ -5,13 +5,10 @@ import {
   CalendarCheck,
   CalendarClock,
   CalendarX,
-  Cloud,
-  FolderGit,
   House,
   MessageSquareText,
   Moon,
   Scissors,
-  Server,
   ShieldCheck,
   Stethoscope,
   type LucideIcon,
@@ -26,8 +23,8 @@ import { getGeneralScenesCopy } from "./general-copy"
 
 // Scenes for the salons and about pages, which the shared product scenes
 // don't cover: a stylist's day, the people a client can book, a moved
-// appointment, a service menu, calls after closing, the code, and the
-// businesses RINGTOZ answers for.
+// appointment, a service menu, calls after closing, and the businesses
+// RINGTOZ answers for.
 
 export type GeneralSceneName =
   | "salonDay"
@@ -35,7 +32,6 @@ export type GeneralSceneName =
   | "reschedule"
   | "serviceMenu"
   | "eveningCalls"
-  | "repo"
   | "businessTypes"
 
 type SceneProps = { locale: Locale }
@@ -286,42 +282,6 @@ function EveningCallsScene({ locale }: SceneProps) {
   )
 }
 
-/** The open-source repository, running on RINGTOZ Cloud or your own server. */
-function RepoScene({ locale }: SceneProps) {
-  const t = getGeneralScenesCopy(locale).about
-  return (
-    <Scene width={470} height={290} tilt="flat">
-      <Place x={55} y={0}>
-        <Tile className="w-[22.5rem]" innerClassName="space-y-3 p-4">
-          <Row icon={<IconDot icon={FolderGit} />} title={t.repo} detail={t.repoBlurb} />
-          <span className="flex flex-wrap gap-1.5">
-            <Chip>{t.license}</Chip>
-            <Chip>TypeScript</Chip>
-            <Chip>PostgreSQL</Chip>
-          </span>
-        </Tile>
-      </Place>
-      <Connector x={235} y={136} length={40} vertical />
-      <Connector x={110} y={176} length={250} />
-      <Connector x={110} y={176} length={22} vertical />
-      <Connector x={360} y={176} length={22} vertical />
-      <Place x={235} y={166} className="-translate-x-1/2">
-        <Chip className="bg-white text-[0.6875rem] shadow-[0_1px_2px_oklch(0_0_0/8%)]">{t.sameCode}</Chip>
-      </Place>
-      <Place x={0} y={198}>
-        <Tile accent className="w-[13.5rem] rounded-[1.4rem] p-1.5" innerClassName="rounded-[1rem] px-3 py-2.5">
-          <Row icon={<IconDot icon={Cloud} />} title={t.cloud} />
-        </Tile>
-      </Place>
-      <Place x={250} y={198}>
-        <Tile className="w-[13.5rem] rounded-[1.4rem] p-1.5" innerClassName="rounded-[1rem] px-3 py-2.5">
-          <Row icon={<IconDot icon={Server} />} title={t.yourServer} />
-        </Tile>
-      </Place>
-    </Scene>
-  )
-}
-
 /** The kinds of business RINGTOZ answers for, as a grid of tiles. */
 function BusinessTypesScene({ locale }: SceneProps) {
   const t = getGeneralScenesCopy(locale).about
@@ -355,7 +315,6 @@ const generalScenes = {
   reschedule: RescheduleScene,
   serviceMenu: ServiceMenuScene,
   eveningCalls: EveningCallsScene,
-  repo: RepoScene,
   businessTypes: BusinessTypesScene,
 } satisfies Record<GeneralSceneName, (props: SceneProps) => ReactNode>
 

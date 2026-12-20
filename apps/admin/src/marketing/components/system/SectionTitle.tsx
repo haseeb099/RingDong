@@ -13,12 +13,26 @@ type SectionTitleProps = {
   className?: string
 }
 
-/** A section's mono eyebrow, heading and optional intro. */
-export function SectionTitle({ eyebrow, lines, children, intro, centered, as: Heading = "h2", className }: SectionTitleProps) {
+/** A section's mono eyebrow badge, heading and optional intro. */
+export function SectionTitle({
+  eyebrow,
+  lines,
+  children,
+  intro,
+  centered,
+  as: Heading = "h2",
+  className,
+}: SectionTitleProps) {
   return (
     <div className={cn(centered && "mx-auto text-center", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <Heading className={cn(eyebrow && "mt-4", Heading === "h1" ? "display-heading" : "section-heading")}>
+      <Heading
+        className={cn(
+          eyebrow && "mt-3.5",
+          Heading === "h1" ? "display-heading" : "section-heading",
+          "text-foreground"
+        )}
+      >
         {lines
           ? lines.map((line, index) => (
               <span key={line}>

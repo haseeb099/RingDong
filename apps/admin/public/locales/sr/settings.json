@@ -108,7 +108,7 @@
       "openingPortal": "Otvaranje naplate..."
     },
     "planLabels": {
-      "selfHost": "Samostalno hostovanje",
+      "selfHost": "Neograničeno",
       "freeCloud": "Free",
       "freeCloudCard": "Free paket",
       "starter": "Starter",
@@ -146,7 +146,7 @@
     },
     "currentPlan": {
       "title": "Vaš paket",
-      "description": "Naplata važi samo za radne prostore u oblaku. Uz samostalno hostovanje dobijate ceo proizvod sa sopstvenim provajderima.",
+      "description": "Vaš plan i šta obuhvata.",
       "planLabel": "Trenutni paket",
       "monthlyChargeValue": "{{amount}}/mes.",
       "freeLabel": "Besplatno",
@@ -158,7 +158,7 @@
       "billingContactMissing": "Još nema kontakta za naplatu.",
       "subscriptionStateTitle": "Pretplata",
       "billingPeriod": "Trenutni period se resetuje {{resetAt}}",
-      "selfHostNotice": "Samostalno hostovani radni prostori koriste Vaše provajdere. Nema ograničenja potrošnje ni naplate.",
+      "selfHostNotice": "Ovaj radni prostor nema ograničenja potrošnje ni naplatu.",
       "enterpriseNotice": "Vaš Enterprise ugovor određuje potrošnju i ograničenja.",
       "proNotice": "Uključeni iznos se resetuje svakog meseca. Potrošnja preko njega naplaćuje se po ceni prekoračenja.",
       "monthlySuffix": "/ mesečno",

@@ -8,7 +8,7 @@ Images are published by `.github/workflows/public-images.yml` to:
 - `ghcr.io/haseeb099/ringdong-admin`
 - `ghcr.io/haseeb099/ringdong-worker`
 
-A push to `main` that passes CI tags `latest`. See [Deploy RINGTOZ on Railway](railway.md).
+A push to `main` that passes CI tags `latest`. RINGTOZ's Railway services run those images; see [Deploy RINGTOZ on Railway](railway.md).
 
 ## Roll back to the previous release
 

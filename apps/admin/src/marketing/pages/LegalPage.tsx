@@ -1,5 +1,6 @@
 import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { getCopy, getRouteSeo, localeTag, localizePath, type Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { getLegalDocument, type LegalKind } from "@/marketing/lib/legal"
@@ -45,15 +46,16 @@ export function LegalPage({ locale, kind }: { locale: Locale; kind: LegalKind })
     <>
       <PageJsonLd seo={seo} />
       <Navbar locale={locale} />
-      <main id="main-content" tabIndex={-1} className="bg-background text-foreground">
-        <section>
-          <div className="mx-auto max-w-6xl px-6 pt-10 pb-4 md:pt-11 md:pb-6">
+      <main id="main-content" tabIndex={-1} className="relative overflow-hidden bg-background text-foreground">
+        <AtmosphericBackdrop variant="hero" className="max-h-[28rem]" />
+        <section className="relative">
+          <div className="mx-auto max-w-6xl px-6 pt-12 pb-6 md:pt-16 md:pb-8">
             <p className="eyebrow">{eyebrow(locale, "legal.hero")}</p>
             <h1 className="display-heading mt-4">
               {t.h1}
             </h1>
-            <p className="mt-4 text-sm text-muted-foreground">{t.updated}</p>
-            <p className="mt-6 max-w-3xl text-lg leading-[1.6] text-muted-foreground">
+            <p className="mt-4 text-sm font-medium text-muted-foreground">{t.updated}</p>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
               {t.intro}
             </p>
             {t.notice && (
@@ -64,18 +66,22 @@ export function LegalPage({ locale, kind }: { locale: Locale; kind: LegalKind })
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-10 px-6 pt-8 pb-20 md:grid-cols-[220px_1fr] md:pt-12 md:pb-30">
+        <section className="relative mx-auto grid max-w-6xl gap-8 px-6 pt-6 pb-20 md:grid-cols-[240px_1fr] md:pt-10 md:pb-30">
           <aside className="hidden md:block">
-            <nav className="sticky top-24 max-h-[calc(100vh-8rem)] space-y-2 overflow-y-auto pr-2 text-sm text-muted-foreground">
+            <nav className="glass-subtle sticky top-24 max-h-[calc(100vh-8rem)] space-y-1.5 overflow-y-auto rounded-2xl p-4 text-sm text-muted-foreground">
               {t.sections.map((section) => (
-                <a key={section.id} className="block hover:text-foreground" href={`#${section.id}`}>
+                <a
+                  key={section.id}
+                  className="block rounded-lg px-2.5 py-1.5 transition-colors hover:bg-white hover:text-foreground"
+                  href={`#${section.id}`}
+                >
                   {section.nav}
                 </a>
               ))}
             </nav>
           </aside>
 
-          <article className="legal-copy min-w-0 max-w-none">
+          <article className="legal-copy min-w-0 max-w-none rounded-3xl border border-slate-900/[0.06] bg-white p-7 shadow-xs md:p-11">
             {t.sections.map((section) => (
               <section key={section.id} id={section.id}>
                 <h2>{section.title}</h2>

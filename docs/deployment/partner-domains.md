@@ -4,7 +4,7 @@
 
 
 
-Partners reach their dashboards on a subdomain of the partner base domain, such as `acme.receptionistportal.com`. They can also connect a subdomain of their own website, such as `app.acmeagency.com`: on a paid tier while the deployment sells tiers, and on any tier otherwise. This page covers what you set up once per deployment: Cloudflare for SaaS and Traefik on the cloud's Dokploy server, and Caddy on a self-hosted Compose server. After that, the admin and the worker add, check and remove each partner's domain on their own, as [A partner's own domain](../branding.md#a-partners-own-domain) describes.
+Partners reach their dashboards on a subdomain of the partner base domain, such as `acme.receptionistportal.com`. They can also connect a subdomain of their own website, such as `app.acmeagency.com`: on a paid tier while the deployment sells tiers, and on any tier otherwise. This page covers what you set up once per deployment: Cloudflare for SaaS and Traefik on the cloud's Dokploy server, and Caddy on a Docker Compose server. After that, the admin and the worker add, check and remove each partner's domain on their own, as [A partner's own domain](../branding.md#a-partners-own-domain) describes.
 
 ## On the cloud
 
@@ -83,7 +83,7 @@ Test the setup with a domain you control:
 4. Open the domain over HTTPS. You should see the partner's sign-in page under the partner's brand.
 5. Remove the domain on the same page, and confirm that the custom hostname leaves Cloudflare's **Custom Hostnames** list.
 
-## On a self-hosted Compose server
+## On a Docker Compose server
 
 Compose's Caddy serves HTTPS for the dashboard and every partner hostname itself, and gets each certificate the first time someone visits the hostname. `docker-compose.tls.yml` turns that on: it mounts `docker/caddy/Caddyfile.tls` and publishes port 443. Without it, Caddy serves plain HTTP from `docker/caddy/Caddyfile` and publishes no port 443, for local use or for a server behind another HTTPS proxy.
 
@@ -96,7 +96,7 @@ Before it issues a certificate, Caddy asks `http://admin:3000/api/tls/ask?domain
 
 Partners point a CNAME record at `PARTNER_DOMAIN_CNAME_TARGET`, which defaults to the hostname in `APP_BASE_URL`, and add the TXT record the console shows. The worker marks a domain verified once every address it resolves to is one of the target's and the TXT record holds the domain's token. The TXT record keeps a partner from taking a hostname that reaches the server for another reason, such as a wildcard record under your own domain. Compose's Caddy healthcheck calls `/api/health/live` over plain HTTP, which `Caddyfile.tls` keeps answering on port 80 while it moves everything else to HTTPS.
 
-When Turnstile is configured, list the partner base domain among the widget's hostnames, as on the cloud. Without `PARTNER_BASE_DOMAIN`, a partner's invitations link to its own domain, so list each partner's domain once it goes live. [Deploy with Docker Compose](../../mintlify/self-hosting/docker-compose.mdx#serve-https-from-caddy) has the self-hoster's version of these steps.
+When Turnstile is configured, list the partner base domain among the widget's hostnames, as on the cloud. Without `PARTNER_BASE_DOMAIN`, a partner's invitations link to its own domain, so list each partner's domain once it goes live.
 
 ## Google Calendar and Instagram
 

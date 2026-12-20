@@ -25,9 +25,9 @@ export function isSharedSmsSender(phone: string | null | undefined): boolean {
  * business texts from the shared sender, TELEPHONY_ALERT_SMS_FROM, which is
  * toll-free and reaches only +1 numbers. A cloud business with its own SMS
  * number outside +1, such as a UK or Australian mobile, texts from that
- * number instead, so its local callers and team get texts. A self-hosted
- * business texts from its own active SMS-enabled number, which the operator
- * registers for texting. Null when there's no sender.
+ * number instead, so its local callers and team get texts. A local or test
+ * business outside production texts from its own active SMS-enabled number.
+ * Null when there's no sender.
  */
 export async function resolveSmsSender(tx: DatabaseTransaction, businessId: string): Promise<string | null> {
   if (await isSelfHostedBusiness(tx, businessId)) return await businessSmsNumber(tx, businessId);
@@ -35,8 +35,13 @@ export async function resolveSmsSender(tx: DatabaseTransaction, businessId: stri
   return own && !own.startsWith("+1") ? own : sharedSmsSender();
 }
 
-/** Self-hosted means the self-hosted plan, or, without a billing account, a deployment mode other than cloud. */
+/**
+ * A local or test business that texts from its own number: the unlimited
+ * plan, or, without a billing account, a deployment mode other than cloud.
+ * Never true in production, where every business is cloud.
+ */
 export async function isSelfHostedBusiness(tx: DatabaseTransaction, businessId: string): Promise<boolean> {
+  if (process.env.NODE_ENV === "production") return false;
   const account = (await tx.select({ plan: billingAccounts.plan }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)).limit(1))[0];
   const business = (await tx.select({ deploymentMode: businesses.deploymentMode }).from(businesses).where(eq(businesses.id, businessId)).limit(1))[0];
   return account?.plan ? account.plan === "self_hosted_standard" : business?.deploymentMode !== "cloud";

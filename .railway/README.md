@@ -1,6 +1,6 @@
 # Railway infrastructure
 
-`railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. Do not run `railway config apply` against that project. [Deploy RINGTOZ on Railway](../docs/deployment/railway.md) is the deployment this repository publishes.
+`railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. Do not run `railway config apply` against that project. [Deploy RINGTOZ on Railway](../docs/deployment/railway.md) describes RINGTOZ's hosted production deployment.
 
 `railway.ts` owns the resources for the LobbyStack project (`lobbystack`, id `af0a130e-7b02-4fc0-94ef-b0ac45a0a0a6`) in the `staging` and `production` environments. It rejects any other project or environment. It uses the pinned `railway/iac` software development kit (SDK), not legacy per-service Config as Code.
 
@@ -26,7 +26,7 @@ Change these values only when you mean to. The setting applies on the next deplo
 
 ## Production application releases
 
-CI publishes `ghcr.io/haseeb099/ringdong-migrator`, `ghcr.io/haseeb099/ringdong-admin` and `ghcr.io/haseeb099/ringdong-worker` after `main` passes its checks. Redeploy those images yourself. Nothing in this repository releases to LobbyStack's hosts.
+CI publishes `ghcr.io/haseeb099/ringdong-migrator`, `ghcr.io/haseeb099/ringdong-admin` and `ghcr.io/haseeb099/ringdong-worker` after `main` passes its checks. The RINGTOZ team redeploys those images on Railway. Nothing in this repository releases to LobbyStack's hosts.
 
 ## Definition notes
 
@@ -38,7 +38,7 @@ After you apply the production source rollout, the parser should report no produ
 
 ## Services
 
-`template.ts` is the service graph for a RINGTOZ Railway project. Railway's CLI and API can't apply a template, so create the services in your own Railway account and keep this file in step with them. Do not deploy [railway.com/deploy/lobbystack](https://railway.com/deploy/lobbystack). That template id (`c85ce52d-09f7-434e-a3ee-be1da2755622`) is LobbyStack's, and it installs their images.
+`template.ts` is the service graph for RINGTOZ's Railway project. Railway's CLI and API can't apply a template, so create the services in RINGTOZ's Railway account and keep this file in step with them. Do not deploy [railway.com/deploy/lobbystack](https://railway.com/deploy/lobbystack). That template id (`c85ce52d-09f7-434e-a3ee-be1da2755622`) is LobbyStack's, and it installs their images.
 
 `migrate`, `admin` and `worker` run `ghcr.io/haseeb099/ringdong-migrator:latest`, `ghcr.io/haseeb099/ringdong-admin:latest` and `ghcr.io/haseeb099/ringdong-worker:latest`. `public-images.yml` pushes those images after each commit to `main` that passes its checks. `autoUpdates` is null, so Railway does not redeploy on a nightly schedule. Redeploy when you want a new build.
 
@@ -48,6 +48,8 @@ If a service still runs `ghcr.io/lobbystack/lobbystack-*:latest` or `morencyr/lo
 
 Update the template when you add or remove a service or a variable in `railway.ts`. Mark a user-supplied value as optional unless every deployment needs it. Generate secrets in the template with `${{secret(64)}}`.
 
-The admin's `APP_BASE_URL` is the template's only public URL. Every other URL variable references it, with `${{APP_BASE_URL}}` on the admin and `${{admin.APP_BASE_URL}}` or another `admin` variable on the worker, so a custom domain needs one change. Keep new URL variables on that pattern. The self-hosting overview in `mintlify/` lists the variables a deployer sets after deploying; update it in all three languages when you change them.
+The admin's `APP_BASE_URL` is the template's only public URL. Every other URL variable references it, with `${{APP_BASE_URL}}` on the admin and `${{admin.APP_BASE_URL}}` or another `admin` variable on the worker, so a custom domain needs one change. Keep new URL variables on that pattern.
+
+`DEPLOYMENT_MODE` is `cloud` on every service. Production refuses to start with any other value.
 
 The `migrate` service runs migrations as the `postgres` superuser, like Docker Compose. `0000_roles.sql` creates the application roles, and `bootstrap` gives them logins. Every other service connects as a scoped role.

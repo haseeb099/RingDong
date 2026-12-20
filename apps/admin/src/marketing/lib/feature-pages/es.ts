@@ -684,11 +684,11 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿Tengo que registrar un número para enviar SMS?",
         answer:
-          "No. En RINGTOZ cloud, los SMS salen de un número gratuito que RINGTOZ posee y ha verificado. Una instalación autoalojada envía desde su propio número de Twilio.",
+          "No. Los SMS salen de un número gratuito que RINGTOZ posee y ha verificado.",
       },
       {
         question: "¿A qué países puede enviar SMS RINGTOZ?",
-        answer: "Estados Unidos, Canadá y Puerto Rico en RINGTOZ cloud.",
+        answer: "Estados Unidos, Canadá y Puerto Rico.",
       },
       {
         question: "¿Mis clientes tienen que aceptar los SMS para reservar?",

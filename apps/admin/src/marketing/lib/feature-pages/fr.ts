@@ -691,11 +691,11 @@ export const featurePagesFr: FeaturePagesCopy = {
       {
         question: "Dois-je enregistrer un numéro pour envoyer des SMS ?",
         answer:
-          "Non. Sur RINGTOZ cloud, les SMS partent d’un numéro sans frais que RINGTOZ possède et a fait vérifier. Un déploiement auto-hébergé envoie depuis son propre numéro Twilio.",
+          "Non. Les SMS partent d’un numéro sans frais que RINGTOZ possède et a fait vérifier.",
       },
       {
         question: "Dans quels pays RINGTOZ peut-il envoyer des SMS ?",
-        answer: "Aux États-Unis, au Canada et à Porto Rico, sur RINGTOZ cloud.",
+        answer: "Aux États-Unis, au Canada et à Porto Rico.",
       },
       {
         question: "Les clients doivent-ils accepter les SMS pour réserver ?",

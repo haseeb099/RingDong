@@ -17,7 +17,6 @@ const icons: Record<SetupPromptId, string> = {
   saas: "code",
   "white-label": "palette",
   partner: "store",
-  "self-host": "server",
 };
 
 /** The prompt's card for one language, as the MDX snippet the docs pages import. */

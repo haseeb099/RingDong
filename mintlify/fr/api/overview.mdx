@@ -21,8 +21,6 @@ Le `channel` d'une règle la limite à `voice`, `sms`, `web_chat` ou `instagram`
 https://app.ringtoz.com/api/v1
 ```
 
-Sur un déploiement auto-hébergé, utilisez votre `APP_BASE_URL` suivie de `/api/v1`.
-
 ## Faire votre première requête
 
 <Steps>
@@ -32,7 +30,7 @@ Sur un déploiement auto-hébergé, utilisez votre `APP_BASE_URL` suivie de `/ap
   <Step title="Appeler l'API">
     ```bash
     curl https://app.ringtoz.com/api/v1/business \
-      -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+      -H "Authorization: Bearer $RINGTOZ_API_KEY"
     ```
   </Step>
 </Steps>

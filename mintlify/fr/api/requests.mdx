@@ -21,7 +21,7 @@ Les filtres de liste, comme `status`, `starts_after`, `starts_before` et `contac
 
 ```bash
 curl "https://app.ringtoz.com/api/v1/contacts?limit=50&cursor=your_next_cursor" \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  -H "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 `GET /services`, `GET /staff`, `GET /availability` et `GET /webhooks` renvoient tous les éléments sur une seule page.
@@ -43,7 +43,7 @@ Pour lister les appels d'hier d'une entreprise située à Toronto :
 
 ```bash
 curl "https://app.ringtoz.com/api/v1/calls?started_after=2026-09-26T00:00:00-04:00&started_before=2026-09-27T00:00:00-04:00" \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  -H "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 Encodez le `+` d'un décalage comme `+01:00` sous la forme `%2B01:00` dans l'URL.
@@ -70,7 +70,7 @@ Une erreur réseau peut vous laisser dans le doute : la requête a-t-elle foncti
 
 ```bash
 curl https://app.ringtoz.com/api/v1/appointments \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+  -H "Authorization: Bearer $RINGTOZ_API_KEY" \
   -H "Idempotency-Key: 7d4a6c6e-booking-for-order-1182" \
   -H "Content-Type: application/json" \
   -d '{"service_id":"df8a2c34-d306-4292-a055-1b739ef74991","starts_at":"2026-09-29T09:30:00-04:00","contact_phone":"+14165550134"}'
@@ -116,7 +116,7 @@ Les erreurs ont toutes la même forme :
 | 422 | `idempotency_key_reused` | La `Idempotency-Key` a déjà servi avec un corps différent. |
 | 429 | `rate_limited` | La clé a fait trop de requêtes. Attendez le nombre de secondes indiqué par `Retry-After`. |
 | 503 | `rate_limit_unavailable` | RINGTOZ ne peut pas vérifier la limite de débit pour le moment. Réessayez dans un instant. |
-| 503 | `phone_numbers_unavailable` | Le déploiement n'a pas de fournisseur de téléphonie : il ne peut ni chercher ni acheter de numéros. |
+| 503 | `phone_numbers_unavailable` | RINGTOZ ne peut pas chercher ni acheter de numéros pour le moment. Réessayez plus tard. |
 | 500 | `internal_error` | Une erreur s'est produite du côté de RINGTOZ. Le message contient une référence à transmettre au soutien. |
 
 ## Réserver par l'API
@@ -126,7 +126,7 @@ L'API suit les mêmes règles que l'agent IA :
 - `POST /appointments` et `POST /appointments/{appointment_id}/reschedule` fonctionnent seulement quand le `booking_mode` de l'entreprise vaut `instant`. Lisez-le avec `GET /business`.
 - L'heure demandée doit être dans les heures d'ouverture, éviter les fermetures et les autres rendez-vous, et être libre dans un Google Calendar connecté. Quand RINGTOZ ne peut pas confirmer que le calendrier est à jour, il considère ce créneau comme occupé.
 - Un jour peut avoir plusieurs plages d'ouverture, comme de 09:00 à 12:00 et de 13:00 à 17:00. Envoyez chacune comme une entrée distincte dans `hours`. Une entreprise sans heures d'ouverture n'a aucun créneau réservable.
-- Les nouvelles réservations se synchronisent avec le calendrier connecté et mettent en file d'attente les textos habituels de confirmation et de rappel. RINGTOZ ne les envoie qu'aux contacts qui ont accepté de recevoir des textos. Sur une instance auto-hébergée, passez `"sms_consent": true` quand le client a donné son accord pendant la réservation. Sur RINGTOZ Cloud, les textos partent du numéro partagé de RINGTOZ, et seul l'agent peut recueillir ce consentement, pendant un appel : `sms_consent` n'a donc aucun effet.
+- Les nouvelles réservations se synchronisent avec le calendrier connecté et mettent en file d'attente les textos habituels de confirmation et de rappel. RINGTOZ ne les envoie qu'aux contacts qui ont accepté de recevoir des textos. Les textos partent du numéro partagé de RINGTOZ, et seul l'agent peut recueillir ce consentement, pendant un appel : `sms_consent` n'a donc aucun effet.
 - Si vous changez le `phone` d'un contact avec `PATCH /contacts/{contact_id}`, RINGTOZ retire son accord pour recevoir des textos, puisqu'il l'avait donné pour l'ancien numéro. Un contact qui s'est désabonné le reste.
 - Pour réserver avec une personne précise, passez `staff_id`. Sans ce champ, RINGTOZ choisit un membre du personnel libre qui offre le service.
 - L'annulation fonctionne dans tous les modes de réservation. Annuler un rendez-vous déjà annulé le renvoie sans changement. Quand vous annulez un rendez-vous à venir et que le client a accepté de recevoir des textos, RINGTOZ lui envoie un texto pour le prévenir.

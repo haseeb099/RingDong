@@ -1,12 +1,11 @@
 {
   "name": "ringtoz",
-  "description": "Install, run and troubleshoot a self-hosted RINGTOZ with Docker and an OpenAI API key, then add a phone number",
+  "description": "Set up a RINGTOZ AI receptionist account, connect the MCP server, get the agent to a test call, then add a phone number",
   "author": {
     "name": "RINGTOZ",
     "url": "https://ringtoz.com"
   },
-  "homepage": "https://docs.ringtoz.com/self-hosting/quickstart",
-  "repository": "https://github.com/haseeb099/RingDong",
+  "homepage": "https://docs.ringtoz.com/quickstart",
   "license": "MIT",
-  "keywords": ["ringtoz", "self-hosting", "docker", "ai-receptionist", "voice-agent"]
+  "keywords": ["ringtoz", "ai-receptionist", "voice-agent", "mcp"]
 }

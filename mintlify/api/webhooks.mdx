@@ -46,7 +46,7 @@ You can add endpoints in the dashboard or with the API.
 
     ```bash
     curl https://app.ringtoz.com/api/v1/webhooks \
-      -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+      -H "Authorization: Bearer $RINGTOZ_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"url":"https://example.com/hooks/ringtoz","events":["appointment.booked","call.completed"]}'
     ```
@@ -103,7 +103,7 @@ The signature covers `{webhook-id}.{webhook-timestamp}.{raw body}`, keyed with t
 ```ts
 import { Webhook } from "standardwebhooks";
 
-const webhook = new Webhook(process.env.LOBBYSTACK_WEBHOOK_SECRET!);
+const webhook = new Webhook(process.env.RINGTOZ_WEBHOOK_SECRET!);
 
 export async function POST(request: Request) {
   const body = await request.text();
@@ -134,4 +134,4 @@ Click **Rotate secret** on the endpoint. The old secret stops working right away
 
 ## Network rules
 
-Endpoints must use `https://` and resolve to a public address. RINGTOZ refuses URLs that point to private, loopback, link-local or cloud metadata addresses, both when you save the endpoint and on every delivery. Self-hosted deployments follow the same rule.
+Endpoints must use `https://` and resolve to a public address. RINGTOZ refuses URLs that point to private, loopback, link-local or cloud metadata addresses, both when you save the endpoint and on every delivery.

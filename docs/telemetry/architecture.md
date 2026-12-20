@@ -22,7 +22,7 @@ Business outcomes are written through `recordProductEvent` to PostgreSQL after t
 
 Operational billing, outbox, and service events are durable. Do not introduce another capture path. `pnpm telemetry:coverage` checks producer presence and transport ownership.
 
-Both transports validate required properties. Development and self-hosted runtimes throw on invalid events. Cloud runtimes preserve customer data, report `telemetry.validation_failed`, and continue.
+Both transports validate required properties. Runtimes outside `cloud` mode, which means development and tests, throw on invalid events. Cloud runtimes preserve customer data, report `telemetry.validation_failed`, and continue.
 
 ## Propagate traces
 

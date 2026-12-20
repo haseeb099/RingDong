@@ -58,14 +58,13 @@ describe("navbar auth links", () => {
     for (const link of dashboards) expect(link.getAttribute("href")).toBe("https://app.ringtoz.com/?lng=fr")
     expect(visibleLinks(mobile)).not.toContain("Connexion")
     expect(visibleLinks(mobile)).not.toContain("Essayer gratuitement")
-    // The desktop bar keeps the signed-out links' room, hidden and left of the
-    // GitHub link, so the nav doesn't move and GitHub stays beside Dashboard.
+    // The desktop bar keeps the signed-out links' room, hidden, so the nav
+    // doesn't move.
     expect(screen.queryByRole("link", { name: "Connexion" })).toBeNull()
     expect(screen.queryByRole("link", { name: "Essayer gratuitement" })).toBeNull()
     const hidden = desktop.querySelector('[aria-hidden="true"][inert]')
     expect(hidden?.className).toContain("invisible")
     expect(hidden?.textContent).toContain("Connexion")
-    const github = within(desktop).getAllByRole("link", { name: "RINGTOZ sur GitHub" })[0]!
-    expect(github.nextElementSibling).toBe(dashboards[0])
+    expect(within(desktop).getAllByRole("link", { name: "Tableau de bord" })[0]).toBe(dashboards[0])
   })
 })

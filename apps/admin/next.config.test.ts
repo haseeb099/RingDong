@@ -176,6 +176,15 @@ describe("moved routes", () => {
   it("sends the partner console's old Stripe page to Payments", async () => {
     expect(await landing("/partner/partner-1/stripe")).toEqual({ destination: "/partner/partner-1/payments", permanent: true });
   });
+
+  it.each(["", "/fr", "/es", "/sr"])("sends the retired marketing pages under %s to their index for good", async (prefix) => {
+    for (const slash of ["", "/"]) {
+      for (const page of ["open-source-ai-receptionist", "self-hosted-ai-receptionist"]) {
+        expect(await landing(`${prefix}/solutions/${page}${slash}`)).toEqual({ destination: `${prefix}/solutions/`, permanent: true });
+      }
+      expect(await landing(`${prefix}/pricing/self-hosted${slash}`)).toEqual({ destination: `${prefix}/pricing/`, permanent: true });
+    }
+  });
 });
 
 describe("request bodies through the proxy", () => {

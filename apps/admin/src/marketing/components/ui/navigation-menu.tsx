@@ -35,7 +35,7 @@ function NavigationMenuList({
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
       className={cn(
-        "group flex flex-1 list-none items-center justify-center gap-1",
+        "group flex flex-1 list-none items-center justify-center gap-0.5",
         className
       )}
       {...props}
@@ -57,7 +57,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex w-max cursor-pointer items-center justify-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 outline-none select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted"
+  "group/navigation-menu-trigger inline-flex w-max cursor-pointer items-center justify-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 outline-none select-none hover:bg-slate-900/[0.05] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-primary/[0.08] data-popup-open:text-primary"
 )
 
 function NavigationMenuTrigger({
@@ -73,7 +73,7 @@ function NavigationMenuTrigger({
     >
       {children}
       <ChevronDownIcon
-        className="size-3.5 transition-transform duration-200 ease-(--ease-out) group-data-popup-open/navigation-menu-trigger:rotate-180"
+        className="size-3.5 opacity-75 transition-transform duration-200 ease-(--ease-out) group-data-popup-open/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.Trigger>
@@ -88,9 +88,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        // Moving to another trigger cross-fades the panels, the new one
-        // sliding in a short way from the side of the trigger left behind.
-        "h-full w-max transition-[opacity,translate] duration-240 ease-(--ease-out) data-ending-style:opacity-0 data-starting-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-12 data-starting-style:data-[activation-direction=right]:translate-x-12 data-ending-style:data-[activation-direction=left]:translate-x-12 data-ending-style:data-[activation-direction=right]:-translate-x-12",
+        "h-full w-max transition-[opacity,translate] duration-240 ease-(--ease-out) data-ending-style:opacity-0 data-starting-style:opacity-0 data-starting-style:data-[activation-direction=left]:-translate-x-10 data-starting-style:data-[activation-direction=right]:translate-x-10 data-ending-style:data-[activation-direction=left]:translate-x-10 data-ending-style:data-[activation-direction=right]:-translate-x-10",
         className
       )}
       {...props}
@@ -101,10 +99,10 @@ function NavigationMenuContent({
 function NavigationMenuPositioner({
   className,
   side = "bottom",
-  sideOffset = 8,
+  sideOffset = 10,
   align = "start",
   alignOffset = 0,
-  // The page's narrowest side margin (px-6), so a shifted panel stops at it.
+  // Keeps every open dropdown inside the page's side margins (px-6 = 24px).
   collisionPadding = 24,
   collisionAvoidance = { side: "none" },
   ...props
@@ -119,17 +117,12 @@ function NavigationMenuPositioner({
         collisionPadding={collisionPadding}
         collisionAvoidance={collisionAvoidance}
         className={cn(
-          // One timing for the popup's entrance and for the size and position
-          // change between triggers, so the two read as one motion. Under
-          // reduced motion the site stylesheet keeps only the opacity
-          // transitions. The ::before strip bridges the gap to the trigger,
-          // so the pointer can cross it without closing the menu.
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-240 ease-(--ease-out) before:absolute data-instant:transition-none data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-2 data-[side=bottom]:before:h-2",
+          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-240 ease-(--ease-out) before:absolute data-instant:transition-none data-[side=bottom]:before:inset-x-0 data-[side=bottom]:before:-top-3 data-[side=bottom]:before:h-3",
           className
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-lg border border-border/70 bg-popover text-popover-foreground shadow-lg transition-[opacity,scale,width,height] duration-240 ease-(--ease-out) outline-none data-ending-style:scale-97 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-97 data-starting-style:opacity-0">
+        <NavigationMenuPrimitive.Popup className="relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-2xl border border-white/90 bg-white/92 text-popover-foreground shadow-[0_0_0_1px_rgba(15,23,42,0.07),0_20px_48px_-12px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl transition-[opacity,scale,width,height] duration-240 ease-(--ease-out) outline-none data-ending-style:scale-97 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-97 data-starting-style:opacity-0">
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden rounded-[inherit]" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
@@ -145,7 +138,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground transition-colors outline-none hover:bg-primary/[0.06] focus-visible:bg-primary/[0.08] [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

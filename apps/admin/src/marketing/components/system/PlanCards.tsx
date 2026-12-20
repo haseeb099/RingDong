@@ -1,11 +1,16 @@
 "use client"
 
+import { isPlanCurrency, planCurrencies, planCurrencySymbol, type PlanCurrency } from "@lobbystack/shared/plan-cards"
 import { CircleCheck } from "lucide-react"
 import { Fragment, useState } from "react"
 
 import { BillingIntervalSwitch, type BillingInterval } from "@/marketing/components/BillingIntervalSwitch"
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/marketing/components/ui/select"
+import { setPlanCurrency, usePlanCurrency } from "@/marketing/lib/plan-currency"
 import { cn } from "@/marketing/lib/utils"
+
+const currencyItems = planCurrencies.map((currency) => ({ value: currency, label: `${currency} ${planCurrencySymbol(currency)}` }))
 
 const billingIntervals: BillingInterval[] = ["monthly", "annual"]
 
@@ -30,28 +35,64 @@ export type PlanCard = {
 }
 
 type PlanCardsProps = {
+  /** The cards in USD, as prerendered HTML shows them. */
   cards: PlanCard[]
-  labels: { monthly: string; annual: string; save: string; billingLabel: string }
+  /** The same cards in each currency. With them, the cards follow the visitor's currency and offer a picker. */
+  cardsByCurrency?: Record<PlanCurrency, PlanCard[]>
+  labels: { monthly: string; annual: string; save: string; billingLabel: string; currencyLabel?: string }
   defaultInterval?: BillingInterval
   /** h2 when the cards sit right under the page's h1, as on the pricing page. */
   headingLevel?: "h2" | "h3"
   className?: string
 }
 
-/** Plan cards under a Monthly / Annual switch, as on the pricing page. */
-export function PlanCards({ cards, labels, defaultInterval = "annual", headingLevel: Heading = "h3", className }: PlanCardsProps) {
+/** Glass pricing plan cards under a Monthly / Annual switch. */
+export function PlanCards({
+  cards: usdCards,
+  cardsByCurrency,
+  labels,
+  defaultInterval = "annual",
+  headingLevel: Heading = "h3",
+  className,
+}: PlanCardsProps) {
   const [interval, setInterval] = useState<BillingInterval>(defaultInterval)
+  const currency = usePlanCurrency()
+  const cards = cardsByCurrency?.[currency] ?? usdCards
   const withDescriptions = cards.some((card) => card.description)
   return (
     <div className={className}>
-      <div className="flex justify-center">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         <BillingIntervalSwitch labels={labels} onChange={setInterval} value={interval} />
+        {cardsByCurrency && (
+          <Select
+            items={currencyItems}
+            value={currency}
+            onValueChange={(value) => {
+              if (isPlanCurrency(value)) setPlanCurrency(value)
+            }}
+          >
+            <SelectTrigger aria-label={labels.currencyLabel} className="bg-white">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {currencyItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </div>
-      <div className={cn("mt-10 grid gap-6 md:grid-cols-2", cards.length >= 4 ? "xl:grid-cols-4" : "lg:grid-cols-3")}>
+      <div
+        className={cn(
+          "mt-10 grid gap-6 md:grid-cols-2",
+          cards.length >= 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"
+        )}
+      >
         {cards.map((card) => {
-          // Both intervals' prices are in the HTML, so a page reader gets each one
-          // with its billing line; the switch shows one. A plan priced the same on
-          // both, like a free one, shows its price once.
+          // Both intervals' prices remain in the HTML for crawlers and screen readers;
+          // the active billing interval toggles visibility cleanly.
           const prices = billingIntervals.filter(
             (shown) =>
               shown === interval ||
@@ -62,23 +103,39 @@ export function PlanCards({ cards, labels, defaultInterval = "annual", headingLe
             <article
               key={card.key}
               className={cn(
-                "flex min-w-0 flex-col rounded-2xl border p-8 xl:p-6",
-                card.highlighted ? "border-primary bg-background ring-1 ring-primary" : "border-border/60 bg-beige"
+                "relative flex min-w-0 flex-col overflow-hidden p-7 xl:p-6",
+                card.highlighted
+                  ? "glass-panel ring-2 ring-primary/85 shadow-[0_20px_48px_-14px_rgba(79,70,229,0.22)]"
+                  : "glass-card"
               )}
             >
-              <Heading className="text-xl font-medium tracking-[-0.02em]">{card.name}</Heading>
+              {card.highlighted && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#4F46E5] via-[#8B5CF6] to-[#06B6D4]"
+                />
+              )}
+              <div className="flex items-center justify-between gap-2">
+                <Heading className="text-xl font-semibold tracking-[-0.02em] text-foreground">
+                  {card.name}
+                </Heading>
+              </div>
               {withDescriptions && (
-                <p className="mt-3 text-base leading-6 text-muted-foreground md:min-h-[4.5rem]">{card.description}</p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground md:min-h-[4.25rem]">
+                  {card.description}
+                </p>
               )}
               {prices.map((shown) => (
                 <Fragment key={`${card.price[shown].amount} ${card.price[shown].note ?? ""}`}>
-                  <div className="mt-4 flex items-baseline gap-1" hidden={shown !== interval}>
-                    <span className="swap-in font-heading text-4xl font-medium tracking-[-0.05em] tabular-nums">
+                  <div className="mt-5 flex items-baseline gap-1.5" hidden={shown !== interval}>
+                    <span className="swap-in font-heading text-4xl font-semibold tracking-[-0.045em] text-foreground tabular-nums">
                       {card.price[shown].amount}
                     </span>
-                    {card.period && <span className="text-sm text-muted-foreground">{card.period}</span>}
+                    {card.period && (
+                      <span className="text-sm font-medium text-muted-foreground">{card.period}</span>
+                    )}
                   </div>
-                  <p className="mt-3 min-h-5 text-sm text-muted-foreground" hidden={shown !== interval}>
+                  <p className="mt-2 min-h-5 text-xs text-muted-foreground" hidden={shown !== interval}>
                     {card.price[shown].note}
                   </p>
                 </Fragment>
@@ -87,21 +144,29 @@ export function PlanCards({ cards, labels, defaultInterval = "annual", headingLe
                 href={card.cta.href}
                 variant={card.highlighted ? "default" : "secondary"}
                 arrow={card.highlighted}
-                className="mt-5 w-full"
+                className="mt-6 w-full"
                 {...card.cta.attributes}
                 data-ph-capture-attribute-billing-interval={interval}
               >
                 {card.cta.label}
               </ButtonLink>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 space-y-3 border-t border-border/70 pt-6">
                 {card.features.map((feature) => {
                   const label = typeof feature === "string" ? feature : feature.label
                   return (
-                    <li key={label} className="flex gap-3 text-base leading-6 text-muted-foreground">
-                      <CircleCheck className="mt-1 size-4 shrink-0 text-beige-foreground" aria-hidden="true" />
+                    <li key={label} className="flex gap-2.5 text-sm leading-6 text-slate-700">
+                      <CircleCheck
+                        className={cn(
+                          "mt-1 size-4 shrink-0",
+                          card.highlighted ? "text-primary" : "text-[#16A34A]"
+                        )}
+                        aria-hidden="true"
+                      />
                       <span>
                         {label}
-                        {typeof feature !== "string" && <span className="block text-sm">{feature.sublabel}</span>}
+                        {typeof feature !== "string" && (
+                          <span className="block text-xs text-muted-foreground">{feature.sublabel}</span>
+                        )}
                       </span>
                     </li>
                   )

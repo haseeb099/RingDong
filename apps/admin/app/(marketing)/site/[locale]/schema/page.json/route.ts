@@ -1,5 +1,6 @@
-import { createSchemaEndpoint } from "@/marketing/seo/seo-graph"
 import type { GraphEntity } from "@jdevalk/seo-graph-core"
+
+import { marketingStaticParams } from "@/marketing/build"
 import { publicPages } from "@/marketing/lib/pages"
 import {
   blogJsonLd,
@@ -11,7 +12,7 @@ import {
   webPageJsonLd,
   webSiteJsonLd,
 } from "@/marketing/lib/seo"
-import { marketingStaticParams } from "@/marketing/build"
+import { createSchemaEndpoint } from "@/marketing/seo/seo-graph"
 
 // Prerendered once, for the unprefixed English site.
 export const dynamic = "force-static";
@@ -47,7 +48,7 @@ export const GET = createSchemaEndpoint({
           ? []
           : [
               {
-                name: page.title.replace(" - RINGTOZ", ""),
+                name: page.title.replace(/\s*[|-]\s*(?:RINGTOZ|RINGTOZ)\s*$/, ""),
                 path: page.path,
               },
             ]),

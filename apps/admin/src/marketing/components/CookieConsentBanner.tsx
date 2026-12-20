@@ -17,8 +17,6 @@ import {
   readCookieConsent,
   writeCookieConsent,
 } from "@/marketing/lib/cookie-consent"
-// Narrow imports: the "@/marketing/i18n" index brings every localized page's
-// copy with it, and this banner is in every page's download.
 import type { Locale } from "@/marketing/i18n/config"
 import { localizePath } from "@/marketing/i18n/routes"
 
@@ -26,7 +24,7 @@ const bannerCopy = {
   en: {
     title: "Cookie settings",
     description:
-      "We use cookies to help this site function, understand service usage, and support marketing efforts.",
+      "We use cookies to keep this site working, measure how pages are used, and improve our service.",
     privacyPrefix: "Read our",
     privacyLink: "Cookie Policy",
     privacySuffix: ".",
@@ -46,7 +44,7 @@ const bannerCopy = {
   es: {
     title: "Configuración de cookies",
     description:
-      "Usamos cookies para que este sitio funcione, entender cómo se usa el servicio y apoyar nuestro marketing.",
+      "Usamos cookies para que este sitio funcione, entender cómo se usa el servicio y mejorar la experiencia.",
     privacyPrefix: "Lea nuestra",
     privacyLink: "Política de cookies",
     privacySuffix: ".",
@@ -56,7 +54,7 @@ const bannerCopy = {
   sr: {
     title: "Podešavanja kolačića",
     description:
-      "Koristimo kolačiće da bi sajt radio, da bismo razumeli kako se usluga koristi i za potrebe marketinga.",
+      "Koristimo kolačiće da bi sajt radio, da bismo razumeli kako se usluga koristi i unapredili iskustvo.",
     privacyPrefix: "Pročitajte našu",
     privacyLink: "Politiku kolačića",
     privacySuffix: ".",
@@ -83,10 +81,6 @@ export function CookieConsentBanner({
       ? undefined
       : window.setTimeout(() => setIsVisible(true), 0)
 
-    // Loading the module is what starts PostHog, in whichever mode the stored
-    // consent implies: anonymous and cookieless while the banner is unanswered,
-    // full tracking once accepted. An undecided visitor is only counted if the
-    // import actually happens, so this cannot be gated on acceptance.
     if (!hasDeclinedAnalytics()) {
       void startPostHog()
     }
@@ -136,13 +130,16 @@ export function CookieConsentBanner({
     >
       <Item
         variant="outline"
-        className="gap-5 rounded-2xl border-border/70 bg-background/95 p-5 shadow-2xl shadow-foreground/10 backdrop-blur-xl"
+        className="glass-panel gap-5 p-5 shadow-2xl"
       >
-        <ItemContent className="gap-3">
-          <ItemTitle className="text-base">{copy.title}</ItemTitle>
-          <ItemDescription className="line-clamp-none">
+        <ItemContent className="gap-2.5">
+          <ItemTitle className="text-base font-semibold text-foreground">{copy.title}</ItemTitle>
+          <ItemDescription className="line-clamp-none text-sm leading-relaxed text-muted-foreground">
             {copy.description} {copy.privacyPrefix}{" "}
-            <a href={localizePath(locale, "/cookie-policy/")}>
+            <a
+              href={localizePath(locale, "/cookie-policy/")}
+              className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+            >
               {copy.privacyLink}
             </a>
             {copy.privacySuffix}
@@ -150,10 +147,10 @@ export function CookieConsentBanner({
         </ItemContent>
 
         <ItemActions className="w-full flex-col items-stretch gap-2 sm:flex-row sm:justify-end">
-          <Button variant="outline" onClick={rejectNonEssential} type="button">
+          <Button variant="outline" size="sm" onClick={rejectNonEssential} type="button">
             {copy.reject}
           </Button>
-          <Button onClick={acceptAll} type="button">
+          <Button size="sm" onClick={acceptAll} type="button">
             {copy.accept}
           </Button>
         </ItemActions>

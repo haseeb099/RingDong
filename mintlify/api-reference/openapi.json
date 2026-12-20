@@ -2999,7 +2999,7 @@
       "post": {
         "operationId": "searchPhoneNumbers",
         "summary": "Find numbers to claim",
-        "description": "Searches the carrier for numbers that take calls; a self-hosted business gets only numbers that also take texts. Each offer expires after 5 minutes. On the cloud, a business on a paid plan gets numbers it buys, and one without a paid plan gets a 409: free trial numbers start only in the dashboard, so offers here always have trial: false. On a deployment that bills partners for tiers, a partner's business gets numbers it buys while its partner pays for a tier, and a 409 otherwise. A partner's platform key also needs phone_numbers:purchase to search and claim for its partner's businesses, on a paid tier. The account a key acts as can search 20 times in 10 minutes, and a partner's platform keys share the same limit; searches refused before that don't count. Send replaces to find a replacement for an active number; a business can replace its number once.",
+        "description": "Searches the carrier for numbers that take calls. Each offer expires after 5 minutes. On the cloud, a business on a paid plan gets numbers it buys, and one without a paid plan gets a 409: free trial numbers start only in the dashboard, so offers here always have trial: false. On a deployment that bills partners for tiers, a partner's business gets numbers it buys while its partner pays for a tier, and a 409 otherwise. A partner's platform key also needs phone_numbers:purchase to search and claim for its partner's businesses, on a paid tier. The account a key acts as can search 20 times in 10 minutes, and a partner's platform keys share the same limit; searches refused before that don't count. Send replaces to find a replacement for an active number; a business can replace its number once.",
         "tags": [
           "Phone numbers"
         ],
@@ -3284,7 +3284,7 @@
       "post": {
         "operationId": "searchExtraPhoneNumbers",
         "summary": "Find extra numbers to buy",
-        "description": "Searches the carrier for numbers a business that has its first number can buy for another of its agents. Starter, Pro and Enterprise sell them, each at the carrier's monthly price for its country and kind with no markup, billed monthly through the extra phone numbers add-on; monthly_price says what each costs. A self-hosted server's cost nothing extra. A business without a paid plan, without a number yet, or a partner's business is a 409. Each offer expires after 5 minutes, and searches count against the same limit as POST /phone-numbers/search. Partner platform keys can't buy extra numbers.",
+        "description": "Searches the carrier for numbers a business that has its first number can buy for another of its agents. Starter, Pro and Enterprise sell them, each at the carrier's monthly price for its country and kind with no markup, billed monthly through the extra phone numbers add-on; monthly_price says what each costs. A business without a paid plan, without a number yet, or a partner's business is a 409. Each offer expires after 5 minutes, and searches count against the same limit as POST /phone-numbers/search. Partner platform keys can't buy extra numbers.",
         "tags": [
           "Phone numbers"
         ],
@@ -19370,7 +19370,7 @@
             "maxLength": 2000
           },
           "sms_consent": {
-            "description": "True only if the customer agreed to receive confirmation and reminder texts. Self-hosted instances only: on RINGTOZ Cloud, texts come from RINGTOZ's shared number, and only the receptionist can collect that consent, on a call.",
+            "description": "True only if the customer agreed to receive confirmation and reminder texts. It counts only when the business texts from its own number. Texts from RINGTOZ's shared number need consent the receptionist collects on a call.",
             "type": "boolean"
           }
         },
@@ -21275,7 +21275,7 @@
                     "missing",
                     "skipped"
                   ],
-                  "description": "skipped: left out through PATCH /onboarding or the dashboard's setup guide. A business on the free plan, or self-hosted, shows plan as skipped."
+                  "description": "skipped: left out through PATCH /onboarding or the dashboard's setup guide. A business on the free plan shows plan as skipped."
                 },
                 "required": {
                   "type": "boolean",
@@ -21828,7 +21828,7 @@
                 "type": "null"
               }
             ],
-            "description": "What the number costs each month, the carrier's price for its country and kind with no markup. Null on a self-hosted server, where extra numbers cost nothing extra."
+            "description": "What the number costs each month, the carrier's price for its country and kind with no markup. Null when the number costs nothing extra."
           },
           "add_on_active": {
             "type": "boolean",
@@ -25043,7 +25043,7 @@
               "type": "string"
             },
             "additionalProperties": {},
-            "description": "The setup the template copies, in the format of ringdong onboard's manifest."
+            "description": "The setup the template copies, in the format of ringtoz onboard's manifest."
           }
         },
         "required": [

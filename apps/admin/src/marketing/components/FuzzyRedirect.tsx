@@ -45,8 +45,27 @@ function similarity(a: string, b: string): number {
   return 1 - levenshtein(a, b) / maxLen
 }
 
+function toSameOriginPath(rawUrl: string): string {
+  const trimmed = rawUrl.trim()
+  if (!trimmed) return ""
+  try {
+    const parsed = new URL(trimmed, window.location.origin)
+    return `${parsed.pathname}${parsed.search}`
+  } catch {
+    return trimmed
+  }
+}
+
 async function fetchSitemapUrls(sitemapUrl: string): Promise<string[]> {
-  const response = await fetch(sitemapUrl)
+  const target = toSameOriginPath(sitemapUrl)
+  if (!target) return []
+
+  let response: Response
+  try {
+    response = await fetch(target)
+  } catch {
+    return []
+  }
   if (!response.ok) return []
 
   const text = await response.text()
@@ -56,7 +75,7 @@ async function fetchSitemapUrls(sitemapUrl: string): Promise<string[]> {
   // Check if this is a sitemap index.
   const sitemapLocs = doc.querySelectorAll("sitemap > loc")
   if (sitemapLocs.length > 0) {
-    // Fetch each child sitemap in parallel.
+    // Fetch each child sitemap in parallel via same-origin path so CSP connect-src 'self' is respected.
     const childUrls = await Promise.all(
       Array.from(sitemapLocs).map((loc) => fetchSitemapUrls(loc.textContent?.trim() ?? ""))
     )

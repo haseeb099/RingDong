@@ -29,7 +29,7 @@ Placez la clé dans l'en-tête `Authorization` :
 
 ```bash
 curl https://app.ringtoz.com/api/v1/calls \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+  -H "Authorization: Bearer $RINGTOZ_API_KEY"
 ```
 
 Une clé manquante, inconnue ou révoquée renvoie `401` avec le code `unauthorized`.
@@ -80,7 +80,7 @@ Pour abonner un point de terminaison à un événement ou changer son URL, votre
 
 ## Clés de plateforme
 
-Une clé de plateforme (`lsp_...`) intègre et gère de nombreuses entreprises, alors qu'une clé API agit sur une seule. Vous pouvez vous en servir pour configurer les entreprises dont vous vous occupez, par exemple avec [`ringtoz onboard`](/fr/api/cli). Un partenaire crée ses propres clés de plateforme dans sa console partenaire. L'hôte, c'est-à-dire la personne qui gère le déploiement, définit les autres dans `PLATFORM_API_KEYS`.
+Une clé de plateforme (`lsp_...`) intègre et gère de nombreuses entreprises, alors qu'une clé API agit sur une seule. Vous pouvez vous en servir pour configurer les entreprises dont vous vous occupez, par exemple avec [`ringtoz onboard`](/fr/api/cli). Un partenaire crée ses propres clés de plateforme dans sa console partenaire. RINGTOZ émet les clés de plateforme de l'hôte.
 
 ### Créer la clé de plateforme d'un partenaire
 
@@ -102,7 +102,7 @@ Avec la clé de plateforme d'un partenaire, `POST /businesses` crée une entrepr
 
 Laissez `owner_email` de côté pour une entreprise que le partenaire gère lui-même. Personne ne reçoit d'invitation, et une clé ne peut pas inviter de propriétaire plus tard : l'entreprise ne peut donc pas être remise. `package_id` renvoie alors `400`, parce que le paiement s'ouvre depuis l'invitation du propriétaire.
 
-Avec `phone_numbers:manage` et `phone_numbers:purchase`, la clé d'un partenaire recherche, réserve et remplace des numéros en son propre nom. Sur un déploiement qui facture les paliers, il faut un palier payant, et Free renvoie `409`. Une clé ne peut réserver qu'une offre qu'elle a elle-même recherchée, et elle ne reçoit jamais d'offre d'essai. Les clés du partenaire partagent 20 recherches par tranche de 10 minutes.
+Avec `phone_numbers:manage` et `phone_numbers:purchase`, la clé d'un partenaire recherche, réserve et remplace des numéros en son propre nom. Il faut un palier payant, et Free renvoie `409`. Une clé ne peut réserver qu'une offre qu'elle a elle-même recherchée, et elle ne reçoit jamais d'offre d'essai. Les clés du partenaire partagent 20 recherches par tranche de 10 minutes.
 
 Les liens que l'API renvoie pour l'entreprise d'un partenaire, comme la balise de script d'un widget ou un lien de connexion d'agenda, mènent eux aussi au tableau de bord du partenaire.
 
@@ -128,20 +128,18 @@ Une clé agit avec les droits d'un administrateur, elle ne touche donc jamais à
 
 ### Créer une clé de l'hôte
 
-Le tableau de bord n'a pas de page pour les clés de l'hôte. Sur un déploiement auto-hébergé, `pnpm platform-key:create` écrit une nouvelle clé dans `.platform-keys/<prefix>.json` et affiche son entrée pour [`PLATFORM_API_KEYS`](/fr/self-hosting/environment-variables). Chaque entrée définit :
+Le tableau de bord n'a pas de page pour les clés de l'hôte. Pour en demander une, écrivez à [hello@ringtoz.com](mailto:hello@ringtoz.com). Chaque clé de l'hôte a :
 
-- Le groupe auquel appartient la clé (`group` ; passez `--group`). Les clés d'un même groupe atteignent les mêmes entreprises.
-- Le compte RINGTOZ vérifié au nom duquel la clé agit (`owner_email`), qui possède les entreprises qu'elle crée.
-- Si la clé atteint toutes les entreprises (`"access": "all"` ; passez `--access all`) ou, par défaut, seulement celles que les clés de son groupe ont intégrées (`"access": "group"`).
-- Ses portées. Sauf si vous en nommez certaines, une nouvelle clé reçoit les portées qu'une clé API peut détenir. `POST /businesses` nécessite `businesses:create` et `POST /users` nécessite `users:create`. Seules les clés de plateforme peuvent détenir ces deux portées, et une nouvelle clé les reçoit seulement si vous passez `--create-businesses` ou `--create-users`. `GET /businesses` nécessite `business:read`. La commande refuse les portées partenaire, car une clé de l'hôte n'a pas de partenaire au nom duquel agir.
-
-Les entrées plus anciennes appellent le groupe `partner` et peuvent indiquer `"access": "partner"`. Les deux fonctionnent toujours, et la clé atteint les mêmes entreprises. Pour en mettre une à jour, remplacez `partner` par `group` et `"access": "partner"` par `"access": "group"`. Mettez d'abord l'admin à jour : les versions précédentes refusent `group`. L'admin refuse une entrée qui définit à la fois `partner` et `group`, et avec elle toutes les clés de `PLATFORM_API_KEYS`.
+- Un groupe. Les clés d'un même groupe atteignent les mêmes entreprises.
+- Un compte RINGTOZ vérifié au nom duquel elle agit, qui possède les entreprises qu'elle crée.
+- Sa portée : toutes les entreprises (`all`), ou seulement celles que les clés de son groupe ont intégrées (`group`).
+- Ses portées d'accès. `POST /businesses` nécessite `businesses:create` et `POST /users` nécessite `users:create`. Seules les clés de plateforme peuvent détenir ces deux portées. `GET /businesses` nécessite `business:read`. Une clé de l'hôte ne peut pas détenir les portées partenaire, car elle n'a pas de partenaire au nom duquel agir.
 
 <Warning>
-Une clé avec `"access": "all"` agit au nom du compte de son `owner_email` sur toutes les entreprises du déploiement, sans faire partie d'aucune équipe, et peut toutes les lire et les modifier. Cette clé, et ce compte avec son mot de passe, ses sessions et sa boîte de réception, sont des identifiants racine. Confiez-les au moins de personnes possible, protégez le mot de passe du compte comme celui de la base de données, et retirez l'entrée de la clé de `PLATFORM_API_KEYS` si l'un des deux fuit. `pnpm platform-key:create --access all` affiche le même avertissement.
+Une clé qui atteint toutes les entreprises agit au nom de son compte sur chacune d'elles, sans faire partie d'aucune équipe, et peut toutes les lire et les modifier. Traitez cette clé, et ce compte avec son mot de passe, ses sessions et sa boîte de réception, comme vos identifiants les plus sensibles. Confiez-les au moins de personnes possible. Si l'un des deux fuit, écrivez à [hello@ringtoz.com](mailto:hello@ringtoz.com) pour révoquer la clé.
 </Warning>
 
-Une fois que l'admin redémarre sans l'entrée d'une clé dans `PLATFORM_API_KEYS`, les requêtes avec cette clé échouent, et RINGTOZ désactive les points de terminaison webhook que la clé a créés. Pour en garder un, réactivez-le avec une autre de vos clés de plateforme.
+Quand RINGTOZ révoque une clé de l'hôte, les requêtes avec cette clé échouent, et RINGTOZ désactive les points de terminaison webhook que la clé a créés. Pour en garder un, réactivez-le avec une autre de vos clés de plateforme.
 
 ### Utiliser une clé de plateforme
 
@@ -149,7 +147,7 @@ Une fois que l'admin redémarre sans l'entrée d'une clé dans `PLATFORM_API_KEY
 
 ```bash
 curl https://app.ringtoz.com/api/v1/services \
-  -H "Authorization: Bearer $LOBBYSTACK_PLATFORM_KEY" \
+  -H "Authorization: Bearer $RINGTOZ_PLATFORM_KEY" \
   -H "RingToz-Business: 75795511-9ee2-4cb2-a89d-f173ec1dd82d"
 ```
 
@@ -173,7 +171,7 @@ Pour révoquer une clé de plateforme d'un partenaire, cliquez sur **Révoquer**
 
 ## Limites de débit
 
-Chaque clé peut faire 120 requêtes par minute. Les déploiements auto-hébergés peuvent modifier cette valeur avec `PUBLIC_API_RATE_LIMIT_PER_MINUTE`. La fenêtre se réinitialise au début de chaque minute.
+Chaque clé peut faire 120 requêtes par minute. La fenêtre se réinitialise au début de chaque minute.
 
 Chaque réponse contient ces en-têtes :
 

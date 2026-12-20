@@ -29,7 +29,7 @@ export const appointmentSchedulerFaqs: FaqItem[] = [
   {
     question: "Does it send confirmations and reminders?",
     answer:
-      "Yes, when the caller agrees on the call. RINGTOZ texts a booking confirmation, a reminder 24 hours before the appointment and a cancellation confirmation. On RINGTOZ Cloud, texts reach US and Canadian numbers.",
+      "Yes, when the caller agrees on the call. RINGTOZ texts a booking confirmation, a reminder 24 hours before the appointment and a cancellation confirmation. Texts reach US and Canadian numbers.",
   },
   {
     question: "Can it book appointments after hours?",

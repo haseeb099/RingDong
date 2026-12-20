@@ -1,13 +1,13 @@
 ---
 title: "Automate setup with platform keys and the command line"
-description: "Make a platform key in the partner console, create and set up your businesses through the API, and onboard a business from one file with ringdong onboard."
+description: "Make a platform key in the partner console, create and set up your businesses through the API, and onboard a business from one file with ringtoz onboard."
 sidebarTitle: "API keys and CLI"
 contentType: "How-to"
 ---
 
 import SaasPrompt from "/snippets/setup-prompts/saas.mdx";
 
-A platform key lets your own code create businesses and set them up through RINGTOZ's [API](/api/overview). It also lets the `ringdong onboard` command build a business from one file. Owners and admins make keys on the console's **API keys** page. A key acts as your partner and reaches only your businesses.
+A platform key lets your own code create businesses and set them up through RINGTOZ's [API](/api/overview). It also lets the `ringtoz onboard` command build a business from one file. Owners and admins make keys on the console's **API keys** page. A key acts as your partner and reaches only your businesses.
 
 ## Create a platform key
 
@@ -70,22 +70,22 @@ A business with no owner has nobody on its team, which changes four things:
 
 ## Run your partner from code
 
-With the partner access, a key does what the console does. It makes and publishes demos, manages packages, changes your brand and domain, saves templates, invites your team, releases or deletes businesses, and shows your tier and Stripe account. A coding assistant or your own scripts can then do your White Label work through the API or the `ringdong` command:
+With the partner access, a key does what the console does. It makes and publishes demos, manages packages, changes your brand and domain, saves templates, invites your team, releases or deletes businesses, and shows your tier and Stripe account. A coding assistant or your own scripts can then do your White Label work through the API or the `ringtoz` command:
 
 ```bash
-ringdong demos create "Harbor Dental" https://harbordental.example
-ringdong packages list
-ringdong partner-team invite sam@youragency.example member
+ringtoz demos create "Harbor Dental" https://harbordental.example
+ringtoz packages list
+ringtoz partner-team invite sam@youragency.example member
 ```
 
 The key acts as an admin, so it can't invite an owner or change an owner's role. Only owners can give a key billing access, and a tier checkout the key starts goes to the owner who gave it that access, when they created or last updated the key. Billing access lasts while that person is still an owner. If they become an admin or leave your team, the key loses billing access and keeps the rest. Write access to billing includes read access. [Partner endpoints](/api/authentication#partner-endpoints) lists what each access allows.
 
 ## Onboard a business from a file
 
-`ringdong onboard` reads a YAML or JSON file that describes a business, creates the business and sets it up. Sign in with your partner's key first. On RINGTOZ's cloud, use `https://app.ringtoz.com`:
+`ringtoz onboard` reads a YAML or JSON file that describes a business, creates the business and sets it up. Sign in with your partner's key first, at `https://app.ringtoz.com`:
 
 ```bash
-ringdong login --url https://app.ringtoz.com --key-stdin < key.txt
+ringtoz login --url https://app.ringtoz.com --key-stdin < key.txt
 ```
 
 The key needs `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` and `team:manage`, plus `phone_numbers:manage` and `phone_numbers:purchase` for a number. A manifest for a partner's key can name the owner, who gets your invitation when the command creates the business:
@@ -106,8 +106,8 @@ owner:
 Leave `plan` out, because your businesses don't buy RINGTOZ's plans. On a paid tier, add `phone_number` and the command claims the first number the search offers. Leave `owner` out for a business with no owner, and the command finishes its onboarding. Preview the run with `--plan`, then run it:
 
 ```bash
-ringdong onboard harbor-dental.yaml --plan
-ringdong onboard harbor-dental.yaml
+ringtoz onboard harbor-dental.yaml --plan
+ringtoz onboard harbor-dental.yaml
 ```
 
 Run the command again whenever the file changes, and it changes only what differs. Your key keeps reaching the business after its owner joins. [Onboard a business from the command line](/api/cli) covers every section of the file.

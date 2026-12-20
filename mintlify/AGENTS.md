@@ -26,9 +26,10 @@ Use these instructions when you change the public RINGTOZ Help Center.
 - Use sentence case for headings
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, and code references
-- Write customer-facing help first; save implementation detail for self-hosting and developer pages.
+- Write customer-facing help first; save implementation detail for the API and AI assistant pages.
 
 ## Content boundaries
 
-- Document customer setup, agent configuration, dashboard workflows, billing, integrations, and self-hosting.
-- Do not publish internal architecture notes, ADRs, planning docs, or Linear tracking content here unless they are rewritten as public developer documentation.
+- Document customer setup, agent configuration, dashboard workflows, billing, integrations, and the API for the hosted RINGTOZ service.
+- RINGTOZ is a hosted service only. Do not document running, building, forking, or deploying the software yourself, and do not link to source repositories.
+- Do not publish internal architecture notes, ADRs, planning docs, or Linear tracking content here.

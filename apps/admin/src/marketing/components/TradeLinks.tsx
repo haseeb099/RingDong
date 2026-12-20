@@ -14,8 +14,8 @@ import {
   Zap,
 } from "lucide-react"
 
-import { localizeHref, type Locale } from "@/marketing/i18n"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
+import { localizeHref, type Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 
 // Titles name the search each page targets, so the homepage passes that
@@ -205,57 +205,57 @@ const trades = [
 
 const copyByLocale = {
   en: {
-    heading: "Answering service by trade",
+    heading: "Dedicated workflows by trade",
     intro:
-      "See how RINGTOZ handles emergencies, bookings, and quotes for your kind of business.",
+      "Explore how RINGTOZ handles urgent dispatches, estimates and appointment bookings for specialized service businesses.",
   },
   fr: {
-    heading: "Réponse téléphonique par métier",
+    heading: "Parcours dédiés par métier",
     intro:
-      "Voyez comment RINGTOZ traite les urgences, les rendez‑vous et les demandes de prix dans votre secteur.",
+      "Voyez comment RINGTOZ traite les urgences, les rendez-vous et les demandes de devis dans votre métier.",
   },
   es: {
-    heading: "Atención telefónica por sector",
+    heading: "Flujos especializados por oficio",
     intro:
-      "Vea cómo RINGTOZ gestiona emergencias, reservas y presupuestos en su tipo de negocio.",
+      "Vea cómo RINGTOZ gestiona urgencias, reservas y presupuestos para cada tipo de servicio.",
   },
   sr: {
-    heading: "Odgovaranje na pozive po delatnostima",
+    heading: "Prilagođeni tokovi po zanatu i struci",
     intro:
-      "Pogledajte kako RINGTOZ rešava hitne slučajeve, zakazivanja i upite za ponude u Vašoj vrsti posla.",
+      "Pogledajte kako RINGTOZ rešava hitne pozive, zakazivanja i upite za ponude u Vašoj delatnosti.",
   },
 }
 
 export function TradeLinks({ locale = "en" }: { locale?: Locale }) {
   const copy = copyByLocale[locale]
   return (
-    <section className="section-spacing" id="by-trade">
+    <section className="section-spacing pt-4" id="by-trade">
       <div className="mx-auto max-w-site px-6">
         <SectionTitle eyebrow={eyebrow(locale, "home.byTrade")} intro={copy.intro} className="max-w-3xl">
           {copy.heading}
         </SectionTitle>
 
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 lg:grid-cols-2">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {trades.map((trade) => {
             const [title, detail] = trade[locale]
             const Icon = trade.icon
             return (
-              <li key={trade.href} className="bg-background">
+              <li key={trade.href}>
                 <a
                   href={localizeHref(locale, trade.href)}
-                  className="group grid h-full grid-cols-[1.25rem_minmax(0,1fr)_1rem] items-start gap-x-3 px-5 py-5 transition-colors hover:bg-beige focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset md:px-6"
+                  className="glass-card glass-card-hover group flex h-full items-start justify-between gap-3.5 p-4.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  <Icon
-                    className="mt-1 size-[18px] text-muted-foreground transition-colors group-hover:text-foreground md:mt-[5px]"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span className="min-w-0">
-                    <span className="block text-base font-medium text-foreground md:text-lg">{title}</span>
-                    <span className="mt-0.5 block text-sm text-muted-foreground">{detail}</span>
+                  <span className="flex min-w-0 items-start gap-3">
+                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/12 bg-primary/[0.06] text-primary">
+                      <Icon className="size-4" strokeWidth={1.85} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[0.9375rem] font-semibold text-foreground">{title}</span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{detail}</span>
+                    </span>
                   </span>
                   <ChevronRight
-                    className="mt-1.5 size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
+                    className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
                     aria-hidden="true"
                   />
                 </a>

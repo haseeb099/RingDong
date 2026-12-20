@@ -4,7 +4,7 @@ This page lists the limits that keep a business's website chat from running up A
 
 ## Limits by plan
 
-The plan catalog in `packages/shared/src/billing.ts` sets every limit below, and `widgetChatLimitsFor` turns a business's plan into them. A partner's business gets a paid plan's limits, since its partner pays for its chats. A self-hosted server sets none of its own.
+The plan catalog in `packages/shared/src/billing.ts` sets every limit below, and `widgetChatLimitsFor` turns a business's plan into them. A partner's business gets a paid plan's limits, since its partner pays for its chats. A business in `DEPLOYMENT_MODE=self_hosted_standard`, which only local development and tests use, gets no limits.
 
 | Plan | Conversations included a month | Visitor messages per conversation | AI spend cap a month | Bot check on new sessions |
 | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The plan catalog in `packages/shared/src/billing.ts` sets every limit below, and
 | Pro | 2,000 | 50 | None | No |
 | Enterprise | Custom | 50 | None | No |
 | Partner's business | Its package or pool | 50 | None | No |
-| Self-hosted | No limit | No limit | None | No |
+| `self_hosted_standard` (local and tests) | No limit | No limit | None | No |
 
 A conversation counts once against the month's allowance, on the first message the agent answers. Website chat, AI text replies and Instagram share the allowance. What happens past it on each plan is set in the plan catalog and enforced in `reserveUsageInTransaction` in `packages/domain/src/server/usage.ts`. A partner's package keeps its own terms.
 
@@ -42,7 +42,7 @@ Each tier sets the limits on chat messages and on new widget sessions. The count
 | --- | --- | --- | --- | --- | --- | --- |
 | `free` | Free | 30 | 100 | 20 | 200 | 20 |
 | `paid` | Starter, Pro, partners' businesses | 60 | 300 | 60 | 600 | 60 |
-| `unlimited` | Enterprise, self-hosted | 60 | 300 | 120 | 2,400 | 120 |
+| `unlimited` | Enterprise, `self_hosted_standard` | 60 | 300 | 120 | 2,400 | 120 |
 
 ## Bot check on Free
 

@@ -24,7 +24,7 @@ export const salonsSpasFaqs: FaqItem[] = [
   {
     question: "Does it send appointment reminders?",
     answer:
-      "Yes. Clients who agree to texts during the call get a booking confirmation, a reminder 24 hours before the appointment and a confirmation if they cancel. On RINGTOZ Cloud, these texts reach US and Canadian numbers only, and you can't change their timing or wording.",
+      "Yes. Clients who agree to texts during the call get a booking confirmation, a reminder 24 hours before the appointment and a confirmation if they cancel. These texts reach US and Canadian numbers only, and you can't change their timing or wording.",
   },
   {
     question: "Can it answer questions about prices and services?",

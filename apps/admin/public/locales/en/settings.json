@@ -108,7 +108,7 @@
       "openingPortal": "Opening billing..."
     },
     "planLabels": {
-      "selfHost": "Self-host",
+      "selfHost": "Unlimited",
       "freeCloud": "Free",
       "freeCloudCard": "Free Plan",
       "starter": "Starter",
@@ -146,7 +146,7 @@
     },
     "currentPlan": {
       "title": "Your plan",
-      "description": "Hosted billing applies only to cloud workspaces. Self-host keeps the full product with your own providers.",
+      "description": "Your plan and what it includes.",
       "planLabel": "Current plan",
       "monthlyChargeValue": "{{amount}}/mo",
       "freeLabel": "Free",
@@ -158,7 +158,7 @@
       "billingContactMissing": "No billing contact on file yet.",
       "subscriptionStateTitle": "Subscription",
       "billingPeriod": "Current period resets {{resetAt}}",
-      "selfHostNotice": "Self-hosted workspaces use your own providers. No usage limits or billing apply.",
+      "selfHostNotice": "This workspace has no usage limits or billing.",
       "enterpriseNotice": "Your enterprise agreement sets your usage and limits.",
       "proNotice": "Your allowance resets each month. Usage past it costs the overage rate.",
       "monthlySuffix": "/ month",

@@ -4,15 +4,20 @@ import type { Locale } from "@/marketing/i18n"
 // pages are English only, so their labels have no translations.
 
 const eyebrows = {
+  "home.benefits": ["Why RINGTOZ", "Pourquoi RINGTOZ", "Por qué RINGTOZ", "Zašto RINGTOZ"],
+  "home.showcase": ["Product overview", "Aperçu du produit", "Vista del producto", "Pregled proizvoda"],
   "home.missedCalls": ["Missed calls", "Appels manqués", "Llamadas perdidas", "Propušteni pozivi"],
-  "home.features": ["What it does", "Ce qu'il fait", "Lo que hace", "Šta radi"],
+  "home.features": ["Capabilities", "Fonctionnalités", "Capacidades", "Mogućnosti"],
   "home.knowledge": ["Knowledge", "Connaissances", "Conocimiento", "Znanje"],
   "home.phoneTools": ["Phone answering", "Réponse téléphonique", "Atención telefónica", "Odgovaranje na pozive"],
-  "home.howItWorks": ["How it works", "Comment ça marche", "Cómo funciona", "Kako funkcioniše"],
+  "home.howItWorks": ["How it works", "Fonctionnement", "Cómo funciona", "Kako radi"],
+  "home.industries": ["Industry solutions", "Secteurs d'activité", "Soluciones por sector", "Rešenja po delatnostima"],
+  "home.experienceAi": ["Live voice demo", "Démo vocale en direct", "Demo de voz en vivo", "Glasovni demo uživo"],
+  "home.integrations": ["Integrations", "Intégrations", "Integraciones", "Integracije"],
   "home.control": ["Control", "Contrôle", "Control", "Kontrola"],
   "home.pricing": ["Pricing", "Tarifs", "Precios", "Cene"],
-  "home.openSource": ["Open source", "Open source", "Código abierto", "Otvoreni kod"],
-  "home.byTrade": ["By industry", "Par secteur", "Por sector", "Po delatnosti"],
+  "home.developers": ["Agencies & developers", "Agences et développeurs", "Agencias y desarrolladores", "Agencije i programeri"],
+  "home.byTrade": ["Specialized trades", "Métiers spécialisés", "Oficios especializados", "Specijalizovane delatnosti"],
   "pricing.hero": ["Pricing", "Tarifs", "Precios", "Cene"],
   "pricing.compare": ["Compare plans", "Comparer les forfaits", "Comparar planes", "Uporedite pakete"],
   "features.hero": ["Features", "Fonctionnalités", "Funciones", "Funkcije"],
@@ -60,5 +65,4 @@ export const bespokeEyebrows = {
   businessFit: "Who it's for",
   capabilities: "Capabilities",
   revenue: "Revenue",
-  openSource: "Self-hosted",
 } as const

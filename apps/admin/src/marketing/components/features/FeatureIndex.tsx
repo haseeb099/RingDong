@@ -21,22 +21,22 @@ export function FeatureCard({ locale, id }: { locale: Locale; id: FeatureId }) {
       data-ph-capture-attribute-action="open_feature"
       data-ph-capture-attribute-destination={href}
       data-ph-capture-attribute-label={id}
-      className="group/card flex flex-col bg-background p-6 transition-colors duration-150 hover:bg-beige focus-visible:bg-beige focus-visible:outline-none"
+      className="glass-card glass-card-hover group/card flex flex-col p-6 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <span className="flex items-start justify-between">
         <IconTile icon={featureIcons[id]} />
         <Arrow
-          className="size-4 text-muted-foreground transition-colors group-hover/card:text-foreground group-focus-visible/card:text-foreground"
+          className="size-4 text-muted-foreground transition-colors group-hover/card:text-primary group-focus-visible/card:text-primary"
           aria-hidden="true"
         />
       </span>
-      <h3 className="mt-6 font-heading text-base leading-snug font-medium tracking-[-0.01em]">{title}</h3>
+      <h3 className="mt-5 font-heading text-base leading-snug font-semibold tracking-[-0.015em] text-foreground">{title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">{body}</p>
     </a>
   )
 }
 
-/** Every feature as a card that opens its page or its Help Center guide. */
+/** Every feature as a glass card that opens its page or its Help Center guide. */
 export function FeatureIndex({ locale = "en" }: { locale?: Locale }) {
   const copy = featureIndexCopy[locale]
 
@@ -47,11 +47,11 @@ export function FeatureIndex({ locale = "en" }: { locale?: Locale }) {
           {copy.heading}
         </SectionTitle>
 
-        <div className="mt-12 grid gap-10">
+        <div className="mt-12 grid gap-12">
           {featureGroups.map((group) => (
             <div key={group.id}>
               <p className="eyebrow">{copy.groups[group.id]}</p>
-              <div className={`mt-4 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 ${group.features.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+              <div className={`mt-4 grid gap-5 ${group.features.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
                 {group.features.map((id) => (
                   <FeatureCard key={id} locale={locale} id={id} />
                 ))}

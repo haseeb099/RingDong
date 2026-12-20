@@ -19,7 +19,6 @@
     openApi: `${siteUrl}/openapi.json`,
     skills: `${siteUrl}/.well-known/agent-skills/index.json`,
     llms: `${siteUrl}/llms.txt`,
-    github: "https://github.com/haseeb099/RingDong",
   }
 
   const tools = [
@@ -35,7 +34,7 @@
       execute: async () => ({
         name: "RINGTOZ",
         description:
-          "Open-source AI receptionist for answering calls, qualifying leads, booking appointments, and transferring urgent calls.",
+          "AI receptionist for answering calls, qualifying leads, booking appointments, and transferring urgent calls.",
         urls,
       }),
     },
@@ -73,7 +72,6 @@
             { label: "OpenAPI", url: urls.openApi },
             { label: "Agent skills", url: urls.skills },
             { label: "LLM context", url: urls.llms },
-            { label: "GitHub", url: urls.github },
           ],
           legal: [
             { label: "Privacy", url: `${siteUrl}/privacy/` },
@@ -163,7 +161,7 @@
             name: "Enterprise",
             priceUsdMonthly: null,
             description:
-              "Custom pricing for higher volume, multiple numbers, and self-hosting implementation support.",
+              "Custom pricing for higher volume, multiple numbers, and onboarding support.",
           },
         ],
       }),

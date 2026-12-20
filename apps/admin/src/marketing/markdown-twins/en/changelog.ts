@@ -28,6 +28,6 @@ ${entries
     canonical: absoluteUrl("/changelog/"),
     title: "RINGTOZ Changelog",
     description:
-      "Follow RINGTOZ product updates, improvements, integrations, and shipped changes for the open-source AI receptionist platform.",
+      "Follow RINGTOZ product updates, improvements, integrations, and shipped changes for the RINGTOZ AI receptionist platform.",
   })
 }

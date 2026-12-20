@@ -35,7 +35,7 @@ export const sr = {
     "/": {
       title: "AI recepcioner za mala preduzeća | RINGTOZ",
       description:
-        "RINGTOZ se javlja na pozive Vaše firme 24/7, zakazuje termine u Vaš kalendar i preusmerava hitne pozive Vašem timu. Otvoren kod, uz besplatan paket.",
+        "RINGTOZ se javlja na pozive Vaše firme 24/7, zakazuje termine u Vaš kalendar i preusmerava hitne pozive Vašem timu. Počnite uz besplatan paket.",
     },
     "/features/": {
       title: "Funkcije AI recepcionera za pozive, termine i obaveštenja",
@@ -47,15 +47,10 @@ export const sr = {
       description:
         "Uporedite RINGTOZ pakete Free, Starter, Pro i Enterprise: minuti razgovora, godišnja naplata, SMS obaveštenja i cene dodatne potrošnje.",
     },
-    "/pricing/self-hosted/": {
-      title: "Cene AI recepcionera za samostalno hostovanje | RINGTOZ",
-      description:
-        "Hostujte RINGTOZ AI recepcionera sami i besplatno, sa svim funkcijama, ili dodajte Premium ili Enterprise podršku putem e-pošte ili Slacka.",
-    },
     "/solutions/": {
       title: "Rešenja sa AI recepcionerom | RINGTOZ",
       description:
-        "Pronađite RINGTOZ AI recepcionera za javljanje na pozive, zakazivanje, pozive van radnog vremena, kućne usluge, stomatološke ordinacije, salone ili samostalno hostovanje.",
+        "Pronađite RINGTOZ AI recepcionera za javljanje na pozive, zakazivanje, pozive van radnog vremena, kućne usluge, stomatološke ordinacije ili salone.",
     },
     "/solutions/ai-phone-answering/": {
       title: "AI javljanje na telefon za mala preduzeća | RINGTOZ",
@@ -118,7 +113,7 @@ export const sr = {
         "Povežite Claude, ChatGPT, Cursor ili VS Code sa RINGTOZ MCP serverom za AI recepcionera. Pregledajte pozive, zakazujte i menjajte kontakte i radno vreme.",
     },
     "/white-label/": {
-      title: "White-label AI recepcioner otvorenog koda | RINGTOZ",
+      title: "White-label AI recepcioner za agencije | RINGTOZ",
       description:
         "Prodajte white-label AI recepcionera pod brendom i domenom svoje agencije. Naplaćujte klijentima preko svog Stripe-a i počnite besplatno.",
     },

@@ -1,6 +1,7 @@
 import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
 import { PagefindSearch } from "@/marketing/components/PagefindSearch"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { getCopy, getRouteSeo, localizePath, type Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
@@ -55,14 +56,15 @@ export function SearchPage({ locale }: { locale: Locale }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="min-h-screen bg-background text-foreground"
+        className="relative min-h-screen overflow-hidden bg-background text-foreground"
         data-pagefind-ignore=""
       >
-        <section className="mx-auto max-w-4xl px-6 pt-10 pb-24 md:pt-11 md:pb-30">
+        <AtmosphericBackdrop variant="hero" />
+        <section className="relative mx-auto max-w-4xl px-6 pt-12 pb-24 md:pt-16 md:pb-30">
           <SectionTitle as="h1" eyebrow={eyebrow(locale, "search.hero")}>
             {pageCopy[locale].h1}
           </SectionTitle>
-          <div className="mt-8">
+          <div className="glass-panel mt-8 p-6 md:p-8">
             <PagefindSearch
               className="ringdong-search"
               configOptions={{

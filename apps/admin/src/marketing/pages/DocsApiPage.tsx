@@ -2,6 +2,7 @@ import { CircleCheck } from "lucide-react"
 
 import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { getCopy, getRouteSeo, localizePath, type Locale } from "@/marketing/i18n"
 import { eyebrow } from "@/marketing/lib/eyebrows"
@@ -12,15 +13,15 @@ const pageCopy = {
   en: {
     h1: "Public API documentation",
     intro:
-      "RINGTOZ exposes a small public discovery surface so agents can find documentation, status, OpenAPI metadata, skills, and machine-readable usage preferences without scraping the site.",
-    note: "These public discovery endpoints do not require authentication. OAuth metadata will be published on the app host when protected APIs expose real authorization endpoints.",
+      "RINGTOZ exposes a public discovery surface so agents and tools can find documentation, status, OpenAPI metadata, skills, and machine-readable usage preferences without scraping the site.",
+    note: "These public discovery endpoints require no authentication. Protected application APIs are documented separately on the application host.",
     audienceHeading: "Who this discovery surface is for",
     audienceBody:
-      "These endpoints help developers, search engines, AI agents, feed readers, and integration tools identify RINGTOZ's public documentation and machine-readable product resources. They are discovery interfaces, not an authenticated control plane for customer calls or accounts.",
+      "These endpoints help developers, search engines, AI agents, feed readers, and integration tools identify RINGTOZ's public documentation and machine-readable product resources.",
     behaviorHeading: "Access and response behavior",
     behaviorItems: [
       "Public discovery endpoints accept unauthenticated GET or HEAD requests.",
-      "The status endpoint reports public service health; it does not expose tenant or operational data.",
+      "The status endpoint reports public service health without exposing tenant or operational data.",
       "Protected application APIs are documented separately and require the authentication method published by the application host.",
       "The homepage supports Accept: text/markdown negotiation; other published Markdown representations are available at the .md endpoints listed below.",
     ],
@@ -108,7 +109,7 @@ const pageCopy = {
       },
       {
         title: "Pricing and usage",
-        body: "Review included minutes, overage rates, and plan limits before you integrate.",
+        body: "Review included minutes, overage rates, and plan allowances before you integrate.",
         href: "/pricing/",
       },
       {
@@ -126,22 +127,22 @@ const pageCopy = {
   fr: {
     h1: "Documentation API publique",
     intro:
-      "RINGTOZ expose une petite surface de découverte publique afin que les agents trouvent la documentation, le statut, les métadonnées OpenAPI, les skills et les préférences lisibles par machine sans scraper le site.",
-    note: "Ces endpoints publics ne demandent pas d’authentification. Les métadonnées OAuth seront publiées sur l’hôte applicatif lorsque les API protégées exposeront de vrais endpoints d’autorisation.",
-    audienceHeading: "À qui s’adresse cette surface de découverte",
+      "RINGTOZ expose une surface de découverte publique afin que les agents trouvent la documentation, le statut, les métadonnées OpenAPI, les skills et les préférences lisibles par machine sans scraper le site.",
+    note: "Ces endpoints publics ne demandent pas d'authentification. Les API protégées sont documentées séparément sur l'hôte applicatif.",
+    audienceHeading: "À qui s'adresse cette surface de découverte",
     audienceBody:
-      "Ces endpoints aident les développeurs, moteurs de recherche, agents IA, lecteurs de flux et outils d’intégration à trouver la documentation publique et les ressources lisibles par machine de RINGTOZ. Ils ne constituent pas un plan de contrôle authentifié pour les comptes ou appels clients.",
+      "Ces endpoints aident les développeurs, moteurs de recherche, agents IA, lecteurs de flux et outils d'intégration à trouver la documentation publique et les ressources lisibles par machine de RINGTOZ.",
     behaviorHeading: "Accès et comportement des réponses",
     behaviorItems: [
       "Les endpoints publics de découverte acceptent les requêtes GET ou HEAD sans authentification.",
-      "L’endpoint de statut indique la santé publique du service sans exposer de données opérationnelles ou de locataire.",
-      "Les API applicatives protégées sont documentées séparément et utilisent la méthode d’authentification publiée par l’hôte applicatif.",
-      "La page d’accueil prend en charge la négociation Accept: text/markdown; les autres représentations Markdown publiées sont disponibles aux endpoints .md indiqués ci-dessous.",
+      "L'endpoint de statut indique la santé publique du service sans exposer de données opérationnelles ou de locataire.",
+      "Les API applicatives protégées sont documentées séparément et utilisent la méthode d'authentification publiée par l'hôte applicatif.",
+      "La page d'accueil prend en charge la négociation Accept: text/markdown; les autres représentations Markdown publiées sont disponibles aux endpoints .md indiqués ci-dessous.",
     ],
     cards: [
       {
         title: "Catalogue API",
-        body: "Linkset RFC 9727 pour les ressources publiques d’API et de découverte.",
+        body: "Linkset RFC 9727 pour les ressources publiques d'API et de découverte.",
         href: "/.well-known/api-catalog",
       },
       {
@@ -197,7 +198,7 @@ const pageCopy = {
       [
         "/fr/index.md",
         "text/markdown",
-        "Résumé de la page d’accueil en markdown.",
+        "Résumé de la page d'accueil en markdown.",
       ],
       [
         "/fr/features.md",
@@ -220,7 +221,7 @@ const pageCopy = {
         "Carte serveur MCP.",
       ],
     ],
-    examples: ["Négociation Markdown de l’accueil", "Catalogue API"],
+    examples: ["Négociation Markdown de l'accueil", "Catalogue API"],
     relatedHeading: "Ressources associées",
     related: [
       {
@@ -230,7 +231,7 @@ const pageCopy = {
       },
       {
         title: "Tarifs et usage",
-        body: "Consultez les minutes incluses, les dépassements et les limites avant d’intégrer.",
+        body: "Consultez les minutes incluses, les dépassements et les limites avant d'intégrer.",
         href: "/fr/pricing/",
       },
       {
@@ -248,17 +249,17 @@ const pageCopy = {
   es: {
     h1: "Documentación de la API pública",
     intro:
-      "RINGTOZ ofrece una pequeña superficie pública de descubrimiento para que los agentes encuentren documentación, estado, metadatos OpenAPI, skills y preferencias de uso legibles por máquina sin hacer scraping del sitio.",
-    note: "Estos endpoints públicos de descubrimiento no requieren autenticación. Los metadatos OAuth se publicarán en el host de la aplicación cuando las API protegidas expongan endpoints de autorización reales.",
+      "RINGTOZ ofrece una superficie pública de descubrimiento para que los agentes encuentren documentación, estado, metadatos OpenAPI, skills y preferencias legibles por máquina sin hacer scraping del sitio.",
+    note: "Estos endpoints públicos de descubrimiento no requieren autenticación. Las API protegidas se documentan por separado en el host de la aplicación.",
     audienceHeading: "Para quién es esta superficie de descubrimiento",
     audienceBody:
-      "Estos endpoints ayudan a desarrolladores, motores de búsqueda, agentes de IA, lectores de feeds y herramientas de integración a identificar la documentación pública y los recursos de producto legibles por máquina de RINGTOZ. Son interfaces de descubrimiento, no un plano de control autenticado para llamadas o cuentas de clientes.",
+      "Estos endpoints ayudan a desarrolladores, motores de búsqueda, agentes de IA, lectores de feeds y herramientas de integración a identificar la documentación pública y los recursos legibles por máquina de RINGTOZ.",
     behaviorHeading: "Acceso y comportamiento de las respuestas",
     behaviorItems: [
       "Los endpoints públicos de descubrimiento aceptan solicitudes GET o HEAD sin autenticación.",
-      "El endpoint de estado informa la salud pública del servicio; no expone datos de clientes ni datos operativos.",
+      "El endpoint de estado informa la salud pública del servicio sin exponer datos de clientes ni datos operativos.",
       "Las API protegidas de la aplicación se documentan por separado y requieren el método de autenticación que publica el host de la aplicación.",
-      "La página de inicio admite la negociación Accept: text/markdown; las demás representaciones Markdown publicadas están disponibles en los endpoints .md que se indican a continuación.",
+      "La página de inicio admite la negociación Accept: text/markdown; las demás representaciones Markdown publicadas están disponibles en los endpoints .md indicados abajo.",
     ],
     cards: [
       {
@@ -355,7 +356,7 @@ const pageCopy = {
       },
       {
         title: "Precios y uso",
-        body: "Revise los minutos incluidos, las tarifas por excedente y los límites de cada plan antes de integrar.",
+        body: "Revise los minutos incluidos, las tarifas por excedente y los límites antes de integrar.",
         href: "/es/pricing/",
       },
       {
@@ -373,15 +374,15 @@ const pageCopy = {
   sr: {
     h1: "Dokumentacija javnog API-ja",
     intro:
-      "RINGTOZ nudi malu javnu površinu za otkrivanje kako bi agenti pronašli dokumentaciju, status, OpenAPI metapodatke, skills i mašinski čitljiva pravila korišćenja bez preuzimanja sadržaja sa sajta.",
-    note: "Ovi javni endpointi za otkrivanje ne zahtevaju autentifikaciju. OAuth metapodaci biće objavljeni na hostu aplikacije kada zaštićeni API-ji budu imali prave endpointe za autorizaciju.",
+      "RINGTOZ nudi javnu površinu za otkrivanje kako bi agenti pronašli dokumentaciju, status, OpenAPI metapodatke, skills i mašinski čitljiva pravila korišćenja bez preuzimanja sadržaja sa sajta.",
+    note: "Ovi javni endpointi za otkrivanje ne zahtevaju autentifikaciju. Zaštićeni API-ji dokumentovani su posebno na hostu aplikacije.",
     audienceHeading: "Kome je namenjena ova površina za otkrivanje",
     audienceBody:
-      "Ovi endpointi pomažu programerima, pretraživačima, AI agentima, RSS čitačima i alatima za integraciju da pronađu javnu dokumentaciju i mašinski čitljive resurse o proizvodu RINGTOZ. To su interfejsi za otkrivanje, a ne autentifikovani kontrolni sloj za pozive ili naloge klijenata.",
+      "Ovi endpointi pomažu programerima, pretraživačima, AI agentima, RSS čitačima i alatima za integraciju da pronađu javnu dokumentaciju i mašinski čitljive resurse o proizvodu RINGTOZ.",
     behaviorHeading: "Pristup i ponašanje odgovora",
     behaviorItems: [
       "Javni endpointi za otkrivanje prihvataju GET ili HEAD zahteve bez autentifikacije.",
-      "Endpoint za status prikazuje javno stanje servisa; ne otkriva podatke o klijentima niti operativne podatke.",
+      "Endpoint za status prikazuje javno stanje servisa bez otkrivanja podataka o klijentima niti operativnih podataka.",
       "Zaštićeni API-ji aplikacije dokumentovani su posebno i zahtevaju metod autentifikacije koji objavljuje host aplikacije.",
       "Početna stranica podržava pregovaranje Accept: text/markdown; ostale objavljene Markdown verzije dostupne su na .md endpointima navedenim ispod.",
     ],
@@ -540,37 +541,38 @@ export function DocsApiPage({ locale }: { locale: Locale }) {
     <>
       <PageJsonLd seo={seo} />
       <Navbar locale={locale} />
-      <main id="main-content" className="bg-background text-foreground">
-        <section className="mx-auto max-w-5xl px-6 pt-10 pb-24 md:pt-11 md:pb-30">
+      <main id="main-content" className="relative overflow-hidden bg-background text-foreground">
+        <AtmosphericBackdrop variant="hero" />
+        <section className="relative mx-auto max-w-5xl px-6 pt-12 pb-24 md:pt-16 md:pb-30">
           <SectionTitle as="h1" eyebrow={eyebrow(locale, "docs.hero")} intro={t.intro} className="max-w-3xl">
             {t.h1}
           </SectionTitle>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{t.note}</p>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">{t.note}</p>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {t.cards.map((card) => (
               <a
                 key={card.href}
                 href={card.href}
-                className="rounded-2xl border border-border/60 bg-beige p-6 transition-colors hover:bg-beige-strong/60"
+                className="glass-card glass-card-hover p-6"
               >
                 <h2 className="card-heading">{card.title}</h2>
-                <p className="mt-3 text-base leading-6 text-muted-foreground">{card.body}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{card.body}</p>
               </a>
             ))}
           </div>
 
-          <section className="mt-20 grid gap-8 md:grid-cols-2">
-            <div>
-              <h2 className="text-2xl font-medium tracking-[-0.02em]">{t.audienceHeading}</h2>
-              <p className="mt-4 text-base leading-7 text-muted-foreground">{t.audienceBody}</p>
+          <section className="mt-16 grid gap-6 md:grid-cols-2">
+            <div className="glass-card p-7">
+              <h2 className="feature-heading">{t.audienceHeading}</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t.audienceBody}</p>
             </div>
-            <div>
-              <h2 className="text-2xl font-medium tracking-[-0.02em]">{t.behaviorHeading}</h2>
-              <ul className="mt-4 space-y-3 text-base leading-6 text-muted-foreground">
+            <div className="glass-card p-7">
+              <h2 className="feature-heading">{t.behaviorHeading}</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {t.behaviorItems.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <CircleCheck className="mt-1 size-4 shrink-0 text-beige-foreground" aria-hidden="true" />
+                    <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -578,23 +580,23 @@ export function DocsApiPage({ locale }: { locale: Locale }) {
             </div>
           </section>
 
-          <section className="mt-20">
-            <h2 className="text-2xl font-medium tracking-[-0.02em]">{t.endpoints}</h2>
-            <div className="relative mt-6 overflow-x-auto rounded-2xl border border-border/60">
+          <section className="mt-16">
+            <h2 className="feature-heading">{t.endpoints}</h2>
+            <div className="glass-panel relative mt-6 overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
-                <thead className="bg-beige text-foreground">
+                <thead className="border-b border-slate-900/[0.06] bg-white/80 text-foreground">
                   <tr>
                     {t.tableHeaders.map((header) => (
-                      <th key={header} className="px-4 py-3 font-medium">{header}</th>
+                      <th key={header} className="px-5 py-3.5 font-semibold">{header}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/60">
+                <tbody className="divide-y divide-slate-900/[0.06]">
                   {t.rows.map((row) => (
-                    <tr key={row[0]}>
-                      <td className="px-4 py-3 font-mono text-xs">{row[0]}</td>
-                      <td className="px-4 py-3 font-mono text-xs">{row[1]}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{row[2]}</td>
+                    <tr key={row[0]} className="transition-colors hover:bg-white/60">
+                      <td className="px-5 py-3.5 font-mono text-xs text-primary">{row[0]}</td>
+                      <td className="px-5 py-3.5 font-mono text-xs text-slate-600">{row[1]}</td>
+                      <td className="px-5 py-3.5 text-muted-foreground">{row[2]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -602,33 +604,33 @@ export function DocsApiPage({ locale }: { locale: Locale }) {
             </div>
           </section>
 
-          <section className="mt-20">
-            <h2 className="text-2xl font-medium tracking-[-0.02em]">{t.requestExamples}</h2>
-            <div className="mt-6 grid gap-6 lg:grid-cols-2">
-              <div className="min-w-0 rounded-2xl border border-border/60 p-6">
+          <section className="mt-16">
+            <h2 className="feature-heading">{t.requestExamples}</h2>
+            <div className="mt-6 grid gap-5 lg:grid-cols-2">
+              <div className="glass-card min-w-0 p-6">
                 <h3 className="card-heading">{t.examples[0]}</h3>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-beige p-4 font-mono text-xs leading-6 text-foreground/80"><code>{`curl ${absoluteUrl(localizePath(locale, "/"))} \\
+                <pre className="mt-4 overflow-x-auto rounded-xl border border-slate-900/[0.06] bg-[#0B1120] p-4 font-mono text-xs leading-6 text-slate-200"><code>{`curl ${absoluteUrl(localizePath(locale, "/"))} \\
   -H "Accept: text/markdown"`}</code></pre>
               </div>
-              <div className="min-w-0 rounded-2xl border border-border/60 p-6">
+              <div className="glass-card min-w-0 p-6">
                 <h3 className="card-heading">{t.examples[1]}</h3>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-beige p-4 font-mono text-xs leading-6 text-foreground/80"><code>{`curl ${absoluteUrl("/.well-known/api-catalog")} \\
+                <pre className="mt-4 overflow-x-auto rounded-xl border border-slate-900/[0.06] bg-[#0B1120] p-4 font-mono text-xs leading-6 text-slate-200"><code>{`curl ${absoluteUrl("/.well-known/api-catalog")} \\
   -H "Accept: application/linkset+json"`}</code></pre>
               </div>
             </div>
           </section>
 
-          <section className="mt-20">
-            <h2 className="text-2xl font-medium tracking-[-0.02em]">{t.relatedHeading}</h2>
-            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <section className="mt-16">
+            <h2 className="feature-heading">{t.relatedHeading}</h2>
+            <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {t.related.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-2xl border border-border/60 bg-background p-6 transition-colors hover:bg-beige"
+                  className="glass-card glass-card-hover p-6"
                 >
                   <h3 className="card-heading">{item.title}</h3>
-                  <p className="mt-3 text-base leading-6 text-muted-foreground">{item.body}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
                 </a>
               ))}
             </div>

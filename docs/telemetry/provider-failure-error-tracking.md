@@ -21,7 +21,7 @@ The admin takes `environment` from `RAILWAY_ENVIRONMENT_NAME` when Railway sets 
 
 ## Local development
 
-The admin and the worker send exceptions only when `NODE_ENV` is `production`. The release images and Docker Compose set it, so a self-hosted deployment reports its errors even when its release reads `development`. `pnpm dev` doesn't: `next dev` sets `NODE_ENV` to `development` and the worker's `tsx watch` leaves it unset. Errors there go to the console and PostHog gets nothing, even when `.env.local` holds the production project key.
+The admin and the worker send exceptions only when `NODE_ENV` is `production`. The release images and Docker Compose set it, so a deployment from those images reports its errors even when its release reads `development`. `pnpm dev` doesn't: `next dev` sets `NODE_ENV` to `development` and the worker's `tsx watch` leaves it unset. Errors there go to the console and PostHog gets nothing, even when `.env.local` holds the production project key.
 
 To try error tracking locally, set `POSTHOG_CAPTURE_DEV_EXCEPTIONS=true` on the admin or the worker. Product analytics events don't read this setting.
 

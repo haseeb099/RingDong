@@ -1,14 +1,20 @@
 import { eq } from "drizzle-orm";
 
 import { billingAccounts, businesses, inOrder, partnerPackages, type DatabaseTransaction } from "@lobbystack/db";
-import { billedOutsideEntitlement, hasLiveEntitlement, hasLivePackageSubscription, isBillingPlanSlug, liveSubscriptionStates, packageEntitlement, partnerFeatures, planEntitlement, type BillingPlanSlug, type Entitlement } from "@lobbystack/shared";
+import { billedOutsideEntitlement, enforcedDeploymentMode, hasLiveEntitlement, hasLivePackageSubscription, isBillingPlanSlug, liveSubscriptionStates, packageEntitlement, partnerFeatures, planEntitlement, type BillingPlanSlug, type Entitlement } from "@lobbystack/shared";
 
 import { partnerBusinessAnswersInTransaction } from "./partnerLifecycle";
 
-export function effectiveBillingPlan(input: { deploymentMode: string; accountPlan: string | null; subscriptionState: string | null }): BillingPlanSlug {
-  if (input.deploymentMode !== "cloud") return "self_host";
+/**
+ * The plan usage limits enforce. Outside production, a business created for
+ * local work or tests (deployment mode other than cloud) runs without limits;
+ * in production every business is held to its paid plan or Free.
+ */
+export function effectiveBillingPlan(input: { deploymentMode: string; accountPlan: string | null; subscriptionState: string | null }, env: Record<string, string | undefined> = process.env): BillingPlanSlug {
+  if (enforcedDeploymentMode(input.deploymentMode, env) !== "cloud") return "self_host";
   const paidState = (liveSubscriptionStates as readonly (string | null)[]).includes(input.subscriptionState);
-  if (isBillingPlanSlug(input.accountPlan) && (input.accountPlan === "free_cloud" || paidState)) return input.accountPlan;
+  const sellable = isBillingPlanSlug(input.accountPlan) && !(input.accountPlan === "self_host" && env.NODE_ENV === "production");
+  if (sellable && (input.accountPlan === "free_cloud" || paidState)) return input.accountPlan as BillingPlanSlug;
   return "free_cloud";
 }
 
@@ -51,8 +57,8 @@ async function partnerBusinessEntitlement(tx: DatabaseTransaction, businessId: s
 }
 
 /**
- * Reads a business's plan the way usage limits enforce it: a self-hosted
- * server's businesses are unlimited, and a paid plan whose subscription ended
+ * Reads a business's plan the way usage limits enforce it: a local or test
+ * business outside production is unlimited, and a paid plan whose subscription ended
  * falls back to Free. A partner's business pays its partner, never the host:
  * its usage counts under the plan the host doesn't bill, which syncs nothing
  * to Polar and keeps content as long as paid plans do, against its package's

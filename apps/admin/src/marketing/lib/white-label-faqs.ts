@@ -38,19 +38,19 @@ const EN_FAQS: FaqItem[] = [
       "Your businesses keep answering for 30 days, and you can release them to their owners during that time. After that they pause, and RINGTOZ deletes them 90 days after the tier ended.",
   },
   {
-    question: "Can I run the partner program on my own server?",
+    question: "Do I need to host anything?",
     answer:
-      "Yes. RINGTOZ is MIT licensed, and every partner feature works on a self-hosted deployment. Each part turns on when you configure it: Stripe Connect for packages, Polar for tiers, a base domain for partner subdomains, and on-demand TLS for custom domains.",
+      "No. We host, monitor and update the platform, your clients' dashboards and your custom domains. You connect your Stripe account and point your domain at us, and we issue its certificate.",
   },
   {
-    question: "What does self-hosted support cost an agency?",
+    question: "Can I set up clients from my own tools?",
     answer:
-      "One monthly price covers your agency and every client business on your install, so adding clients doesn't raise it. Premium support adds email answers within 1 business day. Enterprise support adds replies within 4 business hours, a named engineer on Slack and help moving clients off the hosted program. Open the self-hosted plans under the partner tiers to see the prices.",
+      "Yes. The partner API, the CLI and the MCP server let you create businesses from your templates, put them on your packages and invite their owners.",
   },
   {
     question: "Who do my clients contact for help?",
     answer:
-      "You. Your clients see your brand and reach your team. With a support plan, your team brings us the questions it can't answer.",
+      "You. Your clients see your brand and reach your team. Your team brings us the questions it can't answer.",
   },
   {
     question: "Do I need a card to start?",
@@ -96,19 +96,19 @@ const FR_FAQS: FaqItem[] = [
       "Vos entreprises continuent de répondre pendant 30 jours, et vous pouvez les céder à leurs propriétaires pendant ce temps. Ensuite, elles sont mises en pause, et RINGTOZ les supprime 90 jours après la fin du palier.",
   },
   {
-    question: "Puis-je faire tourner le programme partenaire sur mon propre serveur ?",
+    question: "Dois-je héberger quelque chose ?",
     answer:
-      "Oui. RINGTOZ est sous licence MIT, et chaque fonction partenaire marche sur un déploiement auto-hébergé. Chaque partie s'active quand vous la configurez : Stripe Connect pour les formules, Polar pour les paliers, un domaine de base pour les sous-domaines des partenaires et le TLS à la demande pour les domaines personnalisés.",
+      "Non. Nous hébergeons, surveillons et mettons à jour la plateforme, les tableaux de bord de vos clients et vos domaines personnalisés. Vous connectez votre compte Stripe et pointez votre domaine vers nous, et nous émettons son certificat.",
   },
   {
-    question: "Combien coûte le support auto-hébergé pour une agence ?",
+    question: "Puis-je installer mes clients depuis mes propres outils ?",
     answer:
-      "Un seul prix mensuel couvre votre agence et chaque entreprise cliente de votre installation, donc ajouter des clients ne le fait pas monter. Le Support Premium ajoute des réponses par courriel en 1 jour ouvrable. Le Support Enterprise ajoute des réponses en 4 heures ouvrables, un ingénieur attitré sur Slack et de l'aide pour sortir vos clients du programme hébergé. Ouvrez les forfaits auto-hébergés sous les paliers partenaires pour voir les prix.",
+      "Oui. L'API partenaire, le CLI et le serveur MCP vous permettent de créer des entreprises à partir de vos modèles, de les placer sur vos formules et d'inviter leurs propriétaires.",
   },
   {
     question: "Qui mes clients contactent-ils pour obtenir de l'aide ?",
     answer:
-      "Vous. Vos clients voient votre marque et joignent votre équipe. Avec un forfait de support, votre équipe nous apporte les questions auxquelles elle ne sait pas répondre.",
+      "Vous. Vos clients voient votre marque et joignent votre équipe. Votre équipe nous apporte les questions auxquelles elle ne sait pas répondre.",
   },
   {
     question: "Ai-je besoin d'une carte pour commencer ?",
@@ -154,19 +154,19 @@ const ES_FAQS: FaqItem[] = [
       "Sus negocios siguen atendiendo durante 30 días, y en ese tiempo puede cederlos a sus propietarios. Después se pausan, y RINGTOZ los elimina 90 días después de que terminó el nivel.",
   },
   {
-    question: "¿Puedo usar el programa de socios en mi propio servidor?",
+    question: "¿Tengo que alojar algo?",
     answer:
-      "Sí. RINGTOZ tiene licencia MIT, y cada función de socio funciona en una instalación autoalojada. Cada parte se activa cuando la configura: Stripe Connect para los paquetes, Polar para los niveles, un dominio base para los subdominios de socios y TLS bajo demanda para los dominios propios.",
+      "No. Nosotros alojamos, supervisamos y actualizamos la plataforma, los paneles de sus clientes y sus dominios propios. Usted conecta su cuenta de Stripe y apunta su dominio hacia nosotros, y nosotros emitimos su certificado.",
   },
   {
-    question: "¿Cuánto cuesta el soporte autoalojado para una agencia?",
+    question: "¿Puedo configurar clientes desde mis propias herramientas?",
     answer:
-      "Un solo precio mensual cubre su agencia y cada negocio cliente de su instalación, así que sumar clientes no lo sube. El Soporte Premium añade respuestas por correo en 1 día hábil. El Soporte Enterprise añade respuestas en 4 horas hábiles, un ingeniero asignado en Slack y ayuda para sacar a sus clientes del programa alojado. Abra los planes autoalojados bajo los niveles de socio para ver los precios.",
+      "Sí. La API de socios, el CLI y el servidor MCP le permiten crear negocios a partir de sus plantillas, ponerlos en sus paquetes e invitar a sus propietarios.",
   },
   {
     question: "¿A quién contactan mis clientes cuando necesitan ayuda?",
     answer:
-      "A usted. Sus clientes ven su marca y contactan a su equipo. Con un plan de soporte, su equipo nos trae las preguntas que no puede responder.",
+      "A usted. Sus clientes ven su marca y contactan a su equipo. Su equipo nos trae las preguntas que no puede responder.",
   },
   {
     question: "¿Necesito una tarjeta para empezar?",
@@ -212,19 +212,19 @@ const SR_FAQS: FaqItem[] = [
       "Vaše firme nastavljaju da odgovaraju 30 dana, a u tom periodu možete da ih predate vlasnicima. Posle toga se pauziraju, a RINGTOZ ih briše 90 dana nakon što je nivo istekao.",
   },
   {
-    question: "Mogu li da pokrenem partnerski program na svom serveru?",
+    question: "Da li treba nešto da hostujem?",
     answer:
-      "Da. RINGTOZ je pod MIT licencom i svaka partnerska funkcija radi i kada ga sami hostujete. Svaki deo se uključuje kada ga podesite: Stripe Connect za ponude, Polar za nivoe, osnovni domen za partnerske poddomene i TLS na zahtev za sopstvene domene.",
+      "Ne. Mi hostujemo, nadziremo i ažuriramo platformu, kontrolne table vaših klijenata i vaše sopstvene domene. Vi povezujete svoj Stripe nalog i usmeravate domen ka nama, a mi izdajemo njegov sertifikat.",
   },
   {
-    question: "Koliko košta podrška za samostalno hostovanje za agenciju?",
+    question: "Mogu li da podešavam klijente iz svojih alata?",
     answer:
-      "Jedna mesečna cena pokriva Vašu agenciju i svaku firmu klijenta na Vašoj instalaciji, pa se ne povećava kada dodate klijente. Premium podrška donosi odgovore putem e-pošte za 1 radni dan. Enterprise podrška donosi odgovore za 4 radna sata, zaduženog inženjera na Slacku i pomoć pri prelasku klijenata iz hostovanog programa. Otvorite pakete za samostalno hostovanje ispod partnerskih nivoa da vidite cene.",
+      "Da. Partnerski API, CLI i MCP server vam omogućavaju da pravite firme iz svojih šablona, stavite ih na svoje ponude i pozovete njihove vlasnike.",
   },
   {
     question: "Kome se moji klijenti obraćaju za pomoć?",
     answer:
-      "Vama. Vaši klijenti vide Vaš brend i javljaju se Vašem timu. Uz paket podrške, Vaš tim nama donosi pitanja na koja ne zna odgovor.",
+      "Vama. Vaši klijenti vide Vaš brend i javljaju se Vašem timu. Vaš tim nama donosi pitanja na koja ne zna odgovor.",
   },
   {
     question: "Da li mi treba kartica za početak?",

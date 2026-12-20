@@ -1,6 +1,4 @@
-import discordIcon from "@iconify-icons/logos/discord-icon"
-import { GithubIcon } from "@/marketing/components/GithubIcon"
-import { Icon } from "@iconify/react/offline"
+import { RingtozLogo } from "@/marketing/components/system/RingtozLogo"
 import { Separator } from "@/marketing/components/ui/separator"
 import {
   languageSwitcherLinks,
@@ -8,21 +6,34 @@ import {
   localizePath,
   type Locale,
 } from "@/marketing/i18n"
+import { MARKETING_BRAND, MARKETING_TAGLINE } from "@/marketing/lib/brand"
 
 const footerCopy = {
   en: {
     product: "Product",
     features: "Features",
-    howItWorks: "How it Works",
+    howItWorks: "How it works",
+    phoneAnswering: "AI phone answering",
+    scheduler: "Appointment scheduler",
     pricing: "Pricing",
+    solutions: "Solutions",
+    allSolutions: "Solutions overview",
+    homeServices: "Home services",
+    dental: "Dental practices",
+    salons: "Salons and spas",
+    afterHours: "24/7 & after-hours",
+    whiteLabel: "White-label platform",
+    developers: "Developers",
+    apiDocs: "API & discovery",
+    mcpServer: "MCP server",
     resources: "Resources",
     helpCenter: "Help Center",
     blog: "Blog",
-    calculator: "Missed Call Calculator",
-    affiliateProgram: "Affiliate Program",
-    whiteLabel: "White Label",
-    mcpServer: "MCP Server",
-    company: "Company",
+    changelog: "Changelog",
+    calculator: "Missed call calculator",
+    affiliateProgram: "Affiliate program",
+    search: "Site search",
+    company: "Company & Legal",
     about: "About",
     contact: "Contact",
     privacy: "Privacy Policy",
@@ -38,15 +49,27 @@ const footerCopy = {
     product: "Produit",
     features: "Fonctionnalités",
     howItWorks: "Fonctionnement",
+    phoneAnswering: "Réponse téléphonique IA",
+    scheduler: "Planification de rendez-vous",
     pricing: "Tarifs",
+    solutions: "Solutions",
+    allSolutions: "Toutes les solutions",
+    homeServices: "Services à domicile",
+    dental: "Cabinets dentaires",
+    salons: "Salons et spas",
+    afterHours: "Service 24h/24 et hors horaires",
+    whiteLabel: "Marque blanche",
+    developers: "Développeurs",
+    apiDocs: "API publique",
+    mcpServer: "Serveur MCP",
     resources: "Ressources",
     helpCenter: "Centre d'aide",
     blog: "Blog",
+    changelog: "Journal des changements",
     calculator: "Calculateur d'appels manqués",
     affiliateProgram: "Programme d'affiliation",
-    whiteLabel: "Marque blanche",
-    mcpServer: "Serveur MCP",
-    company: "Entreprise",
+    search: "Recherche",
+    company: "Entreprise et mentions",
     about: "À propos",
     contact: "Contact",
     privacy: "Politique de confidentialité",
@@ -62,15 +85,27 @@ const footerCopy = {
     product: "Producto",
     features: "Funciones",
     howItWorks: "Cómo funciona",
+    phoneAnswering: "Atención telefónica IA",
+    scheduler: "Agenda de citas IA",
     pricing: "Precios",
+    solutions: "Soluciones",
+    allSolutions: "Todas las soluciones",
+    homeServices: "Servicios del hogar",
+    dental: "Clínicas dentales",
+    salons: "Salones y spas",
+    afterHours: "Servicio 24/7 y fuera de horario",
+    whiteLabel: "Marca blanca",
+    developers: "Desarrolladores",
+    apiDocs: "API pública",
+    mcpServer: "Servidor MCP",
     resources: "Recursos",
     helpCenter: "Centro de ayuda",
     blog: "Blog",
+    changelog: "Registro de cambios",
     calculator: "Calculadora de llamadas perdidas",
     affiliateProgram: "Programa de afiliados",
-    whiteLabel: "Marca blanca",
-    mcpServer: "Servidor MCP",
-    company: "Empresa",
+    search: "Búsqueda",
+    company: "Empresa y legal",
     about: "Acerca de",
     contact: "Contacto",
     privacy: "Política de privacidad",
@@ -86,15 +121,27 @@ const footerCopy = {
     product: "Proizvod",
     features: "Funkcije",
     howItWorks: "Kako radi",
+    phoneAnswering: "AI javljanje na telefon",
+    scheduler: "AI zakazivanje termina",
     pricing: "Cene",
+    solutions: "Rešenja",
+    allSolutions: "Pregled rešenja",
+    homeServices: "Kućne usluge",
+    dental: "Stomatološke ordinacije",
+    salons: "Saloni i spa centri",
+    afterHours: "Rad 24/7 i van radnog vremena",
+    whiteLabel: "White-label platforma",
+    developers: "Programeri",
+    apiDocs: "Javni API",
+    mcpServer: "MCP server",
     resources: "Resursi",
     helpCenter: "Centar za pomoć",
     blog: "Blog",
+    changelog: "Dnevnik izmena",
     calculator: "Kalkulator propuštenih poziva",
     affiliateProgram: "Program preporuka",
-    whiteLabel: "Bela etiketa",
-    mcpServer: "MCP server",
-    company: "Kompanija",
+    search: "Pretraga sajta",
+    company: "Kompanija i pravni uslovi",
     about: "O nama",
     contact: "Kontakt",
     privacy: "Politika privatnosti",
@@ -117,29 +164,38 @@ const footerSections = (locale: Locale) => {
       links: [
         { label: copy.features, href: "/features/" },
         { label: copy.howItWorks, href: "/#how-it-works" },
+        { label: copy.phoneAnswering, href: "/solutions/ai-phone-answering/" },
+        { label: copy.scheduler, href: "/solutions/ai-appointment-scheduler/" },
         { label: copy.pricing, href: "/pricing/" },
+      ],
+    },
+    {
+      title: copy.solutions,
+      links: [
+        { label: copy.allSolutions, href: "/solutions/" },
+        { label: copy.homeServices, href: "/solutions/ai-receptionist-for-home-services/" },
+        { label: copy.dental, href: "/solutions/ai-receptionist-for-dental-offices/" },
+        { label: copy.salons, href: "/solutions/ai-receptionist-for-salons-and-spas/" },
+        { label: copy.afterHours, href: "/solutions/after-hours-answering-service/" },
         { label: copy.whiteLabel, href: "/white-label/" },
+      ],
+    },
+    {
+      title: copy.developers,
+      links: [
+        { label: copy.apiDocs, href: "/docs/api/" },
         { label: copy.mcpServer, href: "/features/mcp/" },
       ],
     },
     {
       title: copy.resources,
       links: [
-        {
-          label: copy.helpCenter,
-          href: "https://docs.ringtoz.com/introduction",
-        },
+        { label: copy.helpCenter, href: "https://docs.ringtoz.com/introduction" },
         { label: copy.blog, href: "/blog/" },
-        {
-          label: copy.calculator,
-          href: "/missed-call-revenue-calculator/",
-        },
-        {
-          label: copy.affiliateProgram,
-          href: "/affiliate-program/",
-        },
-        { label: "GitHub", href: "https://github.com/haseeb099/RingDong" },
-        { label: "Discord", href: "https://discord.example/ringtoz" },
+        { label: copy.changelog, href: "/changelog/" },
+        { label: copy.calculator, href: "/missed-call-revenue-calculator/" },
+        { label: copy.affiliateProgram, href: "/affiliate-program/" },
+        { label: copy.search, href: "/search/" },
       ],
     },
     {
@@ -173,51 +229,27 @@ export function Footer({ locale = "en", path }: FooterProps) {
   const languages = languageSwitcherLinks(path ?? localizePath(locale, "/"))
 
   return (
-    <footer className="border-t border-border/60 bg-background">
-      <div className="mx-auto max-w-site px-6 pt-16">
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <a
-            href={localizePath(locale, "/")}
-            className="flex items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <img
-              src="/brand/wordmark.svg"
-              alt="RINGTOZ"
-              width={168}
-              height={32}
-              decoding="async"
-              className="h-7 w-auto"
-            />
-          </a>
-
-          <div className="flex items-center gap-4">
+    <footer className="border-t border-border/80 bg-surface">
+      <div className="mx-auto max-w-site px-6 pt-16 pb-10">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div>
             <a
-              href="https://github.com/haseeb099/RingDong"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="GitHub"
-              data-ph-capture-attribute-section="footer_social"
-              data-ph-capture-attribute-action="view_github"
-              data-ph-capture-attribute-destination="https://github.com/haseeb099/RingDong"
+              href={localizePath(locale, "/")}
+              aria-label={MARKETING_BRAND}
+              className="inline-flex items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
-              <GithubIcon className="size-5" />
+              <RingtozLogo />
             </a>
-            <a
-              href="https://discord.example/ringtoz"
-              className="text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Discord"
-              data-ph-capture-attribute-section="footer_social"
-              data-ph-capture-attribute-action="join_discord"
-              data-ph-capture-attribute-destination="https://discord.example/ringtoz"
-            >
-              <Icon icon={discordIcon} className="size-5" id="footer-discord" ssr />
-            </a>
+            <p className="mt-2.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              {MARKETING_TAGLINE[locale]}
+            </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
           {footerSections(locale).map((section) => (
             <div key={section.title}>
-              <p className="mb-4 font-mono text-xs leading-tight font-semibold tracking-[-0.02em] text-beige-foreground uppercase">
+              <p className="mb-4 font-mono text-xs leading-tight font-semibold tracking-[0.06em] text-foreground uppercase">
                 {section.title}
               </p>
               <ul className="space-y-2.5">
@@ -229,7 +261,7 @@ export function Footer({ locale = "en", path }: FooterProps) {
                       data-ph-capture-attribute-action="navigate"
                       data-ph-capture-attribute-destination={link.href}
                       data-ph-capture-attribute-label={link.label}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
+                      className="text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:text-primary focus-visible:outline-none"
                     >
                       {link.label}
                     </a>
@@ -241,16 +273,16 @@ export function Footer({ locale = "en", path }: FooterProps) {
         </div>
       </div>
 
-      <Separator className="my-8 bg-border/60" />
+      <Separator className="bg-border/70" />
 
-      <div className="mx-auto max-w-site px-6 pb-8">
-        <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
+      <div className="mx-auto max-w-site px-6 py-7">
+        <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground lg:flex-row">
           <p>
-            © {new Date().getFullYear()} RINGTOZ. {copy.rights}
+            © {new Date().getFullYear()} {MARKETING_BRAND}. {copy.rights}
           </p>
           <nav
             aria-label={languageLabels[locale]}
-            className="flex flex-wrap justify-center gap-4"
+            className="flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-border/80 bg-background px-2.5 py-1"
           >
             {languages.map((language) => (
               <a
@@ -265,37 +297,37 @@ export function Footer({ locale = "en", path }: FooterProps) {
                 data-ph-capture-attribute-destination={language.href}
                 className={
                   language.locale === locale
-                    ? "font-medium text-foreground"
-                    : "hover:text-foreground"
+                    ? "rounded-full bg-white px-2.5 py-1 font-semibold text-foreground shadow-2xs"
+                    : "rounded-full px-2.5 py-1 hover:text-foreground"
                 }
               >
                 {language.label}
               </a>
             ))}
           </nav>
-          <div className="flex flex-wrap justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-5">
             <button
               type="button"
               data-cookie-preferences-trigger
-              className="hover:text-foreground"
+              className="cursor-pointer transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
             >
               {copy.cookiePreferences}
             </button>
             <a
               href={localizePath(locale, "/privacy/")}
-              className="hover:text-foreground"
+              className="transition-colors hover:text-foreground"
             >
               {copy.privacyShort}
             </a>
             <a
               href={localizePath(locale, "/cookie-policy/")}
-              className="hover:text-foreground"
+              className="transition-colors hover:text-foreground"
             >
               {copy.cookiePolicyShort}
             </a>
             <a
               href={localizePath(locale, "/terms/")}
-              className="hover:text-foreground"
+              className="transition-colors hover:text-foreground"
             >
               {copy.termsShort}
             </a>

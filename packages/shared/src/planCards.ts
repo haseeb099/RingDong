@@ -1,5 +1,8 @@
 import { billingPlanCatalog } from "./billing";
 import { intlLocale } from "./locales";
+import { formatPlanMoney, regionalPlanPrices, type PlanCurrency } from "./planCurrency";
+
+export * from "./planCurrency";
 
 /**
  * The plan cards shown on the pricing page, in the upgrade dialog and in onboarding.
@@ -118,21 +121,24 @@ const copy: Record<PlanCardLocale, Copy> = {
   },
 };
 
-const price = (cents: number) => `$${cents / 100}`;
+// US dollars keep the cards' own "$30" and per-language rate formats; other currencies follow Intl.
+const price = (locale: string, currency: PlanCurrency, minor: number) => currency === "USD" ? `$${minor / 100}` : formatPlanMoney(locale, currency, minor);
+const rate = (c: Copy, locale: string, currency: PlanCurrency, minor: number) => currency === "USD" ? c.rate(minor) : formatPlanMoney(locale, currency, minor, 2);
 const count = (locale: string, value: number | null) => value === null ? null : new Intl.NumberFormat(intlLocale(locale)).format(value);
 
-function paidCard(slug: "starter" | "pro", c: Copy, name: string, locale: string): PlanCard {
+function paidCard(slug: "starter" | "pro", c: Copy, name: string, locale: string, currency: PlanCurrency): PlanCard {
   const plan = billingPlanCatalog[slug];
+  const charge = regionalPlanPrices[currency][slug];
   const text = c[slug];
   return {
     slug,
     name,
-    price: { monthly: price(plan.monthlyChargeCents), annual: price(plan.annualEffectiveMonthlyChargeCents) },
+    price: { monthly: price(locale, currency, charge.monthlyChargeMinor), annual: price(locale, currency, charge.annualEffectiveMonthlyChargeMinor) },
     period: c.perMonth,
     description: { monthly: c.billedMonthly, annual: c.billedAnnually },
     cta: text.cta,
     lines: [
-      { label: c.minutes(plan.voiceSecondsIncluded / 60), sublabel: c.then(c.rate(plan.voiceOverageRatePerMinuteCents)) },
+      { label: c.minutes(plan.voiceSecondsIncluded / 60), sublabel: c.then(rate(c, locale, currency, charge.voiceOverageRatePerMinuteMinor)) },
       { label: text.number },
       { label: c.chats(count(locale, plan.chatAiTokensIncluded)) },
       { label: c.agents(plan.includedAgents) },
@@ -144,7 +150,7 @@ function paidCard(slug: "starter" | "pro", c: Copy, name: string, locale: string
   };
 }
 
-export function planCards(requested: string): PlanCard[] {
+export function planCards(requested: string, currency: PlanCurrency = "USD"): PlanCard[] {
   // Numbers follow the cards' language, English for one they don't have.
   const locale = requested.slice(0, 2) in copy ? requested.slice(0, 2) : "en";
   const c = copy[locale as PlanCardLocale];
@@ -153,15 +159,15 @@ export function planCards(requested: string): PlanCard[] {
     {
       slug: "free_cloud",
       name: "Free",
-      price: { monthly: price(free.monthlyChargeCents), annual: price(free.monthlyChargeCents) },
+      price: { monthly: price(locale, currency, free.monthlyChargeCents), annual: price(locale, currency, free.monthlyChargeCents) },
       period: "",
       description: { monthly: c.free.description, annual: c.free.description },
       cta: c.free.cta,
       lines: [{ label: c.free.minutes(free.voiceSecondsIncluded / 60) }, { label: c.free.number, sublabel: c.free.numberTrial }, { label: c.chats(count(locale, free.chatAiTokensIncluded)) }, { label: c.agents(free.includedAgents) }, { label: c.calls(free.concurrentCalls) }, { label: c.integrations }, { label: c.free.support }],
       featured: false,
     },
-    paidCard("starter", c, "Starter", locale),
-    paidCard("pro", c, "Pro", locale),
+    paidCard("starter", c, "Starter", locale, currency),
+    paidCard("pro", c, "Pro", locale, currency),
     {
       slug: "enterprise",
       name: "Enterprise",

@@ -292,7 +292,7 @@ export const apiExtraPhoneNumberOfferSchema = z.object({
   locality: z.string().nullable().describe("The city or area the number belongs to, when the carrier says."),
   region: z.string().nullable(),
   capabilities: z.object({ voice: z.boolean(), sms: z.boolean() }),
-  monthly_price: z.object({ amount_cents: z.number().int(), currency: z.literal("USD") }).nullable().describe("What the number costs each month, the carrier's price for its country and kind with no markup. Null on a self-hosted server, where extra numbers cost nothing extra."),
+  monthly_price: z.object({ amount_cents: z.number().int(), currency: z.literal("USD") }).nullable().describe("What the number costs each month, the carrier's price for its country and kind with no markup. Null when the number costs nothing extra."),
   add_on_active: z.boolean().describe("Whether the business has the extra phone numbers add-on, which bills its extra numbers monthly. A priced number can't be bought without it: get it with POST /billing/extra-numbers/checkout."),
   offer_token: z.string().describe("Buy the number with this before expires_at. Only this business and the account the key acts as can use it."),
   expires_at: timestamp,
@@ -537,7 +537,7 @@ export const apiOnboardingSchema = z.object({
   complete: z.boolean().describe("true once onboarding is finished, so the dashboard opens on the business itself."),
   checklist: z.array(z.object({
     id: z.enum(onboardingItems).describe("business_details: a name and time zone. knowledge: a website or knowledge the receptionist answers from. greeting: a greeting, the default one included; change it with PATCH /receptionist. plan: a paid plan. phone_number: a live number. website: a website the receptionist has read, a sample or in full. full_site_read: the whole website read, beyond the first sample, and done when there is no website. test_call: a call the receptionist answered."),
-    status: z.enum(["done", "missing", "skipped"]).describe("skipped: left out through PATCH /onboarding or the dashboard's setup guide. A business on the free plan, or self-hosted, shows plan as skipped."),
+    status: z.enum(["done", "missing", "skipped"]).describe("skipped: left out through PATCH /onboarding or the dashboard's setup guide. A business on the free plan shows plan as skipped."),
     required: z.boolean().describe("true when POST /onboarding/complete needs this done or skipped: the business details, and a phone number on a paid plan."),
   })),
   missing: z.array(z.enum(onboardingItems)).describe("Required items neither done nor skipped, and empty once onboarding is complete. POST /onboarding/complete refuses while any is missing; skip_number covers phone_number."),
@@ -765,7 +765,7 @@ export const apiAppointmentCreateSchema = z.strictObject({
   contact_name: z.string().trim().min(1).max(200).optional(),
   staff_id: id.optional().describe("Book with this active staff member. Without it, RINGTOZ picks one who is free."),
   notes: z.string().trim().max(2000).optional().describe("Notes on the appointment. The receptionist can read them to a verified caller."),
-  sms_consent: z.boolean().optional().describe("True only if the customer agreed to receive confirmation and reminder texts. Self-hosted instances only: on RINGTOZ Cloud, texts come from RINGTOZ's shared number, and only the receptionist can collect that consent, on a call."),
+  sms_consent: z.boolean().optional().describe("True only if the customer agreed to receive confirmation and reminder texts. It counts only when the business texts from its own number. Texts from RINGTOZ's shared number need consent the receptionist collects on a call."),
 }).refine((value) => Boolean(value.contact_id || value.contact_phone), { error: "Provide contact_id or contact_phone.", path: ["contact_phone"] });
 
 export const apiAppointmentRescheduleSchema = z.strictObject({

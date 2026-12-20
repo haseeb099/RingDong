@@ -1,16 +1,17 @@
 name: Public images
 
-# Builds the generic admin, worker and migrator images that
-# docker-compose.quickstart.yml pulls, for linux/amd64 and linux/arm64, and
+# Builds the admin, worker and migrator images that RINGTOZ's Railway services
+# run (docs/deployment/railway.md), for linux/amd64 and linux/arm64, and
 # pushes them to ghcr.io/<owner>/ringdong-<service>:
 #
 #   main commit       latest, main, sha-<short sha>
 #   published release <version> and <major>.<minor>, such as 1.2.0 and 1.2
 #
 # On haseeb099/RingDong that is ghcr.io/haseeb099/ringdong-{admin,worker,migrator}.
-# The images take no build arguments, so they hold none of the hosted
-# deployment's settings: no PostHog or Turnstile keys, no storage origin, no
-# deployment mode. Every setting is read when the container starts.
+# Their visibility is a GitHub package setting; docs/deployment/railway.md
+# covers making them private. The images take no build arguments, so they hold
+# none of the deployment's settings: no PostHog or Turnstile keys, no storage
+# origin, no deployment mode. Every setting is read when the container starts.
 # dokploy-release.yml does not run from this repository.
 on:
   workflow_call:

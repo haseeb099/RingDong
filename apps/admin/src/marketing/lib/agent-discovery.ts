@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto"
-import { selfHostedSupportCatalog } from "@lobbystack/shared"
 import { PREFIXED_LOCALES, type Locale } from "@/marketing/i18n/config"
 import { featureIndexMarkdown } from "@/marketing/lib/feature-index"
 import { featurePagePaths } from "@/marketing/lib/feature-pages"
@@ -31,7 +30,6 @@ export const markdownAlternatePath = (pathname: string) => {
     "/features/mcp/",
     ...featurePagePaths,
     "/pricing/",
-    "/pricing/self-hosted/",
     "/affiliate-program/",
     "/white-label/",
     "/missed-call-revenue-calculator/",
@@ -46,7 +44,6 @@ export const markdownAlternatePath = (pathname: string) => {
     "/features/mcp/": "/features/mcp.md",
     ...Object.fromEntries(featurePagePaths.map((path) => [path, `${path.slice(0, -1)}.md`])),
     "/pricing/": "/pricing.md",
-    "/pricing/self-hosted/": "/pricing/self-hosted.md",
     "/affiliate-program/": "/affiliate-program.md",
     "/white-label/": "/white-label.md",
     "/missed-call-revenue-calculator/":
@@ -127,11 +124,6 @@ export const apiCatalog = {
           href: absoluteUrl("/pricing.md"),
           type: "text/markdown",
           title: "RINGTOZ pricing markdown summary",
-        },
-        {
-          href: absoluteUrl("/pricing/self-hosted.md"),
-          type: "text/markdown",
-          title: "RINGTOZ self-hosted plans markdown summary",
         },
         {
           href: absoluteUrl("/affiliate-program.md"),
@@ -369,23 +361,6 @@ export const openApiDocument = {
         },
       },
     },
-    "/pricing/self-hosted.md": {
-      get: {
-        summary: "Get the self-hosted plans markdown summary",
-        operationId: "getSelfHostedPricingMarkdown",
-        responses: {
-          "200": {
-            description:
-              "Markdown summary of RINGTOZ's self-hosted plans: the free Complete edition and the Premium and Enterprise support plans, with prices and checkout links.",
-            content: {
-              "text/markdown": {
-                schema: { type: "string" },
-              },
-            },
-          },
-        },
-      },
-    },
     "/white-label.md": {
       get: {
         summary: "Get the white-label partner program markdown summary",
@@ -552,11 +527,6 @@ export const mcpServerCard = {
         mimeType: "text/markdown",
       },
       {
-        uri: absoluteUrl("/pricing/self-hosted.md"),
-        name: "RINGTOZ self-hosted plans markdown summary",
-        mimeType: "text/markdown",
-      },
-      {
         uri: absoluteUrl("/affiliate-program.md"),
         name: "RINGTOZ affiliate program markdown summary",
         mimeType: "text/markdown",
@@ -588,7 +558,7 @@ export const mcpServerCard = {
 
 export const lobbystackDiscoverySkill = `# RINGTOZ Discovery
 
-Use this skill when an agent needs a concise, machine-readable orientation to RINGTOZ's public website, documentation, and open-source project resources.
+Use this skill when an agent needs a concise, machine-readable orientation to RINGTOZ's public website, documentation, and API resources.
 
 ## Resources
 
@@ -599,19 +569,17 @@ Use this skill when an agent needs a concise, machine-readable orientation to RI
 - LLM context: ${absoluteUrl("/llms.txt")}
 - Features markdown: ${absoluteUrl("/features.md")}
 - Pricing markdown: ${absoluteUrl("/pricing.md")}
-- Self-hosted plans markdown: ${absoluteUrl("/pricing/self-hosted.md")}
 - Affiliate program markdown: ${absoluteUrl("/affiliate-program.md")}
 - White-label program markdown: ${absoluteUrl("/white-label.md")}
 - MCP server markdown: ${absoluteUrl("/features/mcp.md")}
 - Calculator markdown: ${absoluteUrl("/missed-call-revenue-calculator/index.md")}
-- GitHub repository: https://github.com/haseeb099/RingDong
 
 ## Guidance
 
 1. Start with ${absoluteUrl("/llms.txt")} for a compact product overview.
 2. Use ${absoluteUrl("/.well-known/api-catalog")} to discover public machine-readable resources.
 3. Use ${absoluteUrl("/features.md")}, ${absoluteUrl("/pricing.md")}, ${absoluteUrl("/affiliate-program.md")}, and ${absoluteUrl("/white-label.md")} for clean markdown summaries of the public site.
-4. Use https://docs.ringtoz.com/introduction for product setup and self-hosting documentation.
+4. Use https://docs.ringtoz.com/introduction for product setup documentation.
 5. Use ${absoluteUrl("/pricing/")} for canonical pricing details and ${absoluteUrl("/features/")} for canonical capability descriptions.
 `
 
@@ -622,7 +590,7 @@ export const agentSkillsIndex = {
       name: "ringtoz-discovery",
       type: "skill-md",
       description:
-        "Find RINGTOZ public docs, API discovery metadata, pricing, features, and open-source resources.",
+        "Find RINGTOZ public docs, API discovery metadata, pricing, features, and API resources.",
       url: absoluteUrl(
         "/.well-known/agent-skills/ringtoz-discovery/SKILL.md"
       ),
@@ -633,11 +601,6 @@ export const agentSkillsIndex = {
   ],
 }
 
-const dollars = (cents: number) => `$${(cents / 100).toLocaleString("en-US")}`
-const supportPrice = (plan: { monthlyChargeCents: number; annualEffectiveMonthlyChargeCents: number }, unit: string) =>
-  `${dollars(plan.monthlyChargeCents)}/${unit} or ${dollars(plan.annualEffectiveMonthlyChargeCents)}/${unit} billed annually`
-const { business: businessSupport, white_label: partnerSupport } = selfHostedSupportCatalog
-const selfHostedPricingSnapshot = `The Complete edition is free under the MIT license and includes every feature. Premium support costs ${supportPrice(businessSupport.premium, "business/month")}; Enterprise support costs ${supportPrice(businessSupport.enterprise, "business/month")}. Agencies running the partner program on their own servers pay one price for all clients: ${supportPrice(partnerSupport.premium, "month")} for Premium support, ${supportPrice(partnerSupport.enterprise, "month")} for Enterprise support.`
 
 export const homepageMarkdown = `---
 title: ${DEFAULT_TITLE}
@@ -654,20 +617,17 @@ ${DEFAULT_DESCRIPTION}
 - Answers inbound calls around the clock.
 - Uses business knowledge to answer common questions.
 - Qualifies leads, books appointments, and routes urgent requests.
-- Gives small businesses an auditable, open-source receptionist stack.
 
 ## Public Resources
 
 - Features: ${absoluteUrl("/features/")}
 - Pricing: ${absoluteUrl("/pricing/")}
-- Self-hosted plans: ${absoluteUrl("/pricing/self-hosted/")}
 - Affiliate program: ${absoluteUrl("/affiliate-program/")}
 - White-label partner program: ${absoluteUrl("/white-label/")}
 - MCP server for AI assistants: ${absoluteUrl("/features/mcp/")}
 - Calculator: ${absoluteUrl("/missed-call-revenue-calculator/")}
 - Features markdown: ${absoluteUrl("/features.md")}
 - Pricing markdown: ${absoluteUrl("/pricing.md")}
-- Self-hosted plans markdown: ${absoluteUrl("/pricing/self-hosted.md")}
 - Affiliate program markdown: ${absoluteUrl("/affiliate-program.md")}
 - White-label program markdown: ${absoluteUrl("/white-label.md")}
 - MCP server markdown: ${absoluteUrl("/features/mcp.md")}
@@ -676,7 +636,6 @@ ${DEFAULT_DESCRIPTION}
 - API catalog: ${absoluteUrl("/.well-known/api-catalog")}
 - OpenAPI: ${absoluteUrl("/openapi.json")}
 - Agent skills: ${absoluteUrl("/.well-known/agent-skills/index.json")}
-- GitHub: https://github.com/haseeb099/RingDong
 
 ## Pricing Snapshot
 
@@ -687,7 +646,6 @@ ${DEFAULT_DESCRIPTION}
 - Pro overage: $0.18 per voice minute, $0.02 per transfer attempt, and $0.02 per SMS notification segment.
 - Spam calls and calls under 10 seconds are excluded from usage, so they do not count against included voice minutes or paid-plan overages.
 - Enterprise: custom pricing for higher volume and multiple numbers.
-- Self-hosted: ${selfHostedPricingSnapshot}
 `
 
 export const featuresMarkdown = `---
@@ -698,7 +656,7 @@ url: ${absoluteUrl("/features/")}
 
 # RINGTOZ Features
 
-RINGTOZ is an open-source AI receptionist for call-heavy small businesses. It answers phone calls, books appointments, captures caller details, and transfers calls to a human when needed.
+RINGTOZ is a hosted AI receptionist for call-heavy small businesses. It answers phone calls, books appointments, captures caller details, and transfers calls to a human when needed.
 
 ## Core Capabilities
 
@@ -713,7 +671,7 @@ RINGTOZ is an open-source AI receptionist for call-heavy small businesses. It an
 - Inbox, call history, recordings, transcripts, summaries, contact profiles, analytics, and action-required views.
 - Speaks 70+ languages and switches to the caller's language.
 - Webhooks, an HTTP API, the ringdong CLI, and an MCP server for AI assistants.
-- Open source, with self-hosting on Docker Compose and a white-label option.
+- A white-label option for agencies.
 
 ${featureIndexMarkdown("en")}
 ## Every Plan Includes
@@ -741,10 +699,6 @@ RINGTOZ has Free, Starter, Pro, and Enterprise options. Plans scale by usage ins
 | Starter | $30/month or $288/year | 150 voice minutes, 20 transfer attempts, 50 SMS notification segments, 5 MB knowledge base, 10 calls at once |
 | Pro | $100/month or $960/year | 500 voice minutes, 100 transfer attempts, 200 SMS notification segments, 20 MB knowledge base, no limit on calls at once |
 | Enterprise | Custom | Custom volume and multiple numbers, no limit on calls at once |
-
-## Self-Hosted Plans
-
-${selfHostedPricingSnapshot} See ${absoluteUrl("/pricing/self-hosted/")}.
 
 ## Overage Rates
 
@@ -801,7 +755,7 @@ Los negocios referidos obtienen un 5% de descuento en los planes alojados de RIN
 
 ## Qué genera comisión
 
-Solo gana comisión por los pagos de planes alojados de RINGTOZ. El autoalojamiento sin una suscripción de pago a RINGTOZ no genera comisión.
+Gana comisión por los pagos de planes de RINGTOZ de las empresas que recomienda.
 
 ## Cómo empezar
 
@@ -840,7 +794,7 @@ Preporučene firme dobijaju 5% popusta na hostovane RINGTOZ pakete kada se regis
 
 ## Šta donosi proviziju
 
-Proviziju zarađujete samo na uplatama za hostovane RINGTOZ pakete. Samostalno hostovanje bez plaćene RINGTOZ pretplate ne donosi proviziju.
+Proviziju zarađujete na uplatama za RINGTOZ pakete firmi koje preporučite.
 
 ## Kako da počnete
 
@@ -879,7 +833,7 @@ Les entreprises parrainées obtiennent 5 % de rabais sur les forfaits hébergés
 
 ## Ce qui paie une commission
 
-Vous touchez une commission uniquement sur les paiements de forfaits hébergés RINGTOZ. L'auto-hébergement sans abonnement payant ne paie pas de commission.
+Vous touchez une commission sur les paiements de forfaits RINGTOZ des entreprises que vous recommandez.
 
 ## Comment commencer
 
@@ -917,7 +871,7 @@ Referred businesses get 5% off hosted RINGTOZ plans when they sign up through yo
 
 ## What pays commission
 
-You earn commission on hosted RINGTOZ plan payments only. Self-hosting without a paid RINGTOZ subscription does not pay commission.
+You earn commission on the RINGTOZ plan payments of the businesses you refer.
 
 ## How to get started
 

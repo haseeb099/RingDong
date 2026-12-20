@@ -26,7 +26,7 @@ export const bespokeSolutionVariants = {
   phone: {
     path: "/solutions/ai-phone-answering/",
     image: "/illustrations/call-capture.webp",
-    imageAlt: "RINGTOZ's AI phone answering service picking up a call while the team is busy",
+    imageAlt: "RINGTOZ AI phone answering service picking up a call while the team is busy",
     breadcrumb: {
       en: "AI Phone Answering",
       fr: "Réponse téléphonique IA",
@@ -41,17 +41,17 @@ export const bespokeSolutionVariants = {
           "RINGTOZ's AI phone answering service picks up your calls, books into Google Calendar, Cal.com or Calendly and transfers urgent calls. Try it free.",
       },
       fr: {
-        title: "Réponse téléphonique IA pour petites entreprises",
+        title: "Réponse téléphonique IA pour petites entreprises | RINGTOZ",
         description:
           "Répondez aux appels entrants, collectez les détails, prenez des rendez‑vous et transférez les demandes urgentes avec RINGTOZ.",
       },
       es: {
-        title: "Atención telefónica con IA para pequeñas empresas",
+        title: "Atención telefónica con IA para pequeñas empresas | RINGTOZ",
         description:
           "Conteste las llamadas entrantes, recopile datos, reserve citas y transfiera las solicitudes urgentes con RINGTOZ.",
       },
       sr: {
-        title: "AI odgovaranje na pozive za male firme",
+        title: "AI odgovaranje na pozive za male firme | RINGTOZ",
         description:
           "Odgovarajte na dolazne pozive, prikupljajte podatke, zakazujte termine i preusmeravajte hitne zahteve uz RINGTOZ.",
       },
@@ -60,7 +60,7 @@ export const bespokeSolutionVariants = {
   scheduler: {
     path: "/solutions/ai-appointment-scheduler/",
     image: "/illustrations/booking-flow.webp",
-    imageAlt: "RINGTOZ's AI appointment setter booking a caller into an open slot",
+    imageAlt: "RINGTOZ AI appointment setter booking a caller into an open slot",
     breadcrumb: {
       en: "AI Appointment Setter",
       fr: "Planification IA",
@@ -75,17 +75,17 @@ export const bespokeSolutionVariants = {
           "An AI appointment setter for inbound calls. RINGTOZ offers open times from Google Calendar, Cal.com or Calendly, books the visit and texts a confirmation.",
       },
       fr: {
-        title: "Planificateur de rendez‑vous IA pour petites entreprises",
+        title: "Planificateur de rendez‑vous IA pour petites entreprises | RINGTOZ",
         description:
           "RINGTOZ planifie les rendez‑vous depuis les appels, collecte les détails, envoie les confirmations et transfère les demandes urgentes.",
       },
       es: {
-        title: "Programador de citas con IA para pequeñas empresas",
+        title: "Programador de citas con IA para pequeñas empresas | RINGTOZ",
         description:
           "RINGTOZ reserva citas durante las llamadas, recopila datos, envía confirmaciones y transfiere las solicitudes urgentes.",
       },
       sr: {
-        title: "AI zakazivanje termina za male firme",
+        title: "AI zakazivanje termina za male firme | RINGTOZ",
         description:
           "RINGTOZ zakazuje termine tokom poziva, prikuplja podatke, šalje potvrde i preusmerava hitne zahteve.",
       },
@@ -94,7 +94,7 @@ export const bespokeSolutionVariants = {
   homeServices: {
     path: "/solutions/ai-receptionist-for-home-services/",
     image: "/illustrations/industry-bookings.webp",
-    imageAlt: "RINGTOZ's AI receptionist for home services booking a job from a phone call",
+    imageAlt: "RINGTOZ AI receptionist for home services booking a job from a phone call",
     breadcrumb: {
       en: "AI Receptionist for Home Services",
       fr: "Services à domicile",

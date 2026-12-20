@@ -67,7 +67,7 @@ On a fresh database, the first account starts onboarding by naming the deploymen
 
 `.env.example` sets `DEPLOYMENT_MODE=cloud`. The business you create is on the free plan, and its minutes run out. Onboarding texts a code to your mobile before it offers a 14-day trial number. Sending that code needs a Twilio Verify service in `TWILIO_VERIFY_SERVICE_SID`.
 
-For local work, set `DEPLOYMENT_MODE=self_hosted_standard` in `.env.local`. That business has unlimited call minutes, and onboarding skips the mobile number check after the test call. On the number step, choose **I'll add a number later**. The local worker can't buy numbers without `TWILIO_SIP_TRUNK_SID`, which this setup leaves empty, so [Attach the number to a local business](#attach-the-number-to-a-local-business) adds a test number instead.
+For local work, set `DEPLOYMENT_MODE=self_hosted_standard` in `.env.local`. It is a local and test mode only, and a production process refuses to start with it. A business created in it has unlimited call minutes, and onboarding skips the mobile number check after the test call. On the number step, choose **I'll add a number later**. The local worker can't buy numbers without `TWILIO_SIP_TRUNK_SID`, which this setup leaves empty, so [Attach the number to a local business](#attach-the-number-to-a-local-business) adds a test number instead.
 
 `pnpm db:seed` only adds a Demo Business that no one owns, so you can't sign in to it.
 
@@ -238,7 +238,7 @@ insert into phone_numbers (business_id, e164, provider_phone_id, voice_webhook_s
 values ('your_business_id', '+15815550123', 'your_number_sid', 'synced', 'sip-trunk:your_trunk_sid', 'synced', 'https://your-dev-domain.ngrok-free.app/api/webhooks/twilio/sms');
 ```
 
-Calls find the business through this row right away. Then change and save one AI setting for that business in the local dashboard, such as the greeting. Saving rebuilds the business snapshot, which then lists the number among the business's contact details. A self-hosted business also texts from this number.
+Calls find the business through this row right away. Then change and save one AI setting for that business in the local dashboard, such as the greeting. Saving rebuilds the business snapshot, which then lists the number among the business's contact details. A business created with `DEPLOYMENT_MODE=self_hosted_standard` also texts from this number.
 
 Don't release this number from the local dashboard: that releases it from your Twilio account.
 

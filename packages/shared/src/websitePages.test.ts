@@ -30,7 +30,7 @@ describe("websitePageKind", () => {
     ["https://x.com/faq/pricing", "pricing"],
     ["https://x.com/solutions/dental-clinics/blog", "product"],
     ["https://x.com/blog/pricing", "blog"],
-    ["https://x.com/pricing/self-hosted", "pricing"],
+    ["https://x.com/pricing/enterprise", "pricing"],
     ["https://x.com/services", "product"],
     ["https://x.com/fr/a-propos", "general"],
     ["https://x.com/faq", "general"],

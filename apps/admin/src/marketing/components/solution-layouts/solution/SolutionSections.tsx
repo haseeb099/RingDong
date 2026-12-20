@@ -16,11 +16,6 @@ import { getCopy, localizeHref, type Locale } from "@/marketing/i18n"
 import type { FaqItem } from "@/marketing/lib/seo"
 import { cn } from "@/marketing/lib/utils"
 
-// The solution template's sections, in GitBook's solution-page rhythm: a hero
-// with a scene, a strip of facts, a centered title over two cards, split cards,
-// icon grids, the FAQ, related links and the closing call to action.
-
-/** Drops the undefined props, since the system components take exact optional props. */
 function optional<T extends Record<string, unknown>>(props: T) {
   return Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined)) as {
     [K in keyof T]?: Exclude<T[K], undefined>
@@ -30,7 +25,6 @@ function optional<T extends Record<string, unknown>>(props: T) {
 export const container = "mx-auto w-full max-w-site px-6"
 export const sectionSpacing = "pt-20 md:pt-30"
 
-/** A scene from either set, by name: the shared product scenes or the solution pages' own. */
 export type AnyScene = { product: ProductSceneName } | { solution: SolutionSceneName }
 
 const productFits = { hero: "panel", card: "wide", panel: "panel" } as const
@@ -45,7 +39,6 @@ export function SceneArt({ scene, locale, fit }: { scene: AnyScene; locale: Loca
 
 export type CtaLink = { label: string; href: string; attributes?: Record<string, string | boolean | undefined> }
 
-/** A sign-up button's link, tagged for analytics with the section it sits in. */
 export function signupLink(label: string, href: string, section: string): CtaLink {
   return {
     label,
@@ -107,7 +100,6 @@ export function SolutionFacts({ facts }: { facts: string[] }) {
 
 export type MediaPairCard = { eyebrow?: string; title: string; body: ReactNode; media: ReactNode; action?: ReactNode }
 
-/** A centered title over two picture cards. */
 export function MediaPair({
   id,
   eyebrow,
@@ -152,8 +144,8 @@ export function CheckList({ points }: { points: string[] }) {
     <ul className="mt-6 space-y-3">
       {points.map((point) => (
         <li key={point} className="flex items-start gap-3 text-base leading-6 text-foreground/85">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-beige-strong">
-            <Check className="size-3 text-foreground/80" strokeWidth={2.5} aria-hidden="true" />
+          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+            <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
           </span>
           {point}
         </li>
@@ -162,7 +154,6 @@ export function CheckList({ points }: { points: string[] }) {
   )
 }
 
-/** A split card in its own section, the scene on one side and the text on the other. */
 export function SplitSection({
   id,
   eyebrow,
@@ -208,7 +199,6 @@ export function SplitSection({
   )
 }
 
-/** A centered title over a grid of icon cards: 2×2, or three across. */
 export function IconGrid({
   id,
   eyebrow,
@@ -241,7 +231,6 @@ export function IconGrid({
 
 export type LinkTile = { href: string; title: string; detail: string }
 
-/** Links to neighbouring pages, in a joined grid of rows. */
 export function LinkGrid({
   id,
   title,
@@ -263,22 +252,22 @@ export function LinkGrid({
         </SectionTitle>
         <ul
           className={cn(
-            "mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 sm:grid-cols-2",
+            "mt-12 grid gap-4 sm:grid-cols-2",
             links.length % 4 === 0 ? "lg:grid-cols-4" : links.length % 5 === 0 ? "lg:grid-cols-5" : "lg:grid-cols-3"
           )}
         >
           {links.map((link) => (
-            <li key={link.href} className="bg-background">
+            <li key={link.href}>
               <a
                 href={localizeHref(locale, link.href)}
-                className="group flex h-full items-start justify-between gap-3 px-5 py-5 transition-colors hover:bg-beige focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="glass-card glass-card-hover group flex h-full items-start justify-between gap-3 p-5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <span className="min-w-0">
-                  <span className="block font-medium text-foreground">{link.title}</span>
+                  <span className="block font-semibold text-foreground">{link.title}</span>
                   <span className="mt-1 block text-sm leading-5 text-muted-foreground">{link.detail}</span>
                 </span>
                 <ChevronRight
-                  className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none"
+                  className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
                   aria-hidden="true"
                 />
               </a>
@@ -290,7 +279,6 @@ export function LinkGrid({
   )
 }
 
-/** The FAQ, then the related pages as pill links under it. */
 export function FaqAndRelated({
   heading,
   faqs,

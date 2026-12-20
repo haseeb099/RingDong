@@ -11,7 +11,7 @@ import type { InterfaceLocale } from "./locales";
 // before a list, URLs in inline code, and no brackets or braces outside it.
 // setupPrompts.test.ts checks these.
 
-export const setupPromptIds = ["no-code", "saas", "white-label", "partner", "self-host"] as const;
+export const setupPromptIds = ["no-code", "saas", "white-label", "partner"] as const;
 
 export type SetupPromptId = (typeof setupPromptIds)[number];
 
@@ -177,45 +177,6 @@ const prompts: Record<SetupPromptId, string[]> = {
     "",
     "Before you do anything, reply with a short plan: what you'll do, which access the key needs, what I have to do and what will cost money. Wait for my OK.",
   ],
-  "self-host": [
-    "Run RINGTOZ, the open-source AI receptionist, on our own machine or servers, and get it to a working browser test call.",
-    "",
-    "Read these first:",
-    "",
-    ...docs("self-hosting/quickstart", "self-hosting/overview", "self-hosting/docker-compose", "self-hosting/environment-variables", "self-hosting/providers"),
-    "* `https://github.com/haseeb099/RingDong`",
-    "* `https://app.ringtoz.com/api/v1/openapi.json`, which your deployment also serves at `/api/v1/openapi.json`",
-    "",
-    "Treat the OpenAPI spec your deployment serves as the source of truth for its API. Don't use an endpoint, field or setting that the docs and the spec don't list.",
-    "",
-    "Start by asking me:",
-    "",
-    "1. Do we want to try RINGTOZ on this computer first, or deploy it for real callers on Railway or on one server with Docker Compose?",
-    "2. For a deployment, which domain will the dashboard use?",
-    "3. Which of these accounts do we already have: OpenAI, Twilio or Telnyx, and an SMTP email provider?",
-    "",
-    "Then reply with a short plan: what you'll run, what I have to do and what it will cost. Wait for my OK.",
-    "",
-    "To try it on this computer, use the quickstart:",
-    "",
-    "1. Check that Docker with Compose v2 runs. On Windows, work inside WSL 2.",
-    "2. Run `curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash`, or `./scripts/quickstart.sh` from a clone. It asks for the OpenAI API key in a hidden prompt you can't type into, so have me export `OPENAI_API_KEY` before you run it, or have me run the command myself. Never ask me to paste the key into this chat.",
-    "3. Once it reports the dashboard at `http://localhost:3000`, check `curl -fsS http://localhost:3000/api/health/ready`.",
-    "4. Start with a test business. Have me create an account at `http://localhost:3000`, copy the sign-up code from Mailpit at `http://localhost:8025`, skip the website and the phone number, and run a browser test call.",
-    "",
-    "The quickstart has no HTTPS and sends email only to Mailpit, so don't put real callers on it. To deploy for real callers:",
-    "",
-    "1. On Railway, create services from `ghcr.io/haseeb099/ringdong-migrator:latest`, `ghcr.io/haseeb099/ringdong-admin:latest` and `ghcr.io/haseeb099/ringdong-worker:latest`, and leave image auto-updates off. Do not use `https://railway.com/deploy/lobbystack`. With Docker Compose, follow the Docker Compose guide: clone `https://github.com/haseeb099/RingDong`, run `node scripts/generate-env.mjs`, set `APP_BASE_URL`, `OPENAI_API_KEY` and our Twilio credentials in `.env`, then run `docker compose --env-file .env up -d --build`.",
-    "2. Keep every secret in `.env` or the platform's variables. Never commit one, paste one into this chat or put one in browser code. Don't expose a stack that still has example passwords or `change-me` secrets.",
-    "3. Serve the dashboard over HTTPS, as the docs describe for the path we chose.",
-    "4. With Docker Compose, check `curl -fsS http://127.0.0.1:3000/api/health/ready` and `curl -fsS http://127.0.0.1:3002/health/ready`.",
-    "5. Set up email, because verification codes, password resets and invitations need it.",
-    "6. Start with a test business again on the new deployment, and have me run a browser test call there.",
-    "7. Then set up phone calls: the OpenAI webhook, `OPENAI_WEBHOOK_SECRET`, and a Twilio Elastic SIP trunk with `TWILIO_SIP_TRUNK_SID`. Make one real test call before we move any real number.",
-    "8. Go through the production checklist in the Docker Compose guide, including off-host backups and a restore drill.",
-    "",
-    "Only I can create provider accounts, pay them, and add DNS records. Tell me exactly what you need from each one.",
-  ],
 };
 
 export const setupPrompts = Object.fromEntries(setupPromptIds.map((id) => [id, prompts[id].join("\n")])) as Record<SetupPromptId, string>;
@@ -229,27 +190,23 @@ export const setupPromptCopy: Record<InterfaceLocale, Record<SetupPromptId, Setu
     saas: { title: "Add it to your product", description: "Build an AI receptionist into your SaaS through the API. Your customers stay in your UI." },
     "white-label": { title: "Your logo and colors", description: "Your assistant sets up a white-label receptionist under your brand." },
     partner: { title: "Sell it under your brand", description: "Your assistant sets up demos, packages and your first business, and you keep what they pay." },
-    "self-host": { title: "Run it yourself", description: "Your assistant runs RINGTOZ on your computer or your servers and gets it to a test call." },
   },
   fr: {
     "no-code": { title: "Sans coder", description: "Votre assistant configure une réceptionniste pour votre entreprise ou celle d'un ami, et vous dit quand il a besoin de vous." },
     saas: { title: "Ajoutez-la à votre produit", description: "Intégrez une réceptionniste IA à votre SaaS avec l'API. Vos clients restent dans votre interface." },
     "white-label": { title: "Votre logo et vos couleurs", description: "Votre assistant configure une réceptionniste en marque blanche à votre image." },
     partner: { title: "Vendez-la sous votre marque", description: "Votre assistant prépare les démos, les formules et votre première entreprise, et vous gardez ce qu'elles paient." },
-    "self-host": { title: "Hébergez-la vous-même", description: "Votre assistant fait tourner RINGTOZ sur votre ordinateur ou vos serveurs, jusqu'à un appel test." },
   },
   es: {
     "no-code": { title: "Sin programar", description: "Su asistente configura una recepcionista para su negocio o el de un amigo, y le avisa cuando lo necesita." },
     saas: { title: "Agréguela a su producto", description: "Integre una recepcionista con IA en su SaaS mediante la API. Sus clientes se quedan en su interfaz." },
     "white-label": { title: "Su logotipo y sus colores", description: "Su asistente configura una recepcionista de marca blanca con su marca." },
     partner: { title: "Véndala con su marca", description: "Su asistente prepara las demos, los paquetes y su primer negocio, y usted se queda con lo que pagan." },
-    "self-host": { title: "Ejecútela usted mismo", description: "Su asistente ejecuta RINGTOZ en su computadora o en sus servidores, hasta una llamada de prueba." },
   },
   sr: {
     "no-code": { title: "Bez programiranja", description: "Vaš asistent podešava recepcionera za vašu firmu ili firmu prijatelja i javlja vam kada ste mu potrebni." },
     saas: { title: "Dodajte ga u svoj proizvod", description: "Ugradite AI recepcionera u svoj SaaS preko API-ja. Vaši korisnici ostaju u vašem interfejsu." },
     "white-label": { title: "Vaš logo i vaše boje", description: "Vaš asistent podešava white-label recepcionera pod vašim brendom." },
     partner: { title: "Prodajte ga pod svojim brendom", description: "Vaš asistent priprema demo pozive, pakete i vašu prvu firmu, a vi zadržavate ono što plaćaju." },
-    "self-host": { title: "Pokrenite ga sami", description: "Vaš asistent pokreće RINGTOZ na vašem računaru ili serverima i dovodi ga do probnog poziva." },
   },
 };

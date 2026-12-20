@@ -4,7 +4,7 @@ import { and, eq, gt, isNull, ne, or, sql } from "drizzle-orm";
 
 import { enqueueOutbox, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
 import { agentRules, agents, apiKeys, businesses, businessInvitations, businessMemberships, closures, defaultAgentOf, partnerMembers, services, staff, userActiveBusinesses, users } from "@lobbystack/db";
-import { channelRuleTitle, currencyFractionDigits, defaultAgentName, defaultAgentVoice, defaultAppointmentChangePolicy, defaultCurrencyForTimezone, defaultGreeting, isCurrencyCode, isDefaultAgentName, isDefaultGreeting, normalizeAuthEmail, normalizeRuntimeLocale, parseDeploymentMode, refusesReservedEmail, type EmailBrandReference, type PartnerAccessLevel } from "@lobbystack/shared";
+import { channelRuleTitle, currencyFractionDigits, defaultAgentName, defaultAgentVoice, defaultAppointmentChangePolicy, defaultCurrencyForTimezone, defaultGreeting, enforcedDeploymentMode, isCurrencyCode, isDefaultAgentName, isDefaultGreeting, normalizeAuthEmail, normalizeRuntimeLocale, parseDeploymentMode, refusesReservedEmail, type EmailBrandReference, type PartnerAccessLevel } from "@lobbystack/shared";
 
 import type { RuntimeLocale } from "@lobbystack/shared";
 
@@ -221,9 +221,9 @@ async function insertBusinessRowsInTransaction(tx: DatabaseTransaction, input: N
       currency: defaultCurrencyForTimezone(timezone),
       summary: `${name} uses RINGTOZ to answer calls.`,
       businessType: input.businessType,
-      // A self-hosted server's businesses get its unlimited plan, not the cloud's free one. Any other mode, development included, keeps them cloud, as before:
-      // every mode but cloud skips billing and the paid-plan check on numbers.
-      deploymentMode: input.deploymentMode ?? (parseDeploymentMode(process.env.DEPLOYMENT_MODE) === "self_hosted_standard" ? "self_hosted_standard" : "cloud"),
+      // Every mode but cloud skips billing and the paid-plan check on numbers, so only local work and tests may
+      // create such a business; production always creates cloud businesses.
+      deploymentMode: enforcedDeploymentMode(input.deploymentMode ?? (parseDeploymentMode(process.env.DEPLOYMENT_MODE) === "self_hosted_standard" ? "self_hosted_standard" : "cloud")),
       onboardingStage: input.onboardingStage ?? "website",
       ...(input.defaultLocale !== undefined ? { defaultLocale: input.defaultLocale } : {}),
       // With no language given, or only the browser's guess, reading the website may set it.

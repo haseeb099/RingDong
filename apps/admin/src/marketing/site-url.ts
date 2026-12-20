@@ -6,7 +6,7 @@ export function marketingSiteUrl(): string {
 }
 
 /**
- * Only the production site may be indexed. A staging or self-hosted build
+ * Only the production site may be indexed. A staging or preview build
  * serves the same pages under its own origin and keeps them out of search.
  */
 export function isIndexableMarketingSite(): boolean {

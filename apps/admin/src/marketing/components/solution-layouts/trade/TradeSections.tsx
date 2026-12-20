@@ -47,17 +47,11 @@ import {
 } from "@/marketing/lib/trade-details"
 import { cn } from "@/marketing/lib/utils"
 
-// The sections of the English trade pages, in the order TradeLayout stacks
-// them. Their words come from the page (seo-landing-pages.ts) and its trade
-// (trade-details.ts); the few shared lines below are English only, like the
-// pages.
-
 type SectionProps = { page: SeoLandingPage; details: TradeDetails; locale: Locale }
 
 export const container = "mx-auto w-full max-w-site px-6"
 export const sectionSpacing = "pt-20 md:pt-30"
 
-/** How much each scene's plane scales in its panel. */
 const fits = {
   hero: "[--scene-scale:0.74] sm:[--scene-scale:1] lg:[--scene-scale:1.05] xl:[--scene-scale:1.15]",
   transcript: "[--scene-scale:0.62] sm:[--scene-scale:0.9] md:[--scene-scale:0.86] lg:[--scene-scale:0.98] xl:[--scene-scale:1.04]",
@@ -71,13 +65,12 @@ export function SceneFit({ fit, children }: { fit: keyof typeof fits; children: 
 
 function CheckDot() {
   return (
-    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-beige-strong">
-      <Check className="size-3 text-foreground/80" strokeWidth={2.5} aria-hidden="true" />
+    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+      <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
     </span>
   )
 }
 
-/** The example call: a few lines drawn as a scene, and every line as text below. */
 export function TradeExampleCall({ details }: SectionProps) {
   return (
     <section className={sectionSpacing} id="example-call">
@@ -124,7 +117,6 @@ const actionIcons: Record<CallAction, LucideIcon> = {
   "Ends the call": PhoneOff,
 }
 
-/** The call rules, grouped by what RINGTOZ does, as a 2×2 grid of cards. */
 export function TradeCallRules({ details }: SectionProps) {
   return (
     <section className={sectionSpacing} id="call-handling">
@@ -154,7 +146,6 @@ export function TradeCallRules({ details }: SectionProps) {
   )
 }
 
-/** The page's two sections as feature cards, each with its scene. */
 export function TradeFeatures({ page, details, locale }: SectionProps) {
   const scenes = [
     <TradeBookingScene key="booking" details={details} locale={locale} />,
@@ -182,7 +173,6 @@ export function TradeFeatures({ page, details, locale }: SectionProps) {
   )
 }
 
-/** The intake questions beside the summary the example call saved. */
 export function TradeIntake({ details, locale }: SectionProps) {
   return (
     <section className={sectionSpacing} id="intake">
@@ -246,7 +236,7 @@ export function TradeSetup({ details }: SectionProps) {
     },
     {
       title: "Call it yourself",
-      body: "Call your RINGTOZ number with a made-up emergency, then with a routine job. Change the rules until both calls go the way you want.",
+      body: "Call your RINGTOZ number with a sample emergency, then with a routine job. Refine the rules until both calls go the way you want.",
     },
     {
       title: "Forward your number",
@@ -259,12 +249,14 @@ export function TradeSetup({ details }: SectionProps) {
         <SectionTitle eyebrow="Setup" intro="Setup takes about 10 minutes. Test every rule on the Free plan before a customer calls." className="max-w-3xl">
           Three steps before the first real call
         </SectionTitle>
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-3">
+        <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="bg-background p-6">
-              <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="card-heading mt-8">{step.title}</h3>
-              <p className="mt-3 text-base leading-6 text-muted-foreground">{step.body}</p>
+            <li key={step.title} className="glass-card p-6 md:p-7">
+              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 font-mono text-xs font-semibold text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="card-heading mt-6">{step.title}</h3>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -282,7 +274,6 @@ function monthlyPrice(locale: Locale, cents: number) {
   }).format(cents / 100)
 }
 
-/** RINGTOZ beside a live answering service, styled like the pricing page's table. */
 export function TradeCompare({ details, locale }: SectionProps) {
   const starter = monthlyPrice(locale, billingPlanCatalog.starter.monthlyChargeCents)
   const pro = monthlyPrice(locale, billingPlanCatalog.pro.monthlyChargeCents)
@@ -304,7 +295,7 @@ export function TradeCompare({ details, locale }: SectionProps) {
     },
     {
       topic: "Languages",
-      ai: "Speaks 70+ languages",
+      ai: "Switches naturally across supported caller languages",
       live: "Varies by service",
     },
     {
@@ -330,35 +321,35 @@ export function TradeCompare({ details, locale }: SectionProps) {
           {`AI and live ${details.noun} answering services compared`}
         </SectionTitle>
         <div
-          className="relative mt-12 overflow-x-auto rounded-2xl border border-border/60"
+          className="glass-panel relative mt-12 overflow-x-auto"
           role="region"
           aria-label={`RINGTOZ compared with a live ${details.noun} answering service`}
           tabIndex={0}
         >
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="bg-beige">
-                <th scope="col" className="w-[22%] py-4 pr-6 pl-6 text-left text-xs font-medium text-muted-foreground">
+              <tr className="border-b border-slate-900/[0.07] bg-white/70">
+                <th scope="col" className="w-[22%] py-4 pr-6 pl-6 text-left font-mono text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
                   Topic
                 </th>
                 <th
                   scope="col"
-                  className="w-[39%] bg-beige-strong/60 px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em] text-foreground"
+                  className="w-[39%] bg-primary/[0.06] px-6 py-4 text-left font-heading text-base font-semibold tracking-[-0.02em] text-primary"
                 >
                   RINGTOZ
                 </th>
-                <th scope="col" className="px-6 py-4 text-left font-heading text-base font-medium tracking-[-0.03em] text-foreground">
+                <th scope="col" className="px-6 py-4 text-left font-heading text-base font-semibold tracking-[-0.02em] text-foreground">
                   Live answering service
                 </th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.topic} className="border-t border-border/50">
+                <tr key={row.topic} className="border-t border-slate-900/[0.06]">
                   <th scope="row" className="py-4 pr-6 pl-6 text-left align-top font-medium text-foreground">
                     {row.topic}
                   </th>
-                  <td className="bg-beige/70 px-6 py-4 align-top leading-relaxed text-foreground">{row.ai}</td>
+                  <td className="bg-primary/[0.03] px-6 py-4 align-top leading-relaxed text-foreground">{row.ai}</td>
                   <td className="px-6 py-4 align-top leading-relaxed text-muted-foreground">{row.live}</td>
                 </tr>
               ))}
@@ -383,7 +374,6 @@ const tradeIcons: Record<string, LucideIcon> = {
   "property-management-answering-service": Building2,
 }
 
-/** Links to the other trade pages, as a grid of small cards. */
 export function TradeOthers({ others, locale }: { others: SeoLandingPage[]; locale: Locale }) {
   if (others.length === 0) return null
   return (
@@ -392,17 +382,17 @@ export function TradeOthers({ others, locale }: { others: SeoLandingPage[]; loca
         <SectionTitle eyebrow="Other trades" className="max-w-3xl">
           Answering services for other trades
         </SectionTitle>
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((trade) => (
-            <li key={trade.path} className="bg-background">
+            <li key={trade.path}>
               <a
                 href={localizeHref(locale, trade.path)}
-                className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-beige focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
+                className="glass-card glass-card-hover group flex items-center gap-4 px-5 py-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
                 <IconTile icon={tradeIcons[trade.slug] ?? Wrench} className="size-10" />
-                <span className="min-w-0 flex-1 text-base font-medium text-foreground">{trade.eyebrow}</span>
+                <span className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-foreground">{trade.eyebrow}</span>
                 <ChevronRight
-                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
                   aria-hidden="true"
                 />
               </a>

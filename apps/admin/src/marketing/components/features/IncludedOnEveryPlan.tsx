@@ -1,8 +1,9 @@
 import { Check } from "lucide-react"
+
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
-import { eyebrow } from "@/marketing/lib/eyebrows"
 import { getCopy, localizeHref, type Locale } from "@/marketing/i18n"
+import { eyebrow } from "@/marketing/lib/eyebrows"
 
 const includedCopy = {
   en: {
@@ -121,31 +122,30 @@ export function IncludedOnEveryPlan({
   return (
     <section className="section-spacing" id="included">
       <div className="mx-auto max-w-site px-6">
-        {/* Section intro */}
         <SectionTitle eyebrow={eyebrow(locale, "features.everyPlan")} intro={copy.intro} className="max-w-3xl">
           {copy.headingStart} {copy.headingEmphasis}
         </SectionTitle>
 
-        {/* Checkmark card */}
-        <div className="mt-12 rounded-2xl border border-border/60 bg-beige p-8 md:p-10">
+        <div className="glass-panel mt-12 p-8 md:p-10">
           <p className="eyebrow mb-6">
             {copy.label}
           </p>
 
-          <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {copy.features.map((feature) => (
               <div
                 key={feature}
-                className="flex items-center gap-2.5 text-base text-foreground/80"
+                className="flex items-center gap-3 text-[0.9375rem] text-foreground"
               >
-                <Check className="size-4 shrink-0 text-beige-foreground" />
+                <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+                  <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                </span>
                 {feature}
               </div>
             ))}
           </div>
         </div>
 
-        {/* CTA */}
         <div className="mt-8">
           <ButtonLink
             href={localizeHref(locale, "/pricing/")}

@@ -1,9 +1,7 @@
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  const { assertProductionDeploymentMode, assertProductionSecrets, brandLinkEnvironment, deploymentModeWarning, invalidBrandLinkVariables, partnerFeatureWarnings } = await import("@lobbystack/shared");
+  const { assertProductionDeploymentMode, assertProductionSecrets, brandLinkEnvironment, invalidBrandLinkVariables, partnerFeatureWarnings } = await import("@lobbystack/shared");
   assertProductionDeploymentMode(process.env);
-  const modeWarning = deploymentModeWarning(process.env);
-  if (modeWarning) console.warn(`[deployment] ${modeWarning}`);
   assertProductionSecrets(process.env, [
     "BETTER_AUTH_SECRET",
     "INTERNAL_SERVICE_SECRET",
@@ -15,7 +13,7 @@ export async function register(): Promise<void> {
   ]);
   const invalidLinks = invalidBrandLinkVariables(brandLinkEnvironment());
   if (invalidLinks.length) {
-    console.warn(`[branding] Ignoring ${invalidLinks.join(", ")}: a site or page must be an http or https URL and the contact address a plain email address, so the app links to LobbyStack's instead.`);
+    console.warn(`[branding] Ignoring ${invalidLinks.join(", ")}: a site or page must be an http or https URL and the contact address a plain email address, so the app uses the default links instead.`);
   }
   for (const warning of partnerFeatureWarnings(process.env)) console.warn(`[partners] ${warning}`);
   const { numberCarriersConfigured } = await import("@lobbystack/providers/telephony/config");

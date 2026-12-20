@@ -19,16 +19,15 @@ export function ComparisonCell({
   if (typeof value === "boolean") {
     return value ? (
       <span className="relative inline-flex items-center justify-center">
-        <Check
-          className="mx-auto size-4 text-beige-foreground"
-          aria-hidden="true"
-        />
+        <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+          <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+        </span>
         <span className="sr-only">{includedLabel}</span>
       </span>
     ) : (
       <span className="relative inline-flex items-center justify-center">
         <Minus
-          className="mx-auto size-4 text-muted-foreground/30"
+          className="mx-auto size-4 text-muted-foreground/35"
           aria-hidden="true"
         />
         <span className="sr-only">{notIncludedLabel}</span>

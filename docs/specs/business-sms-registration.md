@@ -42,7 +42,7 @@ The primary profile is already approved with the identity `isv_reseller_or_partn
 
 - Moving a sole proprietor brand to a low-volume standard brand when the owner incorporates or outgrows its limits.
 - Registration through the public API, partner templates and `lobbystack onboard`. A partner's businesses need this before they can text.
-- Telnyx numbers. Self-hosters keep registering their own numbers.
+- Telnyx numbers.
 - AI text replies themselves. [AI text replies](ai-sms-replies.md) covers them. This spec makes the sender legal for US recipients, and campaigns must describe those replies from the first submission.
 
 ## Key risk: proof of consent

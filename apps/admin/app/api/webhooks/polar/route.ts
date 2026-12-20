@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { polarWebhookSchema } from "@lobbystack/contracts";
 import { businesses, enqueueOutbox, providerEvents, withBusinessTransaction, withDispatcherTransaction } from "@lobbystack/db";
 import { recordPartnerPolarEvent } from "@lobbystack/domain";
-import type { SelfHostedSupportProduct } from "@lobbystack/shared";
+import type { RetiredSupportProduct } from "@lobbystack/shared";
 import { verifyPolarWebhookSignature } from "@lobbystack/providers";
 import { runAfterResponse } from "@/lib/after-response";
 import { getAppDatabase, getDispatcherDatabase, getWorkerDatabase } from "@/lib/api-helpers";
@@ -75,12 +75,12 @@ function recordUnresolvedWebhook(
   runAfterResponse(() => reportPolarWebhookError(new PolarWebhookUnresolvedError(input.reason), context));
 }
 
-// A self-hosted support plan sells to whoever pays at its checkout link, so
-// no account learns of the sale. This line is how the team hears of one, once
-// per subscription, to welcome the buyer and set up their support.
-function recordSupportPlanPurchase(input: { plan: SelfHostedSupportProduct; subscriptionId?: unknown; customerId?: unknown }): void {
-  console.info(JSON.stringify({
-    event: "ops.billing.support_plan_purchased",
+// Support subscriptions are no longer sold, so a new one means a checkout
+// link or product is still live in Polar. This line is how the team hears of
+// one, once per subscription, to close the product and refund or honor it.
+function recordRetiredSupportSubscription(input: { plan: RetiredSupportProduct; subscriptionId?: unknown; customerId?: unknown }): void {
+  console.warn(JSON.stringify({
+    event: "ops.billing.retired_support_subscription_created",
     provider: "polar",
     audience: input.plan.audience,
     tier: input.plan.tier,
@@ -113,12 +113,12 @@ export async function POST(request: Request) {
     const subscriptionId = normalized.payload.subscriptionId;
     const { supportPlan } = normalized;
     if (supportPlan && event.data.type === "subscription.created") {
-      recordSupportPlanPurchase({ plan: supportPlan, subscriptionId: normalized.payload.subscriptionId, customerId: normalized.payload.customerId });
+      recordRetiredSupportSubscription({ plan: supportPlan, subscriptionId: normalized.payload.subscriptionId, customerId: normalized.payload.customerId });
     }
-    // A support plan still routes to the account its customer names: the
-    // account's own subscription may have moved to it in the portal, and
-    // reconcile ends the hosted plan or tier then. A support plan that names no
-    // account is an ordinary sale, so it isn't logged as unresolved.
+    // A retired support subscription still routes to the account its customer
+    // names: the account's own subscription may have moved to it in the portal,
+    // and reconcile ends the hosted plan or tier then. One that names no account
+    // belongs to an existing support customer, so it isn't logged as unresolved.
     // A partner's tier: its events belong to no business, so they're stored for the partner.
     if (normalized.partnerId) {
       const outcome = await recordPartnerPolarEvent({ db: getAppDatabase().db }, { partnerId: normalized.partnerId, providerEventId: event.data.id, eventType: event.data.type, payload: normalized.payload });

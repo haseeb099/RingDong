@@ -34,7 +34,7 @@ export const en = {
     "/": {
       title: "AI Receptionist Software for Small Businesses | RINGTOZ",
       description:
-        "RINGTOZ answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan.",
+        "RINGTOZ answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Start on a free plan.",
     },
     "/features/": {
       title: "AI receptionist features for calls, booking, and alerts",
@@ -46,15 +46,10 @@ export const en = {
       description:
         "Compare RINGTOZ AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
     },
-    "/pricing/self-hosted/": {
-      title: "Self-Hosted AI Receptionist Pricing and Support | RINGTOZ",
-      description:
-        "Self-host RINGTOZ's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
-    },
     "/solutions/": {
       title: "AI Receptionist Solutions | RINGTOZ",
       description:
-        "Find a RINGTOZ AI receptionist for phone answering, booking, after-hours coverage, home services, dental offices, salons, or self-hosting.",
+        "Find a RINGTOZ AI receptionist for phone answering, booking, after-hours coverage, home services, dental offices, or salons.",
     },
     "/solutions/ai-phone-answering/": {
       title: "AI Phone Answering Service for Small Businesses | RINGTOZ",
@@ -117,7 +112,7 @@ export const en = {
         "Connect Claude, ChatGPT, Cursor or VS Code to the RINGTOZ AI receptionist MCP server. Review calls, book appointments, edit contacts and change your hours.",
     },
     "/white-label/": {
-      title: "Open-source white-label AI receptionist | RINGTOZ",
+      title: "White-label AI receptionist platform for agencies | RINGTOZ",
       description:
         "Resell a white-label AI receptionist under your agency's brand and domain. Bill clients on your own Stripe, share one pool of minutes, and start free.",
     },

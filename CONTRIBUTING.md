@@ -1,58 +1,18 @@
-# Contribute to RINGTOZ
+# Engineering workflow
 
-RINGTOZ accepts focused fixes and features that preserve tenant isolation, provider boundaries, and the live call path. This guide explains the repository expectations and required checks.
+This repository is internal to the RINGTOZ engineering team. [AGENTS.md](AGENTS.md) holds the working rules for people and coding agents: architecture boundaries, coding style, design system, localization, testing and database migrations. [README.md](README.md) covers local setup.
 
-## Follow the architecture boundaries
+## Make a change
 
-- Keep PostgreSQL as the durable source of truth
-- Put persistence, migrations, roles, and row-level security in `packages/db`
-- Put reusable business operations in `packages/domain`
-- Add call and chat capabilities as agent-core tools backed by `packages/domain`
-- Use shared provider adapters instead of importing provider SDKs into domain code
+1. Write a spec in `docs/specs/` for a larger change, as [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md) describes.
+2. Add tests for the paths the change affects.
+3. Update the docs, and add or update an ADR when a decision changes.
+4. Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm e2e:local`, then open a pull request with the template's checklist.
 
-## Prepare a change
+Run `pnpm db:check` and `pnpm db:verify-rls` after you change migrations, roles or row-level security.
 
-1. Open an issue or draft a proposal for an architecture change.
-2. Add tests for affected critical paths.
-3. Update documentation and architecture decision records when behavior changes.
-4. Keep the change focused enough for a reviewer to verify.
+## CI
 
-## Run the project
-
-Use `pnpm` from the repository root. Start PostgreSQL and Redis before running the application:
-
-```bash
-pnpm install
-docker compose up -d postgres redis
-pnpm db:migrate
-pnpm dev
-```
-
-Mock providers support routine development without live Twilio, AI, calendar, or email credentials.
-
-Local development keeps recordings and uploads under `.ringdong/storage`. Set `STORAGE_PROVIDER=s3` to test an S3-compatible service.
-
-## Verify your change
-
-Run these checks before opening a pull request:
-
-```bash
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-```
-
-Run `pnpm db:check` and `pnpm db:verify-rls` after changing migrations, roles, or row-level security.
-
-CI runs the replacement validation (`replacement-pr / replacement-validate`, about 30 minutes) on a pull request that changes the shared packages, scripts, worker source, `apps/admin/src/lib`, database init scripts, dependencies, or the CI workflows. The `replacement-changes` job in `.github/workflows/ci.yml` lists the paths. Every push to `main` runs it too, before a release.
+CI runs the replacement validation (`replacement-pr / replacement-validate`, about 30 minutes) on a pull request that changes the shared packages, scripts, worker source, `apps/admin/src/lib`, database init scripts, dependencies, or the CI workflows. The `replacement-changes` job in `.github/workflows/ci.yml` lists the paths. Every push to `main` runs it too, before the images publish.
 
 After you edit a workflow in `.github/workflows`, run `node scripts/ci-push-path-check.mjs`. It compares the working tree with `origin/main` for a push to `main` on `haseeb099/RingDong`, and it follows `ci.yml` into each reusable workflow that push calls. Exit 0 means that push still publishes `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator`. The five differences in `PUBLISH_CUTOVER_DIFFERENCES` in `scripts/ci-push-path-check.mjs` are that cutover against the older LobbyStack `main`, and they also exit 0. Any other difference exits 1.
-
-## Follow the code style
-
-- Use TypeScript with strict types at system boundaries
-- Add TSDoc or JSDoc to important exports and non-obvious invariants
-- Keep tests beside their source as `*.test.ts` or `*.test.tsx`
-- Use translation keys for dashboard copy
-- Format dates, times, and numbers with the active locale

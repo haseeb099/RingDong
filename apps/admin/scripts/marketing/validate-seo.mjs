@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { dirname, join, relative, resolve } from "node:path"
-import { pathToFileURL } from "node:url"
+import { fileURLToPath } from "node:url"
 import {
   decodeHtmlEntities,
   resolveHttpUrl,
@@ -8,9 +8,9 @@ import {
 
 // The snapshot scripts/marketing/snapshot.mjs writes after the admin build,
 // or the directory given as the first argument.
-const dist = process.argv[2]
-  ? pathToFileURL(`${resolve(process.argv[2])}/`)
-  : new URL("../../.marketing-dist/", import.meta.url)
+const distDir = process.argv[2]
+  ? resolve(process.argv[2])
+  : fileURLToPath(new URL("../../.marketing-dist/", import.meta.url))
 const siteOrigin = "https://ringtoz.com"
 const errors = []
 
@@ -26,18 +26,18 @@ const attr = (tag, name) =>
   )
 
 const pathForHtml = (file) => {
-  const path = relative(dist.pathname, dirname(file)).replaceAll("\\", "/")
+  const path = relative(distDir, dirname(file)).replaceAll("\\", "/")
   return path ? `/${path}/` : "/"
 }
 
-const htmlFiles = walk(dist.pathname).filter((file) =>
+const htmlFiles = walk(distDir).filter((file) =>
   file.endsWith("index.html")
 )
 const htmlByPath = new Map(
   htmlFiles.map((file) => [pathForHtml(file), readFileSync(file, "utf8")])
 )
 
-const sitemapIndexPath = join(dist.pathname, "sitemap-index.xml")
+const sitemapIndexPath = join(distDir, "sitemap-index.xml")
 if (!existsSync(sitemapIndexPath)) {
   throw new Error("Missing sitemap-index.xml")
 }
@@ -51,7 +51,7 @@ if (childUrls.length === 0) errors.push("Sitemap index has no child sitemaps")
 const sitemapEntries = []
 for (const childUrl of childUrls) {
   const childName = new URL(childUrl).pathname.split("/").at(-1)
-  const childPath = join(dist.pathname, childName)
+  const childPath = join(distDir, childName)
   if (!existsSync(childPath)) {
     errors.push(`Missing child sitemap ${childName}`)
     continue
@@ -212,7 +212,7 @@ for (const entry of sitemapEntries) {
 
     const targetUrl = new URL(pathname, siteOrigin).toString()
     const generatedAssetPath = join(
-      dist.pathname,
+      distDir,
       target.pathname.replace(/^\/+/, "")
     )
     if (!htmlByPath.has(pathname) && !existsSync(generatedAssetPath)) {

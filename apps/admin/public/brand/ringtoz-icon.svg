@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="RINGTOZ">
+  <defs>
+    <linearGradient id="rd-icon-grad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="58%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#rd-icon-grad)"/>
+  <circle cx="24" cy="24" r="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2"/>
+  <rect x="16.5" y="19" width="3" height="10" rx="1.5" fill="#FFFFFF"/>
+  <rect x="22.5" y="14" width="3" height="20" rx="1.5" fill="#FFFFFF"/>
+  <rect x="28.5" y="17.5" width="3" height="13" rx="1.5" fill="#FFFFFF"/>
+</svg>

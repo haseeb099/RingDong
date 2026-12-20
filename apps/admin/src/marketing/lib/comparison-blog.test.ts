@@ -5,51 +5,9 @@ import { describe, expect, it } from "vitest"
 import { SUPPORTED_LOCALES, translatedBasePaths, type Locale } from "@/marketing/i18n"
 import { MARKETING_REDIRECTS } from "@/marketing/response-headers"
 
-const competitorSlugs = [
-  "upfirst-alternative",
-  "my-ai-front-desk-alternative",
-  "smith-ai-alternative",
-  "goodcall-alternative",
-  "rosie-ai-alternative",
-  "zoom-ai-receptionist-alternative",
-  "dialzara-alternative",
-  "ringcentral-ai-receptionist-alternative",
-  "nextiva-xbert-alternative",
-  "quo-sona-alternative",
-  "cloudtalk-ai-receptionist-alternative",
-  "moneypenny-ai-receptionist-alternative",
-  "elevenlabs-reception-alternative",
-  "ruby-receptionists-alternative",
-  "vapi-alternative",
-  "gohighlevel-ai-receptionist-alternative",
-] as const
+const competitorSlugs: readonly string[] = []
 
-const comparisonSlugs = [
-  ...competitorSlugs,
-  "ai-receptionist-vs-virtual-receptionist",
-  "ai-receptionist-vs-voicemail",
-  "ai-receptionist-savings",
-  "how-much-does-an-answering-service-cost",
-  "best-answering-service-for-small-business",
-  "best-hvac-answering-services",
-  "automated-answering-service",
-  "what-is-a-phone-answering-service",
-  "free-ai-receptionist",
-  "best-plumbing-answering-services",
-  "best-property-management-answering-services",
-  "best-answering-services-for-contractors",
-  "law-firm-answering-service",
-  "outsourced-phone-answering-france",
-  "ai-phone-system-small-business",
-  "white-label-ai-voice-agent-platforms",
-  "phone-answering-service-quebec",
-  "virtual-secretary-quebec",
-  "dental-answering-service",
-  "bilingual-answering-service",
-  "n8n-ai-receptionist",
-  "real-estate-answering-service",
-  "funeral-home-answering-service",
-] as const
+const comparisonSlugs: readonly string[] = [...competitorSlugs]
 
 const rootPath = (path: string) =>
   fileURLToPath(new URL(`../../../${path}`, import.meta.url))
@@ -225,10 +183,10 @@ describe("comparison route migration", () => {
     expect(MARKETING_REDIRECTS["/comparison/"]).toBe("/blog/")
     expect(MARKETING_REDIRECTS["/fr/comparison/"]).toBe("/fr/blog/")
     expect(MARKETING_REDIRECTS["/compare/ai-receptionist-vs-virtual-receptionist/"]).toBe(
-      "/blog/ai-receptionist-vs-virtual-receptionist/"
+      "/blog/"
     )
     expect(MARKETING_REDIRECTS["/compare/ai-receptionist-vs-voicemail/"]).toBe(
-      "/blog/ai-receptionist-vs-voicemail/"
+      "/blog/"
     )
   })
 

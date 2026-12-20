@@ -1,17 +1,18 @@
-import { DEFAULT_APP_NAME, brandLinks } from "@lobbystack/shared"
+import { brandLinks } from "@lobbystack/shared"
 
 import { DEFAULT_LOCALE, localeTag, type Locale } from "@/marketing/i18n/config"
+import { MARKETING_BRAND } from "@/marketing/lib/brand"
 
 /** The marketing origin. NEXT_PUBLIC_LANDING_SITE_URL overrides it at build time. */
 export const SITE_URL = brandLinks().siteUrl
 
-export const SITE_NAME = DEFAULT_APP_NAME
+export const SITE_NAME = MARKETING_BRAND
 
 export const DEFAULT_TITLE =
   "AI Receptionist Software for Small Businesses | RINGTOZ"
 
 export const DEFAULT_DESCRIPTION =
-  "RINGTOZ answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
+  "RINGTOZ answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Start on a free plan."
 
 export const DEFAULT_OG_IMAGE = "/og/index.jpg"
 
@@ -24,9 +25,10 @@ export const OG_IMAGE_HEIGHT = 675
 export const SEARCH_PATH = "/search/"
 
 const BRAND_ALIASES = [
-  "ringdong",
-  "Ring Dong",
+  "ringtoz",
+  "Ring Toz",
   "RINGTOZ AI receptionist",
+  "RINGTOZ",
 ]
 
 const BRAND_SAME_AS = [SITE_URL]
@@ -119,8 +121,6 @@ type LocaleInput = {
 const localeLanguage = (locale: LocaleInput["locale"] = DEFAULT_LOCALE) =>
   localeTag(locale)
 
-// No inLanguage here: schema.org doesn't define it on Organization, and
-// validators flag the property.
 export const organizationJsonLd = (): JsonLd => ({
   "@type": "Organization",
   "@id": absoluteUrl("/#organization"),
@@ -131,19 +131,19 @@ export const organizationJsonLd = (): JsonLd => ({
   logo: {
     "@type": "ImageObject",
     "@id": absoluteUrl("/#logo"),
-    url: absoluteUrl("/brand/wordmark.svg"),
-    width: 168,
+    url: absoluteUrl("/brand/ringtoz-wordmark.svg"),
+    width: 176,
     height: 32,
   },
   description:
-    "RINGTOZ is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
+    "RINGTOZ is an AI receptionist platform for businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
   sameAs: BRAND_SAME_AS,
   knowsAbout: [
     "AI receptionist software",
     "AI phone answering",
     "appointment booking automation",
     "after-hours call answering",
-    "self-hosted receptionist software",
+    "24/7 call answering service",
   ],
   contactPoint: {
     "@type": "ContactPoint",
@@ -189,7 +189,6 @@ export const webPageJsonLd = ({
   image?: string | undefined
   type?: "WebPage" | "CollectionPage"
   locale?: Locale | undefined
-  /** The @id of the thing the page is about, when it isn't RINGTOZ itself. */
   about?: string | undefined
 }): JsonLd => {
   const url = absoluteUrl(normalizedPath(path))
@@ -266,7 +265,7 @@ export const softwareApplicationJsonLd = (
   inLanguage: localeLanguage(options.locale),
   isAccessibleForFree: true,
   keywords:
-    "RINGTOZ, ringdong, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
+    "RINGTOZ, ringtoz, AI receptionist, AI receptionist software, AI phone answering, appointment scheduler",
   brand: {
     "@id": absoluteUrl("/#organization"),
   },
@@ -280,7 +279,6 @@ export const softwareApplicationJsonLd = (
     "@id": absoluteUrl("/#organization"),
   },
   sameAs: BRAND_SAME_AS,
-  codeRepository: "https://github.com/haseeb099/RingDong",
   softwareHelp: {
     "@type": "CreativeWork",
     url: "https://docs.ringtoz.com",
@@ -291,7 +289,7 @@ export const softwareApplicationJsonLd = (
     "lead qualification",
     "call routing",
     "call summaries and owner alerts",
-    "self-hosted deployment",
+    "managed hosting and updates",
   ],
   offers: [
     {

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Checks that a public image holds none of a deployment's settings, so anyone
-# can run it: its environment sets only the runtime defaults from its
-# Dockerfile, and the admin's build has no PostHog or Turnstile key, no outside
-# link, and no marketing site written into it.
+# Checks that a release image holds none of a deployment's settings, so every
+# setting comes from the service's environment when it starts: the image sets
+# only the runtime defaults from its Dockerfile, and the admin's build has no
+# PostHog or Turnstile key, no outside link, and no marketing site written
+# into it. .github/workflows/public-images.yml runs it before each push.
 #
 # Usage: scripts/verify-public-image.sh <admin|worker|migrator> <image>
 set -euo pipefail
@@ -29,9 +30,9 @@ if [[ "$service" == "admin" ]]; then
     'grep -rlE "phc_[A-Za-z0-9]{20,}|phx_[A-Za-z0-9]{20,}|0x4AAAAAAA[A-Za-z0-9_-]{6,}" apps/admin/.next apps/admin/public 2>/dev/null | head -5' || true)"
   [[ -n "$matches" ]] && fail "the admin build holds an analytics or Turnstile key: $matches"
 
-  # next.config.ts writes these into the build. A public image leaves each one
-  # empty, so the dashboard links to LobbyStack's site and docs and starts no
-  # analytics, and it leaves the marketing site out.
+  # next.config.ts writes these into the build. A release image leaves each
+  # one empty, so the build starts no analytics and leaves the marketing site
+  # out.
   baked="$(docker run --rm --entrypoint node "$image" -e '
     const env = require("/app/apps/admin/.next/required-server-files.json").config.env ?? {};
     const runtime = new Set(["NEXT_PUBLIC_SERVICE_VERSION", "NEXT_PUBLIC_ASSET_VERSION", "NEXT_PUBLIC_DEPLOYMENT_ENVIRONMENT", "MARKETING_SITE_BUILT"]);
@@ -43,7 +44,7 @@ if [[ "$service" == "admin" ]]; then
 fi
 
 if ((failures > 0)); then
-  echo "$image is not a public image: $failures problem(s)." >&2
+  echo "$image is not a clean release image: $failures problem(s)." >&2
   exit 1
 fi
 echo "$image holds no deployment settings."

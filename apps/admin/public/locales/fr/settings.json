@@ -108,7 +108,7 @@
       "openingPortal": "Ouverture de la facturation..."
     },
     "planLabels": {
-      "selfHost": "Auto-hébergé",
+      "selfHost": "Illimité",
       "freeCloud": "Gratuit",
       "freeCloudCard": "Forfait gratuit",
       "starter": "Starter",
@@ -146,7 +146,7 @@
     },
     "currentPlan": {
       "title": "Votre forfait",
-      "description": "La facturation hébergée s'applique seulement aux espaces cloud. L'auto-hébergement garde le produit complet avec vos propres fournisseurs.",
+      "description": "Votre forfait et ce qu'il inclut.",
       "planLabel": "Forfait actuel",
       "monthlyChargeValue": "{{amount}}/mois",
       "freeLabel": "Gratuit",
@@ -158,7 +158,7 @@
       "billingContactMissing": "Aucun contact de facturation pour le moment.",
       "subscriptionStateTitle": "État de l'abonnement",
       "billingPeriod": "La période en cours se réinitialise le {{resetAt}}",
-      "selfHostNotice": "Les espaces auto-hébergés utilisent vos propres fournisseurs. Aucune limite d'utilisation ni facturation ne s'applique.",
+      "selfHostNotice": "Cet espace n'a aucune limite d'utilisation ni facturation.",
       "enterpriseNotice": "Votre entente entreprise fixe votre utilisation et vos limites.",
       "proNotice": "Votre volume inclus se réinitialise chaque mois. Au-delà, le tarif de dépassement s'applique.",
       "monthlySuffix": "/mois",

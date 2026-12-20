@@ -2,23 +2,20 @@ import { intlLocale, partnerTierCatalog, partnerTierSlugs, type PartnerTierSlug 
 import { Layers, LayoutGrid } from "lucide-react"
 
 import { FaqSection } from "@/marketing/components/FaqSection"
-import { SupportPlans } from "@/marketing/components/pricing/SupportPlans"
 import { AppFrame, Screenshot, type ScreenshotSource } from "@/marketing/components/system/AppFrame"
 import { TileFieldArt } from "@/marketing/components/system/art"
 import { ClosingCta } from "@/marketing/components/system/ClosingCta"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import { IconCards } from "@/marketing/components/system/IconCards"
 import { MediaCard } from "@/marketing/components/system/MediaCard"
 import { PlanCards, type PlanCard } from "@/marketing/components/system/PlanCards"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { SplitCard } from "@/marketing/components/system/SplitCard"
 import { partnerSignupAttributes, PillLink } from "@/marketing/components/white-label/PillLink"
-import { TierViewSwitch } from "@/marketing/components/white-label/TierViewSwitch"
 import { HeroIllustration, OverageArt, PackagesArt, SetupFeeArt } from "@/marketing/components/white-label/WhiteLabelArt"
 import { localizeHref, type Locale } from "@/marketing/i18n"
 import { appPartnerSignupUrl } from "@/marketing/lib/app-links"
 import { wholeUsd } from "@/marketing/lib/money"
-import { getSelfHostedSupportCopy } from "@/marketing/lib/self-hosted-support-copy"
-import { supportComparisonGroups, supportPlanCards } from "@/marketing/lib/self-hosted-support-plans"
 import { cn } from "@/marketing/lib/utils"
 import { getWhiteLabelCopy } from "@/marketing/lib/white-label-copy"
 import { getWhiteLabelFaqs } from "@/marketing/lib/white-label-faqs"
@@ -27,16 +24,13 @@ type SectionProps = { locale: Locale }
 
 const container = "mx-auto w-full max-w-site px-6"
 
-/** Tiers whose card stands out, as the recommended choice. */
 const highlightedTier: PartnerTierSlug = "growth"
 
-/** The product shots in public/screenshots, at their pixel sizes. */
 const dashboardShot = { src: "/screenshots/partner-business-dashboard.webp", width: 2880, height: 1880 }
 const consoleShot: ScreenshotSource = {
   src: "/screenshots/partner-console.webp",
   width: 3200,
   height: 1972,
-  // Smaller copies so phones don't download the full shot for the hero.
   srcSet: [800, 1200, 1600, 2400]
     .map((width) => `/screenshots/partner-console-${width}.webp ${width}w`)
     .concat("/screenshots/partner-console.webp 3200w")
@@ -52,11 +46,12 @@ export function WhiteLabelHero({ locale }: SectionProps) {
   const signup = appPartnerSignupUrl(locale)
   return (
     <section className="relative overflow-x-clip" id="hero">
-      <div className={cn(container, "relative pt-10 pb-4 md:pt-11 lg:min-h-[26rem]")}>
+      <AtmosphericBackdrop variant="hero" />
+      <div className={cn(container, "relative pt-10 pb-4 md:pt-14 lg:min-h-[26rem]")}>
         <div className="relative z-10 max-w-[38rem]">
           <SectionTitle as="h1" eyebrow={t.eyebrow} lines={t.titleLines} />
-          <p className="mt-4 max-w-[34.5rem] text-lg leading-[1.6] text-muted-foreground">{t.subhead}</p>
-          <div className="mt-8 flex flex-wrap gap-2.5">
+          <p className="mt-5 max-w-[34.5rem] text-lg leading-[1.65] text-muted-foreground">{t.subhead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <PillLink href={signup} variant="primary" section="white_label_hero">
               {t.primaryCta}
             </PillLink>
@@ -72,7 +67,7 @@ export function WhiteLabelHero({ locale }: SectionProps) {
           />
         </div>
       </div>
-      <div className={cn(container, "mt-2 md:mt-12 lg:mt-6")}>
+      <div className={cn(container, "relative mt-2 md:mt-12 lg:mt-6")}>
         <AppFrame>
           <Screenshot shot={consoleShot} alt={copy.shots.consoleAlt} priority />
         </AppFrame>
@@ -124,16 +119,16 @@ export function WhiteLabelHowItWorks({ locale }: SectionProps) {
           className="mt-6 md:mt-12"
           columns="md:grid-cols-[1.35fr_1fr]"
           media={<TileFieldArt />}
-          eyebrow={copy.selfHost.eyebrow}
-          title={copy.selfHost.title}
-          body={copy.selfHost.body}
+          eyebrow={copy.partnerApi.eyebrow}
+          title={copy.partnerApi.title}
+          body={copy.partnerApi.body}
           action={
             <PillLink
-              href={localizeHref(locale, "/solutions/self-hosted-ai-receptionist/")}
+              href={localizeHref(locale, "/docs/api/")}
               variant="primary"
-              section="white_label_self_host"
+              section="white_label_partner_api"
             >
-              {copy.selfHost.cta}
+              {copy.partnerApi.cta}
             </PillLink>
           }
         />
@@ -227,48 +222,16 @@ export function WhiteLabelTiers({ locale }: SectionProps) {
     }
   })
 
-  // The section switches between the partner tiers and the self-hosted support plans.
-  const support = getSelfHostedSupportCopy(locale)
-  const header = (eyebrow: string, title: string, intro: string) => (
-    <SectionTitle centered eyebrow={eyebrow} lines={[title]} intro={intro} className="max-w-[44rem]" />
-  )
-
   return (
     <section className="scroll-mt-20 pt-20 md:pt-30" id="tiers">
       <div className={container}>
-        <TierViewSwitch
-          hosted={{
-            header: header(t.eyebrow, t.title, t.intro),
-            prompt: support.whiteLabel.prompt,
-            link: support.whiteLabel.link,
-            body: (
-              <>
-                <PlanCards
-                  className="mt-8"
-                  cards={cards}
-                  labels={{ monthly: t.monthly, annual: t.annual, save: t.save, billingLabel: t.billingLabel }}
-                />
-                <p className="fine-print mx-auto mt-6 max-w-[44rem] text-center">{t.footnote}</p>
-              </>
-            ),
-          }}
-          selfHosted={{
-            header: header(getWhiteLabelCopy(locale).selfHost.eyebrow, support.whiteLabel.title, support.whiteLabel.intro),
-            prompt: support.whiteLabel.backPrompt,
-            link: support.whiteLabel.backLink,
-            body: (
-              <div className="mt-8">
-                <SupportPlans
-                  cards={supportPlanCards(locale, "white_label")}
-                  groups={supportComparisonGroups(locale, "white_label")}
-                  labels={support.labels}
-                  tone="beige"
-                  section="white_label_self_hosted"
-                />
-              </div>
-            ),
-          }}
+        <SectionTitle centered eyebrow={t.eyebrow} lines={[t.title]} intro={t.intro} className="max-w-[44rem]" />
+        <PlanCards
+          className="mt-8"
+          cards={cards}
+          labels={{ monthly: t.monthly, annual: t.annual, save: t.save, billingLabel: t.billingLabel }}
         />
+        <p className="fine-print mx-auto mt-6 max-w-[44rem] text-center">{t.footnote}</p>
       </div>
     </section>
   )

@@ -12,9 +12,9 @@ type FaqSectionProps = {
 export function FaqSection({ heading, faqs, className = "section-spacing" }: FaqSectionProps) {
   return (
     <section className={className} id="faq">
-      <div className="mx-auto w-full max-w-[51.25rem] px-6">
-        <h2 className="text-center text-2xl font-medium tracking-[-0.02em]">{heading}</h2>
-        <div className={cn("mt-8")}>
+      <div className="mx-auto w-full max-w-[54rem] px-6">
+        <h2 className="section-heading text-center text-foreground">{heading}</h2>
+        <div className={cn("mt-10")}>
           <FaqAccordion faqs={faqs} />
         </div>
       </div>

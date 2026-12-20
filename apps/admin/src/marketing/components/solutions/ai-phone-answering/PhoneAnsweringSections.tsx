@@ -144,20 +144,13 @@ export function PhoneAnsweringSections() {
       />
 
       <SplitSection
-        id="open-source"
-        eyebrow="Open source"
-        title="Read the code that answers your phone"
-        body="RINGTOZ is open source under the MIT License. Use RINGTOZ Cloud, or run it on your own server with your own Twilio and OpenAI accounts."
+        id="always-on"
+        eyebrow="Always on"
+        title="Your AI receptionist, available around the clock"
+        body="Answer calls, capture leads, schedule appointments and manage customer conversations from one platform. We run the hosting, monitoring and updates."
         media={<TileFieldArt />}
         action={
-          <>
-            <ButtonLink href="https://github.com/haseeb099/RingDong" target="_blank" rel="noopener noreferrer">
-              View on GitHub
-            </ButtonLink>
-            <ButtonLink href="/solutions/self-hosted-ai-receptionist/" variant="secondary">
-              Self-host it
-            </ButtonLink>
-          </>
+          <ButtonLink href="/pricing/">See plans</ButtonLink>
         }
       />
 

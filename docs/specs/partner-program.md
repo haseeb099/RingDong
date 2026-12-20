@@ -2,6 +2,8 @@
 
 Status: ready-for-agent
 
+> RINGTOZ is now a hosted service only. The self-hoster problems and user stories below (stories 67 and 78 to 80) record the original plan and no longer describe something RINGTOZ offers.
+
 ## Problem Statement
 
 Agencies, consultants, MSPs, and phone companies want to sell an AI receptionist to the small businesses they already serve, under their own name. Today they can't do that with LobbyStack. A company that sets up businesses through a platform key hands each one to its owner, who then sees LobbyStack's brand and pays LobbyStack. The company keeps no relationship and earns nothing on the business's usage.

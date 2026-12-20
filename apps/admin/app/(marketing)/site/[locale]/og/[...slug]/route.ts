@@ -1,11 +1,11 @@
 import path from "node:path";
 import sharp from "sharp";
-import { DEFAULT_APP_NAME } from "@lobbystack/shared";
 
+import { marketingStaticParams } from "@/marketing/build";
 import { blogCollection } from "@/marketing/content/collections";
+import { MARKETING_BRAND } from "@/marketing/lib/brand";
 import { ogEntries } from "@/marketing/lib/pages";
 import { DEFAULT_DESCRIPTION, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/marketing/lib/seo";
-import { marketingStaticParams } from "@/marketing/build";
 
 // Social cards at /og/<page>.jpg and /og/blog/<post id>.jpg, drawn at build time.
 export const dynamic = "force-static";
@@ -62,34 +62,87 @@ const wrap = (text: string, maxChars: number) => {
 }
 
 const textOverlay = (entry: OgEntry) => {
-  const light = Boolean(entry.coverImage)
-  const titleSize = entry.title.length > 58 ? 58 : 68
-  const titleLines = wrap(entry.title, entry.title.length > 58 ? 27 : 23).slice(
-    0,
-    3
-  )
-  const descriptionLines = wrap(
-    entry.description || DEFAULT_DESCRIPTION,
-    52
-  ).slice(0, 2)
+  const hasCover = Boolean(entry.coverImage)
+  const cleanTitle = entry.title.replace(/\s*[|-]\s*(?:RINGTOZ|RINGTOZ)\s*$/i, "")
+  const titleSize = cleanTitle.length > 56 ? 54 : 64
+  const titleLines = wrap(cleanTitle, cleanTitle.length > 56 ? 28 : 24).slice(0, 3)
+  const descriptionLines = wrap(entry.description || DEFAULT_DESCRIPTION, 54).slice(0, 2)
+  const descStartY = 300 + titleLines.length * (titleSize * 1.12)
 
-  return Buffer.from(`<svg width="${OG_IMAGE_WIDTH}" height="${OG_IMAGE_HEIGHT}" viewBox="0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="${light ? "#0a0a0a" : "#f8f5f4"}" fill-opacity="${light ? 0.74 : 1}"/>
-  <rect x="70" y="70" width="46" height="46" rx="12" fill="${light ? "#fafafa" : "#171717"}"/>
-  <text x="134" y="103" fill="${light ? "#fafafa" : "#0a0a0a"}" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">${DEFAULT_APP_NAME}</text>
-  <text x="70" y="382" fill="${light ? "#fafafa" : "#0a0a0a"}" font-family="Arial, Helvetica, sans-serif" font-size="${titleSize}" font-weight="700">
+  if (hasCover) {
+    return Buffer.from(`<svg width="${OG_IMAGE_WIDTH}" height="${OG_IMAGE_HEIGHT}" viewBox="0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="coverShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1120" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#coverShade)"/>
+  <rect x="64" y="64" width="48" height="48" rx="14" fill="url(#markGrad)"/>
+  <circle cx="84" cy="88" r="10" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+  <circle cx="84" cy="88" r="3.5" fill="#FFFFFF"/>
+  <text x="128" y="99" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">${MARKETING_BRAND}</text>
+  <text x="64" y="290" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="${titleSize}" font-weight="700">
     ${titleLines
       .map(
         (line, index) =>
-          `<tspan x="70" dy="${index === 0 ? 0 : titleSize * 1.05}">${escapeXml(line)}</tspan>`
+          `<tspan x="64" dy="${index === 0 ? 0 : Math.round(titleSize * 1.12)}">${escapeXml(line)}</tspan>`
       )
       .join("")}
   </text>
-  <text x="70" y="${408 + titleLines.length * titleSize * 1.05}" fill="${light ? "rgba(250,250,250,0.82)" : "#6e6058"}" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400">
+  <text x="64" y="${Math.round(descStartY)}" fill="rgba(226,232,240,0.88)" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400">
     ${descriptionLines
       .map(
         (line, index) =>
-          `<tspan x="70" dy="${index === 0 ? 0 : 38}">${escapeXml(line)}</tspan>`
+          `<tspan x="64" dy="${index === 0 ? 0 : 38}">${escapeXml(line)}</tspan>`
+      )
+      .join("")}
+  </text>
+</svg>`)
+  }
+
+  return Buffer.from(`<svg width="${OG_IMAGE_WIDTH}" height="${OG_IMAGE_HEIGHT}" viewBox="0 0 ${OG_IMAGE_WIDTH} ${OG_IMAGE_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="orbIndigo" cx="0.18" cy="0.12" r="0.65">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCyan" cx="0.88" cy="0.22" r="0.55">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#F5F7FC"/>
+  <rect width="100%" height="100%" fill="url(#orbIndigo)"/>
+  <rect width="100%" height="100%" fill="url(#orbCyan)"/>
+  <rect x="44" y="44" width="${OG_IMAGE_WIDTH - 88}" height="${OG_IMAGE_HEIGHT - 88}" rx="32" fill="#FFFFFF" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="84" y="84" width="48" height="48" rx="14" fill="url(#markGrad)"/>
+  <circle cx="104" cy="108" r="10" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+  <circle cx="104" cy="108" r="3.5" fill="#FFFFFF"/>
+  <text x="148" y="119" fill="#101828" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">${MARKETING_BRAND}</text>
+  <text x="84" y="280" fill="#101828" font-family="Arial, Helvetica, sans-serif" font-size="${titleSize}" font-weight="700">
+    ${titleLines
+      .map(
+        (line, index) =>
+          `<tspan x="84" dy="${index === 0 ? 0 : Math.round(titleSize * 1.12)}">${escapeXml(line)}</tspan>`
+      )
+      .join("")}
+  </text>
+  <text x="84" y="${Math.round(descStartY - 10)}" fill="#475467" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400">
+    ${descriptionLines
+      .map(
+        (line, index) =>
+          `<tspan x="84" dy="${index === 0 ? 0 : 38}">${escapeXml(line)}</tspan>`
       )
       .join("")}
   </text>
@@ -108,7 +161,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
           .resize(OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, { fit: "cover" })
           .jpeg({ quality: 90 })
       : sharp({
-          create: { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, channels: 3, background: "#f8f5f4" },
+          create: { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, channels: 3, background: "#F5F7FC" },
         }).jpeg({ quality: 90 });
 
   const image = await base.composite([{ input: text, top: 0, left: 0 }]).jpeg({ quality: 90 }).toBuffer();

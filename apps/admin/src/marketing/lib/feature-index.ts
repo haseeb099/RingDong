@@ -19,11 +19,9 @@ export type FeatureId =
   | "integrations"
   | "mcp"
   | "api"
-  | "selfHosting"
   | "whiteLabel"
-  | "source"
 
-export type FeatureGroupId = "receptionist" | "training" | "afterCall" | "platform" | "openSource"
+export type FeatureGroupId = "receptionist" | "training" | "afterCall" | "platform" | "agencies"
 
 const targets: Record<FeatureId, FeatureTarget> = {
   calls: { page: "/solutions/ai-phone-answering/" },
@@ -39,9 +37,7 @@ const targets: Record<FeatureId, FeatureTarget> = {
   integrations: { page: "/features/integrations/" },
   mcp: { page: "/features/mcp/" },
   api: { page: "/docs/api/" },
-  selfHosting: { page: "/solutions/self-hosted-ai-receptionist/" },
   whiteLabel: { page: "/white-label/" },
-  source: { url: "https://github.com/haseeb099/RingDong" },
 }
 
 export const featureGroups: { id: FeatureGroupId; features: FeatureId[] }[] = [
@@ -49,7 +45,7 @@ export const featureGroups: { id: FeatureGroupId; features: FeatureId[] }[] = [
   { id: "training", features: ["knowledge", "rules", "voices"] },
   { id: "afterCall", features: ["inbox", "notifications", "analytics"] },
   { id: "platform", features: ["integrations", "mcp", "api"] },
-  { id: "openSource", features: ["selfHosting", "whiteLabel", "source"] },
+  { id: "agencies", features: ["whiteLabel"] },
 ]
 
 /** The address a feature's card opens, and whether it leaves the site. */
@@ -76,7 +72,7 @@ export const featureIndexCopy = {
       training: "Training",
       afterCall: "After the call",
       platform: "Platform",
-      openSource: "Open source",
+      agencies: "For agencies",
     },
     features: {
       calls: {
@@ -144,20 +140,10 @@ export const featureIndexCopy = {
         tagline: "Build on calls and bookings",
         body: "Read calls, contacts and messages, book appointments, and set up a business from your own code or the ringdong command.",
       },
-      selfHosting: {
-        title: "Self-hosting",
-        tagline: "Run it on your servers",
-        body: "Run RINGTOZ on your own servers with Docker Compose and keep call data in your infrastructure.",
-      },
       whiteLabel: {
         title: "White-label",
         tagline: "Sell it under your brand",
         body: "Offer the receptionist to your clients under your own brand.",
-      },
-      source: {
-        title: "Source code",
-        tagline: "Read the code on GitHub",
-        body: "Read the code, report an issue or send a pull request on GitHub.",
       },
     },
   },
@@ -168,7 +154,7 @@ export const featureIndexCopy = {
       training: "Formation",
       afterCall: "Après l’appel",
       platform: "Plateforme",
-      openSource: "Open source",
+      agencies: "Pour les agences",
     },
     features: {
       calls: {
@@ -236,20 +222,10 @@ export const featureIndexCopy = {
         tagline: "Construisez sur vos appels",
         body: "Lisez les appels, les contacts et les messages, prenez des rendez‑vous et configurez une entreprise depuis votre code ou la commande ringdong.",
       },
-      selfHosting: {
-        title: "Auto-hébergement",
-        tagline: "Sur vos propres serveurs",
-        body: "Faites tourner RINGTOZ sur vos serveurs avec Docker Compose et gardez les données d’appels dans votre infrastructure.",
-      },
       whiteLabel: {
         title: "Marque blanche",
         tagline: "Vendez-le sous votre marque",
         body: "Proposez le réceptionniste à vos clients sous votre propre marque.",
-      },
-      source: {
-        title: "Code source",
-        tagline: "Lisez le code sur GitHub",
-        body: "Lisez le code, signalez un problème ou proposez une modification sur GitHub.",
       },
     },
   },
@@ -260,7 +236,7 @@ export const featureIndexCopy = {
       training: "Entrenamiento",
       afterCall: "Después de la llamada",
       platform: "Plataforma",
-      openSource: "Código abierto",
+      agencies: "Para agencias",
     },
     features: {
       calls: {
@@ -328,20 +304,10 @@ export const featureIndexCopy = {
         tagline: "Construya sobre llamadas y citas",
         body: "Lea llamadas, contactos y mensajes, reserve citas y configure un negocio desde su código o el comando ringdong.",
       },
-      selfHosting: {
-        title: "Autoalojamiento",
-        tagline: "En sus propios servidores",
-        body: "Ejecute RINGTOZ en sus propios servidores con Docker Compose y mantenga los datos de las llamadas en su infraestructura.",
-      },
       whiteLabel: {
         title: "Marca blanca",
         tagline: "Véndala con su marca",
         body: "Ofrezca la recepcionista a sus clientes con su propia marca.",
-      },
-      source: {
-        title: "Código fuente",
-        tagline: "Lea el código en GitHub",
-        body: "Lea el código, informe de un problema o envíe un pull request en GitHub.",
       },
     },
   },
@@ -352,7 +318,7 @@ export const featureIndexCopy = {
       training: "Obuka",
       afterCall: "Posle poziva",
       platform: "Platforma",
-      openSource: "Otvoreni kod",
+      agencies: "Za agencije",
     },
     features: {
       calls: {
@@ -420,20 +386,10 @@ export const featureIndexCopy = {
         tagline: "Gradite na pozivima i terminima",
         body: "Čitajte pozive, kontakte i poruke, zakazujte termine i podesite firmu iz svog koda ili komandom ringdong.",
       },
-      selfHosting: {
-        title: "Samostalno hostovanje",
-        tagline: "Na Vašim serverima",
-        body: "Pokrenite RINGTOZ na svojim serverima uz Docker Compose i zadržite podatke o pozivima u svojoj infrastrukturi.",
-      },
       whiteLabel: {
         title: "White-label",
         tagline: "Prodajte pod svojim brendom",
         body: "Ponudite recepcionera svojim klijentima pod sopstvenim brendom.",
-      },
-      source: {
-        title: "Izvorni kod",
-        tagline: "Čitajte kod na GitHub-u",
-        body: "Čitajte kod, prijavite problem ili pošaljite pull request na GitHub-u.",
       },
     },
   },

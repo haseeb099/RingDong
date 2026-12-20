@@ -35,7 +35,7 @@ export const es = {
     "/": {
       title: "Recepcionista con IA para pequeñas empresas | RINGTOZ",
       description:
-        "RINGTOZ atiende las llamadas de su negocio 24/7, agenda citas en su calendario y transfiere las urgentes a su equipo. Código abierto, con plan gratuito.",
+        "RINGTOZ atiende las llamadas de su negocio 24/7, agenda citas en su calendario y transfiere las urgentes a su equipo. Empiece con un plan gratuito.",
     },
     "/features/": {
       title: "Funciones de recepcionista con IA: llamadas, citas y alertas",
@@ -47,15 +47,10 @@ export const es = {
       description:
         "Compare los planes Free, Starter, Pro y Enterprise de RINGTOZ: minutos de voz, facturación anual, notificaciones por SMS y tarifas por uso adicional.",
     },
-    "/pricing/self-hosted/": {
-      title: "Precios de la recepcionista con IA autoalojada | RINGTOZ",
-      description:
-        "Aloje gratis la recepcionista con IA de RINGTOZ con todas sus funciones, o añada Soporte Premium o Enterprise por correo o Slack y ayuda al actualizar.",
-    },
     "/solutions/": {
       title: "Soluciones de recepcionista con IA | RINGTOZ",
       description:
-        "Encuentre la recepcionista con IA de RINGTOZ para atender llamadas, reservar citas, cubrir fuera de horario, servicios del hogar, clínicas dentales, salones o autoalojamiento.",
+        "Encuentre la recepcionista con IA de RINGTOZ para atender llamadas, reservar citas, cubrir fuera de horario, servicios del hogar, clínicas dentales o salones.",
     },
     "/solutions/ai-phone-answering/": {
       title: "Atención telefónica con IA para pequeñas empresas | RINGTOZ",
@@ -118,7 +113,7 @@ export const es = {
         "Conecte Claude, ChatGPT, Cursor o VS Code al servidor MCP de recepcionista con IA de RINGTOZ. Revise llamadas, reserve citas y cambie contactos y horarios.",
     },
     "/white-label/": {
-      title: "Recepcionista IA de marca blanca y código abierto | RINGTOZ",
+      title: "Plataforma de recepcionista IA de marca blanca | RINGTOZ",
       description:
         "Revenda una recepcionista con IA de marca blanca con la marca y el dominio de su agencia. Cobre a sus clientes en su propio Stripe y empiece gratis.",
     },

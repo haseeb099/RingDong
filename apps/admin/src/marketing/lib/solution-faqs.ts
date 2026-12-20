@@ -29,7 +29,7 @@ export const aiPhoneAnsweringFaqs: FaqItem[] = [
   {
     question: "Can it book appointments during the call?",
     answer:
-      "Yes. Connect Google Calendar, Cal.com or Calendly and add your services. RINGTOZ offers open times within your opening hours, books the one the caller picks and, if the caller agrees, texts a confirmation and a reminder 24 hours before. Texts go to US and Canadian numbers on RINGTOZ Cloud.",
+      "Yes. Connect Google Calendar, Cal.com or Calendly and add your services. RINGTOZ offers open times within your opening hours, books the one the caller picks and, if the caller agrees, texts a confirmation and a reminder 24 hours before. Texts go to US and Canadian numbers.",
   },
   {
     question: "What happens when a caller needs a real person?",

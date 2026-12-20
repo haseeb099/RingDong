@@ -2,6 +2,7 @@ import { FeaturesCtaSection } from "@/marketing/components/features/FeaturesCtaS
 import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
 import { ButtonLink } from "@/marketing/components/system/ButtonLink"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
 import {
   blogCanonicalSlug,
   blogPath,
@@ -79,29 +80,21 @@ const pageCopy = {
 
 const resourceLabels = {
   en: {
-    openSource: "Open-source AI receptionist",
-    selfHosted: "Self-hosted deployment",
     calculator: "Missed-call revenue calculator",
     phoneAnswering: "AI phone answering",
     pricing: "Pricing",
   },
   fr: {
-    openSource: "Réceptionniste IA open source",
-    selfHosted: "Déploiement auto-hébergé",
-    calculator: "Calculateur d’appels manqués",
+    calculator: "Calculateur d'appels manqués",
     phoneAnswering: "Réponse téléphonique IA",
     pricing: "Tarifs",
   },
   es: {
-    openSource: "Recepcionista con IA de código abierto",
-    selfHosted: "Implementación autoalojada",
     calculator: "Calculadora de llamadas perdidas",
     phoneAnswering: "Atención telefónica con IA",
     pricing: "Precios",
   },
   sr: {
-    openSource: "AI recepcioner otvorenog koda",
-    selfHosted: "Samostalno hostovanje",
     calculator: "Kalkulator propuštenih poziva",
     phoneAnswering: "AI odgovaranje na pozive",
     pricing: "Cene",
@@ -109,8 +102,6 @@ const resourceLabels = {
 } satisfies Record<
   Locale,
   {
-    openSource: string
-    selfHosted: string
     calculator: string
     phoneAnswering: string
     pricing: string
@@ -234,18 +225,7 @@ export async function BlogPostPage({
   const displayedRelatedPosts = [...relatedPosts, ...fallbackRelatedPosts]
   const slug = blogCanonicalSlug(entry)
   const labels = resourceLabels[locale]
-  const productResources = slug.includes("open-source")
-    ? [
-        {
-          label: labels.openSource,
-          href: "/solutions/open-source-ai-receptionist/",
-        },
-        {
-          label: labels.selfHosted,
-          href: "/solutions/self-hosted-ai-receptionist/",
-        },
-      ]
-    : slug.includes("savings")
+  const productResources = slug.includes("savings")
       ? [
           {
             label: labels.calculator,
@@ -272,71 +252,72 @@ export async function BlogPostPage({
       <PageJsonLd seo={seo} />
       <Navbar locale={locale} />
 
-      <article
-        id="main-content"
-        className="min-h-screen bg-background pb-24 text-foreground"
-      >
-        <div className="mx-auto max-w-[760px] px-6 pt-10 md:pt-11">
-          <header className="mb-10">
-            <p className="eyebrow">{entry.data.category ?? eyebrow(locale, "blog.hero")}</p>
-            <h1 className="display-heading mt-4 text-foreground">{entry.data.title}</h1>
+      <main id="main-content">
+        <article
+          className="relative min-h-screen overflow-hidden bg-background pb-24 text-foreground"
+        >
+          <AtmosphericBackdrop variant="hero" className="max-h-[34rem]" />
+          <div className="relative mx-auto max-w-[780px] px-6 pt-12 md:pt-16">
+            <header className="mb-10">
+              <p className="eyebrow">{entry.data.category ?? eyebrow(locale, "blog.hero")}</p>
+              <h1 className="display-heading mt-4 text-foreground">{entry.data.title}</h1>
 
-            <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
-              <time dateTime={modifiedTime}>{displayedDateLabel}</time>
-              <span aria-hidden="true">·</span>
-              <span>
-                {pageCopy[locale].by} {entry.data.author}
-              </span>
-            </p>
-          </header>
+              <p className="mt-6 flex flex-wrap items-center gap-x-2.5 text-sm font-medium text-muted-foreground">
+                <time dateTime={modifiedTime}>{displayedDateLabel}</time>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {pageCopy[locale].by} {entry.data.author}
+                </span>
+              </p>
+            </header>
 
-          {entry.data.coverImage && (
-            <div className="mb-12 aspect-[16/9] overflow-hidden rounded-2xl border border-border/60 bg-beige-strong/60">
-              <img
-                src={entry.data.coverImage}
-                alt={coverImageAlt}
-                width="1672"
-                height="941"
-                className="h-full w-full object-cover"
-                decoding="async"
-                fetchPriority="high"
-              />
-            </div>
-          )}
+            {entry.data.coverImage && (
+              <div className="glass-panel mb-12 aspect-[16/9] overflow-hidden p-2">
+                <img
+                  src={entry.data.coverImage}
+                  alt={coverImageAlt}
+                  width="1672"
+                  height="941"
+                  className="h-full w-full rounded-[1.15rem] object-cover"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </div>
+            )}
 
-          <div
-            className="blog-copy max-w-none"
-            // Our own Markdown from content/blog, rendered at build time.
-            dangerouslySetInnerHTML={{ __html: content }}
-          />
+            <div
+              className="blog-copy rounded-3xl border border-slate-900/[0.06] bg-white p-5 shadow-xs sm:p-7 md:p-11"
+              dangerouslySetInnerHTML={{ __html: content }}
+            />
 
-          <aside className="mt-16 border-t border-border/60 pt-10">
-            <h2 className="text-2xl font-medium tracking-[-0.02em]">{pageCopy[locale].related}</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {displayedRelatedPosts.map((post) => (
-                <a
-                  key={blogCanonicalSlug(post)}
-                  href={blogPath(post, locale)}
-                  className="rounded-xl border border-border/60 bg-beige p-4 text-base leading-6 font-medium transition-colors hover:bg-beige-strong/60"
-                >
-                  {post.data.title}
-                </a>
-              ))}
-            </div>
+            <aside className="mt-16 border-t border-border/70 pt-10">
+              <h2 className="feature-heading">{pageCopy[locale].related}</h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                {displayedRelatedPosts.map((post) => (
+                  <a
+                    key={blogCanonicalSlug(post)}
+                    href={blogPath(post, locale)}
+                    className="glass-card glass-card-hover p-5 text-[0.9375rem] leading-snug font-semibold text-foreground hover:text-primary"
+                  >
+                    {post.data.title}
+                  </a>
+                ))}
+              </div>
 
-            <h2 className="mt-10 text-xl font-medium tracking-[-0.02em]">{pageCopy[locale].product}</h2>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {productResources.map((resource) => (
-                <ButtonLink key={resource.href} href={localizeHref(locale, resource.href)} variant="secondary" size="sm">
-                  {resource.label}
-                </ButtonLink>
-              ))}
-            </div>
-          </aside>
-        </div>
-      </article>
+              <h2 className="mt-10 font-heading text-xl font-semibold tracking-[-0.02em] text-foreground">{pageCopy[locale].product}</h2>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {productResources.map((resource) => (
+                  <ButtonLink key={resource.href} href={localizeHref(locale, resource.href)} variant="secondary" size="sm">
+                    {resource.label}
+                  </ButtonLink>
+                ))}
+              </div>
+            </aside>
+          </div>
+        </article>
 
-      <FeaturesCtaSection locale={locale} />
+        <FeaturesCtaSection locale={locale} />
+      </main>
       <Footer locale={locale} path={seo.canonicalPath} />
     </>
   )

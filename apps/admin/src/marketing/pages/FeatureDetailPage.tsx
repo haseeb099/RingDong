@@ -39,6 +39,7 @@ import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { SplitCard } from "@/marketing/components/system/SplitCard"
 import { getCopy, localizeHref, localizePath, type Locale } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
+import { MARKETING_BRAND } from "@/marketing/lib/brand"
 import { eyebrow } from "@/marketing/lib/eyebrows"
 import { featureGroups, type FeatureId } from "@/marketing/lib/feature-index"
 import {
@@ -48,6 +49,7 @@ import {
   type FeaturePageCopy,
   type FeaturePageSlug,
 } from "@/marketing/lib/feature-pages"
+import { featureShot, type FeatureShotName } from "@/marketing/lib/screenshots"
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -55,7 +57,6 @@ import {
   softwareApplicationJsonLd,
   webSiteJsonLd,
 } from "@/marketing/lib/seo"
-import { featureShot, type FeatureShotName } from "@/marketing/lib/screenshots"
 import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
 const container = "mx-auto w-full max-w-site px-6"
@@ -141,8 +142,8 @@ export function featureDetailPageSeo(locale: Locale, rawSlug: string): Marketing
 function Mock({ mock }: { mock: FeaturePageCopy["example"]["mock"] }) {
   if (mock.kind === "text") {
     return (
-      <div className="rounded-xl border border-border/60 bg-background p-5 shadow-[0_1px_2px_oklch(0_0_0/6%)]">
-        <p className="font-mono text-[13px] leading-relaxed text-foreground/80">{mock.text}</p>
+      <div className="glass-card border-white/90 bg-white/90 p-5 shadow-sm">
+        <p className="font-mono text-[13px] leading-relaxed text-slate-700">{mock.text}</p>
       </div>
     )
   }
@@ -152,7 +153,7 @@ function Mock({ mock }: { mock: FeaturePageCopy["example"]["mock"] }) {
         {mock.messages.map((message) => (
           <p
             key={message}
-            className="max-w-[22rem] rounded-2xl rounded-bl-md border border-border/60 bg-background px-4 py-3 text-sm leading-relaxed text-foreground/80 shadow-[0_1px_2px_oklch(0_0_0/6%)]"
+            className="max-w-[22rem] rounded-2xl rounded-bl-sm border border-slate-900/[0.06] bg-white/92 px-4 py-3 text-sm leading-relaxed text-slate-700 shadow-xs"
           >
             {message}
           </p>
@@ -161,7 +162,7 @@ function Mock({ mock }: { mock: FeaturePageCopy["example"]["mock"] }) {
     )
   }
   return (
-    <dl className="divide-y divide-border/60 rounded-xl border border-border/60 bg-background shadow-[0_1px_2px_oklch(0_0_0/6%)]">
+    <dl className="divide-y divide-slate-900/[0.06] overflow-hidden rounded-2xl border border-slate-900/[0.06] bg-white/92 shadow-xs">
       {mock.rows.map((row) => (
         <div key={row.label} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
           <dt className="min-w-0 text-muted-foreground">{row.label}</dt>
@@ -223,7 +224,7 @@ export function FeatureDetailPage({ locale, slug: rawSlug }: { locale: Locale; s
         {shot && (
           <div className={`${container} mt-12 md:mt-16`} id="product">
             <AppFrame>
-              <Screenshot shot={featureShot(shot, locale)} alt={`${page.name} · RINGTOZ`} />
+              <Screenshot shot={featureShot(shot, locale)} alt={`${page.name} · ${MARKETING_BRAND}`} />
             </AppFrame>
           </div>
         )}
@@ -274,8 +275,10 @@ export function FeatureDetailPage({ locale, slug: rawSlug }: { locale: Locale; s
               >
                 <ul className="mt-6 grid gap-2.5">
                   {section.points.map((point) => (
-                    <li key={point} className="flex items-center gap-2.5 text-base text-foreground/80">
-                      <Check className="size-4 shrink-0 text-beige-foreground" aria-hidden="true" />
+                    <li key={point} className="flex items-center gap-2.5 text-base text-foreground/85">
+                      <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-[#16A34A]/12 text-[#16A34A]">
+                        <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                      </span>
                       {point}
                     </li>
                   ))}
@@ -290,10 +293,12 @@ export function FeatureDetailPage({ locale, slug: rawSlug }: { locale: Locale; s
             <SectionTitle className="max-w-3xl">{page.steps.title}</SectionTitle>
             <ol className="mt-12 grid gap-6 md:grid-cols-3">
               {page.steps.items.map((step, index) => (
-                <li key={step.title} className="rounded-2xl border border-border/60 bg-beige p-6">
-                  <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="card-heading mt-4">{step.title}</h3>
-                  <p className="mt-3 text-base leading-6 text-pretty text-muted-foreground">{step.body}</p>
+                <li key={step.title} className="glass-card p-6 md:p-7">
+                  <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/10 font-mono text-xs font-semibold text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="card-heading mt-5">{step.title}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">{step.body}</p>
                 </li>
               ))}
             </ol>
@@ -305,7 +310,7 @@ export function FeatureDetailPage({ locale, slug: rawSlug }: { locale: Locale; s
         <section className="section-spacing" id="related">
           <div className={container}>
             <p className="eyebrow">{eyebrow(locale, "features.wall")}</p>
-            <div className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-3">
+            <div className="mt-4 grid gap-5 md:grid-cols-3">
               {relatedFeatures(slug).map((id) => (
                 <FeatureCard key={id} locale={locale} id={id} />
               ))}

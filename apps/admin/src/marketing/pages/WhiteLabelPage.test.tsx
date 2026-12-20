@@ -4,12 +4,10 @@ import { describe, expect, it } from "vitest"
 
 import { getCopy, SUPPORTED_LOCALES, type Locale } from "@/marketing/i18n"
 import { markdownAlternatePath } from "@/marketing/lib/agent-discovery"
-import { getSelfHostedSupportCopy } from "@/marketing/lib/self-hosted-support-copy"
 import { getWhiteLabelCopy } from "@/marketing/lib/white-label-copy"
 import { getWhiteLabelFaqs } from "@/marketing/lib/white-label-faqs"
 import { whiteLabelMarkdown } from "@/marketing/lib/white-label-markdown"
 import { markdownTwin } from "@/marketing/markdown-twins"
-import { viewForHash } from "@/marketing/components/white-label/TierViewSwitch"
 import { WhiteLabelTiers } from "@/marketing/components/white-label/WhiteLabelSections"
 import { wholeUsd } from "@/marketing/lib/money"
 import { WhiteLabelPage, whiteLabelPageSeo } from "@/marketing/pages/WhiteLabelPage"
@@ -59,36 +57,16 @@ describe("white-label page", () => {
     expect(html).toContain(copy.billedAnnually)
   })
 
-  it.each(SUPPORTED_LOCALES)("puts the agency's self-hosted plans behind a switch in %s", (locale) => {
-    const html = render(locale)
-    const support = getSelfHostedSupportCopy(locale)
-    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href ?? "")
-    // Server HTML shows the hosted tiers; the self-hosted view is there, hidden only while JavaScript runs.
-    expect(html).toContain(`<div class="hidden noscript:block noscript:mt-20">`)
-    expect(html).toContain(support.whiteLabel.link)
-    expect(html).toContain(support.whiteLabel.title)
-    expect(hrefs.some((href) => href.includes("buy.polar.sh"))).toBe(false)
+  it.each(SUPPORTED_LOCALES)("shows only the hosted partner tiers in %s", (locale) => {
+    const text = `${render(locale)} ${whiteLabelMarkdown(locale)}`.toLowerCase()
+    expect(text).not.toMatch(/self-host|auto-héberg|autoaloj|samostaln|open.?source|github|\bmit\b/)
+    expect(text).not.toContain("buy.polar.sh")
   })
 
   it.each(SUPPORTED_LOCALES)("offers the white-label and partner prompts in %s, with the same English text in the Markdown twin", (locale) => {
     const html = renderToStaticMarkup(<WhiteLabelPage locale={locale} />)
     expect(html.split(`>${getCopy(locale).setupPrompts.copy}</span>`)).toHaveLength(3)
     for (const id of ["white-label", "partner"] as const) expect(whiteLabelMarkdown(locale)).toContain(setupPrompts[id])
-  })
-
-  it("switches the tiers to the view a link names, both ways", () => {
-    expect(viewForHash("#self-hosted-tiers")).toBe("self-hosted")
-    expect(viewForHash("#tiers")).toBe("hosted")
-    expect(viewForHash("#faq")).toBeNull()
-  })
-
-  it("prices agency support as one flat fee, not per business", () => {
-    const html = render("en")
-    const selfHostedView = html.slice(html.indexOf(getSelfHostedSupportCopy("en").whiteLabel.title))
-    expect(selfHostedView).toContain(">$159<")
-    expect(selfHostedView).toContain(">$399<")
-    expect(html).not.toContain("/business/mo")
-    expect(whiteLabelMarkdown("en")).toContain("| Enterprise support | $499/mo | $399/mo |")
   })
 
   it.each(SUPPORTED_LOCALES)("never mentions a limit on simultaneous calls in %s", (locale) => {
@@ -122,7 +100,7 @@ describe("white-label page", () => {
     sr: "white-label ai recepcioner",
   }
 
-  // The title tag words the term around "open source", so it carries the term's core.
+  // The title tag words the term around "platform", so it carries the term's core.
   const titleTerms: Record<Locale, string> = {
     en: "white-label ai receptionist",
     fr: "marque blanche",

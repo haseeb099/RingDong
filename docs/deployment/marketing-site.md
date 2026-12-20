@@ -1,6 +1,6 @@
 # Serve the marketing site from the admin app
 
-The hostnames, Cloudflare zone and cache-purge token below are LobbyStack's. RINGTOZ does not use them. Set `MARKETING_HOSTS` to your own domains, and publish images with [the image workflow](dokploy-release.md). [Run RINGTOZ in production](../operations/running-ringtoz.md) covers backups and monitoring.
+The hostnames, Cloudflare zone and cache-purge token below are LobbyStack's. RINGTOZ does not use them. Set `MARKETING_HOSTS` to RINGTOZ's domains, and publish images with [the image workflow](dokploy-release.md). [Run RINGTOZ in production](../operations/running-ringtoz.md) covers backups and monitoring.
 
 
 
@@ -67,7 +67,7 @@ Locally, `lobbystack.localhost` and `localhost` are two sites, so the browser le
 
 ## Run LobbyStack's chat widget on the site
 
-Every page loads the LobbyStack business's website chat from `https://app.lobbystack.com/embed.js`. `src/marketing/lib/chat-widget.ts` holds its widget key, which works only on `https://lobbystack.com`. The layout renders the widget only when `NEXT_PUBLIC_LANDING_SITE_URL` is the production site, so staging and self-hosted builds leave it out.
+Every page loads the LobbyStack business's website chat from `https://app.lobbystack.com/embed.js`. `src/marketing/lib/chat-widget.ts` holds its widget key, which works only on `https://lobbystack.com`. The layout renders the widget only when `NEXT_PUBLIC_LANDING_SITE_URL` is the production site, so staging and local builds leave it out.
 
 The page adds the loader once it has loaded and the browser is idle, so the widget doesn't delay the page's own content. The bubble's labels follow the page's language. The site's policy in `security-headers.ts` lets the page load the loader, frame the chat and pass it the microphone.
 
@@ -79,7 +79,7 @@ The marketing pages are built ahead of time, so the admin image needs their sett
 
 | Name | When | Production value | Purpose |
 | --- | --- | --- | --- |
-| `MARKETING_SITE` | Build | `true` | Builds the marketing site into the image. `Dockerfile.admin` defaults to `false`, so self-hosted images leave out its pages, social cards and search index, about 380 MB. `pnpm build` includes it unless you set `false`. |
+| `MARKETING_SITE` | Build | `true` | Builds the marketing site into the image. `Dockerfile.admin` defaults to `false`, so the dashboard images CI publishes leave out its pages, social cards and search index, about 380 MB. `pnpm build` includes it unless you set `false`. |
 | `MARKETING_HOSTS` | Runtime | `lobbystack.com,www.lobbystack.com` | Hosts that get the marketing site. The first is canonical. Leave it unset to serve only the dashboard. An image built without the site ignores it and logs a warning. |
 | `NEXT_PUBLIC_LANDING_SITE_URL` | Build | `https://lobbystack.com` | The site's origin. Any other origin makes `robots.txt` disallow crawling. |
 | `NEXT_PUBLIC_APP_URL` | Build | `https://app.lobbystack.com` | Origin of the sign-up, log-in and Dashboard links, and of the navbar's session check. Unset falls back to the production dashboard. |

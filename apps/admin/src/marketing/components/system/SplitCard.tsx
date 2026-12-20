@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { cn } from "@/marketing/lib/utils"
 
 type SplitCardProps = {
-  /** The picture side: art, a screenshot or a mock-up, on the darker beige. */
+  /** The picture side: art, a screenshot or a mock-up. */
   media: ReactNode
   eyebrow?: string
   title: ReactNode
@@ -21,7 +21,7 @@ type SplitCardProps = {
   headingLevel?: "h2" | "h3"
 }
 
-/** A wide card split into a picture panel and a text panel. */
+/** A wide glass-framed card split into a visual stage and a copy panel. */
 export function SplitCard({
   media,
   eyebrow,
@@ -36,16 +36,24 @@ export function SplitCard({
   headingLevel: Heading = "h3",
 }: SplitCardProps) {
   return (
-    <div className={cn("grid overflow-hidden rounded-2xl border border-border/60", columns, className)}>
-      <div className={cn("relative min-h-[18rem] overflow-hidden bg-beige-strong/60 md:min-h-[24rem]", reverse && "md:order-2", mediaClassName)}>
+    <div className={cn("glass-panel grid overflow-hidden", columns, className)}>
+      <div
+        className={cn(
+          "relative min-h-[19rem] overflow-hidden border-b border-border/60 bg-gradient-to-br from-[#EEF2FA] via-[#F7F9FF] to-[#E5ECFA] md:min-h-[25rem] md:border-b-0",
+          reverse ? "md:order-2 md:border-l" : "md:border-r",
+          mediaClassName
+        )}
+      >
         {media}
       </div>
-      <div className="flex flex-col justify-center bg-beige px-6 py-10 md:px-8">
+      <div className="flex flex-col justify-center bg-white/65 px-6 py-10 md:px-10 md:py-12">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <Heading className={cn("feature-heading", eyebrow && "mt-2")}>{title}</Heading>
-        {body && <div className="mt-3 text-base leading-6 text-pretty text-muted-foreground">{body}</div>}
+        <Heading className={cn("feature-heading text-foreground", eyebrow && "mt-3")}>{title}</Heading>
+        {body && (
+          <div className="mt-4 text-base leading-7 text-pretty text-muted-foreground">{body}</div>
+        )}
         {children}
-        {action && <div className="mt-10 flex flex-wrap gap-2.5">{action}</div>}
+        {action && <div className="mt-8 flex flex-wrap gap-3">{action}</div>}
       </div>
     </div>
   )

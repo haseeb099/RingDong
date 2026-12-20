@@ -1,6 +1,8 @@
 # Deploy RINGTOZ on Railway
 
-RINGTOZ runs from images this repository builds. Create the services in your own Railway project. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and turns on a nightly update. Do not use it.
+RINGTOZ's hosted service runs on Railway from images this repository builds. The services live in RINGTOZ's Railway project. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and turns on a nightly update. Do not use it.
+
+Set `DEPLOYMENT_MODE=cloud` on every service. Production refuses to start with any other value.
 
 ## Images
 
@@ -14,9 +16,11 @@ RINGTOZ runs from images this repository builds. Create the services in your own
 
 A push to `main` that passes CI tags each image `latest`, `main` and `sha-<short sha>`. A published GitHub release also tags that version, such as `1.2.0` and `1.2`.
 
-The workflow logs in to `ghcr.io` with `GITHUB_TOKEN` and requests `packages: write`. In the repository settings, under **Actions > General > Workflow permissions**, choose **Read and write permissions**. After the first successful run, open each package and set its visibility. A public package lets Railway and Docker pull it with no credentials. A private package needs a GitHub token with `read:packages` as registry credentials on the Railway service.
+The workflow logs in to `ghcr.io` with `GITHUB_TOKEN` and requests `packages: write`. In the repository settings, under **Actions > General > Workflow permissions**, choose **Read and write permissions**.
 
-`.railway/template.ts` names the same three images and sets `autoUpdates` to null. Railway's CLI cannot apply a template, so create the services in the dashboard, or publish your own template from that file. Leave **Settings > Source > Configure Auto Updates** off. Redeploy `migrate`, then `admin` and `worker`, when you want a new build.
+Keep each package private. Anyone can pull a public package and run its own copy of RINGTOZ. A private package needs a GitHub token with `read:packages` as registry credentials on each Railway service. To make a public package private, add those credentials to `migrate`, `admin` and `worker` first, then open the package's **Package settings** on GitHub and change its visibility. Redeploy one service to check that Railway still pulls the image.
+
+`.railway/template.ts` names the same three images and sets `autoUpdates` to null. Railway's CLI cannot apply a template, so create the services in RINGTOZ's Railway dashboard. Leave **Settings > Source > Configure Auto Updates** off. Redeploy `migrate`, then `admin` and `worker`, when you want a new build.
 
 If a service still points at `ghcr.io/lobbystack/lobbystack-*:latest` or `morencyr/lobbystack-*` on Docker Hub, change **Settings > Source** to the matching `ghcr.io/haseeb099/ringdong-*:latest` image, leave auto-updates off, and deploy.
 
@@ -26,7 +30,7 @@ The template sets a 300-second health check timeout. If `migrate` hasn't run by 
 
 ## Infrastructure as Code
 
-`.railway/railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. `.railway/template.ts` is the service graph for a new RINGTOZ project: admin, worker, a separate migrator, PostgreSQL 16 with pgvector, Redis 7, two persistent volumes, and a private bucket. See `.railway/README.md`.
+`.railway/railway.ts` refuses to apply. It used to describe LobbyStack's Railway project. `.railway/template.ts` is the service graph for RINGTOZ's project: admin, worker, a separate migrator, PostgreSQL 16 with pgvector, Redis 7, two persistent volumes, and a private bucket. See `.railway/README.md`.
 
 Legacy `apps/*/railway.json` files have been removed. Do not reintroduce per-service Config as Code. Review every IaC plan before applying, and preserve existing credentials with `preserve()`; never export secrets into source.
 

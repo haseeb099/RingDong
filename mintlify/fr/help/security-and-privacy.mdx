@@ -1,0 +1,38 @@
+---
+title: "Sécurité et confidentialité"
+description: "Découvrez comment RINGTOZ protège votre compte, vos clés et les données de vos appelants, et quels réglages vous contrôlez."
+sidebarTitle: "Sécurité et confidentialité"
+contentType: "Reference"
+---
+
+RINGTOZ exploite et maintient le service. Vous décidez qui se connecte, ce que chaque clé et chaque assistant peut faire, et quand vos données disparaissent.
+
+## Votre compte
+
+Changez votre adresse courriel ou votre mot de passe dans **Réglages** > **Profil et sécurité**. Consultez [Gérer la sécurité du compte](/fr/settings/account).
+
+RINGTOZ ne vous demande jamais d'envoyer un mot de passe, un jeton de réinitialisation ou un lien de vérification au personnel d'assistance.
+
+## Votre équipe
+
+Donnez à chaque membre le rôle dont il a besoin : **Propriétaire**, **Administrateur** ou **Lecteur**. Retirez les personnes qui n'ont plus besoin d'accès. Consultez [Gérer les membres de l'espace de travail](/fr/settings/team).
+
+## Clés et outils connectés
+
+RINGTOZ affiche chaque clé API une seule fois et n'en garde qu'un hachage. Donnez à une clé seulement les accès dont son outil a besoin, et révoquez les clés que vous n'utilisez plus. Consultez [Authentification](/fr/api/authentication).
+
+Chaque livraison de webhook porte une signature, ce qui permet à votre point de terminaison de vérifier que RINGTOZ l'a envoyée. Consultez [Vérifier les signatures](/fr/api/webhooks#vérifier-les-signatures).
+
+Un assistant IA ne peut faire que ce que vous avez autorisé en le connectant, et le journal d'audit de l'entreprise enregistre chaque modification qu'il fait. Consultez [Serveur MCP](/fr/ai/mcp).
+
+## Appels, transcriptions et textos
+
+RINGTOZ conserve les transcriptions d'appels et peut conserver les enregistrements d'appels. Consultez [Enregistrements et transcriptions](/fr/agent/rules#enregistrements-et-transcriptions).
+
+RINGTOZ n'envoie des textos à un client qu'après son accord pendant un appel. Une réponse `STOP` met fin aux textos. Consultez [Alertes SMS et consentement](/fr/integrations/sms).
+
+## Supprimer vos données
+
+Le propriétaire de l'espace de travail peut le supprimer avec ses appels, clavardages, contacts, rendez-vous, connaissances et réglages. Personne chez RINGTOZ ne peut ensuite le restaurer. Consultez [Gérer les membres de l'espace de travail](/fr/settings/team).
+
+Pour toute autre question sur vos données, écrivez à [hello@ringtoz.com](mailto:hello@ringtoz.com).

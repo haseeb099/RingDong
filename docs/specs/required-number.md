@@ -33,7 +33,7 @@ Partners' businesses and white-label businesses keep their onboarding, their Get
 The product owner made these calls. Each one is settled.
 
 - **No skip for direct customers.** A direct customer can't skip the number step. The only fallback is a country where LobbyStack can't provide numbers. The server trusts the country the owner picks and logs it.
-- **Self-hosted keeps the skip.** A self-hosted direct business keeps "I'll add a number later".
+- **`self_hosted_standard` keeps the skip.** A direct business in `DEPLOYMENT_MODE=self_hosted_standard`, which only local development and tests use, keeps "I'll add a number later".
 - **Partners don't change.** Partners' businesses and white-label businesses keep their flow and their trial-number rules exactly.
 - **Plans after Meet your agent.** Onboarding asks for no payment before the owner hears their agent. Direct onboarding runs: business name, website, language, Pick your agent's phone number, How did you hear about LobbyStack (required), Meet your agent, then the plans screen (`choose_plan`) as the last step before Home.
 - **One plans moment.** The plans offer that opened after the first test that worked, on Meet your agent and on Home, is gone, so nobody sees the plans twice.
@@ -90,7 +90,7 @@ Allowed moves for a direct business:
 | `website` | `language`, `phone_number` |
 | `language` | `phone_number` |
 | `verify_phone` (stored by old code) | `phone_number`, `attribution` |
-| `phone_number` | `attribution`, through the country fallback or a self-hosted skip only |
+| `phone_number` | `attribution`, through the country fallback or a `self_hosted_standard` skip only |
 | `phone_number_claiming` | `phone_number`, `attribution` |
 | `attribution` | `meet`, with an answer |
 | `meet` | `complete`, or `choose_plan` for a trial nobody pays for yet |
@@ -108,7 +108,7 @@ The number step loses "I'll add a number later" for direct cloud businesses. Its
 
 `skipOnboardingNumber` enforces the rule on the server:
 
-- A self-hosted business skips with no country.
+- A `self_hosted_standard` business, in local development and tests, skips with no country.
 - A direct cloud business must send a two-letter country that `numberCountries()` doesn't list. Otherwise the server answers `409 number_required`.
 - The server logs `onboarding.number_skipped` with the business and the country, and the browser sends `web.onboarding.number_skipped`.
 

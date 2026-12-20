@@ -1,18 +1,8 @@
-<div align="center">
-
 # RINGTOZ
 
-### The open-source AI receptionist you can self-host, white-label and resell
+RINGTOZ is a hosted AI receptionist. It answers phone calls and website chats for businesses, books appointments, takes messages and transfers callers to a person. Businesses sign up at [app.ringtoz.com](https://app.ringtoz.com). Partners resell it to their own clients from the partner console, under their own brand.
 
-RINGTOZ answers phone calls and website chats for businesses, books appointments, takes messages and transfers callers to a person. Fork it to run your own receptionist service, with the partner console, booking, phone numbers and billing already built.
-
-[Website](https://ringtoz.com) &middot; [Docs](https://docs.ringtoz.com) &middot; [Quickstart](https://docs.ringtoz.com/self-hosting/quickstart) &middot; [Build on RINGTOZ](https://docs.ringtoz.com/build/architecture) &middot; [Discord](https://discord.example/ringtoz)
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-111111.svg)](./LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6.svg)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/backend-PostgreSQL-336791.svg)](https://www.postgresql.org/) [![Self-hostable](https://img.shields.io/badge/deploy-self--hostable-7c3aed.svg)](https://docs.ringtoz.com/self-hosting/overview)
-
-Deploy from this repository's images: `ghcr.io/haseeb099/ringdong-admin`, `ghcr.io/haseeb099/ringdong-worker` and `ghcr.io/haseeb099/ringdong-migrator`. The [Railway guide](docs/deployment/railway.md) lists the services. `https://railway.com/deploy/lobbystack` installs LobbyStack's images and updates them every night.
-
-</div>
+RINGTOZ runs the only deployment. This repository holds the source of that service and the tooling the engineering team uses to build, test and release it. Customers get an account on the hosted service, never a copy of the software.
 
 <table>
   <tr>
@@ -21,136 +11,104 @@ Deploy from this repository's images: `ghcr.io/haseeb099/ringdong-admin`, `ghcr.
   </tr>
   <tr>
     <td align="center">The dashboard each business sees</td>
-    <td align="center">The partner console, under your brand</td>
+    <td align="center">The partner console</td>
   </tr>
 </table>
 
-## Quickstart
+## Product surfaces
 
-You need Docker and an OpenAI API key.
+| Surface | Where |
+| --- | --- |
+| Marketing site | [ringtoz.com](https://ringtoz.com), served by `apps/admin` on the `MARKETING_HOSTS` hostnames |
+| Dashboard and partner console | [app.ringtoz.com](https://app.ringtoz.com) |
+| REST API and OpenAPI spec | `https://app.ringtoz.com/api/v1`, with the spec at `/api/v1/openapi.json` |
+| MCP server | `https://app.ringtoz.com/api/mcp` |
+| Help Center | [docs.ringtoz.com](https://docs.ringtoz.com), from `mintlify/` |
+| Website chat widget | `/embed.js` and `/embed/[key]` on the dashboard host |
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/haseeb099/RingDong/main/scripts/quickstart.sh | bash
-```
+Voice runs on OpenAI GPT-Live over Twilio or Telnyx numbers. The agent behind tool calls and website chat runs on an OpenAI-compatible endpoint, `gpt-6-luna` by default.
 
-From a clone of this repository, run `./scripts/quickstart.sh`. Open `http://localhost:3000`, sign up with the code that arrives in Mailpit at `http://localhost:8025`, and talk to your agent in a browser test call.
+## Repository layout
 
-The Claude and Codex plugin source is in `plugins/lobbystack`. It is not published to a marketplace yet.
-
-The [quickstart guide](https://docs.ringtoz.com/self-hosting/quickstart) covers phone numbers, Windows and production.
-
-- **Claude Code**: `/plugin marketplace add haseeb099/RingDong`, then `/plugin install lobbystack@RingDong`
-- **Codex**: `codex plugin marketplace add haseeb099/RingDong`, then `codex plugin add lobbystack@RingDong`
-
-## Why builders use RINGTOZ
-
-- **A finished receptionist.** Calls, booking, messages and transfers work today, so you start from working code.
-- **Resell it under your brand.** Each client gets your logo, domain and emails, and pays you through your own Stripe account.
-- **Many businesses, one install.** You create, bill and support every client business from the partner console.
-- **Self-host it.** Run it with Docker Compose, on Railway or on your own servers, with your own provider accounts.
-- **Extend it in TypeScript.** One agent core answers calls and chats, so a tool you add works on every channel.
-- **MIT licensed.** You can fork it, change it and sell it.
-
-## Features
-
-### 🏷️ White-label partner console
-
-Partners run their client businesses from one console under their own brand and domain. They set packages and setup fees, bill clients through Stripe Connect, and start new clients from templates or prospect demos.
-
-### ☎️ Phone calls
-
-OpenAI GPT-Live answers inbound calls in 15 languages, on Twilio or Telnyx numbers. It transfers callers to the business or a named employee, and verifies callers before it changes an appointment.
-
-### 📅 Booking
-
-Services, employees, opening hours and closures drive availability. The agent books, reschedules and cancels, syncs with Google Calendar, Cal.com or Calendly, and texts a confirmation and a reminder.
-
-### 📚 Knowledge
-
-The agent answers from text entries, documents and imported website pages. It lists the questions it couldn't answer, so the team can fill the gaps.
-
-### 💬 Website chat and Instagram
-
-The same agent answers a website widget and Instagram direct messages. Incoming texts land in the inbox for the team to answer.
-
-### 🔌 API, CLI and MCP server
-
-A REST API with signed webhooks, the `ringdong` CLI and an MCP server let your product and your AI assistant run each business. Zapier connects it to other apps.
-
-### 📊 Dashboard
-
-Operators review calls, messages, contacts, appointments and analytics in English, French, Spanish or Serbian.
-
-RINGTOZ answers inbound calls only, and it doesn't sync with CRMs.
-
-## Models
-
-Voice runs on OpenAI GPT-Live, which hosts the call audio. RINGTOZ doesn't support other voice models yet. The agent behind every tool call and website chat runs on any OpenAI-compatible endpoint, `gpt-6-luna` by default. See [Models the agent runs on](https://docs.ringtoz.com/build/architecture#models-the-agent-runs-on).
-
-## How RINGTOZ compares
-
-| | RINGTOZ | Closed AI receptionists | Vapi and Retell | Dograh |
-| --- | --- | --- | --- | --- |
-| Code | MIT, self-hosted or hosted | Hosted, no public code listed | Closed, hosted | BSD 2-Clause, self-hosted or cloud |
-| Price | Free to self-host; hosted from $30 a month | $24.95 to $150 a month to start | Vapi: $0.05 a minute plus providers. Retell: $0.07 to $0.31 a minute | Free to self-host |
-| Voice models | GPT-Live only | The vendor's | Your choice, GPT-Live included | Your choice |
-| Booking and numbers | Built in | Built in | Calendar tools and numbers; you build the rest | Your telephony account; you build the rest |
-| Resell under your brand | Partner console | ElevenLabs Reception: no. Frontdesk: from $500 a month | Retell's dashboard can't be rebranded | You build it |
-
-Closed AI receptionists are [ElevenLabs Reception](https://ringtoz.com/blog/elevenlabs-reception-alternative/), [Smith.ai](https://ringtoz.com/blog/smith-ai-alternative/), [Upfirst](https://ringtoz.com/blog/upfirst-alternative/) and [Frontdesk](https://ringtoz.com/blog/my-ai-front-desk-alternative/). Prices come from the vendors' pages, with the dates checked in our comparison posts and in the [Vapi](https://ringtoz.com/blog/vapi-alternative/) and [white-label platform](https://ringtoz.com/blog/white-label-ai-voice-agent-platforms/) posts. We checked [Retell's pricing](https://www.retellai.com/pricing) and [Dograh's README](https://github.com/dograh-hq/dograh) on November 27, 2026.
-
-## MCP server
-
-Connect Claude, ChatGPT, Cursor or any MCP client to a business at `https://app.ringtoz.com/api/mcp`, or `/api/mcp` on your own domain.
-
-```bash
-claude mcp add --transport http ringdong https://app.ringtoz.com/api/mcp
-```
-
-The [MCP server guide](https://docs.ringtoz.com/ai/mcp) lists the tools, scopes and limits.
-
-## Architecture
-
-RINGTOZ is a TypeScript monorepo on PostgreSQL and Redis:
+RINGTOZ is a TypeScript monorepo on PostgreSQL and Redis. [AGENTS.md](AGENTS.md) describes each workspace in detail.
 
 | Path | What it holds |
 | --- | --- |
-| `apps/admin` | Next.js dashboard, partner console, HTTP API and MCP server |
-| `apps/worker` | Queued jobs and every live call |
-| `packages/agent-core` | The agent shared by calls and chats, with its tools |
-| `packages/domain` | Business operations such as booking, messages and billing |
-| `packages/db` | Schema, migrations and row-level security |
+| `apps/admin` | Next.js dashboard, partner console, HTTP API, MCP server, widget and marketing site |
+| `apps/worker` | Queued jobs, outbox dispatch and every live call |
+| `packages/agent-core` | The receptionist agent shared by calls and chats, with its tools |
+| `packages/domain` | Business logic such as booking, messages and billing |
+| `packages/db` | Drizzle schema, migrations, database roles and row-level security |
 | `packages/providers` | Twilio, Telnyx, calendar, email and embedding adapters |
+| `packages/embed` | The widget loader bundle |
+| `packages/web-voice` | The browser test call hook and voice orb |
+| `packages/cli` | The `lobbystack` command, which works through the v1 API |
+| `packages/contracts`, `jobs`, `shared`, `telemetry` | Shared contracts, queue jobs, utilities and the telemetry event registry |
+| `integrations/zapier` | The Zapier integration, outside the pnpm workspace |
+| `plugins/lobbystack` | The AI assistant plugin that helps customers set up their hosted account |
+| `mintlify` | The Help Center |
+| `docs` | ADRs, architecture, deployment, operations, voice and telemetry notes |
 
-[Build on RINGTOZ](https://docs.ringtoz.com/build/architecture) explains how a call runs, and [Add a capability to the agent](https://docs.ringtoz.com/build/add-a-capability) walks through a new tool. The [ADRs](docs/adr) record the main decisions.
+[GLOSSARY.md](GLOSSARY.md) defines the domain terms. The [ADRs](docs/adr) record the main decisions.
 
-## Run it yourself, or let RINGTOZ host it
+## Local development
 
-| | For one business | For your clients, under your brand |
-| --- | --- | --- |
-| **Run it yourself** | Free under MIT. [Support](https://ringtoz.com/pricing/self-hosted/): $25 or $100 a month per business | Free under MIT. [Support](https://ringtoz.com/white-label/#self-hosted-tiers): $199 or $499 a month |
-| **RINGTOZ hosts it** | [RINGTOZ Cloud](https://ringtoz.com/pricing/): free with 30 minutes a month, then $30 or $100 a month | [White Label](https://ringtoz.com/white-label/): free, then $49, $199 or $499 a month |
+You need Node 26, pnpm 12.15.0 and Docker. On Windows, switch the clone to LF line endings first, as [Run and debug on your desktop](docs/voice/local-debugging.md#keep-linux-line-endings-on-windows) describes.
 
-Annual billing takes 20% off each paid plan. Self-hosters get community help on [Discord](https://discord.example/ringtoz) and GitHub, and pay their own OpenAI and carrier bills.
+```bash
+pnpm install
+pnpm env:generate
+docker compose up -d postgres redis
+pnpm db:migrate
+pnpm dev
+```
 
-## Deploy
+`pnpm env:generate` writes `.env` from `.env.example` with new secrets. Put your own keys and overrides in `.env.local`, which Git ignores. `pnpm dev` starts the admin on port 13000 and the worker on 13002. Browser test calls need `LIVE_PROTOTYPE_ENABLED=true` and `OPENAI_API_KEY` on both.
 
-GitHub Actions builds three images and pushes them to `ghcr.io/haseeb099` after each push to `main` that passes CI:
+`.env.example` sets `DEPLOYMENT_MODE=cloud`, so a local business runs on the free plan. For unlimited local usage, set `DEPLOYMENT_MODE=self_hosted_standard` in `.env.local`. Only local development and tests accept that value, and production refuses to start with it.
 
-- `ghcr.io/haseeb099/ringdong-admin`
-- `ghcr.io/haseeb099/ringdong-worker`
-- `ghcr.io/haseeb099/ringdong-migrator`
+Mock providers cover routine work without Twilio, AI, calendar or email credentials. [Run and debug on your desktop](docs/voice/local-debugging.md) covers Mailpit, seeded businesses, VS Code debugging and real test calls through a tunnel.
 
-Tags on `main` are `latest`, `main` and `sha-<short sha>`. A published GitHub release also tags that version.
+Other commands:
 
-Point Railway or Docker Compose at those images and redeploy when you want a new build. The workflows do not update a running deployment on a schedule, and they do not pull LobbyStack's images. [Deploy RINGTOZ on Railway](docs/deployment/railway.md) is the service list. [Run RINGTOZ in production](docs/operations/running-ringtoz.md) covers error monitoring, an uptime check on `/api/health/ready`, backups (including a separate copy of `ENCRYPTION_KEY`) and adding LobbyStack as a second git remote.
+| Command | Use |
+| --- | --- |
+| `pnpm dev:admin`, `pnpm dev:worker` | Run one app |
+| `pnpm db:seed` | Add the demo business |
+| `pnpm widget:embed:build` | Rebuild the widget loader. Commit `apps/admin/public/embed/embed.js` with it |
+| `pnpm lobbystack <command>` | Run the CLI from source |
 
-In the repository settings, under **Actions > General > Workflow permissions**, choose **Read and write permissions** so CI can push packages. After the first run, set each package public if Railway or Docker should pull it without a token. A private package needs a `read:packages` credential on the host.
+## Testing
 
-## Contributing
+Run these before you open a pull request:
 
-Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md), and use the terms in [GLOSSARY.md](./GLOSSARY.md). Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` before you open a pull request.
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+pnpm e2e:local
+```
 
-## License
+- Run one test file with `pnpm --filter @lobbystack/<workspace> exec vitest run <path>`.
+- `*.integration.test.ts` files run only when `LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL` points at a dedicated test database. `pnpm test:reliability` runs the main set.
+- After a change to migrations or row-level security, also run `pnpm db:check` and `pnpm db:verify-rls` against the test database.
+- After a change to GPT-Live instructions, the call controller or how calls end, run `pnpm voice:eval`. See [Test a voice change](docs/voice/testing.md).
 
-RINGTOZ is licensed under the [MIT License](./LICENSE).
+[AGENTS.md](AGENTS.md) lists the full expectations, including e2e coverage for new features and telemetry tests.
+
+## Deployment
+
+RINGTOZ's hosted service runs on Railway. After a push to `main` passes CI, GitHub Actions builds the `admin`, `worker` and `migrator` images and pushes them to GitHub Container Registry. The team then redeploys `migrate`, followed by `admin` and `worker`.
+
+- [Deploy RINGTOZ on Railway](docs/deployment/railway.md): the services, image tags and shared variables
+- [Releases](docs/deployment/dokploy-release.md): image tags and rollback
+- [Production setup](docs/PRODUCTION_SETUP.md): the checklist before a service takes signups and payments
+- [Run RINGTOZ in production](docs/operations/running-ringtoz.md): monitoring, backups and upstream merges
+- [Serve the marketing site](docs/deployment/marketing-site.md) and [partner domains](docs/deployment/partner-domains.md)
+
+Production refuses to start unless `DEPLOYMENT_MODE=cloud`.
+
+## Licence
+
+See [LICENSE](LICENSE) for the licence and copyright notices that cover this code, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party code it includes.

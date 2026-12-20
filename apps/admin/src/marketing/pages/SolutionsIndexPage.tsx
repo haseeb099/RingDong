@@ -1,14 +1,15 @@
-import { ProductScene } from "@/marketing/components/scenes/ProductScenes"
-import { ButtonLink } from "@/marketing/components/system/ButtonLink"
-import { ClosingCta } from "@/marketing/components/system/ClosingCta"
-import { SectionTitle } from "@/marketing/components/system/SectionTitle"
-import { SplitCard } from "@/marketing/components/system/SplitCard"
-import { eyebrow } from "@/marketing/lib/eyebrows"
 import { ArrowRight } from "lucide-react"
 
 import { Footer } from "@/marketing/components/Footer"
 import { Navbar } from "@/marketing/components/Navbar"
+import { ProductScene } from "@/marketing/components/scenes/ProductScenes"
+import { ButtonLink } from "@/marketing/components/system/ButtonLink"
+import { ClosingCta } from "@/marketing/components/system/ClosingCta"
+import { AtmosphericBackdrop } from "@/marketing/components/system/GlassSurface"
+import { SectionTitle } from "@/marketing/components/system/SectionTitle"
+import { SplitCard } from "@/marketing/components/system/SplitCard"
 import { getCopy, getRouteSeo, localeTag, localizeHref, localizePath, type Locale } from "@/marketing/i18n"
+import { eyebrow } from "@/marketing/lib/eyebrows"
 import { absoluteUrl, breadcrumbJsonLd, organizationJsonLd, webSiteJsonLd } from "@/marketing/lib/seo"
 import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
@@ -30,10 +31,10 @@ const copyByLocale = {
       "RINGTOZ handles the call patterns that matter most in each trade: emergency screening, intake questions, booking, and after-hours routing.",
     comparisonsHeading: "Comparisons",
     comparisonsIntro:
-      "Not sure whether an AI receptionist is right for your situation? These comparisons break down the tradeoffs honestly.",
+      "Evaluating how an AI receptionist compares to voicemail or a live service? Read our practical breakdowns.",
     workflowHeading: "One phone layer for multiple business workflows",
     workflowBody:
-      "RINGTOZ can answer calls, step in when your team is unavailable, book appointments, collect caller details, and route requests based on the rules you set. It saves a summary of each call.",
+      "RINGTOZ answers calls, steps in when your team is unavailable, books appointments, collects caller details, and routes requests based on the rules you set. Every call leaves a structured summary.",
     serviceTeams: "For service teams",
     serviceTeamsBody:
       "Capture job details, service area, urgency, and scheduling needs, then save them with a clear summary for your team.",
@@ -42,7 +43,7 @@ const copyByLocale = {
       "Let callers book, receive confirmation texts, reschedule when your rules allow it, or leave a message for your team.",
     ctaHeading: "Start with your busiest call path",
     ctaBody:
-      "Try RINGTOZ on the calls your team misses most often, then expand to after-hours coverage, scheduling, and transfers as your workflow matures.",
+      "Try RINGTOZ on the calls your team misses most often, then expand to after-hours coverage, scheduling, and transfers.",
     viewFeatures: "View features",
     contractorAfterHours: "Contractor after-hours",
     solutions: [
@@ -83,18 +84,6 @@ const copyByLocale = {
           "Book clients, answer service questions, and handle reschedules while providers stay with clients.",
       },
       {
-        title: "Self-hosted AI receptionist",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Run RINGTOZ on infrastructure you control when your team needs deployment and data-control flexibility.",
-      },
-      {
-        title: "Open-source AI receptionist",
-        href: "/solutions/open-source-ai-receptionist/",
-        description:
-          "Audit the call handling logic, customize prompts and routing, and deploy on your own infrastructure.",
-      },
-      {
         title: "AI receptionist in Quebec",
         href: "/solutions/ai-receptionist-quebec/",
         description:
@@ -110,50 +99,16 @@ const copyByLocale = {
     trades: [
       { title: "Plumbers", href: "/solutions/ai-receptionist-for-plumbers/" },
       { title: "HVAC", href: "/solutions/ai-receptionist-for-hvac/" },
-      {
-        title: "Electricians",
-        href: "/solutions/ai-receptionist-for-electricians/",
-      },
-      {
-        title: "Garage door repair",
-        href: "/solutions/ai-receptionist-for-garage-door-repair/",
-      },
-      {
-        title: "Appliance repair",
-        href: "/solutions/ai-receptionist-for-appliance-repair/",
-      },
-      {
-        title: "Restoration",
-        href: "/solutions/ai-receptionist-for-restoration-companies/",
-      },
-      {
-        title: "Locksmiths",
-        href: "/solutions/ai-receptionist-for-locksmiths/",
-      },
+      { title: "Electricians", href: "/solutions/ai-receptionist-for-electricians/" },
+      { title: "Garage door repair", href: "/solutions/ai-receptionist-for-garage-door-repair/" },
+      { title: "Appliance repair", href: "/solutions/ai-receptionist-for-appliance-repair/" },
+      { title: "Restoration", href: "/solutions/ai-receptionist-for-restoration-companies/" },
+      { title: "Locksmiths", href: "/solutions/ai-receptionist-for-locksmiths/" },
       { title: "Roofing", href: "/solutions/roofing-answering-service/" },
-      {
-        title: "Property management",
-        href: "/solutions/property-management-answering-service/",
-      },
-      {
-        title: "Renovation contractors",
-        href: "/solutions/ai-receptionist-for-renovation-contractors/",
-      },
+      { title: "Property management", href: "/solutions/property-management-answering-service/" },
+      { title: "Renovation contractors", href: "/solutions/ai-receptionist-for-renovation-contractors/" },
     ],
-    comparisons: [
-      {
-        title: "AI receptionist vs virtual receptionist",
-        href: "/blog/ai-receptionist-vs-virtual-receptionist/",
-        description:
-          "Understand when AI, human, or a hybrid approach fits your call answering needs.",
-      },
-      {
-        title: "AI receptionist vs voicemail",
-        href: "/blog/ai-receptionist-vs-voicemail/",
-        description:
-          "See how an AI receptionist captures revenue that voicemail loses.",
-      },
-    ],
+    comparisons: [] as Array<{ title: string; href: string; description: string }>,
   },
   fr: {
     breadcrumb: "Solutions",
@@ -171,11 +126,11 @@ const copyByLocale = {
       "RINGTOZ gère les appels importants pour chaque métier : urgence, prise d’information, réservation et transferts hors horaires.",
     comparisonsHeading: "Comparaisons",
     comparisonsIntro:
-      "Vous ne savez pas si un réceptionniste IA convient à votre situation ? Ces comparaisons expliquent les compromis clairement.",
+      "Vous comparez plusieurs approches d'accueil téléphonique ? Ces guides détaillent chaque option clairement.",
     workflowHeading:
       "Une seule couche téléphonique pour plusieurs parcours métier",
     workflowBody:
-      "RINGTOZ peut répondre, intervenir quand votre équipe est indisponible, réserver, collecter les détails et transférer les demandes selon vos règles. Il enregistre un résumé de chaque appel.",
+      "RINGTOZ répond, intervient quand votre équipe est indisponible, réserve, collecte les détails et transfère les demandes selon vos règles.",
     serviceTeams: "Pour équipes de service",
     serviceTeamsBody:
       "Recueillez les détails du chantier, la zone, l’urgence et les besoins de planification, puis enregistrez-les avec un résumé clair pour votre équipe.",
@@ -225,18 +180,6 @@ const copyByLocale = {
           "Réservez les clients, répondez aux questions de service et gérez les changements de rendez‑vous pendant que les prestataires restent avec les clients.",
       },
       {
-        title: "Réceptionniste IA auto-hébergé",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Exécutez RINGTOZ sur votre propre infrastructure lorsque vous avez besoin de contrôle sur le déploiement et les données.",
-      },
-      {
-        title: "Réceptionniste IA open source",
-        href: "/solutions/open-source-ai-receptionist/",
-        description:
-          "Auditez la logique d’appel, personnalisez les consignes et le routage, puis déployez sur votre infrastructure.",
-      },
-      {
         title: "Réceptionniste IA au Québec",
         href: "/solutions/ai-receptionist-quebec/",
         description:
@@ -252,50 +195,16 @@ const copyByLocale = {
     trades: [
       { title: "Plombiers", href: "/solutions/ai-receptionist-for-plumbers/" },
       { title: "CVC", href: "/solutions/ai-receptionist-for-hvac/" },
-      {
-        title: "Électriciens",
-        href: "/solutions/ai-receptionist-for-electricians/",
-      },
-      {
-        title: "Portes de garage",
-        href: "/solutions/ai-receptionist-for-garage-door-repair/",
-      },
-      {
-        title: "Électroménagers",
-        href: "/solutions/ai-receptionist-for-appliance-repair/",
-      },
-      {
-        title: "Restauration",
-        href: "/solutions/ai-receptionist-for-restoration-companies/",
-      },
-      {
-        title: "Serruriers",
-        href: "/solutions/ai-receptionist-for-locksmiths/",
-      },
+      { title: "Électriciens", href: "/solutions/ai-receptionist-for-electricians/" },
+      { title: "Portes de garage", href: "/solutions/ai-receptionist-for-garage-door-repair/" },
+      { title: "Électroménagers", href: "/solutions/ai-receptionist-for-appliance-repair/" },
+      { title: "Restauration", href: "/solutions/ai-receptionist-for-restoration-companies/" },
+      { title: "Serruriers", href: "/solutions/ai-receptionist-for-locksmiths/" },
       { title: "Toiture", href: "/solutions/roofing-answering-service/" },
-      {
-        title: "Gestion immobilière",
-        href: "/solutions/property-management-answering-service/",
-      },
-      {
-        title: "Entrepreneurs en rénovation",
-        href: "/solutions/ai-receptionist-for-renovation-contractors/",
-      },
+      { title: "Gestion immobilière", href: "/solutions/property-management-answering-service/" },
+      { title: "Entrepreneurs en rénovation", href: "/solutions/ai-receptionist-for-renovation-contractors/" },
     ],
-    comparisons: [
-      {
-        title: "IA vs réceptionniste virtuelle",
-        href: "/blog/ai-receptionist-vs-virtual-receptionist/",
-        description:
-          "Comprenez quand l’IA, l’humain ou une approche hybride convient à vos besoins de réponse téléphonique.",
-      },
-      {
-        title: "IA vs messagerie vocale",
-        href: "/blog/ai-receptionist-vs-voicemail/",
-        description:
-          "Voyez comment un réceptionniste IA capte les revenus que la messagerie vocale laisse filer.",
-      },
-    ],
+    comparisons: [] as Array<{ title: string; href: string; description: string }>,
   },
   es: {
     breadcrumb: "Soluciones",
@@ -314,10 +223,10 @@ const copyByLocale = {
       "RINGTOZ gestiona las llamadas que más importan en cada oficio: filtrado de emergencias, preguntas iniciales, reservas y transferencias fuera de horario.",
     comparisonsHeading: "Comparativas",
     comparisonsIntro:
-      "¿No sabe si una recepcionista con IA es adecuada para su caso? Estas comparativas explican las ventajas y desventajas con honestidad.",
+      "¿Evalúa qué modalidad se adapta mejor a su empresa? Estas comparativas explican las opciones con claridad.",
     workflowHeading: "Una sola capa telefónica para varios flujos de trabajo",
     workflowBody:
-      "RINGTOZ puede contestar llamadas, intervenir cuando su equipo no está disponible, reservar citas, recopilar datos de quien llama y transferir solicitudes según las reglas que usted defina. Guarda un resumen de cada llamada.",
+      "RINGTOZ contesta llamadas, interviene cuando su equipo no está disponible, reserva citas, recopila datos de quien llama y transfiere solicitudes según sus reglas.",
     serviceTeams: "Para equipos de servicio",
     serviceTeamsBody:
       "Recopile los detalles del trabajo, la zona de servicio, la urgencia y las necesidades de agenda, y guárdelos con un resumen claro para su equipo.",
@@ -326,7 +235,7 @@ const copyByLocale = {
       "Permita que sus clientes reserven, reciban un SMS de confirmación, cambien la cita cuando sus reglas lo permitan o dejen un mensaje a su equipo.",
     ctaHeading: "Empiece por las llamadas que más recibe",
     ctaBody:
-      "Pruebe RINGTOZ con las llamadas que su equipo pierde con más frecuencia y luego amplíelo a la atención fuera de horario, la programación de citas y las transferencias a medida que evolucione su flujo de trabajo.",
+      "Pruebe RINGTOZ con las llamadas que su equipo pierde con más frecuencia y luego amplíelo a la atención fuera de horario, la programación de citas y las transferencias.",
     viewFeatures: "Ver funciones",
     contractorAfterHours: "Fuera de horario para contratistas",
     solutions: [
@@ -367,18 +276,6 @@ const copyByLocale = {
           "Reserve citas, responda preguntas sobre servicios y gestione cambios de cita mientras su personal sigue con los clientes.",
       },
       {
-        title: "Recepcionista con IA autoalojada",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Ejecute RINGTOZ en una infraestructura que usted controla cuando su equipo necesita flexibilidad en la implementación y el control de los datos.",
-      },
-      {
-        title: "Recepcionista con IA de código abierto",
-        href: "/solutions/open-source-ai-receptionist/",
-        description:
-          "Audite la lógica de atención de llamadas, personalice las instrucciones y el enrutamiento, e impleméntela en su propia infraestructura.",
-      },
-      {
         title: "Recepcionista con IA en Quebec",
         href: "/solutions/ai-receptionist-quebec/",
         description:
@@ -394,50 +291,16 @@ const copyByLocale = {
     trades: [
       { title: "Plomeros", href: "/solutions/ai-receptionist-for-plumbers/" },
       { title: "Climatización", href: "/solutions/ai-receptionist-for-hvac/" },
-      {
-        title: "Electricistas",
-        href: "/solutions/ai-receptionist-for-electricians/",
-      },
-      {
-        title: "Puertas de garaje",
-        href: "/solutions/ai-receptionist-for-garage-door-repair/",
-      },
-      {
-        title: "Reparación de electrodomésticos",
-        href: "/solutions/ai-receptionist-for-appliance-repair/",
-      },
-      {
-        title: "Restauración de daños",
-        href: "/solutions/ai-receptionist-for-restoration-companies/",
-      },
-      {
-        title: "Cerrajeros",
-        href: "/solutions/ai-receptionist-for-locksmiths/",
-      },
+      { title: "Electricistas", href: "/solutions/ai-receptionist-for-electricians/" },
+      { title: "Puertas de garaje", href: "/solutions/ai-receptionist-for-garage-door-repair/" },
+      { title: "Reparación de electrodomésticos", href: "/solutions/ai-receptionist-for-appliance-repair/" },
+      { title: "Restauración de daños", href: "/solutions/ai-receptionist-for-restoration-companies/" },
+      { title: "Cerrajeros", href: "/solutions/ai-receptionist-for-locksmiths/" },
       { title: "Techado", href: "/solutions/roofing-answering-service/" },
-      {
-        title: "Administración de propiedades",
-        href: "/solutions/property-management-answering-service/",
-      },
-      {
-        title: "Contratistas de remodelación",
-        href: "/solutions/ai-receptionist-for-renovation-contractors/",
-      },
+      { title: "Administración de propiedades", href: "/solutions/property-management-answering-service/" },
+      { title: "Contratistas de remodelación", href: "/solutions/ai-receptionist-for-renovation-contractors/" },
     ],
-    comparisons: [
-      {
-        title: "Recepcionista con IA vs. recepcionista virtual",
-        href: "/blog/ai-receptionist-vs-virtual-receptionist/",
-        description:
-          "Entienda cuándo le conviene la IA, una persona o un enfoque híbrido para atender sus llamadas.",
-      },
-      {
-        title: "Recepcionista con IA vs. buzón de voz",
-        href: "/blog/ai-receptionist-vs-voicemail/",
-        description:
-          "Vea cómo una recepcionista con IA capta los ingresos que el buzón de voz deja escapar.",
-      },
-    ],
+    comparisons: [] as Array<{ title: string; href: string; description: string }>,
   },
   sr: {
     breadcrumb: "Rešenja",
@@ -456,10 +319,10 @@ const copyByLocale = {
       "RINGTOZ obrađuje pozive koji su najvažniji u svakoj delatnosti: procenu hitnosti, početna pitanja, zakazivanje i preusmeravanje van radnog vremena.",
     comparisonsHeading: "Poređenja",
     comparisonsIntro:
-      "Niste sigurni da li Vam AI recepcioner odgovara? Ova poređenja iskreno objašnjavaju prednosti i mane.",
+      "Razmatrate koja vrsta telefonskog prijema najviše odgovara Vašoj firmi? Pročitajte praktična poređenja.",
     workflowHeading: "Jedan telefonski sloj za više poslovnih tokova",
     workflowBody:
-      "RINGTOZ može da odgovara na pozive, uskoči kada Vaš tim nije dostupan, zakazuje termine, prikuplja podatke o pozivaocu i preusmerava zahteve prema pravilima koja postavite. Čuva rezime svakog poziva.",
+      "RINGTOZ odgovara na pozive, uskače kada Vaš tim nije dostupan, zakazuje termine, prikuplja podatke o pozivaocu i preusmerava zahteve prema pravilima koja postavite.",
     serviceTeams: "Za servisne timove",
     serviceTeamsBody:
       "Prikupite detalje posla, područje usluge, hitnost i potrebe za zakazivanjem, pa ih sačuvajte uz jasan rezime za Vaš tim.",
@@ -468,7 +331,7 @@ const copyByLocale = {
       "Omogućite pozivaocima da zakažu termin, dobiju SMS potvrdu, promene termin kada to Vaša pravila dozvoljavaju ili ostave poruku Vašem timu.",
     ctaHeading: "Počnite od poziva kojih ima najviše",
     ctaBody:
-      "Isprobajte RINGTOZ na pozivima koje Vaš tim najčešće propušta, a zatim ga proširite na pozive van radnog vremena, zakazivanje i preusmeravanje kako se Vaš način rada razvija.",
+      "Isprobajte RINGTOZ na pozivima koje Vaš tim najčešće propušta, a zatim ga proširite na pozive van radnog vremena, zakazivanje i preusmeravanje.",
     viewFeatures: "Pogledajte funkcije",
     contractorAfterHours: "Van radnog vremena za izvođače",
     solutions: [
@@ -509,18 +372,6 @@ const copyByLocale = {
           "Zakazujte termine, odgovarajte na pitanja o uslugama i menjajte termine dok je osoblje sa klijentima.",
       },
       {
-        title: "Samostalno hostovan AI recepcioner",
-        href: "/solutions/self-hosted-ai-receptionist/",
-        description:
-          "Pokrenite RINGTOZ na infrastrukturi koju kontrolišete kada Vašem timu treba fleksibilnost u primeni i kontroli podataka.",
-      },
-      {
-        title: "AI recepcioner otvorenog koda",
-        href: "/solutions/open-source-ai-receptionist/",
-        description:
-          "Proverite logiku obrade poziva, prilagodite uputstva i preusmeravanje i pokrenite sve na sopstvenoj infrastrukturi.",
-      },
-      {
         title: "AI recepcioner u Kvebeku",
         href: "/solutions/ai-receptionist-quebec/",
         description:
@@ -534,61 +385,18 @@ const copyByLocale = {
       },
     ],
     trades: [
-      {
-        title: "Vodoinstalateri",
-        href: "/solutions/ai-receptionist-for-plumbers/",
-      },
-      {
-        title: "Grejanje i klimatizacija",
-        href: "/solutions/ai-receptionist-for-hvac/",
-      },
-      {
-        title: "Električari",
-        href: "/solutions/ai-receptionist-for-electricians/",
-      },
-      {
-        title: "Garažna vrata",
-        href: "/solutions/ai-receptionist-for-garage-door-repair/",
-      },
-      {
-        title: "Servis kućnih aparata",
-        href: "/solutions/ai-receptionist-for-appliance-repair/",
-      },
-      {
-        title: "Sanacija šteta",
-        href: "/solutions/ai-receptionist-for-restoration-companies/",
-      },
-      {
-        title: "Bravari",
-        href: "/solutions/ai-receptionist-for-locksmiths/",
-      },
-      {
-        title: "Krovopokrivači",
-        href: "/solutions/roofing-answering-service/",
-      },
-      {
-        title: "Upravljanje nekretninama",
-        href: "/solutions/property-management-answering-service/",
-      },
-      {
-        title: "Izvođači renoviranja",
-        href: "/solutions/ai-receptionist-for-renovation-contractors/",
-      },
+      { title: "Vodoinstalateri", href: "/solutions/ai-receptionist-for-plumbers/" },
+      { title: "Grejanje i klimatizacija", href: "/solutions/ai-receptionist-for-hvac/" },
+      { title: "Električari", href: "/solutions/ai-receptionist-for-electricians/" },
+      { title: "Garažna vrata", href: "/solutions/ai-receptionist-for-garage-door-repair/" },
+      { title: "Servis kućnih aparata", href: "/solutions/ai-receptionist-for-appliance-repair/" },
+      { title: "Sanacija šteta", href: "/solutions/ai-receptionist-for-restoration-companies/" },
+      { title: "Bravari", href: "/solutions/ai-receptionist-for-locksmiths/" },
+      { title: "Krovopokrivači", href: "/solutions/roofing-answering-service/" },
+      { title: "Upravljanje nekretninama", href: "/solutions/property-management-answering-service/" },
+      { title: "Izvođači renoviranja", href: "/solutions/ai-receptionist-for-renovation-contractors/" },
     ],
-    comparisons: [
-      {
-        title: "AI recepcioner ili virtuelni recepcioner",
-        href: "/blog/ai-receptionist-vs-virtual-receptionist/",
-        description:
-          "Saznajte kada Vam više odgovara AI, čovek ili kombinacija to dvoje za odgovaranje na pozive.",
-      },
-      {
-        title: "AI recepcioner ili govorna pošta",
-        href: "/blog/ai-receptionist-vs-voicemail/",
-        description:
-          "Pogledajte kako AI recepcioner čuva prihod koji govorna pošta gubi.",
-      },
-    ],
+    comparisons: [] as Array<{ title: string; href: string; description: string }>,
   },
 } satisfies Record<Locale, unknown>
 
@@ -638,33 +446,36 @@ export function SolutionsIndexPage({ locale }: { locale: Locale }) {
       <PageJsonLd seo={seo} />
       <Navbar locale={locale} />
       <main id="main-content" tabIndex={-1} className="min-h-screen bg-background text-foreground">
-        <section className="mx-auto max-w-site px-6 pt-10 md:pt-11">
-          <SectionTitle as="h1" centered eyebrow={eyebrow(locale, "solutions.hero")} intro={pageCopy.intro} className="max-w-3xl">
-            {pageCopy.h1}
-          </SectionTitle>
-          <p className="mx-auto mt-4 max-w-[58ch] text-center text-sm leading-relaxed text-muted-foreground">
-            {pageCopy.capabilityPrefix}{" "}
-            <a href={localizeHref(locale, "/features/")} className="font-medium text-foreground underline underline-offset-4">
-              {pageCopy.featuresPage}
-            </a>
-            {pageCopy.capabilitySuffix}
-          </p>
-
-          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-2 lg:grid-cols-3">
-            {pageCopy.solutions.map((solution) => (
-              <a
-                key={solution.href}
-                href={localizeHref(locale, solution.href)}
-                className="group flex min-h-56 flex-col bg-background p-6 transition-colors hover:bg-beige"
-              >
-                <h2 className="card-heading">{solution.title}</h2>
-                <p className="mt-3 text-base leading-6 text-muted-foreground">{solution.description}</p>
-                <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-foreground">
-                  {common.viewSolution}
-                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
+        <section className="relative overflow-x-clip">
+          <AtmosphericBackdrop variant="hero" />
+          <div className="relative mx-auto max-w-site px-6 pt-12 md:pt-16">
+            <SectionTitle as="h1" centered eyebrow={eyebrow(locale, "solutions.hero")} intro={pageCopy.intro} className="max-w-3xl">
+              {pageCopy.h1}
+            </SectionTitle>
+            <p className="mx-auto mt-4 max-w-[58ch] text-center text-sm leading-relaxed text-muted-foreground">
+              {pageCopy.capabilityPrefix}{" "}
+              <a href={localizeHref(locale, "/features/")} className="font-medium text-primary underline underline-offset-4">
+                {pageCopy.featuresPage}
               </a>
-            ))}
+              {pageCopy.capabilitySuffix}
+            </p>
+
+            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {pageCopy.solutions.map((solution) => (
+                <a
+                  key={solution.href}
+                  href={localizeHref(locale, solution.href)}
+                  className="glass-card glass-card-hover group flex min-h-56 flex-col p-6 md:p-7"
+                >
+                  <h2 className="card-heading">{solution.title}</h2>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{solution.description}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-primary">
+                    {common.viewSolution}
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -673,7 +484,7 @@ export function SolutionsIndexPage({ locale }: { locale: Locale }) {
             <SectionTitle centered eyebrow={eyebrow(locale, "solutions.trades")} intro={pageCopy.tradeIntro} className="max-w-3xl">
               {pageCopy.tradeHeading}
             </SectionTitle>
-            <div className="mt-12 flex flex-wrap justify-center gap-2.5">
+            <div className="mt-10 flex flex-wrap justify-center gap-2.5">
               {pageCopy.trades.map((trade) => (
                 <ButtonLink key={trade.href} href={localizeHref(locale, trade.href)} variant="secondary">
                   {trade.title}
@@ -686,21 +497,22 @@ export function SolutionsIndexPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        {pageCopy.comparisons.length > 0 ? (
         <section className="section-spacing">
           <div className="mx-auto max-w-site px-6">
             <SectionTitle centered eyebrow={eyebrow(locale, "solutions.comparisons")} intro={pageCopy.comparisonsIntro} className="max-w-3xl">
               {pageCopy.comparisonsHeading}
             </SectionTitle>
-            <div className="mx-auto mt-12 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70">
+            <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
               {pageCopy.comparisons.map((comparison) => (
                 <a
                   key={comparison.href}
                   href={localizeHref(locale, comparison.href)}
-                  className="group flex flex-col bg-background p-6 transition-colors hover:bg-beige"
+                  className="glass-card glass-card-hover group flex flex-col p-6 md:p-7"
                 >
                   <h3 className="card-heading">{comparison.title}</h3>
-                  <p className="mt-3 text-base leading-6 text-muted-foreground">{comparison.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground">
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{comparison.description}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-primary">
                     {common.readComparison}
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -709,6 +521,7 @@ export function SolutionsIndexPage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+        ) : null}
 
         <section className="section-spacing">
           <div className="mx-auto max-w-site px-6">
@@ -726,11 +539,11 @@ export function SolutionsIndexPage({ locale }: { locale: Locale }) {
             >
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <h3 className="text-base font-medium">{pageCopy.serviceTeams}</h3>
+                  <h3 className="text-base font-semibold text-foreground">{pageCopy.serviceTeams}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pageCopy.serviceTeamsBody}</p>
                 </div>
                 <div>
-                  <h3 className="text-base font-medium">{pageCopy.appointmentBusinesses}</h3>
+                  <h3 className="text-base font-semibold text-foreground">{pageCopy.appointmentBusinesses}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pageCopy.appointmentBusinessesBody}</p>
                 </div>
               </div>

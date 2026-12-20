@@ -8,7 +8,7 @@ export const GET = async () => {
 
   const markdown = `# Blog de recepcionistas con IA y novedades del producto
 
-Novedades del producto y notas prácticas sobre atención telefónica con IA, llamadas perdidas, programación de citas, enrutamiento de llamadas, seguimiento de clientes potenciales e infraestructura de recepción de código abierto.
+Novedades del producto y notas prácticas sobre atención telefónica con IA, llamadas perdidas, programación de citas, enrutamiento de llamadas, seguimiento de clientes potenciales y gestión de la línea telefónica de un negocio con IA.
 
 ## Artículos
 

@@ -66,8 +66,8 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
         ],
       },
       {
-        title: "Lisez le code qui répond à votre téléphone",
-        body: "RINGTOZ est open source sous licence MIT. Utilisez RINGTOZ Cloud, ou installez-le sur votre propre serveur avec vos propres comptes Twilio et OpenAI.",
+        title: "Une réceptionniste IA qui répond jour et nuit",
+        body: "Nous hébergeons, surveillons et mettons à jour RINGTOZ pour vous. Votre réceptionniste répond à chaque appel, à toute heure.",
         points: [
           "Starter et Pro incluent un numéro aux États-Unis, au Canada, au Royaume-Uni, en Australie ou en Nouvelle-Zélande",
           "Un appel à 2 h du matin coûte le même prix qu’un appel à midi",
@@ -105,7 +105,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         question: "Peut-il réserver des rendez-vous pendant l’appel ?",
         answer:
-          "Oui. Connectez Google Calendar, Cal.com ou Calendly et ajoutez vos services. RINGTOZ propose les plages libres pendant vos heures d’ouverture, réserve celle que l’appelant choisit et, si l’appelant accepte, envoie par texto une confirmation et un rappel 24 heures avant. Sur RINGTOZ Cloud, les textos vont aux numéros américains et canadiens.",
+          "Oui. Connectez Google Calendar, Cal.com ou Calendly et ajoutez vos services. RINGTOZ propose les plages libres pendant vos heures d’ouverture, réserve celle que l’appelant choisit et, si l’appelant accepte, envoie par texto une confirmation et un rappel 24 heures avant. Les textos vont aux numéros américains et canadiens.",
       },
       {
         question:
@@ -186,7 +186,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
         body: "Il détermine le service dont l’appelant a besoin, trouve des plages assez longues pour ce travail et lui laisse le choix. L’appelant en prend une, et le rendez-vous apparaît dans votre Google Calendar, Cal.com ou Calendly.",
         points: [
           "Si l’appelant accepte, il envoie tout de suite une confirmation par texto et un rappel 24 heures avant",
-          "Sur RINGTOZ Cloud, les textos vont aux numéros américains et canadiens",
+          "Les textos vont aux numéros américains et canadiens",
         ],
       },
       {
@@ -257,7 +257,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         question: "Envoie-t-il des confirmations et des rappels ?",
         answer:
-          "Oui, quand l’appelant accepte pendant l’appel. RINGTOZ envoie par texto une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation d’annulation. Sur RINGTOZ Cloud, les textos vont aux numéros américains et canadiens.",
+          "Oui, quand l’appelant accepte pendant l’appel. RINGTOZ envoie par texto une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation d’annulation. Les textos vont aux numéros américains et canadiens.",
       },
       {
         question: "Peut-il réserver des rendez-vous hors heures ?",

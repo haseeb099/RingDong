@@ -7,22 +7,22 @@ const copy = {
       {
         title: "On the Job Site",
         description:
-          "When you're under a house, up on a roof, or operating machinery, you simply can't safely or professionally answer the phone.",
+          "When you're under a house, up on a roof, or operating machinery, you cannot safely pause to answer incoming calls.",
       },
       {
         title: "Talking to a Customer",
         description:
-          "Taking a call while speaking with a homeowner face-to-face is rude and costs trust. But ignoring the phone loses the new lead.",
+          "Interrupting an in-person walkthrough to answer your cell phone hurts trust, while ignoring the ring risks losing a new lead.",
       },
       {
         title: "Driving Between Jobs",
         description:
-          "If your hands are on the wheel, you can't write down a name, address, and job details. Customers hate repeating themselves later.",
+          "With your hands on the wheel, you cannot write down names, addresses, and service issues cleanly.",
       },
       {
         title: "After Hours & Weekends",
         description:
-          "Emergencies happen 24/7. If a pipe bursts at 9 PM and you don't answer, they immediately call the next plumber on Google.",
+          "Urgent leaks and outages happen around the clock. Callers who reach voicemail at 9 PM usually dial the next contractor.",
       },
     ],
   },
@@ -32,22 +32,22 @@ const copy = {
       {
         title: "Sur le chantier",
         description:
-          "Quand vous êtes sous une maison, sur un toit ou avec des outils, vous ne pouvez pas répondre au téléphone de façon sûre et professionnelle.",
+          "Quand vous êtes sous une maison, sur un toit ou avec des outils, vous ne pouvez pas répondre au téléphone de façon sûre.",
       },
       {
         title: "Avec un client",
         description:
-          "Prendre un appel devant un client nuit à la confiance. L’ignorer peut toutefois vous faire perdre un nouveau prospect.",
+          "Prendre un appel devant un client nuit à la confiance, tandis que l'ignorer peut faire perdre un nouveau prospect.",
       },
       {
         title: "Entre deux travaux",
         description:
-          "Si vous conduisez, vous ne pouvez pas noter correctement le nom, l’adresse et les détails du travail.",
+          "Au volant, vous ne pouvez pas noter le nom, l'adresse et les détails techniques de l'intervention.",
       },
       {
         title: "Hors horaires et fins de semaine",
         description:
-          "Les urgences arrivent 24/7. Si un tuyau éclate le soir et que vous ne répondez pas, le client appelle le prochain résultat.",
+          "Les urgences arrivent 24h/24. Si un tuyau éclate le soir sans réponse, le client appelle l'entreprise suivante.",
       },
     ],
   },
@@ -57,22 +57,22 @@ const copy = {
       {
         title: "En la obra",
         description:
-          "Cuando está debajo de una casa, sobre un tejado o manejando maquinaria, no puede contestar el teléfono de forma segura ni profesional.",
+          "Cuando está en un tejado o manejando herramientas, no puede detenerse con seguridad para atender el teléfono.",
       },
       {
         title: "Hablando con un cliente",
         description:
-          "Atender una llamada mientras habla en persona con un propietario es descortés y resta confianza. Pero si ignora el teléfono, pierde al nuevo cliente potencial.",
+          "Interrumpir una visita presencial resta confianza, pero ignorar el teléfono hace perder al nuevo cliente potencial.",
       },
       {
         title: "Conduciendo entre trabajos",
         description:
-          "Con las manos en el volante no puede anotar un nombre, una dirección y los detalles del trabajo. A los clientes no les gusta repetirlo todo después.",
+          "Con las manos al volante no puede anotar nombre, dirección ni detalles de la avería.",
       },
       {
         title: "Fuera de horario y fines de semana",
         description:
-          "Las emergencias ocurren a cualquier hora. Si una tubería revienta a las 21:00 y no contesta, llamarán enseguida al siguiente plomero que encuentren en Google.",
+          "Las urgencias ocurren a cualquier hora. Si nadie contesta por la noche, el propietario llama al siguiente profesional.",
       },
     ],
   },
@@ -82,22 +82,22 @@ const copy = {
       {
         title: "Na terenu",
         description:
-          "Kada ste ispod kuće, na krovu ili radite sa mašinama, ne možete bezbedno i profesionalno da se javite na telefon.",
+          "Kada ste na krovu ili radite sa alatom, ne možete bezbedno da prekinete posao da biste se javili.",
       },
       {
         title: "U razgovoru sa klijentom",
         description:
-          "Javljanje na telefon dok razgovarate sa vlasnikom kuće licem u lice je nepristojno i narušava poverenje. Ali ako ignorišete telefon, gubite novog potencijalnog klijenta.",
+          "Prekidanje razgovora uživo narušava poverenje, dok propušten poziv često znači izgubljen novi posao.",
       },
       {
         title: "U vožnji između poslova",
         description:
-          "Dok su Vam ruke na volanu, ne možete da zapišete ime, adresu i detalje posla. Klijenti ne vole da kasnije sve ponavljaju.",
+          "Dok vozite, ne možete bezbedno da zapišete ime, adresu i opis kvara.",
       },
       {
         title: "Van radnog vremena i vikendom",
         description:
-          "Hitni slučajevi se dešavaju 24/7. Ako cev pukne u 21 čas, a Vi se ne javite, klijent odmah zove sledećeg vodoinstalatera koga nađe na Google-u.",
+          "Hitni kvarovi dešavaju se 24/7. Kada se niko ne javi uveče, klijent odmah zove sledećeg majstora.",
       },
     ],
   },
@@ -112,11 +112,11 @@ export function MissedRevenueCards({ locale = "en" }: { locale?: Locale }) {
   return (
     <div>
       <h2 className="feature-heading">{t.heading}</h2>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {t.reasons.map((reason) => (
-          <article key={reason.title} className="rounded-2xl border border-border/60 bg-beige p-6">
+          <article key={reason.title} className="glass-card p-6">
             <h3 className="card-heading">{reason.title}</h3>
-            <p className="mt-3 text-base leading-6 text-muted-foreground">{reason.description}</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{reason.description}</p>
           </article>
         ))}
       </div>

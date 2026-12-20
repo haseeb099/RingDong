@@ -38,29 +38,29 @@ const demoCopy = {
     start: "Start call",
     connecting: "Connecting…",
     hangUp: "Hang up",
-    prompt: "Want it answering your phone?",
-    cta: "Set up RINGTOZ free",
+    prompt: "Want RINGTOZ answering your phone?",
+    cta: "Get started free",
   },
   fr: {
     start: "Lancer l’appel",
     connecting: "Connexion…",
     hangUp: "Raccrocher",
-    prompt: "Vous voulez qu’il réponde à votre téléphone ?",
-    cta: "Configurer RINGTOZ gratuitement",
+    prompt: "Vous voulez que RINGTOZ réponde à votre téléphone ?",
+    cta: "Commencer gratuitement",
   },
   es: {
     start: "Iniciar llamada",
     connecting: "Conectando…",
     hangUp: "Colgar",
-    prompt: "¿Quiere que conteste su teléfono?",
-    cta: "Configure RINGTOZ gratis",
+    prompt: "¿Quiere que RINGTOZ conteste su teléfono?",
+    cta: "Empezar gratis",
   },
   sr: {
     start: "Započni poziv",
     connecting: "Povezivanje…",
     hangUp: "Prekini",
-    prompt: "Želite da se javlja na Vaš telefon?",
-    cta: "Podesite RINGTOZ besplatno",
+    prompt: "Želite da se RINGTOZ javlja na Vaš telefon?",
+    cta: "Počnite besplatno",
   },
 } satisfies Record<Locale, Record<string, string>>
 
@@ -216,7 +216,7 @@ const errorCopy: Record<
     microphoneInUse: "Zatvorite drugu aplikaciju koja koristi mikrofon.",
     gatewayTimeout: "Povezivanje poziva je trajalo predugo.",
     gatewayUnreachable:
-      "Stranica ne može da se poveže sa RINGTOZ servisom da bi započela poziv.",
+      "Stranica ne može da se poveže sa servisom RINGTOZ da bi započela poziv.",
     connectionDropped: "Glasovna veza je prekinuta.",
     rateLimited: "Dostigli ste ograničenje demoa. Pokušajte ponovo za sat vremena.",
     voiceLimitReached: "AI recepcioner trenutno nije dostupan.",
@@ -301,9 +301,9 @@ export function RingTozAuraVoiceDemo({
               size="sm"
               variant="outline"
               onClick={startCall}
-              className="cursor-pointer rounded-full border-border bg-background text-foreground shadow-sm hover:bg-muted"
+              className="cursor-pointer rounded-full border-slate-900/12 bg-white text-foreground shadow-sm hover:bg-secondary"
             >
-              <Phone className="size-4" aria-hidden="true" />
+              <Phone className="size-4 text-primary" aria-hidden="true" />
               {demoCopy[locale].start}
             </Button>
           </div>
@@ -314,7 +314,7 @@ export function RingTozAuraVoiceDemo({
               size="sm"
               variant="outline"
               disabled
-              className="rounded-full border-border bg-background text-foreground shadow-sm disabled:opacity-100"
+              className="rounded-full border-slate-900/12 bg-white text-foreground shadow-sm disabled:opacity-100"
             >
               {demoCopy[locale].connecting}
             </Button>
