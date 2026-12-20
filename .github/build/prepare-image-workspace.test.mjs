@@ -19,19 +19,20 @@ test("image projection preserves the lockfile and excludes local tooling", () =>
     assert(!lock.includes("\n      next-devtools-mcp:\n"));
     assert(!lock.includes("\n      railway:\n"));
     assert(lock.includes("\n  apps/admin:\n"));
-    const original = readFileSync("pnpm-lock.yaml", "utf8");
+    const original = readFileSync("pnpm-lock.yaml", "utf8").replaceAll("\r\n", "\n");
     // pnpm 12 locks pnpm itself in a leading document, which has its own packages section.
     const pnpmDocument = original.startsWith("---\n") ? original.slice(0, original.indexOf("\n---\n", 4) + 5) : "";
     assert(lock.startsWith(pnpmDocument));
     assert.equal(lock.split("\npackages:\n").at(-1), original.split("\npackages:\n").at(-1));
+    const pnpmExecOptions = { cwd: directory, stdio: "pipe", shell: process.platform === "win32" };
     if (process.env.VERIFY_IMAGE_FETCH === "1") {
-      execFileSync("pnpm", ["fetch", "--offline", "--ignore-scripts"], { cwd: directory, stdio: "pipe" });
+      execFileSync("pnpm", ["fetch", "--offline", "--ignore-scripts"], pnpmExecOptions);
     }
     cpSync("package.json", join(directory, "package.json"));
     execFileSync(process.execPath, [prepare], { cwd: directory });
     assert.equal(readFileSync(join(directory, "pnpm-lock.yaml"), "utf8"), lock);
     // Frozen validation catches a root importer/manifest mismatch without downloading packages.
-    execFileSync("pnpm", ["install", "--lockfile-only", "--frozen-lockfile", "--ignore-scripts"], { cwd: directory, stdio: "pipe" });
+    execFileSync("pnpm", ["install", "--lockfile-only", "--frozen-lockfile", "--ignore-scripts"], pnpmExecOptions);
     if (process.env.VERIFY_IMAGE_FETCH === "1") {
       for (const parent of ["apps", "packages"]) {
         for (const name of readdirSync(parent)) {
@@ -41,7 +42,7 @@ test("image projection preserves the lockfile and excludes local tooling", () =>
           cpSync(manifest, join(directory, manifest));
         }
       }
-      execFileSync("pnpm", ["install", "--offline", "--frozen-lockfile", "--ignore-scripts"], { cwd: directory, stdio: "pipe" });
+      execFileSync("pnpm", ["install", "--offline", "--frozen-lockfile", "--ignore-scripts"], pnpmExecOptions);
       const packages = readdirSync(join(directory, "node_modules/.pnpm"));
       assert(!packages.some(name => /^(?:@mintlify\+|mintlify@|next-devtools-mcp@|railway@)/.test(name)));
     }

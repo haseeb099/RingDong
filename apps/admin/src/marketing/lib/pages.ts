@@ -56,13 +56,6 @@ export const publicPages: PublicPage[] = [
     markdown: `/features/${slug}.md`,
   })),
   {
-    path: "/blog/",
-    title: "AI Receptionist Blog and Product Updates",
-    description:
-      "Read RINGTOZ product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
-    markdown: "/blog.md",
-  },
-  {
     path: "/changelog/",
     title: "RINGTOZ Changelog",
     description:

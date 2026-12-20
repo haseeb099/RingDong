@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { blogCollection, changelogCollection } from "./collections"
+import { changelogCollection } from "./collections"
 import { renderMarkdown } from "./markdown"
 
 describe("renderMarkdown", () => {
@@ -28,8 +28,8 @@ describe("renderMarkdown", () => {
 })
 
 describe("content collections", () => {
-  it("loads every post and changelog entry with valid frontmatter", () => {
-    for (const entry of [...blogCollection(), ...changelogCollection()]) {
+  it("loads every changelog entry with valid frontmatter", () => {
+    for (const entry of changelogCollection()) {
       expect(entry.id.startsWith(entry.data.locale === "en" ? "" : `${entry.data.locale}/`), entry.id).toBe(true)
     }
   })

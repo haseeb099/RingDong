@@ -11,7 +11,9 @@ it("writes owner-only, non-overwritable JSON", async () => {
   const file = join(directory, "nested", "evidence.json");
   try {
     await writePrivateJson(file, { status: "passed" });
-    expect((await stat(file)).mode & 0o777).toBe(0o600);
+    if (process.platform !== "win32") {
+      expect((await stat(file)).mode & 0o777).toBe(0o600);
+    }
     expect(await readFile(file, "utf8")).toBe('{\n  "status": "passed"\n}\n');
     await expect(writePrivateJson(file, { status: "failed" })).rejects.toMatchObject({ code: "EEXIST" });
   } finally {

@@ -71,11 +71,6 @@ export const en = {
       description:
         "Estimate weekly, monthly, and annual revenue at risk from missed contractor calls. Calculate how much you could recover with a 24/7 receptionist.",
     },
-    "/blog/": {
-      title: "AI Receptionist Blog and Product Updates",
-      description:
-        "Read RINGTOZ product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
-    },
     "/changelog/": {
       title: "RINGTOZ AI Receptionist Changelog",
       description:
@@ -84,7 +79,7 @@ export const en = {
     "/docs/api/": {
       title: "RINGTOZ Public API Documentation",
       description:
-        "Explore RINGTOZ public discovery endpoints, OpenAPI metadata, service status, JSON-LD graphs, RSS, Markdown resources, and integration documentation.",
+        "Explore RINGTOZ public discovery endpoints, OpenAPI metadata, service status, JSON-LD graphs, Markdown resources, and integration documentation.",
     },
     "/privacy/": {
       title: "Privacy Policy - RINGTOZ",
@@ -104,7 +99,7 @@ export const en = {
     "/search/": {
       title: "Search - RINGTOZ",
       description:
-        "Search RINGTOZ pages, blog posts, product resources, pricing details, and public agent-discovery documentation.",
+        "Search RINGTOZ pages, product resources, pricing details, and public agent-discovery documentation.",
     },
     "/features/mcp/": {
       title: "AI Receptionist MCP Server for Claude and ChatGPT | RINGTOZ",

@@ -191,7 +191,6 @@ const footerSections = (locale: Locale) => {
       title: copy.resources,
       links: [
         { label: copy.helpCenter, href: "https://docs.ringtoz.com/introduction" },
-        { label: copy.blog, href: "/blog/" },
         { label: copy.changelog, href: "/changelog/" },
         { label: copy.calculator, href: "/missed-call-revenue-calculator/" },
         { label: copy.affiliateProgram, href: "/affiliate-program/" },

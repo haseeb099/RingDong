@@ -63,11 +63,19 @@ if [[ ! -f "$BACKUP_DIR/$STORAGE_CHECKSUMS" || ! -d "$BACKUP_DIR/$STORAGE_DIRECT
   echo "Backup is missing $STORAGE_DIRECTORY data or $STORAGE_CHECKSUMS" >&2
   exit 1
 fi
+sha256_check() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum -c "$@"
+  else
+    shasum -a 256 -c "$@"
+  fi
+}
+
 (
   cd "$BACKUP_DIR"
-  shasum -a 256 -c SHA256SUMS
+  sha256_check SHA256SUMS
   if [[ -s "$STORAGE_CHECKSUMS" ]]; then
-    shasum -a 256 -c "$STORAGE_CHECKSUMS"
+    sha256_check "$STORAGE_CHECKSUMS"
   fi
 )
 

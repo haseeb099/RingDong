@@ -7,7 +7,6 @@ import { SiteBehaviors } from "@/marketing/components/SiteBehaviors";
 import { SUPPORTED_LOCALES, isLocale, localeMeta, type Locale } from "@/marketing/i18n";
 import "@/marketing/styles/site.css";
 import { marketingStaticParams } from "@/marketing/build";
-import { MARKETING_BRAND } from "@/marketing/lib/brand";
 import { MARKETING_CHAT_WIDGET_CONFIGURED } from "@/marketing/lib/chat-widget";
 import { isIndexableMarketingSite } from "@/marketing/site-url";
 
@@ -48,7 +47,6 @@ export default async function MarketingLayout({
     <html lang={meta.tag} dir={meta.dir}>
       <head>
         <link rel="sitemap" href="/sitemap-index.xml" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title={`${MARKETING_BRAND} RSS feed`} />
         <link rel="nlweb" href="/.well-known/api-catalog" />
       </head>
       <body className="min-h-svh bg-background text-foreground antialiased">

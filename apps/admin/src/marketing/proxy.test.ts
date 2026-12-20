@@ -33,7 +33,7 @@ describe("host routing", () => {
     ["https://www.ringtoz.com/solutions/ai-phone-answering/?utm_source=test", "https://ringtoz.com/solutions/ai-phone-answering/?utm_source=test"],
     ["https://www.ringtoz.com/pricing", "https://ringtoz.com/pricing/"],
     ["https://www.ringtoz.com/llms.txt", "https://ringtoz.com/llms.txt"],
-    ["https://www.ringtoz.com/feed.xml", "https://ringtoz.com/feed.xml"],
+    ["https://www.ringtoz.com/schemamap.xml", "https://ringtoz.com/schemamap.xml"],
     ["https://www.ringtoz.com/index.md", "https://ringtoz.com/index.md"],
   ])("sends %s to the canonical host in one redirect", (from, to) => {
     const response = visit(from);
@@ -65,17 +65,17 @@ describe("internal routes", () => {
     ["/", "/site/en"],
     ["/pricing/", "/site/en/pricing"],
     ["/fr/", "/site/fr"],
-    ["/sr/blog/openai-voices/", "/site/sr/blog/openai-voices"],
-    ["/feed.xml", "/site/en/feed.xml"],
+    ["/sr/changelog/", "/site/sr/changelog"],
+    ["/schemamap.xml", "/site/en/schemamap.xml"],
     ["/robots.txt", "/site/en/robots.txt"],
     ["/sitemap-index.xml", "/marketing-sitemaps/sitemap-index.xml"],
-    ["/sitemap-blog-0.xml", "/marketing-sitemaps/sitemap-blog-0.xml"],
-    ["/og/blog/fr/openai-voices.jpg", "/site/en/og/blog/fr/openai-voices.jpg"],
+    ["/sitemap-pages-0.xml", "/marketing-sitemaps/sitemap-pages-0.xml"],
+    ["/og/pricing.jpg", "/site/en/og/pricing.jpg"],
     ["/.well-known/agent-skills/ringtoz-discovery/SKILL.md", "/site/en/.well-known/agent-skills/ringtoz-discovery/SKILL.md"],
     ["/api/status", "/site/en/api/status"],
     ["/pricing.md", "/site/en/md/pricing"],
     ["/fr/index.md", "/site/fr/md/index"],
-    ["/blog/openai-voices.md", "/site/en/md/blog/openai-voices"],
+    ["/changelog.md", "/site/en/md/changelog"],
   ])("rewrites %s to %s", (pathname, internal) => {
     expect(rewrittenPath(visit(`https://ringtoz.com${pathname}`, { "accept-language": "en" }))).toBe(internal);
   });
@@ -97,7 +97,7 @@ describe("internal routes", () => {
     expect(rewrittenPath(visit("https://ringtoz.com/site/en/"))).toBe("/site/en/site/en");
   });
 
-  it.each(["/pricing", "/fr", "/fr/pricing", "/blog/openai-voices"])("adds the trailing slash to %s", (pathname) => {
+  it.each(["/pricing", "/fr", "/fr/pricing", "/changelog"])("adds the trailing slash to %s", (pathname) => {
     const response = visit(`https://ringtoz.com${pathname}?ref=x`);
     expect(response?.status).toBe(301);
     expect(response?.headers.get("location")).toBe(`https://ringtoz.com${pathname}/?ref=x`);
@@ -156,7 +156,7 @@ describe("language redirects", () => {
     expect(visit("https://ringtoz.com/sr/pricing/", { "accept-language": "es-MX,es;q=0.9", cookie: "ringtoz.locale=sr" })?.status).toBe(200);
     expect(visit("https://ringtoz.com/es/pricing/", { "accept-language": "sr" })?.status).toBe(200);
     expect(visit("https://ringtoz.com/pricing/", { "accept-language": "es", "user-agent": "Googlebot/2.1" })?.status).toBe(200);
-    expect(visit("https://ringtoz.com/feed.xml", { "accept-language": "fr" })?.status).toBe(200);
+    expect(visit("https://ringtoz.com/schemamap.xml", { "accept-language": "fr" })?.status).toBe(200);
     expect(visit("https://ringtoz.com/pricing.md", { "accept-language": "fr" })?.status).toBe(200);
     expect(visit("https://ringtoz.com/pricing/", { "accept-language": "fr" }, "POST")?.status).toBe(200);
   });
@@ -196,7 +196,7 @@ describe("headers and redirects from the Pages site", () => {
     expect(visit("https://ringtoz.com/webmcp.js")?.headers.get("cache-control")).toBe("public, max-age=3600")
   })
 
-  it.each(["/", "/fr/pricing/", "/blog/upfirst-alternative/", "/pricing.md", "/feed.xml", "/sitemap-index.xml", "/robots.txt"])(
+  it.each(["/", "/fr/pricing/", "/changelog/", "/pricing.md", "/schemamap.xml", "/sitemap-index.xml", "/robots.txt"])(
     "lets Cloudflare keep %s at its edge for five minutes",
     (pathname) => {
       const response = visit(`https://ringtoz.com${pathname}`, { "accept-language": "en" })
@@ -236,10 +236,14 @@ describe("headers and redirects from the Pages site", () => {
   })
 
   it.each([
-    ["/comparison", "/blog/"],
-    ["/fr/comparison/", "/fr/blog/"],
-    ["/compare/ai-receptionist-vs-voicemail", "/blog/"],
-    ["/blog/fintech-documentation-scales/", "/blog/"],
+    ["/comparison", "/solutions/"],
+    ["/fr/comparison/", "/fr/solutions/"],
+    ["/compare/ai-receptionist-vs-voicemail", "/solutions/"],
+    ["/feed.xml", "/changelog/"],
+    ["/blog/", "/changelog/"],
+    ["/blog/fintech-documentation-scales/", "/changelog/"],
+    ["/fr/blog/openai-voices/", "/fr/changelog/"],
+    ["/blog/openai-voices.md", "/changelog.md"],
   ])("sends the retired %s to %s", (from, to) => {
     const response = visit(`https://ringtoz.com${from}`)
     expect(response?.status).toBe(301)

@@ -27,8 +27,8 @@ function visit(path: string) {
 }
 
 describe("retired pages", () => {
-  it("covers the self-hosted pricing page and both self-hosted solution pages", () => {
-    expect(retiredPaths.sort()).toEqual(["/pricing/self-hosted/", "/solutions/open-source-ai-receptionist/", "/solutions/self-hosted-ai-receptionist/"])
+  it("covers the discontinued blog, self-hosted pricing page and both self-hosted solution pages", () => {
+    expect(retiredPaths.sort()).toEqual(["/blog/", "/pricing/self-hosted/", "/solutions/open-source-ai-receptionist/", "/solutions/self-hosted-ai-receptionist/"])
   })
 
   it.each(prefixes)("redirects each retired page under '%s' for good, with or without its slash and as Markdown", (prefix) => {

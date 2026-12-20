@@ -32,7 +32,6 @@ import {
   KeyRound,
   Menu,
   Moon,
-  Newspaper,
   PhoneCall,
   Scissors,
   Search,
@@ -82,7 +81,6 @@ const labels = {
     login: "Log in",
     tryFree: "Try for free",
     dashboard: "Dashboard",
-    blog: "Blog",
     changelog: "Changelog",
     helpCenter: "Help Center",
     apiDocs: "API & Discovery",
@@ -102,7 +100,6 @@ const labels = {
     login: "Connexion",
     tryFree: "Essayer gratuitement",
     dashboard: "Tableau de bord",
-    blog: "Blog",
     changelog: "Journal des changements",
     helpCenter: "Centre d'aide",
     apiDocs: "API publique",
@@ -122,7 +119,6 @@ const labels = {
     login: "Iniciar sesión",
     tryFree: "Pruébelo gratis",
     dashboard: "Panel",
-    blog: "Blog",
     changelog: "Registro de cambios",
     helpCenter: "Centro de ayuda",
     apiDocs: "API pública",
@@ -142,7 +138,6 @@ const labels = {
     login: "Prijava",
     tryFree: "Isprobajte besplatno",
     dashboard: "Kontrolna tabla",
-    blog: "Blog",
     changelog: "Dnevnik izmena",
     helpCenter: "Centar za pomoć",
     apiDocs: "Javni API",
@@ -243,7 +238,6 @@ const solutionLabelMap = {
 
 const resourceLinks = (locale: Locale) =>
   [
-    { label: labels[locale].blog, href: "/blog/", icon: Newspaper },
     { label: labels[locale].changelog, href: "/changelog/", icon: History },
     {
       label: labels[locale].helpCenter,

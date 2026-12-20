@@ -12,7 +12,6 @@ RINGTOZ expose des ressources publiques de découverte pour les agents et intég
 - Statut : ${absoluteUrl("/api/status")}
 - Contexte LLM : ${absoluteUrl("/llms.txt")}
 - Schéma pages : ${absoluteUrl("/schema/page.json")}
-- Schéma articles : ${absoluteUrl("/schema/post.json")}
 
 Les endpoints machine restent canoniques en anglais pour la v1. Cette page localise la documentation humaine.
 `

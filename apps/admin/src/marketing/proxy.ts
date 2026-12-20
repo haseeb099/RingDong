@@ -128,6 +128,12 @@ export function marketingProxy(request: NextRequest, env: Env = process.env, req
   if (retired) {
     return withMarketingHeaders(NextResponse.redirect(withPathname(url, retired), 301), env, "public, max-age=3600", pathname);
   }
+  const blogMatch = /^(?:\/(fr|es|sr))?\/blog(?:\/.*)?$/.exec(pathname);
+  if (blogMatch) {
+    const prefix = blogMatch[1] ? `/${blogMatch[1]}` : "";
+    const targetPath = pathname.endsWith(".md") ? `${prefix}/changelog.md` : `${prefix}/changelog/`;
+    return withMarketingHeaders(NextResponse.redirect(withPathname(url, targetPath), 301), env, "public, max-age=3600", pathname);
+  }
 
   const route = resolveMarketingRoute(pathname, env.INDEXNOW_KEY);
   if (route.kind === "asset") {

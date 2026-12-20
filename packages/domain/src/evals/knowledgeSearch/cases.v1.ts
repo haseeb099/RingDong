@@ -68,7 +68,7 @@ export const knowledgeSearchCases: KnowledgeSearchCase[] = [
   { id: "es-white-label-price", category: "translated", language: "es", question: "¿Cuánto cuesta el plan de marca blanca para agencias?", answers: [PARTNER_TIER_PRICE], forbidden: ILLUSTRATION_PRICES },
   { id: "es-calendar", category: "translated", language: "es", question: "¿Funciona con Google Calendar?", answers: [["Google Calendar, Cal.com"]] },
   { id: "es-calls-at-once", category: "translated", language: "es", question: "¿Cuántas llamadas puede atender al mismo tiempo?", answers: [["calls at once"]] },
-  { id: "sr-open-source", category: "translated", language: "sr", question: "Da li je RINGTOZ otvorenog koda?", answers: [["MIT License"]] },
+  { id: "sr-calendar", category: "translated", language: "sr", question: "Da li RINGTOZ radi sa Google Calendar kalendarom?", answers: [["Google Calendar, Cal.com"]] },
 
   // The same facts in other words than the pages use.
   { id: "paraphrase-voice-choice", category: "paraphrase", language: "en", question: "Can I pick a different voice for my agent?", answers: [["22 voices", "Pick one of GPT-Live's voices"]] },
@@ -86,7 +86,6 @@ export const knowledgeSearchCases: KnowledgeSearchCase[] = [
   { id: "price-combien-appel", category: "price", language: "fr", question: "Combien coûte un appel ?", answers: [PER_MINUTE] },
 
   // Rare terms that few passages hold.
-  { id: "rare-telnyx", category: "rare_term", language: "en", question: "Can I use Telnyx as my carrier?", answers: [["Telnyx"]] },
   { id: "rare-zapier", category: "rare_term", language: "en", question: "Does it connect to Zapier?", answers: [["Zapier"]] },
   { id: "rare-mcp-recording", category: "rare_term", language: "en", question: "Which MCP tool gets a call recording?", answers: [["get_call_recording"]] },
   { id: "rare-hipaa", category: "rare_term", language: "en", question: "Are you HIPAA compliant?", answers: [["makes no HIPAA claim"]] },

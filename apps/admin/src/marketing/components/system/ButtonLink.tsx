@@ -24,7 +24,7 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   return (
-    <a href={href} className={cn(buttonVariants({ variant, size }), className)} {...props}>
+    <a href={href} data-pagefind-ignore="" className={cn(buttonVariants({ variant, size }), className)} {...props}>
       {children}
       {arrow && (
         <ArrowRight

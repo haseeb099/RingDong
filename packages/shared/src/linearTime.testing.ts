@@ -26,9 +26,11 @@ export const MAX_LINEAR_RATIO = 3 * GROWTH_FACTOR;
 /**
  * The small input grows, and then runs back to back, until one sample takes
  * this many milliseconds of CPU time, so timer resolution and jitter stay
- * small next to the timing. The small time never counts for less.
+ * small next to the timing. The small time never counts for less. Windows
+ * GetThreadTimes updates on 15.625ms ticks, so a sample needs at least two
+ * ticks there to avoid quantizing down to 0ms.
  */
-export const MIN_SAMPLE_MS = 5;
+export const MIN_SAMPLE_MS = process.platform === "win32" ? 32 : 5;
 
 /**
  * The wall-clock limit for a test that calls expectLinearTime. The check runs

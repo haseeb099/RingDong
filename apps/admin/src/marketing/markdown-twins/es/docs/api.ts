@@ -16,7 +16,6 @@ RINGTOZ ofrece recursos públicos de descubrimiento para agentes e integradores.
 - Contexto para LLM: ${absoluteUrl("/llms.txt")}
 - Mapa de esquemas: ${absoluteUrl("/schemamap.xml")}
 - Grafo de esquema de páginas: ${absoluteUrl("/schema/page.json")}
-- Grafo de esquema del blog: ${absoluteUrl("/schema/post.json")}
 - Índice de agent skills: ${absoluteUrl("/.well-known/agent-skills/index.json")}
 - Tarjeta del servidor MCP: ${absoluteUrl("/.well-known/mcp/server-card.json")}
 

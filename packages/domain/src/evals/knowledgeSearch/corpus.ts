@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -55,21 +55,22 @@ export function isDecorativeText(text: string): boolean {
 export const BENCHMARK_ENTRIES: BenchmarkEntry[] = [
   { id: "entry-partner-roles", title: "Partner team roles", content: "A white-label partner's console has three roles. Owners can do everything, including billing, payments and naming other owners. Admins create and release businesses and manage packages, templates and branding. Members open businesses and make demos, and they don't see prices.", priority: 0 },
   { id: "entry-trial", title: "Is there a free trial?", content: "Yes. The Free plan includes 30 voice minutes a month and a phone number free for 14 days, with no credit card.", priority: 0 },
-  { id: "entry-open-source", title: "Is RINGTOZ open source?", content: "Yes. RINGTOZ is open source under the MIT License. You can use RINGTOZ Cloud or run it on your own servers.", priority: 0 },
+  { id: "entry-cloud", title: "How is RINGTOZ hosted?", content: "RINGTOZ is a managed cloud AI receptionist service. Sign up online, connect your calendar and phone number, and go live in minutes.", priority: 0 },
   { id: "entry-affiliates", title: "Do you pay referral commissions?", content: "The affiliate program pays 20% commission for the first 12 months on each paying customer you refer, and referred customers get 5% off.", priority: 0 },
   { id: "entry-existing-number", title: "Can I keep my business number?", content: "Yes. Forward your existing business line to your RINGTOZ number, and callers keep dialing the number they know.", priority: 0 },
   { id: "entry-support", title: "How do I get help?", content: "Free plans get community support. Starter includes email support, and Pro includes priority email support.", priority: 0 },
 ];
 
 function frontmatter(text: string): { fields: Record<string, string>; body: string } {
-  const match = /^---\n([\s\S]*?)\n---\n?/.exec(text);
-  if (!match) return { fields: {}, body: text };
+  const normalized = text.replaceAll("\r\n", "\n");
+  const match = /^---\n([\s\S]*?)\n---\n?/.exec(normalized);
+  if (!match) return { fields: {}, body: normalized };
   const fields: Record<string, string> = {};
   for (const line of match[1]!.split("\n")) {
     const field = /^(\w+):\s*"?(.*?)"?\s*$/.exec(line);
     if (field) fields[field[1]!] = field[2]!;
   }
-  return { fields, body: text.slice(match[0].length) };
+  return { fields, body: normalized.slice(match[0].length) };
 }
 
 function filesUnder(directory: string, extension: string): string[] {
@@ -113,7 +114,7 @@ function mdxText(source: string): string {
   const imports = new Map<string, string>();
   const lines: string[] = [];
   let fenced = false;
-  for (const line of source.split("\n")) {
+  for (const line of source.replaceAll("\r\n", "\n").split("\n")) {
     if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
     const imported = fenced ? null : /^import (\w+) from "(\/snippets\/[^"]+)";?\s*$/.exec(line);
     if (imported) {
@@ -133,7 +134,7 @@ function mdxText(source: string): string {
 function helpCenterPages(): BenchmarkPage[] {
   const directory = join(ROOT, "mintlify");
   return filesUnder(directory, ".mdx").flatMap((path) => {
-    const page = relative(directory, path).replace(/\.mdx$/, "");
+    const page = relative(directory, path).replaceAll("\\", "/").replace(/\.mdx$/, "");
     if (/^(fr|es|sr|snippets|api-reference|node_modules)\//.test(page) || /^[A-Z]/.test(page)) return [];
     const { fields, body } = frontmatter(readFileSync(path, "utf8"));
     const title = fields.title ?? page;
@@ -146,6 +147,7 @@ function helpCenterPages(): BenchmarkPage[] {
 /** English blog posts, without the ones written about other companies' products. */
 function blogPages(): BenchmarkPage[] {
   const directory = join(ROOT, "apps/admin/content/blog");
+  if (!existsSync(directory)) return [];
   return readdirSync(directory).filter((name) => name.endsWith(".md") && !/alternative|^best-/.test(name)).sort().map((name) => {
     const { fields, body } = frontmatter(readFileSync(join(directory, name), "utf8"));
     const title = fields.title ?? name;

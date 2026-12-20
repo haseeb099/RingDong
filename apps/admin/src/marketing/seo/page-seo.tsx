@@ -30,7 +30,7 @@ export type MarketingPageSeo = PageSeo & {
   about?: string | undefined
 }
 
-const collectionPaths = new Set(["/blog/", "/changelog/", "/solutions/"])
+const collectionPaths = new Set(["/changelog/", "/solutions/"])
 
 function resolved(seo: MarketingPageSeo) {
   const title = seo.title ?? DEFAULT_TITLE

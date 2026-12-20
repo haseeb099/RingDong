@@ -72,11 +72,6 @@ export const sr = {
       description:
         "Procenite nedeljni, mesečni i godišnji prihod koji gubite zbog propuštenih poziva i koliko biste mogli da vratite uz recepcionera 24/7.",
     },
-    "/blog/": {
-      title: "RINGTOZ blog i novosti o proizvodu",
-      description:
-        "Novosti o RINGTOZ-u i praktični vodiči o AI recepcionerima, javljanju na telefon, zakazivanju termina i automatizaciji poziva za mala preduzeća.",
-    },
     "/changelog/": {
       title: "Dnevnik izmena RINGTOZ AI recepcionera",
       description:
@@ -85,7 +80,7 @@ export const sr = {
     "/docs/api/": {
       title: "Dokumentacija javnog RINGTOZ API-ja",
       description:
-        "Pregledajte javne RINGTOZ endpointe, OpenAPI metapodatke, status servisa, JSON-LD grafove, RSS, Markdown resurse i dokumentaciju za integracije.",
+        "Pregledajte javne RINGTOZ endpointe, OpenAPI metapodatke, status servisa, JSON-LD grafove, Markdown resurse i dokumentaciju za integracije.",
     },
     "/privacy/": {
       title: "Politika privatnosti - RINGTOZ",
@@ -105,7 +100,7 @@ export const sr = {
     "/search/": {
       title: "Pretraga - RINGTOZ",
       description:
-        "Pretražite RINGTOZ stranice, članke sa bloga, resurse o proizvodu, cene i javnu dokumentaciju za AI agente.",
+        "Pretražite RINGTOZ stranice, resurse o proizvodu, cene i javnu dokumentaciju za AI agente.",
     },
     "/features/mcp/": {
       title: "MCP server za AI recepcionera za Claude i ChatGPT | RINGTOZ",

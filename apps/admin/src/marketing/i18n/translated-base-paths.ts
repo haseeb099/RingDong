@@ -33,7 +33,6 @@ export const translatedBasePaths = [
   "/solutions/ai-receptionist-quebec/",
   "/solutions/ai-receptionist-for-renovation-contractors/",
   "/missed-call-revenue-calculator/",
-  "/blog/",
   "/changelog/",
   "/affiliate-program/",
   "/white-label/",

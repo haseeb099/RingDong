@@ -73,10 +73,12 @@ function urlEntry(pathname) {
 
 const URLSET_OPEN =
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
-const chunks = {
-  blog: pages.filter((pathname) => pathname.startsWith("/blog/")),
-  site: pages.filter((pathname) => !pathname.startsWith("/blog/")),
-}
+const chunks = Object.fromEntries(
+  Object.entries({
+    blog: pages.filter((pathname) => pathname.startsWith("/blog/")),
+    site: pages.filter((pathname) => !pathname.startsWith("/blog/")),
+  }).filter(([, paths]) => paths.length > 0),
+)
 const files = {}
 for (const [name, paths] of Object.entries(chunks)) {
   files[`sitemap-${name}-0.xml`] = `${URLSET_OPEN}${paths.map(urlEntry).join("")}</urlset>`
@@ -94,4 +96,4 @@ for (const [name, xml] of Object.entries(files)) {
   writeFileSync(join(served, name), xml)
   writeFileSync(join(snapshot, name), xml)
 }
-console.log(`[marketing] Sitemaps list ${chunks.blog.length} blog and ${chunks.site.length} site URLs.`)
+console.log(`[marketing] Sitemaps list ${(chunks.site ?? []).length} site URLs across ${Object.keys(chunks).length} child sitemaps.`)

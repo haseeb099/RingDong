@@ -9,10 +9,8 @@ const DISCOVERY_LINKS = [
   `</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"`,
   `</docs/api/>; rel="service-doc"; type="text/html"`,
   `</llms.txt>; rel="describedby"; type="text/plain"`,
-  `</feed.xml>; rel="alternate"; type="application/rss+xml"; title="RINGTOZ RSS feed"`,
   `</schemamap.xml>; rel="describedby"; type="application/xml"; title="RINGTOZ schema map"`,
   `</schema/page.json>; rel="describedby"; type="application/ld+json"; title="RINGTOZ page schema graph"`,
-  `</schema/post.json>; rel="describedby"; type="application/ld+json"; title="RINGTOZ blog schema graph"`,
   `</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"; title="Agent skills discovery index"`,
   `</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"; title="MCP server card"`,
 ].join(", ")
@@ -24,7 +22,7 @@ const markdownLinks: Record<string, string> = {
   "/": "/index.md",
   "/features/": "/features.md",
   "/pricing/": "/pricing.md",
-  "/blog/": "/blog.md",
+  "/changelog/": "/changelog.md",
   "/docs/api/": "/docs/api.md",
 }
 
@@ -72,6 +70,7 @@ const LOCALE_PREFIXES = ["", "/fr", "/es", "/sr"]
 
 /** Retired pages and where they went, in every language, with their Markdown twins. */
 export const RETIRED_PAGES: Record<string, { page: string; markdown: string }> = {
+  "/blog/": { page: "/changelog/", markdown: "/changelog.md" },
   "/pricing/self-hosted/": { page: "/pricing/", markdown: "/pricing.md" },
   "/solutions/self-hosted-ai-receptionist/": { page: "/solutions/", markdown: "/solutions/" },
   "/solutions/open-source-ai-receptionist/": { page: "/solutions/", markdown: "/solutions/" },
@@ -91,11 +90,15 @@ export const MARKETING_REDIRECTS: Record<string, string> = {
   ...retiredPageRedirects,
   // Browsers and crawlers ask for it whether or not a page links it.
   "/favicon.ico": "/favicon.svg",
-  "/comparison/": "/blog/",
-  "/fr/comparison/": "/fr/blog/",
-  "/compare/ai-receptionist-vs-virtual-receptionist/": "/blog/",
-  "/compare/ai-receptionist-vs-voicemail/": "/blog/",
-  "/blog/close-the-product-knowledge-loop/": "/blog/",
-  "/blog/do-ai-coding-agents-read-docs/": "/blog/",
-  "/blog/fintech-documentation-scales/": "/blog/",
+  "/feed.xml": "/changelog/",
+  "/fr/feed.xml": "/fr/changelog/",
+  "/es/feed.xml": "/es/changelog/",
+  "/sr/feed.xml": "/sr/changelog/",
+  "/comparison/": "/solutions/",
+  "/fr/comparison/": "/fr/solutions/",
+  "/compare/ai-receptionist-vs-virtual-receptionist/": "/solutions/",
+  "/compare/ai-receptionist-vs-voicemail/": "/solutions/",
+  "/blog/close-the-product-knowledge-loop/": "/changelog/",
+  "/blog/do-ai-coding-agents-read-docs/": "/changelog/",
+  "/blog/fintech-documentation-scales/": "/changelog/",
 }

@@ -27,7 +27,7 @@ RINGTOZ est un réceptionniste IA pour les petites entreprises qui dépendent de
 - Réceptionniste IA en marque blanche : ${absoluteUrl("/fr/white-label/")}
 - Solutions : ${absoluteUrl("/fr/solutions/")}
 - Calculateur : ${absoluteUrl("/fr/missed-call-revenue-calculator/")}
-- Blog : ${absoluteUrl("/fr/blog/")}
+- Journal des changements : ${absoluteUrl("/fr/changelog/")}
 `
 
 export const GET = () =>

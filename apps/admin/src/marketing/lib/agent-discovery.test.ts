@@ -21,9 +21,7 @@ describe("markdownAlternatePath", () => {
 
   it("keeps Markdown alternates that have generated routes", () => {
     expect(markdownAlternatePath("/about/")).toBe("/about.md")
-    expect(markdownAlternatePath("/blog/ai-receptionist-savings/")).toBe(
-      "/blog/ai-receptionist-savings.md"
-    )
+    expect(markdownAlternatePath("/changelog/")).toBe("/changelog.md")
   })
 })
 
