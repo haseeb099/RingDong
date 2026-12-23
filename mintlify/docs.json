@@ -34,6 +34,12 @@
       "href": "https://app.ringtoz.com/signup"
     }
   },
+  "integrations": {
+    "posthog": {
+      "apiKey": "phc_yPkayzMfy4yCyN3DkQpop7n5KBo7aDzPYG3MN9hRdX4V",
+      "apiHost": "https://eu.i.posthog.com"
+    }
+  },
   "redirects": [
     {
       "source": "/agent/instructions",
