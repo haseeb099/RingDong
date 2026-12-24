@@ -4,7 +4,9 @@ import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID
 const mocks = vi.hoisted(() => ({ recordProductEventInTransaction: vi.fn() }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: mocks.recordProductEventInTransaction }));
 
-import { isRealCallCandidate, recordFirstRealCallInTransaction, recordFirstRealChatInTransaction } from "./firstRealConversation";
+import { validateTelemetryEvent, type TelemetryProperties } from "@lobbystack/telemetry";
+
+import { isRealCallCandidate, recordFirstRealCallInTransaction, recordFirstRealChatInTransaction, recordFirstStaffAnsweredCallInTransaction } from "./firstRealConversation";
 
 const phoneCall = { transport: "voice", widgetId: null, prospectDemoId: null, mediaStartedAt: new Date(), disposition: "caller_finished", status: "completed" };
 
@@ -104,6 +106,18 @@ describe("recordFirstRealCallInTransaction", () => {
     await recordFirstRealCallInTransaction(tx, { businessId: "biz_1", call: endedCall });
 
     expect(mocks.recordProductEventInTransaction).not.toHaveBeenCalled();
+  });
+});
+
+describe("recordFirstStaffAnsweredCallInTransaction", () => {
+  it("records a call a team member took with an event the registry accepts", async () => {
+    const { tx } = fakeTx({ selects: [[], [{ phone: "+14165550133" }]] });
+
+    await recordFirstStaffAnsweredCallInTransaction(tx, { businessId: "biz_1", contactId: "contact_1", seconds: 42 });
+
+    const event = mocks.recordProductEventInTransaction.mock.calls[0]![1] as { name: "conversation.first_real_recorded"; businessId: string; properties: TelemetryProperties };
+    expect(event.properties).toEqual({ channel: "voice" });
+    expect(validateTelemetryEvent({ name: event.name, deploymentMode: "cloud", businessId: event.businessId, properties: event.properties })).toEqual({ ok: true, missing: [] });
   });
 });
 

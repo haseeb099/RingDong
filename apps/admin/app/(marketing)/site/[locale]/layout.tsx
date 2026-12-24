@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 
 import { ChatWidget } from "@/marketing/components/ChatWidget";
 import { CookieConsentBanner } from "@/marketing/components/CookieConsentBanner";
@@ -59,7 +60,7 @@ export default async function MarketingLayout({
         <SiteBehaviors />
         {/* Website chat widget on the production site only. */}
         {isIndexableMarketingSite() && MARKETING_CHAT_WIDGET_CONFIGURED ? <ChatWidget /> : null}
-        <script src="/webmcp.js" defer />
+        <Script src="/webmcp.js" strategy="afterInteractive" />
       </body>
     </html>
   );

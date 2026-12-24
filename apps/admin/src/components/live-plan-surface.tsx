@@ -22,7 +22,8 @@ import { BillingAddOns, BillingAddOnsSkeleton } from "./billing-add-ons";
 import { CancelPlanDialog } from "./cancel-plan-dialog";
 import { PageSurface } from "./page-surface";
 import { SectionBlock } from "./section-block";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
 import { useOpenUpgradePlanDialog } from "./upgrade-plan-dialog-context";
 import { formatMoney, SpendingCapSection } from "./billing-spending-cap";
 import { SectionSkeleton } from "./loading-skeletons";
@@ -279,22 +280,19 @@ function Transactions({ transactions, t, locale }: { transactions: Billing["tran
                   </TableCell>
                   <TableCell className="text-right">
                     {tx.invoiceUrl ? (
-                      <Button
-                        render={
-                          <a
-                            aria-label={t("billing.transactions.invoice")}
-                            href={tx.invoiceUrl}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          />
-                        }
-                        variant="ghost"
-                        size="sm"
-                        className="h-auto gap-1 px-1.5 py-0.5 type-caption text-muted-foreground hover:text-foreground"
+                      <a
+                        aria-label={t("billing.transactions.invoice")}
+                        href={tx.invoiceUrl}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        className={cn(
+                          buttonVariants({ variant: "ghost", size: "sm" }),
+                          "h-auto gap-1 px-1.5 py-0.5 type-caption text-muted-foreground hover:text-foreground",
+                        )}
                       >
                         {t("billing.transactions.invoice")}
                         <ArrowUpRight className="size-3" />
-                      </Button>
+                      </a>
                     ) : (
                       <span className="type-body-muted">—</span>
                     )}

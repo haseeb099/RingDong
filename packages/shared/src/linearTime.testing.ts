@@ -38,7 +38,7 @@ export const MIN_SAMPLE_MS = process.platform === "win32" ? 32 : 5;
  * it can take several times longer than its CPU time without affecting the
  * result, and Vitest's 5-second default would fail it.
  */
-export const LINEAR_TIME_TEST_TIMEOUT_MS = 30_000;
+export const LINEAR_TIME_TEST_TIMEOUT_MS = process.platform === "win32" ? 90_000 : 30_000;
 
 // Timed runs of the large input stop after two once they've taken this long.
 const LARGE_BUDGET_MS = 1_000;

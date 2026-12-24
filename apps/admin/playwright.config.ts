@@ -51,6 +51,8 @@ const adminEnv = {
   TRUSTED_CLIENT_IP_HEADER: "x-real-ip",
   // The trial journey sends Cloudflare's country next to its test header.
   TRUSTED_CLIENT_COUNTRY_HEADER: "cf-ipcountry",
+  // The marketing pricing journey needs the regional currencies on.
+  NEXT_PUBLIC_MULTI_CURRENCY_CHECKOUT_ENABLED: "true",
   // The setup prompts journey opens the marketing site, which this hostname serves.
   MARKETING_HOSTS: "ringtoz.localhost",
   // The first-visit intro cards open only for a browser with the opt-in

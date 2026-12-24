@@ -1,4 +1,4 @@
-import googleCalendarIcon from "@iconify-icons/logos/google-calendar"
+import googleCalendarIcon from "@iconify-icons/logos/google-calendar-2020"
 import instagramIcon from "@iconify-icons/logos/instagram-icon"
 import openaiIcon from "@iconify-icons/logos/openai-icon"
 import stripeIcon from "@iconify-icons/logos/stripe"

@@ -31,6 +31,7 @@ const NOINDEX_PAGES = ["/search/", "/privacy/", "/terms/", "/cookie-policy/"]
 function isNoindexResponse(pathname: string, rest: string): boolean {
   return (
     NOINDEX_PAGES.includes(rest) ||
+    pathname === "/api/pricing" ||
     pathname.endsWith(".md") ||
     pathname.startsWith("/schema/") ||
     pathname === "/schemamap.xml" ||
@@ -38,9 +39,10 @@ function isNoindexResponse(pathname: string, rest: string): boolean {
   )
 }
 
-/** Cache lifetimes for the site's static files in public/. */
+/** Cache lifetimes for the site's static files in public/ and uncached API passthroughs. */
 export function assetCacheControl(pathname: string): string | undefined {
   if (pathname.startsWith("/_next/static/")) return undefined
+  if (pathname === "/api/pricing") return "private, no-store"
   // Pagefind names its index, fragments and metadata after their content.
   if (/^\/pagefind\/(fragment|index|filter)\//.test(pathname) || /^\/pagefind\/pagefind\.[^/]+\.pf_meta$/.test(pathname)) {
     return "public, max-age=31536000, immutable"

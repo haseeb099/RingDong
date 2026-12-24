@@ -51,6 +51,7 @@ TESTS=(
   e2e/business-timezone.e2e.ts
   e2e/call-view-actions.e2e.ts
   e2e/contact-address.e2e.ts
+  e2e/contacts-pagination.e2e.ts
   e2e/email-unsubscribe.e2e.ts
   e2e/getting-started.e2e.ts
   e2e/home-analytics-metrics.e2e.ts
@@ -146,14 +147,19 @@ echo "==> Applying migrations and seed data with unprivileged roles"
 pnpm --filter @lobbystack/db exec tsx src/cli.ts migrate
 pnpm --filter @lobbystack/db exec tsx src/cli.ts seed
 
+export MAILPIT_API_URL="http://127.0.0.1:${MAILPIT_UI_PORT}"
+
+# E2E_REPORTER=list prints each spec as it runs, to tie a server log line to its spec.
+REPORTER_ARGS=()
+if [[ -n "${E2E_REPORTER:-}" ]]; then REPORTER_ARGS=("--reporter=${E2E_REPORTER}"); fi
+
 if [[ "${#TESTS[@]}" -gt 0 ]]; then
   echo "==> Running the supported browser journeys"
-  CI=1 pnpm --filter @lobbystack/admin exec playwright test "${TESTS[@]}"
+  CI=1 pnpm --filter @lobbystack/admin exec playwright test ${REPORTER_ARGS[@]+"${REPORTER_ARGS[@]}"} "${TESTS[@]}"
 fi
 
 # After the others: the worker takes every queued job, and these specs own the fixed ports.
 if [[ "${#FULL_STACK_TESTS[@]}" -gt 0 ]]; then
   echo "==> Running the full-stack journeys against a worker and local fakes"
-  export MAILPIT_API_URL="http://127.0.0.1:${MAILPIT_UI_PORT}"
-  FULL_STACK_E2E=1 CI=1 pnpm --filter @lobbystack/admin exec playwright test "${FULL_STACK_TESTS[@]}"
+  FULL_STACK_E2E=1 CI=1 pnpm --filter @lobbystack/admin exec playwright test ${REPORTER_ARGS[@]+"${REPORTER_ARGS[@]}"} "${FULL_STACK_TESTS[@]}"
 fi

@@ -88,6 +88,21 @@ describe("internal routes", () => {
     }
   });
 
+  it("passes /api/pricing through on marketing hosts without trailing-slash redirect or edge caching", () => {
+    for (const method of ["GET", "POST"]) {
+      const response = visit("https://ringtoz.com/api/pricing", { "cf-ipcountry": "GB" }, method);
+      expect(response?.status).toBe(200);
+      expect(rewrittenPath(response)).toBeNull();
+      expect(response?.headers.get("x-middleware-next")).toBe("1");
+      expect(response?.headers.get("cache-control")).toBe("private, no-store");
+      expect(response?.headers.get("cloudflare-cdn-cache-control")).toBeNull();
+      expect(response?.headers.get("x-robots-tag")).toBe("noindex, follow");
+    }
+    const alias = visit("https://www.ringtoz.com/api/pricing");
+    expect(alias?.status).toBe(301);
+    expect(alias?.headers.get("location")).toBe("https://ringtoz.com/api/pricing");
+  });
+
   it("serves the IndexNow key file only when the key is configured", () => {
     expect(resolveMarketingRoute("/abc123.txt", "abc123")).toEqual({ kind: "page", locale: "en", internalPath: "/site/en/indexnow-key.txt" });
     expect(resolveMarketingRoute("/abc123.txt")).toEqual({ kind: "asset" });

@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 
-import { THIRD_PARTY_ORIGIN, THIRD_PARTY_PORT, TWILIO_LOOKUP_VOIP_NUMBER, TWILIO_VERIFY_CODE } from "./full-stack-environment";
+import { POLAR_EXTRA_NUMBERS_PRODUCT_ID, THIRD_PARTY_ORIGIN, THIRD_PARTY_PORT, TWILIO_LOOKUP_VOIP_NUMBER, TWILIO_VERIFY_CODE } from "./full-stack-environment";
 
 // Local stand-ins for the carriers, Calendly, Firecrawl and the embedding
 // provider. carrier-redirect.mjs points the carrier SDKs here, and the
@@ -292,7 +292,42 @@ export async function startThirdParties(): Promise<ThirdParties> {
     const body = raw ? JSON.parse(raw) as Record<string, unknown> : {};
     if (path === "/v1/checkouts/" && request.method === "POST") {
       polar.checkouts.push(body);
-      return send(response, 201, { id: `checkout_${randomUUID()}`, url: body.success_url });
+      return send(response, 201, {
+        id: `checkout_${randomUUID()}`,
+        url: body.success_url,
+        ...(typeof body.currency === "string" ? { currency: body.currency } : {}),
+      });
+    }
+    const product = /^\/v1\/products\/([^/]+)$/.exec(path);
+    if (product && request.method === "GET") {
+      const id = decodeURIComponent(product[1]!);
+      const currencies = ["usd", "gbp", "eur", "cad", "aud", "jpy"];
+      const prices = id === POLAR_EXTRA_NUMBERS_PRODUCT_ID
+        ? currencies.map((currency) => ({
+            id: `price_${id}_${currency}`,
+            price_currency: currency,
+            amount_type: "metered_unit",
+            meter_id: "mtr_extra_numbers",
+            meter: { id: "mtr_extra_numbers", name: "billing.extra_numbers" },
+            unit_amount: 1,
+            tax_behavior: "exclusive",
+          }))
+        : currencies.map((currency) => ({
+            id: `price_${id}_${currency}`,
+            price_currency: currency,
+            amount_type: "fixed",
+            price_amount: currency === "jpy" ? 4500 : 2900,
+            tax_behavior: "exclusive",
+          }));
+      return send(response, 200, {
+        id,
+        name: id,
+        is_recurring: true,
+        is_archived: false,
+        recurring_interval: id.endsWith("-annual") ? "year" : "month",
+        recurring_interval_count: 1,
+        prices,
+      });
     }
     if (path === "/v1/events/ingest" && request.method === "POST") {
       polar.events.push(...((body.events as Array<Record<string, unknown>> | undefined) ?? []));

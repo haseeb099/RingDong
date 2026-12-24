@@ -48,10 +48,10 @@ export function splitMarketingPath(pathname: string): { locale: SupportedLocale;
   return { locale: DEFAULT_LOCALE, rest: pathname };
 }
 
-/** Pages end in a slash; files keep their exact path. */
+/** Pages end in a slash; files and API endpoints keep their exact path. */
 export function canonicalMarketingPathname(pathname: string): string {
   if (pathname === "" || pathname === "/") return "/";
-  if (pathname.endsWith("/") || hasFileExtension(pathname)) return pathname;
+  if (pathname === "/api/pricing" || pathname.endsWith("/") || hasFileExtension(pathname)) return pathname;
   return `${pathname}/`;
 }
 
@@ -78,8 +78,8 @@ export type MarketingRoute =
  * Paths that match nothing generated are left to public/ as static files.
  */
 export function resolveMarketingRoute(pathname: string, indexNowKey?: string): MarketingRoute {
-  // Next.js's own files and dev tools (HMR, stack frames) serve every host as they are.
-  if (pathname.startsWith("/_next/") || pathname.startsWith("/__nextjs")) return { kind: "asset" };
+  // Next.js's own files, dev tools (HMR, stack frames), and the currency endpoint serve as they are.
+  if (pathname.startsWith("/_next/") || pathname.startsWith("/__nextjs") || pathname === "/api/pricing") return { kind: "asset" };
   const { locale, rest } = splitMarketingPath(pathname);
   const base = `${MARKETING_ROUTE_PREFIX}/${locale}`;
 

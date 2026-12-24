@@ -21,12 +21,43 @@ async function openSite(page: Page, path: string) {
 }
 
 test("a signed-out visitor keeps Log in and Try for free", async ({ page }) => {
+  const hydrationIssues: string[] = [];
+  page.on("console", (msg) => {
+    if ((msg.type() === "error" || msg.type() === "warning") && /hydration|mismatch|linearGradient|script tag while rendering/i.test(msg.text())) {
+      hydrationIssues.push(msg.text());
+    }
+  });
   const checked = await openSite(page, "/");
   expect(await checked.json()).toEqual({ signedIn: false });
   const header = page.locator("header.site-header");
   await expect(header.getByRole("link", { name: "Log in" })).toBeVisible();
   await expect(header.getByRole("link", { name: "Try for free" })).toBeVisible();
   await expect(header.getByRole("link", { name: "Dashboard" })).toHaveCount(0);
+  expect(hydrationIssues).toEqual([]);
+});
+
+test("pricing on the marketing host resolves regional currency through /api/pricing", async ({ browser }) => {
+  const context = await browser.newContext({
+    timezoneId: "America/New_York",
+    locale: "en-US",
+  });
+  try {
+    const page = await context.newPage();
+    await page.route(`${site}/api/pricing`, (route) =>
+      route.continue({
+        headers: { ...route.request().headers(), "cf-ipcountry": "GB" },
+      }),
+    );
+    const pricingApi = page.waitForResponse((response) => response.url() === `${site}/api/pricing`);
+    await openSite(page, "/pricing/");
+    const apiResponse = await pricingApi;
+    expect(apiResponse.status()).toBe(200);
+    expect(apiResponse.headers()["cache-control"]).toBe("private, no-store");
+    expect((await apiResponse.json()).selectedCurrency).toBe("GBP");
+    await expect(page.getByText(/£/).first()).toBeVisible();
+  } finally {
+    await context.close();
+  }
 });
 
 test("the Product menu opens the features index, and a feature card opens its page", async ({ page }) => {
