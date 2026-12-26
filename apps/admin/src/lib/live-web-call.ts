@@ -35,7 +35,7 @@ export function verifyLiveSessionEndToken(sessionId: string, token: string): boo
 
 /** Everything a browser can send to start a GPT-Live call. */
 export type LiveWebCallRequest = {
-  sdp: string;
+  sdp?: string;
   widgetId: string;
   businessSlug?: string;
   visitorId?: string;
@@ -87,7 +87,7 @@ export function publicCallCorsHeaders(origin: string | null): Record<string, str
   if (!origin || !allowedPublicOrigins().includes(normalizeOrigin(origin))) return {};
   return {
     "access-control-allow-origin": normalizeOrigin(origin),
-    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type",
     "access-control-max-age": "600",
     vary: "origin",

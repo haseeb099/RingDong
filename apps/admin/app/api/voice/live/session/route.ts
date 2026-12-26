@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { buildGeminiLiveInstructions } from "@lobbystack/agent-core/instructions";
 import { buildBrowserSessionConfig } from "@lobbystack/agent-core/live/session";
 import { withCallLanguage } from "@lobbystack/agent-core/live/callLanguage";
 import { businessHasPhoneNumber, checkWebCallRoom, recordBrowserCallRefused, finishLiveCall, getBusinessSnapshotForAgent, getWebVoiceBillingAllowance, recordProspectDemoCallError, recordProspectDemoCallStarted, recordVoiceSnapshotLoaded, startLiveWebCall } from "@lobbystack/domain";
@@ -7,6 +8,8 @@ import { isUuid, runtimeLocales, snapshotWithSpokenOpening, type RuntimeLocale }
 import { asApiResponse, readJson } from "@/lib/api-helpers";
 import { browserCallAllowedForRequest, coveredBrowserCall } from "@/lib/browser-call-country";
 import { createWorkerDomainContext } from "@/lib/domain-context";
+import { GEMINI_LIVE_CALL_PROVIDER, geminiLiveBrowserConfig, liveVoiceProvider } from "@/lib/live-voice-provider";
+import { geminiSpeechLanguage, rememberGeminiLiveCall, startGeminiLiveBrowserSession } from "@/lib/gemini-live";
 import { attachWorkerToLiveSession, endLiveBrowserSession, getLiveClient, requireLivePrototype } from "@/lib/live-prototype";
 import { LIVE_WEB_CALL_WIDGET_IDS, liveSessionEndToken, publicCallCorsHeaders, resolveLiveWebCallAccess, type LiveWebCallRequest } from "@/lib/live-web-call";
 import { requestIpHash } from "@/lib/widget-keys";
@@ -27,13 +30,13 @@ function parse(body: unknown): LiveWebCallRequest | undefined {
   // An SDP must keep its trailing line break, so it is never trimmed.
   const sdp = typeof value.sdp === "string" && value.sdp.trim() && value.sdp.length <= MAX_SDP_BYTES ? value.sdp : undefined;
   const widgetId = text("widgetId", 128);
-  if (!sdp || !widgetId || !(LIVE_WEB_CALL_WIDGET_IDS as readonly string[]).includes(widgetId)) return undefined;
+  if (!widgetId || !(LIVE_WEB_CALL_WIDGET_IDS as readonly string[]).includes(widgetId)) return undefined;
   const agentId = text("agentId", 64);
   if (agentId && !isUuid(agentId)) return undefined;
   // Only the landing site's demo lets a visitor choose the language the agent speaks.
   const language = widgetId === "ringtoz-landing" ? (runtimeLocales as readonly string[]).find((locale) => locale === value.language) as RuntimeLocale | undefined : undefined;
-  const optional = { language, businessSlug: text("businessSlug", 128), visitorId: text("visitorId", 128), pageUrl: text("pageUrl"), prospectDemoToken: text("prospectDemoToken", 512), agentId };
-  return { sdp, widgetId, ...Object.fromEntries(Object.entries(optional).filter(([, entry]) => entry !== undefined)) };
+  const optional = { sdp, language, businessSlug: text("businessSlug", 128), visitorId: text("visitorId", 128), pageUrl: text("pageUrl"), prospectDemoToken: text("prospectDemoToken", 512), agentId };
+  return { widgetId, ...Object.fromEntries(Object.entries(optional).filter(([, entry]) => entry !== undefined)) };
 }
 
 /**
@@ -71,6 +74,20 @@ export async function OPTIONS(request: Request) {
   return new NextResponse(null, { status: 204, headers: publicCallCorsHeaders(request.headers.get("origin")) });
 }
 
+/** Tells the browser which live voice provider this deployment is using. */
+export async function GET(request: Request) {
+  const cors = publicCallCorsHeaders(request.headers.get("origin"));
+  try {
+    requireLivePrototype();
+    const gemini = geminiLiveBrowserConfig();
+    return NextResponse.json({ provider: liveVoiceProvider(), ...(gemini ? gemini : {}) }, { headers: { ...cors, "cache-control": "private, no-store" } });
+  } catch (error) {
+    const response = asApiResponse(error);
+    for (const [name, value] of Object.entries(cors)) response.headers.set(name, value);
+    return response;
+  }
+}
+
 /**
  * Starts a browser call on GPT-Live: dashboard test calls, the website
  * widget, prospect demos and the landing site demo. The browser sends its
@@ -84,6 +101,8 @@ export async function POST(request: Request) {
     requireLivePrototype();
     const body = parse(await readJson(request));
     if (!body) return denied(400, "invalid_request", cors);
+    const geminiConfig = liveVoiceProvider() === "gemini" ? geminiLiveBrowserConfig() : undefined;
+    if ((!geminiConfig || geminiConfig.transport === "webrtc") && !body.sdp) return denied(400, "invalid_request", cors);
     const timing = createServerTiming();
     const access = await resolveLiveWebCallAccess(request, body);
     timing.mark("access");
@@ -133,12 +152,14 @@ export async function POST(request: Request) {
       if (!allowed) return await refusedForCountry(domain, { businessId: access.businessId, call: covered, country }, cors);
     }
     // Telemetry only; the call doesn't wait for it.
-    void Promise.resolve(recordVoiceSnapshotLoaded(domain, { businessId: access.businessId, channel: "web_voice", provider: "openai_live" })).catch(() => undefined);
+    void Promise.resolve(recordVoiceSnapshotLoaded(domain, { businessId: access.businessId, channel: "web_voice", provider: liveVoiceProvider() === "gemini" ? GEMINI_LIVE_CALL_PROVIDER : "openai_live" })).catch(() => undefined);
 
-    const client = getLiveClient();
-    const live = await client.live.create({ session: buildBrowserSessionConfig(snapshot), transport: { type: "webrtc", sdp: body.sdp } });
-    timing.mark("openai");
-    const sessionId = live.session.id;
+    const gemini = liveVoiceProvider() === "gemini";
+    const geminiLive = gemini ? await startGeminiLiveBrowserSession({ instructions: buildGeminiLiveInstructions(snapshot), ...(body.sdp ? { offerSdp: body.sdp } : {}), language: geminiSpeechLanguage(snapshot.defaultLocale) }) : undefined;
+    const openaiLive = gemini ? undefined : await getLiveClient().live.create({ session: buildBrowserSessionConfig(snapshot), transport: { type: "webrtc", sdp: body.sdp! } });
+    timing.mark(gemini ? "gemini" : "openai");
+    const sessionId = geminiLive?.sessionId ?? openaiLive!.session.id;
+    const answerSdp = geminiLive && geminiLive.transport === "webrtc" ? geminiLive.answerSdp : openaiLive?.transport.sdp;
     let callId: string | undefined;
     try {
       const call = await startLiveWebCall(domain, {
@@ -148,6 +169,7 @@ export async function POST(request: Request) {
         billable: access.billable,
         limitCallsAtOnce,
         notifyCallsAtLimit,
+        ...(geminiLive ? { provider: GEMINI_LIVE_CALL_PROVIDER, liveModel: geminiLive.model } : {}),
         ...(access.agentId ? { agentId: access.agentId } : {}),
         ...(maxDurationMs ? { maxDurationMs } : {}),
         ...(access.prospectDemoId ? { sessionPurpose: "prospect_demo", prospectDemoId: access.prospectDemoId } : {}),
@@ -157,31 +179,47 @@ export async function POST(request: Request) {
       });
       callId = call.callId;
       timing.mark("record");
-      await Promise.all([
-        access.prospectDemoId ? recordProspectDemoCallStarted(domain, { businessId: access.businessId, prospectDemoId: access.prospectDemoId, callId, channel: "web_voice", provider: "openai_live" }) : undefined,
-        attachWorkerToLiveSession({
-          sessionId,
-          businessId: access.businessId,
-          callId,
-          ...(call.conversationId ? { conversationId: call.conversationId } : {}),
-          channel: "web_voice",
-          ...(call.agentId ? { agentId: call.agentId } : {}),
-          ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}),
-          ...(access.prospectDemoId ? { intakeOnly: true } : {}),
-          ...(body.language ? { language: body.language } : {}),
-        }),
-      ]);
+      if (gemini) {
+        rememberGeminiLiveCall(sessionId, { businessId: access.businessId, callId, ...(call.conversationId ? { conversationId: call.conversationId } : {}), ...(call.agentId ? { agentId: call.agentId } : {}), ...(access.prospectDemoId ? { intakeOnly: true } : {}), language: snapshot.defaultLocale });
+        if (access.prospectDemoId) await recordProspectDemoCallStarted(domain, { businessId: access.businessId, prospectDemoId: access.prospectDemoId, callId, channel: "web_voice", provider: GEMINI_LIVE_CALL_PROVIDER });
+      } else {
+        await Promise.all([
+          access.prospectDemoId ? recordProspectDemoCallStarted(domain, { businessId: access.businessId, prospectDemoId: access.prospectDemoId, callId, channel: "web_voice", provider: "openai_live" }) : undefined,
+          attachWorkerToLiveSession({
+            sessionId,
+            businessId: access.businessId,
+            callId,
+            ...(call.conversationId ? { conversationId: call.conversationId } : {}),
+            channel: "web_voice",
+            ...(call.agentId ? { agentId: call.agentId } : {}),
+            ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}),
+            ...(access.prospectDemoId ? { intakeOnly: true } : {}),
+            ...(body.language ? { language: body.language } : {}),
+          }),
+        ]);
+      }
       timing.mark("attach");
-      return NextResponse.json({ sessionId, endToken: liveSessionEndToken(sessionId), sdp: live.transport.sdp, agentGreets: Boolean(snapshot.greeting?.trim()), ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}) }, { status: 201, headers: { ...cors, "server-timing": timing.header() } });
+      return NextResponse.json({
+        sessionId,
+        endToken: liveSessionEndToken(sessionId),
+        ...(answerSdp ? { sdp: answerSdp } : {}),
+        provider: gemini ? "gemini" : "openai",
+        ...(geminiLive?.transport === "bidi" ? { transport: "bidi", token: geminiLive.token, wsUrl: geminiLive.wsUrl, setup: geminiLive.setup, model: geminiLive.model } : {}),
+        ...(geminiLive?.transport === "webrtc" ? { transport: "webrtc", model: geminiLive.model } : {}),
+        agentGreets: Boolean(snapshot.greeting?.trim()),
+        ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}),
+      }, { status: 201, headers: { ...cors, "server-timing": timing.header() } });
     } catch (error) {
-      // The session exists at OpenAI; end it so nothing talks or bills without us.
+      // The session exists at the provider; end it so nothing talks or bills without us.
       // The worker may be the reason the start failed, so OpenAI's own hangup
       // is the fallback.
-      await endLiveBrowserSession(sessionId)
-        .catch(() => client.live.sessions.hangup(sessionId))
-        .catch((endError: unknown) => console.error("[live] couldn't end a browser session after a failed start", endError instanceof Error ? endError.message : endError));
+      if (!gemini) {
+        await endLiveBrowserSession(sessionId)
+          .catch(() => getLiveClient().live.sessions.hangup(sessionId))
+          .catch((endError: unknown) => console.error("[live] couldn't end a browser session after a failed start", endError instanceof Error ? endError.message : endError));
+      }
       // OpenAI bills 15 seconds for creating a WebRTC session, even one that never starts.
-      if (callId) await finishLiveCall(domain, { businessId: access.businessId, callId, seconds: WEBRTC_CREATION_SECONDS, measuredSeconds: 0, end: "setup_failed", channel: "web_voice" }).catch(() => undefined);
+      if (callId) await finishLiveCall(domain, { businessId: access.businessId, callId, seconds: gemini ? 0 : WEBRTC_CREATION_SECONDS, measuredSeconds: 0, end: "setup_failed", channel: "web_voice" }).catch(() => undefined);
       if (access.prospectDemoId) await recordProspectDemoCallError(domain, { businessId: access.businessId, prospectDemoId: access.prospectDemoId, ...(callId ? { callId } : {}), reason: "web_call_start_failed" }).catch(() => undefined);
       const code = typeof error === "object" && error !== null && "code" in error && typeof error.code === "string" ? error.code : undefined;
       if (code === "voice_limit_reached") return denied(402, code, cors);

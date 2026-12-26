@@ -4,7 +4,7 @@ import { createElement, useEffect } from "react";
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { AGENT_SPEECH_WAIT_MS, appendTranscriptDelta, DISCONNECT_GRACE_MS, getWebVoiceErrorKey, readSessionClosedReason, readTranscriptDelta, useWebVoiceCall } from "./useWebVoiceCall";
+import { AGENT_SPEECH_WAIT_MS, appendTranscriptDelta, DISCONNECT_GRACE_MS, getWebVoiceErrorKey, readGeminiLiveClosedReason, readSessionClosedReason, readTranscriptDelta, useWebVoiceCall } from "./useWebVoiceCall";
 
 type HookControls = ReturnType<typeof useWebVoiceCall>;
 
@@ -172,6 +172,13 @@ describe("live captions", () => {
     expect(readTranscriptDelta(JSON.stringify({ type: "session.commentary.appended", delta: "_transcript.delta" }))).toBeUndefined();
     expect(readTranscriptDelta("session.input_transcript.delta")).toBeUndefined();
     expect(readTranscriptDelta(new ArrayBuffer(8))).toBeUndefined();
+  });
+
+  it("reads Gemini Live transcript deltas and close events", () => {
+    expect(readTranscriptDelta(JSON.stringify({ event_type: "output.transcript.delta", source: "user", text: "hello" }))).toEqual({ speaker: "caller", delta: "hello" });
+    expect(readTranscriptDelta(JSON.stringify({ event_type: "output.transcript.delta", source: "model", text: "hi", transcription_type: "interim" }))).toBeUndefined();
+    expect(readGeminiLiveClosedReason(JSON.stringify({ event_type: "interaction.completed" }))).toBe("completed");
+    expect(readGeminiLiveClosedReason(JSON.stringify({ event_type: "interaction.status_update", status: "in_progress" }))).toBeUndefined();
   });
 
   it("grows the current speaker's turn and ignores a blank delta from the other speaker", () => {

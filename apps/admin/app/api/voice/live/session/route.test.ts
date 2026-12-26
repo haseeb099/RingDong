@@ -17,6 +17,9 @@ const mocks = vi.hoisted(() => ({
   hangup: vi.fn(),
   openaiHangup: vi.fn(async () => undefined),
   recordBrowserCallRefused: vi.fn(),
+  provider: vi.fn(() => "openai" as "openai" | "gemini"),
+  geminiStart: vi.fn(),
+  rememberGemini: vi.fn(),
 }));
 
 vi.mock("@lobbystack/domain", async (original) => ({
@@ -41,7 +44,9 @@ vi.mock("@/lib/live-prototype", () => ({
   endLiveBrowserSession: mocks.hangup,
   getLiveClient: () => ({ live: { create: mocks.create, sessions: { hangup: mocks.openaiHangup } } }),
 }));
-import { POST } from "./route";
+vi.mock("@/lib/live-voice-provider", () => ({ liveVoiceProvider: mocks.provider, GEMINI_LIVE_CALL_PROVIDER: "gemini_live", geminiLiveBrowserConfig: () => mocks.provider() === "gemini" ? { model: "gemini-live-duplex-1", transport: "webrtc" } : undefined }));
+vi.mock("@/lib/gemini-live", () => ({ startGeminiLiveBrowserSession: mocks.geminiStart, rememberGeminiLiveCall: mocks.rememberGemini, geminiSpeechLanguage: (locale: string | undefined) => locale === "fr" ? "fr-FR" : "en-US" }));
+import { GET, POST } from "./route";
 
 const snapshot = { ...demoSnapshot, businessId: "biz_1", greeting: "Hi", contactChannels: { phoneNumber: "+15815020392" } };
 
@@ -62,6 +67,8 @@ beforeEach(() => {
   mocks.recordProspectDemoCallError.mockResolvedValue(undefined);
   mocks.recordProspectDemoCallStarted.mockResolvedValue(undefined);
   mocks.attach.mockResolvedValue(undefined);
+  mocks.provider.mockReturnValue("openai");
+  mocks.geminiStart.mockResolvedValue({ transport: "webrtc", sessionId: "gemini_1", answerSdp: "gemini-answer", model: "gemini-live-duplex-1" });
 });
 
 describe("POST /api/voice/live/session", () => {
@@ -362,5 +369,29 @@ describe("POST /api/voice/live/session", () => {
       mocks.snapshot.mockResolvedValue(snapshot);
       expect((await start("ringtoz-dashboard-test-call", {}, from("BD"))).status).toBe(201);
     });
+  });
+});
+
+describe("GET /api/voice/live/session", () => {
+  it("tells the browser which live voice provider is active", async () => {
+    mocks.provider.mockReturnValue("gemini");
+    const response = await GET(new Request("https://admin.ringtoz.test/api/voice/live/session"));
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ provider: "gemini", model: "gemini-live-duplex-1", transport: "webrtc" });
+  });
+});
+
+describe("POST /api/voice/live/session with Gemini Live", () => {
+  it("starts a Gemini session and skips the GPT-Live worker", async () => {
+    mocks.provider.mockReturnValue("gemini");
+    mocks.access.mockResolvedValue({ businessId: "biz_1", origin: "https://admin.ringtoz.test", widgetId: "ringtoz-dashboard-test-call", dashboardTestCall: true, billable: true });
+    const response = await start("ringtoz-dashboard-test-call");
+    expect(response.status).toBe(201);
+    await expect(response.json()).resolves.toMatchObject({ sessionId: "gemini_1", sdp: "gemini-answer", provider: "gemini" });
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.attach).not.toHaveBeenCalled();
+    expect(mocks.geminiStart).toHaveBeenCalledWith(expect.objectContaining({ offerSdp: "v=0\r\n", language: "en-US" }));
+    expect(mocks.startLiveWebCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ sessionId: "gemini_1", provider: "gemini_live", liveModel: "gemini-live-duplex-1" }));
+    expect(mocks.rememberGemini).toHaveBeenCalledWith("gemini_1", expect.objectContaining({ businessId: "biz_1", callId: "call_1" }));
   });
 });
