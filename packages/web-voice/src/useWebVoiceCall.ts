@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { consultGeminiReceptionist, geminiFunctionResultMessage, readGeminiFunctionCall, startGeminiBidiBrowserCall } from "./geminiBidiCall";
+
 export type WebVoiceWidgetStatus =
   | "idle"
   | "requesting_microphone"
@@ -217,12 +219,30 @@ type TranscriptDelta = { speaker: WebVoiceTranscriptTurn["speaker"]; delta: stri
  * render in this browser; they are never sent anywhere, including telemetry.
  */
 export function readTranscriptDelta(data: unknown): TranscriptDelta | undefined {
-  if (typeof data !== "string" || !data.includes("_transcript.delta")) return undefined;
+  if (typeof data !== "string" || !data.includes("_transcript.delta") && !data.includes("output.transcript.delta")) return undefined;
   try {
-    const event = JSON.parse(data) as { type?: unknown; delta?: unknown } | null;
-    if (typeof event?.delta !== "string" || !event.delta) return undefined;
-    if (event.type === "session.input_transcript.delta") return { speaker: "caller", delta: event.delta };
-    if (event.type === "session.output_transcript.delta") return { speaker: "assistant", delta: event.delta };
+    const event = JSON.parse(data) as { type?: unknown; event_type?: unknown; delta?: unknown; text?: unknown; source?: unknown; transcription_type?: unknown } | null;
+    if (event?.type === "session.input_transcript.delta" && typeof event.delta === "string" && event.delta) return { speaker: "caller", delta: event.delta };
+    if (event?.type === "session.output_transcript.delta" && typeof event.delta === "string" && event.delta) return { speaker: "assistant", delta: event.delta };
+    if (event?.event_type === "output.transcript.delta" && event.transcription_type !== "interim" && typeof event.text === "string" && event.text) {
+      return { speaker: event.source === "user" ? "caller" : "assistant", delta: event.text };
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Gemini Live ends a browser call with interaction.completed or interaction.cancelled. */
+export function readGeminiLiveClosedReason(data: unknown): string | undefined {
+  if (typeof data !== "string" || (!data.includes("interaction.completed") && !data.includes("interaction.cancelled") && !data.includes("interaction.status_update"))) return undefined;
+  try {
+    const event = JSON.parse(data) as { event_type?: unknown; status?: unknown } | null;
+    if (event?.event_type === "interaction.completed") return "completed";
+    if (event?.event_type === "interaction.cancelled") return "cancelled";
+    if (event?.event_type === "interaction.status_update" && (event.status === "completed" || event.status === "cancelled" || event.status === "failed")) {
+      return typeof event.status === "string" ? event.status : "completed";
+    }
     return undefined;
   } catch {
     return undefined;
@@ -302,6 +322,8 @@ export function useWebVoiceCall({
   const localStreamRef = useRef<MediaStream | null>(null);
   const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
   const sessionRef = useRef<StartedSession | null>(null);
+  const geminiCallRef = useRef(false);
+  const geminiBidiRef = useRef<{ close: () => void; setMuted: (muted: boolean) => void } | null>(null);
   // Bumped when a call ends, so a start still in flight knows to stand down.
   const startCallAttemptRef = useRef(0);
   const disconnectTimerRef = useRef<number | undefined>(undefined);
@@ -341,6 +363,19 @@ export function useWebVoiceCall({
     const channel = eventsChannelRef.current;
     const session = sessionRef.current;
     sessionRef.current = null;
+    if (geminiCallRef.current) {
+      let sent = false;
+      if (channel?.readyState === "open") {
+        try {
+          channel.send(JSON.stringify({ event_type: "interaction.complete" }));
+          sent = true;
+        } catch {
+          // Fall back to the server below.
+        }
+      }
+      if (session) requestSessionEnd(endpoint, session);
+      return sent;
+    }
     if (channel?.readyState === "open") {
       try {
         channel.send(JSON.stringify({ type: "session.close" }));
@@ -388,6 +423,9 @@ export function useWebVoiceCall({
     eventsChannelRef.current = null;
     peerConnectionRef.current?.close();
     peerConnectionRef.current = null;
+    geminiCallRef.current = false;
+    geminiBidiRef.current?.close();
+    geminiBidiRef.current = null;
     if (remoteAudioRef.current) {
       remoteAudioRef.current.srcObject = null;
     }
@@ -484,10 +522,6 @@ export function useWebVoiceCall({
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error("This browser does not support microphone calls.");
       }
-      if (typeof RTCPeerConnection === "undefined") {
-        throw new Error("This browser does not support live voice calls.");
-      }
-
       localStream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
@@ -506,14 +540,80 @@ export function useWebVoiceCall({
       }
       setStatus("connecting");
       const visitorId = getVisitorId();
+      const providerResponse = await fetchWithTimeout(endpoint, {
+        method: "GET",
+        headers: { ...(getHeaders ? getHeaders() : {}) },
+      }).catch(() => null);
+      const providerPayload = providerResponse?.ok
+        ? await providerResponse.json().catch(() => null) as { provider?: unknown; transport?: unknown } | null
+        : null;
+      const gemini = providerPayload?.provider === "gemini";
+      const geminiBidi = gemini && providerPayload?.transport === "bidi";
+      geminiCallRef.current = gemini;
+      if (attemptId !== startCallAttemptRef.current) {
+        stopAttemptResources();
+        return;
+      }
+
+      if (geminiBidi) {
+        const visitor = visitorId;
+        const response = await fetchWithTimeout(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...(getHeaders ? getHeaders() : {}) },
+          body: JSON.stringify({
+            businessSlug,
+            widgetId,
+            visitorId: visitor,
+            ...(getStartPayload ? await getStartPayload() : {}),
+            pageUrl: `${window.location.origin}${window.location.pathname}`,
+          }),
+        }, 30_000);
+        if (!response.ok) {
+          const detail = await response.json().then((body: unknown) => typeof body === "object" && body && "code" in body && typeof body.code === "string" ? body.code : null).catch(() => null);
+          throw new Error(detail ?? "The AI receptionist is unavailable right now.");
+        }
+        const payload = await response.json() as StartedSession & { wsUrl?: string; setup?: Record<string, unknown>; agentGreets?: boolean };
+        if (!payload.wsUrl || !payload.setup) throw new Error("The AI receptionist is unavailable right now.");
+        const session = { sessionId: payload.sessionId, endToken: payload.endToken };
+        sessionRef.current = session;
+        const bidi = await startGeminiBidiBrowserCall({
+          stream,
+          session: { ...session, wsUrl: payload.wsUrl, setup: payload.setup },
+          endpoint,
+          onTranscript: (speaker, text) => setTranscript((turns) => appendTranscriptDelta(turns, { speaker, delta: text })),
+          onSpeaking: () => {
+            setPeerConnected(true);
+            setStatus("connected");
+          },
+          onClosed: () => {
+            requestSessionEnd(endpoint, session);
+            cleanup();
+            setStatus("ended");
+          },
+          onError: () => {
+            setStatus("error");
+            setErrorKey("connectionDropped");
+          },
+        });
+        geminiBidiRef.current = bidi;
+        emit("session_created", { sessionId: payload.sessionId });
+        if (payload.agentGreets === false) {
+          setPeerConnected(true);
+          setStatus("connected");
+        }
+        return;
+      }
+
+      if (typeof RTCPeerConnection === "undefined") {
+        throw new Error("This browser does not support live voice calls.");
+      }
 
       const connection = new RTCPeerConnection();
       peerConnection = connection;
       peerConnectionRef.current = connection;
       stream.getAudioTracks().forEach((track) => connection.addTrack(track, stream));
-      // GPT-Live reads client events from this channel; we only ever send
-      // session.close, and only read session.closed and the transcript deltas.
-      const eventsChannel = connection.createDataChannel("oai-events");
+      // GPT-Live reads client events from oai-events. Gemini Live uses events.
+      const eventsChannel = connection.createDataChannel(gemini ? "events" : "oai-events");
       eventsChannelRef.current = eventsChannel;
       // Ignore events from a call this hook has already torn down.
       const isCurrentCall = () => peerConnectionRef.current === connection;
@@ -571,10 +671,21 @@ export function useWebVoiceCall({
           if (caption.delta.trim()) markAgentSpeaking();
           return;
         }
-        const reason = readSessionClosedReason(event.data);
+        const toolCall = gemini ? readGeminiFunctionCall(event.data) : undefined;
+        const toolSession = sessionRef.current;
+        if (toolCall && toolSession) {
+          void consultGeminiReceptionist(endpoint, toolSession, toolCall.request).then((result) => {
+            if (eventsChannel.readyState === "open") eventsChannel.send(geminiFunctionResultMessage(toolCall, result.answer));
+          });
+          return;
+        }
+        const reason = gemini ? readGeminiLiveClosedReason(event.data) : readSessionClosedReason(event.data);
         if (reason === undefined) return;
-        // The session is already closed at OpenAI, so there is nothing to end.
+        // The session is already closed at the provider. Gemini still needs the
+        // server to finish the call record, because no worker is attached.
+        const openSession = sessionRef.current;
         sessionRef.current = null;
+        if (gemini && openSession) requestSessionEnd(endpoint, openSession);
         // The caller ended the call and was waiting for this confirmation.
         if (closingRef.current) {
           closingRef.current();
@@ -687,7 +798,7 @@ export function useWebVoiceCall({
           sdp: connection.localDescription?.sdp ?? offer.sdp,
           pageUrl: `${window.location.origin}${window.location.pathname}`,
         }),
-      });
+      }, 30_000);
 
       if (!response.ok) {
         const detail = await response
@@ -710,7 +821,8 @@ export function useWebVoiceCall({
         );
       }
 
-      const payload = (await response.json()) as StartedSession & { sdp: string; agentGreets?: boolean };
+      const payload = (await response.json()) as StartedSession & { sdp: string; agentGreets?: boolean; provider?: string };
+      if (payload.provider === "gemini") geminiCallRef.current = true;
       const session = { sessionId: payload.sessionId, endToken: payload.endToken };
       if (attemptId !== startCallAttemptRef.current) {
         stopAttemptResources();
