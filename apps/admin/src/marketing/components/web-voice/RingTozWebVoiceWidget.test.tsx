@@ -191,7 +191,12 @@ describe("landing hero voice demo start failures", () => {
     render(<RINGTOZHeroVoiceDemo locale="en" />)
     // The page asks whether it can call first; the start request is the one that fails.
     const start = await screen.findByRole("button", { name: "Start call" })
-    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ code: "web_voice_rate_limited", error: "The call couldn't start." }), { status: 429, headers: { "content-type": "application/json" } }))
+    vi.mocked(fetch).mockImplementation(async (input, init) =>
+      String(input).includes("/api/voice/live/session") && init?.method === "GET"
+        ? Response.json({ provider: "openai" })
+        : String(input).includes("/api/voice/live/session")
+          ? new Response(JSON.stringify({ code: "web_voice_rate_limited", error: "The call couldn't start." }), { status: 429, headers: { "content-type": "application/json" } })
+          : Response.json({ available: true }))
     fireEvent.click(start)
     expect(await screen.findByText("You've reached the demo limit for now. Try again in an hour.", { selector: "[data-sonner-toast] *" })).toBeTruthy()
   })
@@ -200,7 +205,12 @@ describe("landing hero voice demo start failures", () => {
     render(<RINGTOZHeroVoiceDemo locale="fr" />)
     // The page asks whether it can call first; the start request is the one that fails.
     const start = await screen.findByRole("button", { name: "Lancer l’appel" })
-    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ code: "web_voice_rate_limited" }), { status: 429, headers: { "content-type": "application/json" } }))
+    vi.mocked(fetch).mockImplementation(async (input, init) =>
+      String(input).includes("/api/voice/live/session") && init?.method === "GET"
+        ? Response.json({ provider: "openai" })
+        : String(input).includes("/api/voice/live/session")
+          ? new Response(JSON.stringify({ code: "web_voice_rate_limited" }), { status: 429, headers: { "content-type": "application/json" } })
+          : Response.json({ available: true }))
     fireEvent.click(start)
     expect(await screen.findByText("Vous avez atteint la limite de la démo. Réessayez dans une heure.", { selector: "[data-sonner-toast] *" })).toBeTruthy()
   })

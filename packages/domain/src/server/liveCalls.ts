@@ -68,18 +68,18 @@ const DISPOSITIONS: Record<LiveCallEnd, string> = {
  * delivery, from the call's first delivery. Omit `from` when the caller
  * withheld their number.
  */
-export async function startLivePhoneCall(context: DomainContext, input: { businessId: string; sessionId: string; from?: string | undefined; to: string; carrierCallId?: string | undefined; sipCallId?: string | undefined }) {
+export async function startLivePhoneCall(context: DomainContext, input: { businessId: string; sessionId: string; from?: string | undefined; to: string; carrierCallId?: string | undefined; sipCallId?: string | undefined; provider?: string; liveModel?: string }) {
   const call = await startCall(context, {
     ...(input.carrierCallId ? { carrierCallId: input.carrierCallId } : {}),
     ...(input.sipCallId ? { sipCallId: input.sipCallId } : {}),
     businessId: input.businessId,
-    provider: LIVE_CALL_PROVIDER,
+    provider: input.provider ?? LIVE_CALL_PROVIDER,
     providerCallId: input.sessionId,
     from: input.from,
     to: input.to,
     transport: "voice",
     gatewaySessionId: input.sessionId,
-    liveModel: LIVE_MODEL,
+    liveModel: input.liveModel ?? LIVE_MODEL,
   });
   const maxDurationMs = call.reservedSeconds === undefined ? undefined : Math.min(MAX_PHONE_CALL_MS, Math.floor(call.reservedSeconds * 1_000));
   return { callId: call.callId, conversationId: call.conversationId, agentId: call.agentId, blocked: call.blocked, duplicate: call.duplicate, maxDurationMs };
@@ -116,17 +116,17 @@ export async function extendLiveCallReservation(context: DomainContext, input: {
  */
 export async function startLiveWebCall(
   context: DomainContext,
-  input: { businessId: string; sessionId: string; widgetId: string; billable: boolean; limitCallsAtOnce?: boolean; notifyCallsAtLimit?: boolean; maxDurationMs?: number; sessionPurpose?: string; prospectDemoId?: string; originUrl?: string; userAgent?: string; agentId?: string },
+  input: { businessId: string; sessionId: string; widgetId: string; billable: boolean; limitCallsAtOnce?: boolean; notifyCallsAtLimit?: boolean; maxDurationMs?: number; sessionPurpose?: string; prospectDemoId?: string; originUrl?: string; userAgent?: string; agentId?: string; provider?: string; liveModel?: string },
 ) {
   const call = await startCall(context, {
     businessId: input.businessId,
-    provider: LIVE_CALL_PROVIDER,
+    provider: input.provider ?? LIVE_CALL_PROVIDER,
     providerCallId: input.sessionId,
     from: "web",
     to: "web",
     transport: "web_voice",
     gatewaySessionId: input.sessionId,
-    liveModel: LIVE_MODEL,
+    liveModel: input.liveModel ?? LIVE_MODEL,
     widgetId: input.widgetId,
     billable: input.billable,
     ...(input.limitCallsAtOnce !== undefined ? { limitCallsAtOnce: input.limitCallsAtOnce } : {}),
@@ -224,7 +224,7 @@ export function transferCapJob(input: { businessId: string; callId: string; avai
  */
 export async function loadTransferredCall(context: DomainContext, input: { businessId: string; callId: string }): Promise<{ carrier: string; carrierCallId: string; providerPhoneIds: string[] } | null> {
   return await withBusinessTransaction(context.db, { businessId: input.businessId, actorType: "worker" }, async (tx) => {
-    const [call] = await tx.select({ carrier: calls.carrier, carrierCallId: calls.carrierCallId }).from(calls).where(and(eq(calls.id, input.callId), eq(calls.businessId, input.businessId), eq(calls.provider, LIVE_CALL_PROVIDER), eq(calls.transport, "voice"))).limit(1);
+    const [call] = await tx.select({ carrier: calls.carrier, carrierCallId: calls.carrierCallId }).from(calls).where(and(eq(calls.id, input.callId), eq(calls.businessId, input.businessId), eq(calls.transport, "voice"))).limit(1);
     if (!call?.carrierCallId) return null;
     const carrier = call.carrier ?? "twilio";
     // Released numbers too: the call came in on the number the business held then.
@@ -308,7 +308,8 @@ export async function finishLiveCall(context: DomainContext, input: { businessId
     ...(seconds > 0 ? {
       buildCostEvent: (liveModel: string | null) => {
         const model = liveModel ?? LEGACY_LIVE_MODEL;
-        const pricing = LIVE_PRICING.get(model);
+        const gemini = model.startsWith("gemini-");
+        const pricing = gemini ? undefined : LIVE_PRICING.get(model);
         return {
           businessId: input.businessId,
           eventKey: `voice_ai:live_session:${input.callId}`,
@@ -316,7 +317,7 @@ export async function finishLiveCall(context: DomainContext, input: { businessId
           channel,
           quantity: seconds,
           quantityUnit: "second",
-          provider: "openai",
+          provider: gemini ? "gemini" : "openai",
           model,
           operation: "live_session",
           ...(pricing ? {

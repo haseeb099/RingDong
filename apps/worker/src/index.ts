@@ -34,6 +34,7 @@ import { handleJob, type WorkerDependencies } from "./handlers";
 import { applySchemaStatus, startHealthServer, type ExtraRouteHandler, type WorkerHealthState } from "./health";
 import { startingRoutes, waitForSchema } from "./schemaWait";
 import { createLiveCallHandler, liveDrainTimeoutMs } from "./liveCalls";
+import { attachGeminiMediaStream } from "./geminiMediaStream";
 import { OutboxDispatcher } from "./outboxDispatcher";
 import { configureSchedulers, type Schedule } from "./scheduler";
 import { getWorkerSnapshotCache } from "./snapshot-cache";
@@ -175,6 +176,7 @@ async function main(): Promise<void> {
   const domain = createWorkerDomainContext({ db: database.db, snapshotCache: getWorkerSnapshotCache(), brandChanges: brandChangePublisher, smsCodeCounter: workerSmsCodeCounter, ...(embeddings ? { embeddings } : {}), ...(reranker ? { reranker } : {}) });
   const liveCalls = createLiveCallHandler({ domain, attachLock: realtime });
   routes = liveCalls.handle;
+  attachGeminiMediaStream(health, domain);
   const email = createEmailProvider();
   // Every carrier with credentials, routed by TELEPHONY_* (docs/voice/runtime.md). Malformed routing fails the boot.
   const telephony = createTelephony(process.env);

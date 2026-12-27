@@ -76,8 +76,9 @@ class FakePeerConnection {
   }
 }
 
-const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
   void input;
+  if (init?.method === "GET") return Response.json({ provider: "openai" });
   return new Response(JSON.stringify({ sessionId: "sess_1", endToken: "token_1", sdp: "answer-sdp" }), {
     status: 201,
     headers: { "content-type": "application/json" },
@@ -270,10 +271,11 @@ describe("TestWindow voice call endings", () => {
     placeCall();
     await waitFor(() => expect(FakePeerConnection.last?.setLocalDescription).toHaveBeenCalled());
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
     act(() => FakePeerConnection.last!.finishGathering("offer-sdp\na=candidate:1 1 udp 1 192.0.2.1 50000 typ host"));
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const body = JSON.parse(String((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body)) as { sdp: string };
+    await waitFor(() => expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(true));
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST") as unknown as [string, RequestInit];
+    const body = JSON.parse(String(post[1].body)) as { sdp: string };
     expect(body.sdp).toContain("a=candidate:1");
   });
 
@@ -397,7 +399,7 @@ describe("TestWindow voice call endings", () => {
 
 describe("TestWindow when the plan's calls at once are all in use", () => {
   function refuseForCallsAtOnce() {
-    fetchMock.mockImplementationOnce(async () => Response.json({ code: "concurrent_call_limit_reached" }, { status: 429 }));
+    fetchMock.mockImplementation(async (_input, init) => init?.method === "GET" ? Response.json({ provider: "openai" }) : Response.json({ code: "concurrent_call_limit_reached" }, { status: 429 }));
   }
 
   it("says why the call didn't start and offers the plans to a free workspace", async () => {
@@ -422,7 +424,7 @@ describe("TestWindow when the plan's calls at once are all in use", () => {
 
 describe("TestWindow when the free minutes run out", () => {
   function refuseForUsedMinutes() {
-    fetchMock.mockImplementationOnce(async () => Response.json({ code: "voice_limit_reached" }, { status: 402 }));
+    fetchMock.mockImplementation(async (_input, init) => init?.method === "GET" ? Response.json({ provider: "openai" }) : Response.json({ code: "voice_limit_reached" }, { status: 402 }));
   }
 
   it("says the minutes are used and offers the plans to a free workspace", async () => {

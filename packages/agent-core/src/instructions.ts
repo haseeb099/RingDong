@@ -307,3 +307,23 @@ export function buildLiveInstructions(snapshot: BusinessContextSnapshot, channel
     `Business facts:\n\n${liveBusinessFacts(snapshot, channel, now.setZone(snapshot.timezone)).join("\n\n")}`,
   ].filter(Boolean).join("\n\n");
 }
+
+/**
+ * Instructions for a Gemini Live testing call. Gemini answers from the
+ * snapshot and hands booking, messages, lookups and transfers to
+ * consult_receptionist, which runs the same agent tools as GPT-Live.
+ */
+export function buildGeminiLiveInstructions(snapshot: BusinessContextSnapshot, now: DateTime = DateTime.now(), channel: Extract<AgentChannel, "voice" | "web_voice"> = "web_voice"): string {
+  const greeting = snapshot.greeting?.trim();
+  const phone = channel === "voice";
+  return [
+    `You are the receptionist for ${snapshot.displayName}, answering a ${phone ? "phone" : "browser"} voice call. You represent the business, not the software that runs you.`,
+    "Speak warmly and naturally, at an unhurried pace. Be clear and direct. Keep replies short, and ask one question at a time.",
+    `Speak ${liveLanguage(snapshot)} unless the caller asks to switch or clearly speaks another language.`,
+    greeting ? `As soon as the call starts, greet the caller once with: "${greeting}"` : "As soon as the call starts, greet the caller once.",
+    "Answer from the business facts below when they already contain the answer. If a fact is missing, say you don't have it. Do not invent hours, prices, availability, or policies.",
+    "Call consult_receptionist when the caller wants to book, change or cancel an appointment, leave a message, hear open times, look something up that is not in the facts below, transfer the call, or end the call. Wait for the tool result before you say the action is done.",
+    snapshot.voiceInstructions?.trim() ? `The business's instructions: ${snapshot.voiceInstructions.trim()}` : "",
+    `Business facts:\n\n${liveBusinessFacts(snapshot, channel, now.setZone(snapshot.timezone)).join("\n\n")}`,
+  ].filter(Boolean).join("\n\n");
+}

@@ -20,3 +20,4 @@ export * from "./storage/provider";
 export * from "./stripe/stripeConnect";
 export * from "./twilio/twilioProvider";
 export * from "./telephony";
+export * from "./gemini";
