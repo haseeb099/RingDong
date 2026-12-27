@@ -11,6 +11,20 @@ export const dynamic = "force-dynamic";
 
 const E164_PATTERN = /^\+[1-9]\d{7,14}$/;
 
+/** Twilio signs the public URL it called. Local tunnels set that host on the SMS webhook URL. */
+function geminiVoicePublicUrl(): string | undefined {
+  const sms = process.env.TWILIO_SMS_WEBHOOK_URL?.trim();
+  if (sms) {
+    try {
+      return `${new URL(sms).origin}/api/webhooks/twilio/gemini-voice`;
+    } catch {
+      // Fall through to APP_BASE_URL when the SMS URL is not a valid absolute URL.
+    }
+  }
+  const base = process.env.APP_BASE_URL?.trim();
+  return base ? `${base.replace(/\/$/, "")}/api/webhooks/twilio/gemini-voice` : undefined;
+}
+
 function twiml(verb: string): NextResponse {
   return new NextResponse(`<?xml version="1.0" encoding="UTF-8"?><Response>${verb}</Response>`, { status: 200, headers: { "content-type": "text/xml" } });
 }
@@ -29,7 +43,7 @@ export async function POST(request: Request) {
     const rawBody = await request.text();
     const params = Object.fromEntries(new URLSearchParams(rawBody));
     const authToken = request.headers.get("x-twilio-signature-key-sid") ? undefined : process.env.TWILIO_AUTH_TOKEN;
-    const publicUrl = process.env.APP_BASE_URL ? `${process.env.APP_BASE_URL.replace(/\/$/, "")}/api/webhooks/twilio/gemini-voice` : undefined;
+    const publicUrl = geminiVoicePublicUrl();
     if (!validateTwilioSignature({ authToken, signatureHeader: request.headers.get("x-twilio-signature"), url: resolveTwilioWebhookUrl(request.url, publicUrl), params })) {
       return new NextResponse("Unauthorized", { status: 401 });
     }
